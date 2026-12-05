@@ -2164,19 +2164,57 @@ function scenProgress(s) {
   if (isFini(s)) return 'terminé';
   return played ? `${played}/${s.scenes.length} scène(s) jouée(s)` : 'pas commencé';
 }
+// ---- Ordre des scènes : les joueurs sont libres ----
+// Une scène commencée se place juste après les scènes jouées : le haut de la liste devient l'historique
+// de la partie (dans l'ordre réellement joué), la suite reste les scènes à jouer, dans n'importe quel ordre.
+function placeAfterPlayed(s, sc) {
+  s.scenes = s.scenes.filter((x) => x !== sc);
+  let at = 0; s.scenes.forEach((x, j) => { if (x.done) at = j + 1; });
+  s.scenes.splice(at, 0, sc);
+}
+// Quitter la scène en cours pour une autre : terminée (historique) ou à reprendre plus tard ?
+function askPrevDone(prev) {
+  return new Promise((resolve) => {
+    dialog('Changer de scène', `<p style="margin-top:0">La scène « <b>${esc(prev.nom)}</b> » est-elle terminée ?</p>
+      <p class="small muted" style="margin-bottom:0"><b>Terminée</b> : elle passe dans l'historique de la partie (repliée).<br><b>Pas terminée</b> : elle reste à jouer, juste après la nouvelle scène.</p>`,
+    '<button class="btn" data-dact="close">Annuler</button><button class="btn" id="pv-no">Pas terminée</button><button class="btn pri" id="pv-yes">Terminée</button>');
+    dlg.querySelector('#pv-yes').onclick = () => { closeDlg(); resolve(true); };
+    dlg.querySelector('#pv-no').onclick = () => { closeDlg(); resolve(false); };
+    onRealClose(() => resolve(null));
+  });
+}
+// La scène id devient la scène en cours ; renvoie false si le MJ annule
+async function beginScene(s, id, { ask: askPrev = true } = {}) {
+  const sc = curScene(s, id); if (!sc) return false;
+  const prev = s.cur && s.cur !== id ? curScene(s, s.cur) : null;
+  if (prev && !prev.done && askPrev) {
+    const fin = await askPrevDone(prev);
+    if (fin === null) return false;
+    prev.done = fin;
+    if (fin) delete ui.open['scn' + prev.id]; // scène terminée : formulaire refermé, elle se replie
+  }
+  s.fini = false;
+  if (sc.done) sc.done = false; // rejouer une scène déjà jouée : elle garde sa place dans l'historique
+  else placeAfterPlayed(s, sc);
+  s.cur = id;
+  return true;
+}
+const nextScene = (s, i) => s.scenes.slice(i + 1).find((x) => !x.done) || null;
 function renderProgress(s) {
   const i = curIdx(s); const sc = s.scenes[i];
   if (!s.scenes.length || s.impro) return '';
   if (!sc) {
     const fini = isFini(s); const played = s.scenes.filter((x) => x.done).length;
     return `<section class="card prog${fini ? ' fini' : ''}"><div class="row"><div style="flex:1;min-width:0"><b>${fini ? 'Scénario terminé' : 'Pas encore commencé'}</b><div class="small muted">${fini ? (played === s.scenes.length ? 'Toutes les scènes ont été jouées.' : `Terminé avant la fin : ${played}/${s.scenes.length} scène(s) jouée(s).`) : 'Marque la scène que vous jouez pour la retrouver à chaque ouverture.'}</div></div>
+      <button class="btn sm" data-act="sc-impro">${icon('plus')} Scène imprévue</button>
       ${fini ? `<button class="btn sm" data-act="sc-reset">Rejouer</button>` : `<button class="btn sm pri" data-act="sc-cur" data-key="${esc((s.scenes.find((x) => !x.done) || s.scenes[0]).id)}">Commencer</button>`}</div></section>`;
   }
-  const next = s.scenes[i + 1];
+  const next = nextScene(s, i);
   return `<section class="card prog on"><div class="row"><div style="flex:1;min-width:0"><div class="small muted">Scène en cours · ${i + 1}/${s.scenes.length}</div><b class="click" data-act="sc-goto" data-key="${esc(sc.id)}">${esc(sc.nom)}</b>${sc.lieu ? `<div class="small muted">${esc(sc.lieu)}</div>` : ''}</div>
     <button class="btn sm ghost" data-act="sc-goto" data-key="${esc(sc.id)}">Voir</button>
     <button class="btn sm pri" data-act="sc-next">${next ? 'Scène suivante' : 'Fin du scénario'}</button></div>
     <div class="row" style="margin-top:4px"><div class="small muted" style="flex:1">${next ? `Ensuite : ${esc(next.nom)}` : 'Dernière scène'}</div>
+      <button class="btn sm" data-act="sc-impro">${icon('plus')} Scène imprévue</button>
       ${next ? '<button class="btn sm ghost" data-act="sc-finish">Terminer le scénario</button>' : ''}</div></section>`;
 }
 function renderScen(s) {
@@ -2200,7 +2238,7 @@ function renderScen(s) {
     ${renderProgress(s)}
     ${renderScenTables(s)}
     ${renderScenMemo(s)}
-    ${s.scenes.map((sc, i) => renderSceneCard(s, sc, i)).join('')}
+    ${s.scenes.map((sc, i) => `${sc.done ? '' : `<div class="sc-ins"><button data-act="sc-scene-ins" data-i="${i}" title="Insérer une scène à cet endroit">＋ Insérer une scène ici</button></div>`}${renderSceneCard(s, sc, i)}`).join('')}
     <div class="row" style="justify-content:center;margin-bottom:12px"><button class="btn pri" data-act="sc-scene-add">${icon('plus')} Ajouter une scène</button></div>`;
 }
 function renderScenList() {
@@ -3064,17 +3102,28 @@ async function scenAction(act, b) {
     case 'sc-tab-add': return addTableDialog(s, b.dataset.scene ? sc : null);
     case 'sc-tab-del': { const o = b.dataset.scene ? sc : s; if (o) o.tables = (o.tables || []).filter((x) => x !== key); return save(); }
     case 'sc-scene-add': { const x = newScene(`Scène ${s.scenes.length + 1}`); s.scenes.push(x); ui.open['scn' + x.id] = true; return save(); }
-    case 'sc-cur': { // cette scène devient la scène en cours ; celles d'avant sont jouées
-      const i = s.scenes.findIndex((x) => x.id === key); if (i < 0) return;
-      s.fini = false;
-      s.scenes.forEach((x, j) => { if (j < i) x.done = true; }); s.scenes[i].done = false; s.cur = key;
+    case 'sc-cur': { // cette scène devient la scène en cours et se place après les scènes jouées
+      if (!(await beginScene(s, key))) return;
       save(); return scrollToScene(key);
     }
-    case 'sc-next': {
+    case 'sc-next': { // la scène en cours est jouée ; on passe à la prochaine scène non jouée
       const i = curIdx(s); if (i < 0) return;
-      s.scenes[i].done = true; const nx = s.scenes[i + 1]; s.cur = nx ? nx.id : null;
-      if (!nx) toast('Scénario terminé');
+      s.scenes[i].done = true; delete ui.open['scn' + s.scenes[i].id]; const nx = nextScene(s, i);
+      if (nx) await beginScene(s, nx.id, { ask: false }); else { s.cur = null; toast('Scénario terminé'); }
       save(); return nx ? scrollToScene(nx.id) : window.scrollTo(0, 0);
+    }
+    // Les joueurs font autre chose : scène créée sur le moment, qui devient la scène en cours
+    case 'sc-impro': {
+      const nom = (await ask('Scène imprévue', 'Ce que font les joueurs', ''))?.trim(); if (!nom) return;
+      const x = newScene(nom); s.scenes.push(x);
+      if (!(await beginScene(s, x.id))) { s.scenes = s.scenes.filter((y) => y !== x); return; }
+      ui.open['scn' + x.id] = true; save(); return scrollToScene(x.id);
+    }
+    // Scène préparée à un endroit précis de la liste (entre deux scènes à jouer)
+    case 'sc-scene-ins': {
+      const nom = (await ask('Nouvelle scène', 'Nom de la scène', ''))?.trim(); if (!nom) return;
+      const x = newScene(nom); s.scenes.splice(Math.max(0, Math.min(s.scenes.length, +b.dataset.i)), 0, x);
+      ui.open['scn' + x.id] = true; save(); return scrollToScene(x.id);
     }
     case 'sc-goto': return scrollToScene(key);
     case 'sc-finish': { // fin anticipée : la scène en cours compte comme jouée, les suivantes restent non jouées
@@ -3119,7 +3168,7 @@ async function scenAction(act, b) {
     // ---- combat en cours ----
     case 'sc-live':
       if (!sc.live) startLive(sc);
-      if (!s.impro && !sc.done) s.cur = sc.id;
+      if (!s.impro && !sc.done && s.cur !== sc.id && !(await beginScene(s, sc.id))) return;
       ui.live = sc.id; localStorage.setItem('insmv.live', sc.id); ui.mjSec = 'combat'; localStorage.setItem('insmv.mjsec', 'combat'); scen.save(s); render(); return window.scrollTo(0, 0);
     case 'lv-back': ui.live = null; localStorage.removeItem('insmv.live'); render(); return window.scrollTo(0, 0);
     case 'lv-round': sc.live.round = Math.max(1, sc.live.round + +b.dataset.v); return save();
@@ -3211,7 +3260,7 @@ async function mjAction(act, b) {
         }
         if (!sc) return;
         if (!sc.live) startLive(sc);
-        if (!s.impro && !sc.done) s.cur = sc.id;
+        if (!s.impro && !sc.done && s.cur !== sc.id && !(await beginScene(s, sc.id))) return;
         scen.save(s);
         ui.scenId = s.id; ui.live = sc.id; ui.npcEdit = null; localStorage.setItem('insmv.scen', s.id); localStorage.setItem('insmv.live', sc.id);
         render(); return window.scrollTo(0, 0);

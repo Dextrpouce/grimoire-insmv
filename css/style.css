@@ -718,3 +718,8 @@ dialog .jr-pj-secrets { background: var(--bg3); }
 
 /* Scène atteinte par défilement : pas cachée sous la barre du haut */
 .card.scene { scroll-margin-top: 72px; }
+
+/* Insérer une scène entre deux scènes à jouer */
+.sc-ins { display: flex; justify-content: center; margin: -6px 0 6px; }
+.sc-ins button { border: 1px dashed #4a4a55; background: transparent; color: var(--on-dark-soft); border-radius: 999px; padding: 2px 12px; font-size: 12.5px; opacity: .55; }
+.sc-ins button:hover, .sc-ins button:focus-visible { opacity: 1; color: var(--on-dark); }
