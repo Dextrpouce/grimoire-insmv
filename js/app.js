@@ -3675,6 +3675,7 @@ function renderJournal() {
           </div>
         </div>
         <div class="field" style="margin-top:8px"><label>PA, récompenses et objets ${jEd(cur, 'loot')}</label>${jField(sid, 'loot', cur.loot, 'rows="3" placeholder="PA gagnés, faveurs du supérieur, objets trouvés, dettes…"', true)}</div>
+        ${sessionDocs(sid)}
         <div style="margin-top:8px">${secretFields('s', sid)}</div>
         <h3>Pistes et choses à faire</h3>
         ${(cur.todos || []).map((t) => `<div class="jr-todo-row ${t.done ? 'done' : ''}">
@@ -3719,6 +3720,7 @@ async function journalAction(act, b) {
     case 'j-place-open': { const l = placeOf(j, id); if (l) placeDialog(l); return; }
     case 'j-place-unlink': return jApply({ t: 'j:placeUnlink', sid: ui.jSession, pid: id });
     case 'j-hist-f': ui.jHistF = b.dataset.v; return render();
+    case 'j-mjdoc': { const s = scen.get(b.dataset.scen); const sc = s && curScene(s, b.dataset.scene); const d = sc?.docs?.find((x) => x.id === id); if (d) docViewMJ(s, sc, d); return; }
     case 'j-doc': { const d = dw.list.find((x) => x.id === id); if (d) docViewPlayer(d); return; }
     case 'j-import-hide': { const c = C(); (c.jImportHide ||= []).push(c.table); toast('Proposition masquée'); return commit(); }
     case 'j-import': {
@@ -3814,7 +3816,7 @@ function docEditDialog(s, sc, d, img) {
     for (const [tid, sh] of Object.entries(doc.shared || {})) {
       if (!sh?.toUids?.length) continue;
       const im = await docImg.get(doc.id);
-      cloud.shareDoc(tid, doc.id, { to: sh.toUids, title, text, img: im, at: sh.at }).catch(() => {});
+      cloud.shareDoc(tid, doc.id, { to: sh.toUids, title, text, img: im, at: sh.at, sid: sh.sid, sn: sh.sn }).catch(() => {});
     }
   };
   const del = dlg.querySelector('#dd-del');
@@ -3825,14 +3827,39 @@ function docEditDialog(s, sc, d, img) {
     sc.docs = (sc.docs || []).filter((x) => x !== d); docImg.remove(d.id); scen.save(s); render();
   };
 }
+// Image d'un document : toucher pour zoomer ; « Plein écran » (vrai plein écran si le navigateur le permet,
+// sinon l'image couvre l'écran, par exemple sur iPhone) ; ✕ ou Échap pour revenir
+function docZoomWire() {
+  const box = dlg.querySelector('#dz'); if (!box) return;
+  const isFs = () => document.fullscreenElement === box || document.webkitFullscreenElement === box || box.classList.contains('fs');
+  const exit = () => {
+    if (document.fullscreenElement === box) document.exitFullscreen?.();
+    else if (document.webkitFullscreenElement === box) document.webkitExitFullscreen?.();
+    box.classList.remove('fs', 'on');
+  };
+  const enter = () => {
+    box.classList.remove('on');
+    const req = box.requestFullscreen || box.webkitRequestFullscreen;
+    if (req) Promise.resolve(req.call(box)).then(() => box.classList.add('fs')).catch(() => box.classList.add('fs'));
+    else box.classList.add('fs');
+  };
+  box.onclick = (e) => { if (e.target.closest('.doc-fs-x')) { e.stopPropagation(); return exit(); } box.classList.toggle('on'); };
+  box.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); box.classList.toggle('on'); } };
+  const btn = dlg.querySelector('#dz-fs'); if (btn) btn.onclick = enter;
+  const sync = () => { if (!document.fullscreenElement && !document.webkitFullscreenElement) box.classList.remove('fs'); };
+  document.addEventListener('fullscreenchange', sync); document.addEventListener('webkitfullscreenchange', sync);
+  // Échap sur le faux plein écran : on revient à la fenêtre au lieu de la fermer
+  dlg.addEventListener('cancel', (e) => { if (box.isConnected && box.classList.contains('fs') && !document.fullscreenElement) { e.preventDefault(); exit(); } }, { once: true });
+  onRealClose(() => { if (isFs()) exit(); document.removeEventListener('fullscreenchange', sync); document.removeEventListener('webkitfullscreenchange', sync); });
+}
 function docViewMJ(s, sc, d) {
   const to = docSharedTo(d).map(charName).filter(Boolean);
-  dialog(esc(d.title || 'Document'), `<button class="doc-zoom" id="dz"><img class="doc-full" src="${docImg.peek(d.id) || ''}" alt=""></button>
+  dialog(esc(d.title || 'Document'), `<div class="doc-zoom" id="dz" role="button" tabindex="0"><img class="doc-full" src="${docImg.peek(d.id) || ''}" alt=""><button class="doc-fs-x" title="Quitter le plein écran">✕</button></div>
     ${d.text ? `<p class="doc-text">${esc(d.text)}</p>` : ''}
     <p class="small muted">${jTid() ? (to.length ? `👁 Montré à ${esc(to.join(', '))}` : 'Pas encore montré aux joueurs de cette table.') : 'Ouvre une table (onglet Joueurs) pour le montrer aux joueurs.'}</p>`,
-  `<button class="btn" id="dv-edit">${icon('edit')} Modifier</button><span class="spacer"></span>${jTid() ? `<button class="btn pri" id="dv-share">👁 Montrer aux joueurs</button>` : ''}`);
+  `<button class="btn" id="dv-edit">${icon('edit')} Modifier</button><button class="btn" id="dz-fs">⛶ Plein écran</button><span class="spacer"></span>${jTid() ? `<button class="btn pri" id="dv-share">👁 Montrer aux joueurs</button>` : ''}`);
   docImg.get(d.id).then((v) => { const im = dlg.querySelector('#dz img'); if (im && v) im.src = v; });
-  dlg.querySelector('#dz').onclick = (e) => e.currentTarget.classList.toggle('on');
+  docZoomWire();
   dlg.querySelector('#dv-edit').onclick = () => docEditDialog(s, sc, d);
   const sh = dlg.querySelector('#dv-share'); if (sh) sh.onclick = () => docShareDialog(s, sc, d);
 }
@@ -3843,7 +3870,8 @@ function docShareDialog(s, sc, d) {
   const cur = new Set(docSharedTo(d));
   dialog(`Montrer « ${esc(d.title)} »`, `<label class="chk"><input type="checkbox" id="ds-all" ${chars.every((x) => cur.has(x.id)) ? 'checked' : ''}> <b>Tous les joueurs</b></label>
     <div class="annexes" style="margin-top:6px">${chars.map((x) => `<label class="chk pjchk"><input type="checkbox" name="to" value="${esc(x.id)}" ${cur.has(x.id) ? 'checked' : ''}> ${esc(x.c.nom || 'Sans nom')} <small class="muted">(${esc(x.player || '')})</small></label>`).join('')}</div>
-    <p class="small muted">Seuls les destinataires peuvent l’ouvrir : le document s’affiche aussitôt chez eux et reste dans leur Journal › Documents. Décoche tout pour le retirer.</p>`,
+    <p class="small muted">Seuls les destinataires peuvent l’ouvrir : le document s’affiche aussitôt chez eux et reste dans leur Journal › Documents. Décoche tout pour le retirer.</p>
+    <p class="small muted">${lastSession() ? `Rattaché à la <b>session ${lastSession().n}</b>${lastSession().title ? ` (${esc(lastSession().title)})` : ''} du journal de la table.` : 'Le journal de la table n’a pas encore de session : le document ne sera rattaché à aucune.'}</p>`,
   `<button class="btn" data-dact="close">Annuler</button><button class="btn pri" id="ds-ok">Montrer</button>`);
   const boxes = [...dlg.querySelectorAll('[name=to]')]; const all = dlg.querySelector('#ds-all');
   all.onchange = () => boxes.forEach((b) => { b.checked = all.checked; });
@@ -3859,9 +3887,10 @@ function docShareDialog(s, sc, d) {
         delete d.shared?.[tid]; toast('Document retiré');
       } else {
         const img = await docImg.get(d.id); if (!img) throw new Error('Image absente de cet appareil');
-        const at = Date.now();
-        await cloud.shareDoc(tid, d.id, { to: uids, title: d.title, text: d.text, img, at });
-        (d.shared ||= {})[tid] = { to: ids, toUids: uids, at };
+        const at = Date.now(); const ses = lastSession();
+        const link = { sid: ses?.id || '', sn: ses?.n || 0 };
+        await cloud.shareDoc(tid, d.id, { to: uids, title: d.title, text: d.text, img, at, ...link });
+        (d.shared ||= {})[tid] = { to: ids, toUids: uids, at, ...link };
         toast(`Montré à ${ids.map(charName).join(', ')}`);
       }
       scen.save(s); closeDlg(); render();
@@ -3885,7 +3914,7 @@ function docWatch() {
   store.connectedUser().then((u) => {
     if (dw.key !== tid) return;
     if (!u) { dw.err = 'Non connecté'; return; }
-    dw.stop = cloud.watchMyDocs(tid, (list) => { if (dw.key !== tid) return; dw.list = list; dw.err = ''; docArrived(); if (ui.tab === 'journal' && ui.jView === 'docs') jRefresh(); },
+    dw.stop = cloud.watchMyDocs(tid, (list) => { if (dw.key !== tid) return; dw.list = list; dw.err = ''; docArrived(); jRefresh(); },
       (e) => { dw.err = e?.code === 'permission-denied' ? 'Documents refusés par Firebase (règle manquante)' : errText(e); });
   }).catch(() => {});
 }
@@ -3900,14 +3929,28 @@ function docArrived() {
   docViewPlayer(d);
 }
 function docViewPlayer(d) {
-  dialog(`📜 ${esc(d.title || 'Document')}`, `<button class="doc-zoom" id="dz"><img class="doc-full" src="${d.img}" alt=""></button>
-    ${d.text ? `<p class="doc-text">${esc(d.text)}</p>` : ''}<p class="small muted">Montré par le MJ ${ago(d.at)}. Touche l’image pour l’agrandir.</p>`);
-  dlg.querySelector('#dz').onclick = (e) => e.currentTarget.classList.toggle('on');
+  dialog(`📜 ${esc(d.title || 'Document')}`, `<div class="doc-zoom" id="dz" role="button" tabindex="0"><img class="doc-full" src="${d.img}" alt=""><button class="doc-fs-x" title="Quitter le plein écran">✕</button></div>
+    ${d.text ? `<p class="doc-text">${esc(d.text)}</p>` : ''}<p class="small muted">Montré par le MJ ${ago(d.at)}. Touche l’image pour l’agrandir.</p>`,
+    '<button class="btn pri" id="dz-fs">⛶ Plein écran</button>');
+  docZoomWire();
+}
+// Documents rattachés à une session du journal : montrés (MJ, depuis ses scénarios) ou reçus (joueur)
+function sessionDocs(sid) {
+  if (ui.screen === 'mj') {
+    const t = jTid(); if (!t) return '';
+    const out = [];
+    for (const s of scen.all()) for (const sc of s.scenes || []) for (const d of sc.docs || []) if (d.shared?.[t]?.sid === sid) out.push({ s, sc, d });
+    if (!out.length) return '';
+    return `<div class="field" style="margin-top:8px"><label>📜 Documents montrés</label><div class="jr-chips">${out.map(({ s, sc, d }) => `<button class="jr-chip" data-act="j-mjdoc" data-scen="${esc(s.id)}" data-scene="${esc(sc.id)}" data-id="${esc(d.id)}" title="${esc(`${s.nom} › ${sc.nom}`)}">📜 ${esc(d.title || 'Document')} <small class="muted">→ ${esc(docSharedTo(d).map(charName).filter(Boolean).join(', '))}</small></button>`).join('')}</div></div>`;
+  }
+  const mine = dw.list.filter((d) => d.sid === sid);
+  if (!mine.length) return '';
+  return `<div class="field" style="margin-top:8px"><label>📜 Documents reçus</label><div class="jr-chips">${mine.map((d) => `<button class="jr-chip" data-act="j-doc" data-id="${esc(d.id)}">📜 ${esc(d.title || 'Document')}</button>`).join('')}</div></div>`;
 }
 function renderDocsReceived() {
   if (dw.err) return `<div class="empty">${esc(dw.err)}</div>`;
   if (!dw.list.length) return '<div class="empty">Aucun document pour l’instant. Quand le MJ te montre une lettre, une photo ou un plan, il s’ouvre ici.</div>';
-  return `<div class="docs-grid">${dw.list.map((d) => `<button class="doc-thumb" data-act="j-doc" data-id="${esc(d.id)}" data-search="${esc(norm(d.title + ' ' + d.text))}"><img src="${d.img}" alt=""><span>${esc(d.title || 'Document')}</span><small>${ago(d.at)}</small></button>`).join('')}</div>`;
+  return `<div class="docs-grid">${dw.list.map((d) => `<button class="doc-thumb" data-act="j-doc" data-id="${esc(d.id)}" data-search="${esc(norm(d.title + ' ' + d.text))}"><img src="${d.img}" alt=""><span>${esc(d.title || 'Document')}</span><small>${d.sn ? `S${d.sn} · ` : ''}${ago(d.at)}</small></button>`).join('')}</div>`;
 }
 
 // ================= Évènements =================

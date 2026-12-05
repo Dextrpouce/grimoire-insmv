@@ -124,7 +124,7 @@ export function watchTable(id, onData, onError) {
 const docsCol = (tid) => fb.collection(db, 'groups', tid, 'docs');
 export async function shareDoc(tid, id, d) {
   const u = me();
-  await fb.setDoc(fb.doc(docsCol(tid), id), { kind: 'insmv-doc', gm: u.uid, to: d.to, title: d.title || '', text: d.text || '', img: d.img, at: d.at || Date.now() });
+  await fb.setDoc(fb.doc(docsCol(tid), id), { kind: 'insmv-doc', gm: u.uid, to: d.to, title: d.title || '', text: d.text || '', img: d.img, at: d.at || Date.now(), sid: d.sid || '', sn: d.sn || 0 });
 }
 export async function unshareDoc(tid, id) { me(); await fb.deleteDoc(fb.doc(docsCol(tid), id)); }
 // Documents reçus par le compte connecté, en direct
