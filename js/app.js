@@ -2345,8 +2345,77 @@ async function askQty(nom, def = 1) {
   if (!(q >= 1)) { toast('Nombre invalide'); return 0; }
   return Math.min(q, 50);
 }
+// ---- Scènes ↔ journal de campagne de la table ouverte ----
+// Liens rangés dans le scénario (sur l'appareil du MJ), par table : scène.jl[table] = id du lieu,
+// PNJ de scène.jn[table] = id du PNJ du journal. Rien n'est envoyé aux joueurs tant que le MJ ne révèle pas.
+const jTid = () => (store.configured && ui.screen === 'mj' ? table.openId : null);
+const scLieu = (sc) => { const t = jTid(); const id = t && sc.jl?.[t]; return (id && J()?.lieux.find((l) => l.id === id)) || null; };
+const scNpcJ = (n) => { const t = jTid(); const id = t && n.jn?.[t]; return (id && J()?.npcs.find((x) => x.id === id)) || null; };
+const lastSession = () => [...(J()?.journal || [])].sort((a, b) => b.n - a.n)[0] || null;
+// Bloc « Journal de la table » d'une scène : lieu relié, PNJ révélés ou à révéler, ce que savent les joueurs
+function sceneJournal(s, sc) {
+  const t = jTid(); if (!t) return '';
+  const j = J();
+  if (!j) return `<div class="sc-jr small muted">📖 Chargement du journal de la table…</div>`;
+  const at = `data-scene="${esc(sc.id)}"`;
+  const l = scLieu(sc);
+  const lieu = l ? `<span class="jr-link"><button data-act="sc-jl-open" ${at}>${placeKind(l)[1]} ${esc(l.name)}</button><button class="x" data-act="sc-jl-unlink" ${at} title="Délier (le lieu reste dans le journal)">×</button></span>`
+    : `<button class="btn sm ghost" data-act="sc-jl-link" ${at}>📍 Relier le lieu</button>`;
+  const npcs = sc.npcs.map((n) => {
+    const jn = scNpcJ(n);
+    return jn ? `<span class="jr-link att-${jn.attitude || 'inconnu'}"><button data-act="sc-jn-open" ${at} data-key="${esc(n.id)}" title="${esc(n.nom)} : fiche du journal">${npcFace(jn, 'mini')}${npcName(jn)}</button><button class="x" data-act="sc-jn-unlink" ${at} data-key="${esc(n.id)}" title="Délier (la fiche reste dans le journal)">×</button></span>`
+      : `<button class="btn sm ghost" data-act="sc-jn-link" ${at} data-key="${esc(n.id)}" title="Révéler aux joueurs ou relier à une fiche existante">👁 ${esc(n.nom)}</button>`;
+  }).join('');
+  const lines = [l ? secretLines('l', l.id) : '', ...sc.npcs.map((n) => scNpcJ(n)).filter(Boolean).map((jn) => { const x = secretLines('n', jn.id); return x ? `<div class="sc-jr-who">${npcName(jn)}</div>${x}` : ''; })].join('');
+  return `<div class="sc-jr">
+    <div class="sc-jr-h">📖 Journal de la table</div>
+    <div class="jr-chips"><small class="muted">Lieu :</small>${lieu}</div>
+    ${sc.npcs.length ? `<div class="jr-chips"><small class="muted">PNJ :</small>${npcs}</div>` : ''}
+    ${l?.notes ? `<p class="small jr-notes" style="margin:2px 0">${esc(l.notes)}</p>` : ''}
+    ${lines}
+  </div>`;
+}
+// Relier un PNJ de scène : révéler aux joueurs (nouvelle fiche du journal) ou choisir une fiche existante
+function sceneNpcLink(s, sc, n) {
+  const j = J(); if (!j) return toast('Journal de la table en cours de chargement…');
+  const link = (id) => { (n.jn ||= {})[jTid()] = id; scen.save(s); render(); };
+  const items = [{ reveal: true, label: `👁 Révéler aux joueurs`, sub: `Crée la fiche « ${n.nom} » dans le journal partagé${lastSession() ? ` (session ${lastSession().n})` : ''} : nom seulement, ni caractéristiques ni notes du scénario` },
+    ...[...j.npcs].sort((a, b) => a.name.localeCompare(b.name, 'fr')).map((x) => ({ x, label: `${x.dead ? '💀 ' : ''}${x.name}`, sub: `Relier à cette fiche du journal${x.role ? ' · ' + x.role : ''}` }))];
+  chooseList(`${n.nom} et le journal`, items, async (it) => {
+    if (!it.reveal) return link(it.x.id);
+    const name = (await ask('Révéler aux joueurs', 'Nom sous lequel les joueurs le connaissent', n.nom))?.trim();
+    if (!name) return;
+    const id = jUid(); const ses = lastSession();
+    if (!jApply({ t: 'j:npcAdd', npc: { id, name, role: '', nature: 'inconnu', place: '', attitude: 'inconnu', notes: '' }, sid: ses?.id || null }, false)) return;
+    const real = J().npcs.find((x) => x.id === id) || J().npcs.find((x) => norm(x.name) === norm(name));
+    toast(`${name} ajouté au journal de la table${ses ? ` (session ${ses.n})` : ''}`);
+    link(real?.id || id);
+  });
+}
+function sceneLieuLink(s, sc) {
+  const j = J(); if (!j) return toast('Journal de la table en cours de chargement…');
+  const link = (id) => { (sc.jl ||= {})[jTid()] = id; scen.save(s); render(); };
+  const items = [{ create: true, label: '＋ Nouveau lieu dans le journal', sub: `Visible des joueurs${sc.lieu ? ` · « ${sc.lieu} »` : ''}` },
+    ...[...j.lieux].sort((a, b) => a.name.localeCompare(b.name, 'fr')).map((l) => ({ l, label: `${placeKind(l)[1]} ${l.name}`, sub: l.where || placeKind(l)[0] }))];
+  chooseList(`Lieu de « ${sc.nom} »`, items, async (it) => {
+    if (!it.create) return link(it.l.id);
+    const name = (await ask('Nouveau lieu (visible des joueurs)', 'Nom du lieu', sc.lieu || ''))?.trim();
+    if (!name) return;
+    const id = jUid();
+    if (!jApply({ t: 'j:placeAdd', place: { id, name, kind: 'autre', where: '', notes: '', npcIds: [] } }, false)) return;
+    const real = J().lieux.find((x) => x.id === id) || J().lieux.find((x) => norm(x.name) === norm(name));
+    toast(`${name} ajouté au journal de la table`);
+    link(real?.id || id);
+  });
+}
 function renderSceneCard(s, sc, i) {
   const k = 'scn' + sc.id; const edit = ui.open[k];
+  // Scène jouée (et pas en cours) : repliée en tiroir, on arrive directement sur la scène à jouer
+  const fk = 'scx' + sc.id; const foldable = sc.done && s.cur !== sc.id && !edit;
+  const title = `${i + 1}. ${esc(sc.nom.replace(/^\s*\d+\s*[.)–:-]\s*/, '') || sc.nom)}`;
+  if (foldable && !ui.open[fk]) {
+    return `<section class="card scene done folded" id="scene-${esc(sc.id)}"><h2 class="click" data-act="toggle" data-key="${fk}" title="Déplier la scène"><span class="fold">▸</span>${title}<span class="badge">Jouée</span>${sc.live ? '<span class="stamp" style="margin-left:6px">Combat en cours</span>' : ''}<span class="tag">${esc(sc.lieu || scLieu(sc)?.name || '')}</span></h2></section>`;
+  }
   const rows = sc.npcs.map((n) => {
     const st = npcStats(n); const w = n.armes[0];
     return `<tr class="click" data-act="sc-npc-edit" data-scene="${esc(sc.id)}" data-key="${esc(n.id)}">
@@ -2357,13 +2426,14 @@ function renderSceneCard(s, sc, i) {
   }).join('');
   const isCur = s.cur === sc.id;
   return `<section class="card scene${isCur ? ' cur' : ''}${sc.done && !isCur ? ' done' : ''}" id="scene-${esc(sc.id)}">
-    <h2>${i + 1}. ${esc(sc.nom.replace(/^\s*\d+\s*[.)–:-]\s*/, '') || sc.nom)}${isCur ? '<span class="badge cur">Scène en cours</span>' : sc.done ? '<span class="badge">Jouée</span>' : ''}${sc.live ? '<span class="stamp" style="margin-left:6px">Combat en cours</span>' : ''}<span class="tag">${esc(sc.lieu || '')}</span></h2>
+    <h2 ${foldable ? `class="click" data-act="toggle" data-key="${fk}" title="Replier la scène"` : ''}>${foldable ? '<span class="fold">▾</span>' : ''}${title}${isCur ? '<span class="badge cur">Scène en cours</span>' : sc.done ? '<span class="badge">Jouée</span>' : ''}${sc.live ? '<span class="stamp" style="margin-left:6px">Combat en cours</span>' : ''}<span class="tag">${esc(sc.lieu || scLieu(sc)?.name || '')}</span></h2>
     ${edit ? `<div class="grid g2" data-scform>${F.text('', 'Nom de la scène', sc.nom, '', `data-scf="nom" data-scene="${esc(sc.id)}"`)}${F.text('', 'Lieu', sc.lieu, '', `data-scf="lieu" data-scene="${esc(sc.id)}"`)}
       <div class="field" style="grid-column:1/-1"><label>Déroulement, indices, réactions des PNJ</label><textarea data-scf="notes" data-scene="${esc(sc.id)}">${esc(sc.notes)}</textarea></div></div>
       <div class="row" style="margin-top:8px"><button class="btn sm" data-act="sc-scene-up" data-key="${esc(sc.id)}" ${i ? '' : 'disabled'}>Monter</button><button class="btn sm danger" data-act="sc-scene-del" data-key="${esc(sc.id)}">Supprimer la scène</button><span class="spacer"></span><button class="btn sm pri" data-act="toggle" data-key="${k}">Terminé</button></div>`
     : sc.notes ? `<p class="small" style="white-space:pre-line;margin-top:0">${esc(sc.notes)}</p>` : ''}
     ${sc.npcs.length ? `<div style="overflow-x:auto;margin-top:6px"><table class="ref comp npcs"><tr><th>PNJ (source)</th><th></th><th>Attaque</th><th>Déf.</th><th>Vol.</th><th>Foi</th><th>Per</th><th>BL/BG/BF/MS</th><th>PF</th><th>PP</th><th>Prot.</th></tr>${rows}</table></div>
       ${scenAlerts(sc.npcs)}` : '<div class="empty">Pas d\'adversaire préparé (scène sans combat ?)</div>'}
+    ${sceneJournal(s, sc)}
     ${renderChoices(s, sc, edit)}
     ${sceneTables(s, sc)}
     <div class="row" style="margin-top:8px">
@@ -2432,11 +2502,28 @@ function renderNpcEdit(s, sc, n) {
     <label class="small chk" style="margin-top:8px"><input type="checkbox" data-nf="esquive" ${n.esquive ? 'checked' : ''}> Esquive acrobatique : les joueurs doivent annoncer leurs attaques physiques</label>
     <label class="small chk"><input type="checkbox" data-nf="volonte" ${n.volonte ? 'checked' : ''}> Volonté supra-normale : les joueurs doivent annoncer leurs attaques mentales</label>
   </section>
+  ${!isType && jTid() ? npcEditJournal(sc, n) : ''}
   <section class="card">
     <h2>Talents et notes</h2>
     <div class="field"><label>Talents utiles</label><textarea data-nf="talents" style="min-height:60px" placeholder="Discrétion 3, Intimidation 4, Conduite 2…">${esc(n.talents)}</textarea></div>
     <div class="field" style="margin-top:8px"><label>Notes (tactique, motivations, butin…)</label><textarea data-nf="notes">${esc(n.notes)}</textarea></div>
   </section></div>`;
+}
+
+// Fiche d'un PNJ de scène : sa fiche dans le journal de la table (ce que savent les joueurs)
+function npcEditJournal(sc, n) {
+  const j = J(); const at = `data-scene="${esc(sc.id)}" data-key="${esc(n.id)}"`;
+  if (!j) return '<section class="card"><h2>Journal de la table</h2><p class="small muted" style="margin:0">Chargement…</p></section>';
+  const jn = scNpcJ(n);
+  if (!jn) return `<section class="card"><h2>Journal de la table</h2><p class="small" style="margin-top:0">Les joueurs n'ont pas de fiche pour ce PNJ. Révèle-le quand ils le rencontrent (seul le nom part dans le journal partagé), ou relie-le à une fiche qu'ils ont déjà créée.</p>
+    <div class="row"><button class="btn sm pri" data-act="sc-jn-link" ${at}>👁 Révéler ou relier</button></div></section>`;
+  const [att] = NPC_ATT[jn.attitude] || NPC_ATT.inconnu; const seen = npcSessions(j, jn.id);
+  return `<section class="card"><h2>Journal de la table</h2>
+    <div class="jr-card-main" style="margin-bottom:6px">${npcFace(jn)}<span class="jr-txt"><b>${npcName(jn)}</b><small>${esc([jn.role, att, jn.nature && jn.nature !== 'inconnu' ? NPC_NAT[jn.nature] : ''].filter(Boolean).join(' · '))}</small></span></div>
+    ${jn.notes ? `<p class="small jr-notes" style="margin:0 0 4px">${esc(jn.notes)}</p>` : ''}
+    ${secretLines('n', jn.id)}
+    ${seen.length ? `<p class="small muted" style="margin:4px 0">Rencontré : ${seen.map((x) => 'S' + x.n).join(', ')}</p>` : ''}
+    <div class="row" style="margin-top:6px"><button class="btn sm" data-act="sc-jn-open" ${at}>Ouvrir la fiche du journal</button><button class="btn sm ghost" data-act="sc-jn-unlink" ${at}>Délier</button></div></section>`;
 }
 
 // ---- Mémoire des choix des joueurs ----
@@ -2864,7 +2951,7 @@ async function scenAction(act, b) {
   const go = (id) => { ui.scenId = id; ui.npcEdit = null; ui.live = null; if (id) localStorage.setItem('insmv.scen', id); else localStorage.removeItem('insmv.scen'); localStorage.removeItem('insmv.live'); render(); window.scrollTo(0, 0); };
   const save = () => { scen.save(s); render(); };
   switch (act) {
-    case 'sc-open': return go(key);
+    case 'sc-open': { go(key); const o = scen.get(key); if (o?.cur && o.scenes.some((x) => x.done)) scrollToScene(o.cur); return; }
     case 'sc-back': return go(null);
     case 'sc-create': {
       const nom = document.getElementById('sc-name').value.trim();
@@ -2947,6 +3034,16 @@ async function scenAction(act, b) {
       const upd = n.typeId && scen.getType(n.typeId);
       if (upd && !(await confirmDlg('Bestiaire', `Remplacer le type « ${esc(upd.nom)} » du bestiaire par ce PNJ ? (Les autres scènes ne changent pas.)`))) return;
       scen.saveAsType(n); toast(upd ? 'Type mis à jour' : `${n.nom} enregistré dans le bestiaire`); return save();
+    }
+    // ---- liens avec le journal de campagne de la table ----
+    case 'sc-jl-link': return sc && sceneLieuLink(s, sc);
+    case 'sc-jl-open': { const l = sc && scLieu(sc); if (l) placeDialog(l); return; }
+    case 'sc-jl-unlink': if (sc?.jl) { delete sc.jl[jTid()]; save(); } return;
+    case 'sc-jn-link': case 'sc-jn-open': case 'sc-jn-unlink': {
+      const pn = sc?.npcs.find((x) => x.id === key); if (!pn) return;
+      if (act === 'sc-jn-link') return sceneNpcLink(s, sc, pn);
+      if (act === 'sc-jn-open') { const jn = scNpcJ(pn); if (jn) npcDialog(jn); return; }
+      if (pn.jn) { delete pn.jn[jTid()]; save(); } return;
     }
     case 'sc-export': return download(s.nom.replace(/\W+/g, '_') + '.scenario.json', scen.exportOne(s.id));
     case 'sc-dup': toast('Scénario dupliqué'); return go(scen.duplicate(s.id).id);

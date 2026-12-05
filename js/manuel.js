@@ -131,6 +131,7 @@ export const MANUEL_MJ = [
       <li><b>Où en est la partie</b> : <b>Jouer cette scène</b> la marque « en cours » (celles d'avant passent « jouées »), <b>Scène suivante</b> avance d'un cran, <b>Fin du scénario</b> (dernière scène) ou <b>Terminer le scénario</b> (à tout moment) le marque terminé, avec un badge dans la liste ; <b>Rejouer</b> le remet à zéro. La scène en cours s'affiche en tête du scénario, dans la liste des scénarios et en premier dans l'onglet Combat. Lancer le combat d'une scène en fait aussi la scène en cours.</li>
       <li><b>Tables aléatoires</b> : les tables écrites pour un scénario des livres (événements en temps de guerre, incidents du Centre de Tri, Chez Régis, rumeurs sur les Pink Queens) apparaissent d'elles-mêmes dans ce scénario. <b>Table aléatoire</b> accroche n'importe quelle table d'Outils au scénario ou à une scène, pour la tirer sans quitter la partie.</li>
       <li>Export / import d'un scénario en fichier JSON (il emporte les choix qui le concernent).</li>
+      <li>Les scènes <b>jouées</b> sont repliées en tiroir : seule leur ligne de titre reste, pour arriver directement sur la scène en cours. Touche le titre pour déplier ou replier.</li>
     </ul>` },
   { id: 'pnj', titre: 'PNJ et bestiaire', html: `
     <ul>
@@ -164,6 +165,8 @@ export const MANUEL_MJ = [
       <li>Onglet <b>Journal</b> › <b>Journal de campagne</b> : le même journal que celui des joueurs de la table ouverte (sessions, pistes, PNJ, lieux). Tu le lis et le complètes en direct ; tes modifications sont signées « MJ » dans l'historique.</li>
       <li>Il est partagé : ce que les joueurs ne doivent pas voir va dans les <b>Notes du MJ</b> 👑 de chaque session, PNJ et lieu, gardées sur cet appareil et jamais envoyées.</li>
       <li>Sous tes notes, tu lis les <b>notes secrètes des joueurs</b> 🔒 sur la même session, le même PNJ ou le même lieu. La recherche les parcourt aussi.</li>
+      <li><b>Scènes reliées au journal</b> : chaque scène d'un scénario a un bloc « Journal de la table » (table ouverte). <b>Relier le lieu</b> à un lieu du journal (ou en créer un, visible des joueurs) : tu vois ses notes et ce que les joueurs en savent. Pour chaque PNJ de la scène, <b>👁</b> propose de le <b>révéler aux joueurs</b> (seul le nom que tu choisis part dans le journal, relié à la dernière session, jamais ses caractéristiques ni tes notes) ou de le relier à une fiche que les joueurs ont déjà créée. La fiche du PNJ de scène montre alors sa fiche du journal et les notes secrètes des joueurs.</li>
+      <li>Les liens sont rangés dans le scénario, sur ton appareil, et propres à chaque table : un même scénario joué à deux tables garde des liens séparés.</li>
     </ul>` },
   { id: 'tables', titre: 'Tables aléatoires', html: `
     <ul>
