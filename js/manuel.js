@@ -8,7 +8,7 @@ export const MANUEL_JOUEUR = [
       <li><b>Créer un personnage</b> : sur l'accueil, ou menu ⋮ › Nouveau personnage.</li>
       <li><b>Changer de personnage</b> : touche le nom en haut (ou l'icône dossier). Tes personnages sont rangés <b>par table de jeu</b>, puis « Sans table » ; « Nouveau personnage dans cette table » le crée et le partage tout de suite avec le MJ.</li>
       <li><b>Menu ⋮</b> (en haut à droite) : export, import, impression, mode maître de jeu, sauvegarde en ligne, suppression.</li>
-      <li>En bas, les onglets <b>Fiche</b>, <b>Combat</b>, <b>Pouvoirs</b>, <b>Sac</b>, <b>Carnet</b>, <b>Vie privée</b> (questionnaire de vie privée d'On Ferme ! pour les anges et les démons, et background du personnage) et <b>Biblio</b>.</li>
+      <li>En bas, les onglets <b>Fiche</b>, <b>Combat</b>, <b>Pouvoirs</b>, <b>Sac</b>, <b>Carnet</b>, <b>Vie privée</b> (questionnaire de vie privée d'On Ferme ! pour les anges et les démons, et background du personnage), <b>Journal</b> (journal de campagne) et <b>Biblio</b>.</li>
     </ul>
     <p class="small muted">Le mode maître de jeu est réservé au MJ ; il a son propre manuel (bouton « ? » dans le mode MJ).</p>` },
   { id: 'installer', titre: 'Installer l\'appli sur l\'écran d\'accueil', html: `
@@ -72,6 +72,14 @@ export const MANUEL_JOUEUR = [
       <li>Ta fiche apparaît chez le MJ et se met à jour toute seule pendant la partie.</li>
     </ol>
     <p class="small muted">Il faut être connecté (Google ou e-mail). Tu peux garder tes notes privées : elles ne sont alors pas envoyées au MJ.</p>` },
+  { id: 'journal', titre: 'Journal de campagne', html: `
+    <ul>
+      <li>Onglet <b>Journal</b> : une page par séance (numéro, date, titre, résumé, PNJ rencontrés, lieux visités, PA et récompenses) et des <b>pistes</b> à cocher ; celles en cours restent affichées en haut.</li>
+      <li><b>PNJ</b> : chacun a sa fiche (image ou photo, rôle, nature humain/ange/démon/Troisième Force, attitude, où le trouver, notes, mort) et est relié aux sessions où on le croise. Tape son nom dans « PNJ rencontrés » d'une session pour le relier ou le créer.</li>
+      <li><b>Lieux</b> : type, accès, notes, image (plan, photo), PNJ sur place, sessions où vous y êtes passés, « terminé » quand il n'y a plus rien à y faire.</li>
+      <li>Sans table, le journal est rangé dans la fiche du personnage. Quand le personnage est à une table, c'est le <b>journal de la table</b> qui s'affiche : les autres joueurs et le MJ le voient et le complètent en direct, et l'onglet <b>Historique</b> dit qui a modifié quoi. « Verser mon journal perso » y copie ce que tu avais noté avant.</li>
+      <li>Recherche dans tout le journal. Les images sont réduites pour tenir dans le document de la table.</li>
+    </ul>` },
   { id: 'fichiers', titre: 'Export, import et impression', html: `
     <ul>
       <li><b>Exporter</b> (menu ⋮) : un fichier JSON d'un personnage ou de tous, pour faire une copie ou l'envoyer à quelqu'un.</li>
@@ -149,6 +157,11 @@ export const MANUEL_MJ = [
       <li>Choisis le scénario où le faire ressortir : il s'affichera en tête de ce scénario.</li>
       <li>Filtres par personnage et par scénario ; <b>Refermer le fil</b> en notant comment il s'est terminé.</li>
       <li>Le journal s'exporte et s'importe.</li>
+    </ul>` },
+  { id: 'campagne', titre: 'Journal de campagne (partagé)', html: `
+    <ul>
+      <li>Onglet <b>Journal</b> › <b>Journal de campagne</b> : le même journal que celui des joueurs de la table ouverte (sessions, pistes, PNJ, lieux). Tu le lis et le complètes en direct ; tes modifications sont signées « MJ » dans l'historique.</li>
+      <li>Il est partagé : n'y mets pas de secrets. Ce que les joueurs ne doivent pas voir va dans le <b>Journal des choix</b>, les notes de MJ des fiches ou les scénarios.</li>
     </ul>` },
   { id: 'tables', titre: 'Tables aléatoires', html: `
     <ul>

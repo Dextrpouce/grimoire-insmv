@@ -1,0 +1,164 @@
+// Journal de campagne (repris du Grimoire Dragonbane) : sessions, pistes, PNJ et lieux.
+// Toutes les modifications sont des « opérations » (données simples). Les mêmes servent pour le journal
+// personnel (rangé dans la fiche : c.jrnl) et pour celui de la table partagée (document groups/{code},
+// à côté des fiches : state.journal, state.npcs, state.lieux, state.jlog), envoyées dans une transaction Firebase.
+// Chaque opération renvoie { text, changed, cat, key } : text est la ligne de l'historique (vide = rien à noter).
+const fail = (msg) => { throw Object.assign(new Error(msg), { invalid: true }); };
+const FIELDS = ['title', 'date', 'summary', 'places', 'loot', 'npcs'];
+const NPC_FIELDS = ['name', 'role', 'nature', 'place', 'attitude', 'notes', 'img'];
+const PLACE_FIELDS = ['name', 'kind', 'where', 'notes', 'img', 'npcIds', 'done'];
+const short = (t) => ((t || '').length > 60 ? `${t.slice(0, 57)}…` : t || '');
+const LABEL = { title: 'titre', date: 'date', summary: 'résumé', places: 'notes de lieux', loot: 'récompenses', npcs: 'notes PNJ' };
+const same = (a, b) => (a || '').trim().toLowerCase() === (b || '').trim().toLowerCase();
+
+export const emptyJournal = () => ({ journal: [], npcs: [], lieux: [] });
+export const jUid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+export function applyJournalOp(s, op) {
+  s.journal ||= []; s.npcs ||= []; s.lieux ||= [];
+  const ses = (id) => s.journal.find((x) => x.id === id) || fail('Session introuvable (supprimée ?)');
+  const npc = (id) => s.npcs.find((x) => x.id === id) || fail('PNJ introuvable (supprimé ?)');
+  const lieu = (id) => s.lieux.find((x) => x.id === id) || fail('Lieu introuvable (supprimé ?)');
+  const nextN = () => s.journal.reduce((m, x) => Math.max(m, +x.n || 0), 0) + 1;
+  const cat = op.t.startsWith('j:npc') ? 'pnj' : op.t.startsWith('j:place') ? 'lieu' : op.t.startsWith('j:todo') ? 'piste' : 'session';
+  const ok = (text = '', key) => ({ text, changed: true, cat, ...(key ? { key } : {}) });
+  // Dernier auteur d'un champ (journal partagé : op.by et op.at sont ajoutés par l'appli)
+  const mark = (o, f) => { if (op.by) o.ed = { ...(o.ed || {}), [f]: { by: op.by, at: op.at || Date.now() } }; };
+  switch (op.t) {
+    case 'j:new': {
+      // Numéro recalculé ici : deux joueurs qui créent une session en même temps ont chacun la leur
+      const x = { title: '', summary: '', npcs: '', places: '', loot: '', todos: [], npcIds: [], placeIds: [], ...op.session, n: nextN() };
+      s.journal.unshift(x);
+      return ok(`Session ${x.n}${x.title ? ` « ${x.title} »` : ''} ouverte`);
+    }
+    case 'j:set': {
+      if (!FIELDS.includes(op.field)) fail('Champ inconnu');
+      const x = ses(op.sid);
+      if ((x[op.field] ?? '') === op.value) return { text: '', changed: false };
+      x[op.field] = op.value; mark(x, op.field);
+      return ok(op.field === 'title' ? `Session ${x.n} renommée « ${short(op.value)} »` : `Session ${x.n} : ${LABEL[op.field]} modifié`, `${op.sid}|${op.field}`);
+    }
+    case 'j:del': {
+      const x = ses(op.sid);
+      s.journal = s.journal.filter((y) => y !== x);
+      return ok(`Session ${x.n}${x.title ? ` « ${short(x.title)} »` : ''} supprimée`);
+    }
+    case 'j:todoAdd': {
+      const x = ses(op.sid); (x.todos ||= []).push(op.todo);
+      return ok(`Piste (S${x.n}) : ${short(op.todo.t)}`);
+    }
+    case 'j:todoSet': {
+      const x = ses(op.sid); const t = (x.todos || []).find((y) => y.id === op.tid) || fail('Piste introuvable');
+      const doneChanged = op.v.done !== undefined && !!op.v.done !== !!t.done;
+      Object.assign(t, op.v);
+      return doneChanged ? ok(`Piste ${t.done ? 'terminée' : 'rouverte'} : ${short(t.t)}`) : ok(`Piste modifiée (S${x.n}) : ${short(t.t)}`, `t|${op.tid}`);
+    }
+    case 'j:todoDel': {
+      const x = ses(op.sid); const t = (x.todos || []).find((y) => y.id === op.tid);
+      x.todos = (x.todos || []).filter((y) => y.id !== op.tid);
+      return ok(`Piste retirée (S${x.n}) : ${short(t?.t)}`);
+    }
+    case 'j:npcAdd': {
+      // Même nom déjà connu (autre joueur plus rapide) : on relie celui qui existe
+      const had = s.npcs.find((y) => y.id === op.npc.id || same(y.name, op.npc.name));
+      const n = had || op.npc;
+      if (!had) { mark(n, 'fiche'); s.npcs.push(n); }
+      if (op.sid) { const x = ses(op.sid); x.npcIds ||= []; if (!x.npcIds.includes(n.id)) x.npcIds.push(n.id); }
+      return ok(had ? (op.sid ? `${n.name} ajouté à la session ${ses(op.sid).n}` : '') : `Nouveau PNJ : ${n.name}${op.sid ? ` (session ${ses(op.sid).n})` : ''}`);
+    }
+    case 'j:npcSet': {
+      const n = npc(op.nid);
+      for (const k of Object.keys(op.v)) if (NPC_FIELDS.includes(k)) n[k] = op.v[k];
+      mark(n, 'fiche');
+      return ok(`PNJ ${n.name} : fiche modifiée`, `n|${op.nid}`);
+    }
+    case 'j:npcDel': {
+      const n = npc(op.nid);
+      s.npcs = s.npcs.filter((y) => y !== n);
+      s.journal.forEach((x) => { x.npcIds = (x.npcIds || []).filter((id) => id !== n.id); });
+      s.lieux.forEach((l) => { if (l.npcIds?.includes(n.id)) l.npcIds = l.npcIds.filter((id) => id !== n.id); });
+      return ok(`PNJ supprimé : ${n.name}`);
+    }
+    // PNJ présent (on: true) ou non dans un lieu, depuis la fiche du PNJ
+    case 'j:npcPlace': {
+      const n = npc(op.nid); const l = lieu(op.pid); const ids = l.npcIds || [];
+      if (ids.includes(n.id) === !!op.on) return { text: '', changed: false };
+      l.npcIds = op.on ? [...ids, n.id] : ids.filter((id) => id !== n.id);
+      return ok(op.on ? `${n.name} : se trouve à ${l.name}` : `${n.name} : n’est plus à ${l.name}`);
+    }
+    // Mort (ou retour au Paradis / en Enfer) d'un PNJ : dead, circonstances (deathNote) et session (deathSid)
+    case 'j:npcDeath': {
+      const n = npc(op.nid);
+      const was = !!n.dead;
+      n.dead = !!op.dead;
+      if (n.dead) { n.deathNote = op.note || ''; n.deathSid = op.sid || ''; } else { delete n.deathNote; delete n.deathSid; }
+      mark(n, 'fiche');
+      const x = n.dead && n.deathSid ? s.journal.find((y) => y.id === n.deathSid) : null;
+      if (n.dead && !was) return ok(`💀 ${n.name} est mort${x ? ` (session ${x.n})` : ''}${n.deathNote ? ` : ${short(n.deathNote)}` : ''}`);
+      if (!n.dead && was) return ok(`${n.name} n’est plus mort`);
+      return ok(`PNJ ${n.name} : circonstances de la mort modifiées`, `n|${op.nid}`);
+    }
+    case 'j:npcLink': {
+      const x = ses(op.sid); const n = npc(op.nid); x.npcIds ||= [];
+      if (x.npcIds.includes(op.nid)) return { text: '', changed: false };
+      x.npcIds.push(op.nid);
+      return ok(`${n.name} ajouté à la session ${x.n}`);
+    }
+    case 'j:npcUnlink': {
+      const x = ses(op.sid); x.npcIds = (x.npcIds || []).filter((id) => id !== op.nid);
+      return ok(`${s.npcs.find((n) => n.id === op.nid)?.name || 'PNJ'} retiré de la session ${x.n}`);
+    }
+    case 'j:placeAdd': {
+      const had = s.lieux.find((y) => y.id === op.place.id || same(y.name, op.place.name));
+      const l = had || op.place;
+      if (!had) { mark(l, 'fiche'); s.lieux.push(l); }
+      if (op.sid) { const x = ses(op.sid); x.placeIds ||= []; if (!x.placeIds.includes(l.id)) x.placeIds.push(l.id); }
+      return ok(had ? (op.sid ? `${l.name} ajouté à la session ${ses(op.sid).n}` : '') : `Nouveau lieu : ${l.name}${op.sid ? ` (session ${ses(op.sid).n})` : ''}`);
+    }
+    case 'j:placeSet': {
+      const l = lieu(op.pid);
+      for (const k of Object.keys(op.v)) if (PLACE_FIELDS.includes(k)) l[k] = op.v[k];
+      mark(l, 'fiche');
+      return ok(`Lieu ${l.name} : fiche modifiée`, `l|${op.pid}`);
+    }
+    case 'j:placeDel': {
+      const l = lieu(op.pid);
+      s.lieux = s.lieux.filter((y) => y !== l);
+      s.journal.forEach((x) => { x.placeIds = (x.placeIds || []).filter((id) => id !== l.id); });
+      return ok(`Lieu supprimé : ${l.name}`);
+    }
+    case 'j:placeUnlink': {
+      const x = ses(op.sid); x.placeIds = (x.placeIds || []).filter((id) => id !== op.pid);
+      return ok(`${s.lieux.find((l) => l.id === op.pid)?.name || 'Lieu'} retiré de la session ${x.n}`);
+    }
+    // Verser un journal personnel dans celui de la table (les sessions et fiches déjà présentes sont ignorées)
+    case 'j:import': {
+      const had = new Set(s.journal.map((x) => x.id));
+      const add = (op.journal || []).filter((x) => !had.has(x.id)).sort((a, b) => (a.n || 0) - (b.n || 0));
+      const renumber = s.journal.length > 0;
+      for (const x of add) s.journal.push(renumber ? { ...x, n: nextN() } : { ...x });
+      s.journal.sort((a, b) => (b.n || 0) - (a.n || 0));
+      const knownN = new Set(s.npcs.map((n) => n.id));
+      const npcs = (op.npcs || []).filter((n) => !knownN.has(n.id));
+      s.npcs.push(...npcs);
+      const knownL = new Set(s.lieux.map((l) => l.id));
+      const lieux = (op.lieux || []).filter((l) => !knownL.has(l.id));
+      s.lieux.push(...lieux);
+      if (!add.length && !npcs.length && !lieux.length) return { text: '', changed: false };
+      return ok(`Journal personnel versé : ${add.length} session(s), ${npcs.length} PNJ, ${lieux.length} lieu(x)`);
+    }
+  }
+  fail('Opération inconnue');
+}
+
+// Historique du journal partagé : qui a modifié quoi. Les corrections répétées d'un même champ
+// par la même personne (même key, moins de 10 minutes) sont regroupées en une seule ligne.
+export function logJournal(s, res, op, max = 300) {
+  if (!res?.text) return;
+  s.jlog ||= [];
+  const last = s.jlog[s.jlog.length - 1];
+  const at = op.at || Date.now();
+  if (res.key && last && last.key === res.key && last.by === op.by && at - last.at < 600000) { last.at = at; last.text = res.text; return; }
+  s.jlog.push({ at, by: op.by || '', text: res.text, cat: res.cat, ...(res.key ? { key: res.key } : {}) });
+  if (s.jlog.length > max) s.jlog.splice(0, s.jlog.length - max);
+}
