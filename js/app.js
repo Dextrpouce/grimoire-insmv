@@ -2193,6 +2193,7 @@ async function beginScene(s, id, { ask: askPrev = true } = {}) {
     const fin = await askPrevDone(prev);
     if (fin === null) return false;
     prev.done = fin;
+    if (fin) await maybeLogScene(s, prev);
     if (fin) delete ui.open['scn' + prev.id]; // scène terminée : formulaire refermé, elle se replie
   }
   s.fini = false;
@@ -2461,13 +2462,80 @@ function sceneLieuLink(s, sc) {
     link(real?.id || id);
   });
 }
+// ---- Scène jouée inscrite dans la session du journal de la table ----
+// Le MJ coche ce qui part dans le journal partagé (lieu, PNJ, une ligne de résumé) ; rien n'est recopié tout seul
+// (le nom et les notes d'une scène peuvent contenir des secrets). La scène retient sa session : sc.played[table].
+const playedIn = (sc) => { const t = jTid(); return (t && sc.played?.[t]) || null; };
+const playedTag = (sc) => (playedIn(sc)?.sn ? ` · S${playedIn(sc).sn}` : '');
+async function maybeLogScene(s, sc) {
+  if (!jTid() || !J() || s.noJLog?.[jTid()]) return;
+  await logSceneDialog(s, sc, { auto: true });
+}
+function logSceneDialog(s, sc, { auto = false } = {}) {
+  const j = J(); const tid = jTid();
+  if (!tid) { toast('Ouvre une table pour inscrire la scène dans son journal'); return Promise.resolve(); }
+  if (!j) { toast('Journal de la table en cours de chargement…'); return Promise.resolve(); }
+  const ses = lastSession(); const nextN = (ses?.n || 0) + 1;
+  const l = scLieu(sc); const inS = (key, id) => !!ses && (ses[key] || []).includes(id);
+  const known = sc.npcs.map((n) => ({ n, jn: scNpcJ(n) }));
+  return new Promise((resolve) => {
+    dialog(`Inscrire dans la session ${ses ? ses.n : nextN}`, `<p style="margin-top:0">Scène « <b>${esc(sc.nom)}</b> » → ${ses ? `session ${ses.n}${ses.title ? ` (${esc(ses.title)})` : ''}` : `<b>nouvelle session ${nextN}</b> (date du jour) : le journal n’en a pas encore`}.</p>
+      <p class="small muted">Ce que tu coches part dans le journal partagé : les joueurs le verront.</p>
+      <div class="grid">
+        <div class="field"><label>Lieu</label>${l ? `<label class="chk"><input type="checkbox" name="lieu" ${inS('placeIds', l.id) ? 'checked disabled' : 'checked'}> ${placeKind(l)[1]} ${esc(l.name)}${inS('placeIds', l.id) ? ' <small class="muted">(déjà noté)</small>' : ''}</label>` : '<span class="small muted">Aucun lieu du journal relié à cette scène (bloc 📖 de la scène).</span>'}</div>
+        ${sc.npcs.length ? `<div class="field"><label>PNJ</label>${known.map(({ n, jn }) => (jn
+          ? `<label class="chk"><input type="checkbox" name="npc" value="${esc(jn.id)}" ${inS('npcIds', jn.id) ? 'checked disabled' : 'checked'}> ${npcName(jn)}${inS('npcIds', jn.id) ? ' <small class="muted">(déjà noté)</small>' : ''}</label>`
+          : `<div class="jl-reveal"><label class="chk"><input type="checkbox" name="rev" value="${esc(n.id)}"> 👁 Révéler</label><input class="inp" data-rev="${esc(n.id)}" value="${esc(n.nom)}" title="Nom sous lequel les joueurs le connaissent"></div>`)).join('')}</div>` : ''}
+        <div class="field"><label>Ajouter au résumé de la session</label><textarea name="sum" rows="3" placeholder="Ce que les joueurs ont vécu dans cette scène (rien n’est recopié de tes notes)…"></textarea></div>
+        ${auto ? '<label class="chk"><input type="checkbox" name="nomore"> Ne plus proposer pour ce scénario <small class="muted">(bouton « Inscrire dans la session » sur chaque scène jouée)</small></label>'
+          : s.noJLog?.[tid] ? '<label class="chk"><input type="checkbox" name="again"> Proposer de nouveau à chaque fin de scène</label>' : ''}
+      </div>`,
+    '<button class="btn" id="jl-skip">Passer</button><button class="btn pri" id="jl-ok">Inscrire</button>');
+    const g = (n) => dlg.querySelector(`[name=${n}]`);
+    dlg.querySelectorAll('[data-rev]').forEach((inp) => { inp.oninput = () => { dlg.querySelector(`[name=rev][value="${inp.dataset.rev}"]`).checked = !!inp.value.trim(); }; });
+    const prefs = () => {
+      if (g('nomore')?.checked) (s.noJLog ||= {})[tid] = true;
+      if (g('again')?.checked && s.noJLog) delete s.noJLog[tid];
+    };
+    dlg.querySelector('#jl-skip').onclick = () => { prefs(); scen.save(s); closeDlg(); };
+    dlg.querySelector('#jl-ok').onclick = () => {
+      prefs();
+      let sid = ses?.id;
+      if (!sid) { sid = jUid(); if (!jApply({ t: 'j:new', session: { id: sid, date: todayISO() } }, false)) return; }
+      if (l && g('lieu')?.checked && !inS('placeIds', l.id)) jApply({ t: 'j:placeAdd', place: l, sid }, false);
+      dlg.querySelectorAll('[name=npc]:checked:not(:disabled)').forEach((b) => jApply({ t: 'j:npcLink', sid, nid: b.value }, false));
+      dlg.querySelectorAll('[name=rev]:checked').forEach((b) => {
+        const n = sc.npcs.find((x) => x.id === b.value); const name = dlg.querySelector(`[data-rev="${b.value}"]`).value.trim();
+        if (!n || !name) return;
+        const id = jUid();
+        if (!jApply({ t: 'j:npcAdd', npc: { id, name, role: '', nature: 'inconnu', place: '', attitude: 'inconnu', notes: '' }, sid }, false)) return;
+        const real = J().npcs.find((x) => x.id === id) || J().npcs.find((x) => norm(x.name) === norm(name));
+        (n.jn ||= {})[tid] = real?.id || id;
+      });
+      const sum = g('sum').value.trim();
+      if (sum) jApply({ t: 'j:append', sid, field: 'summary', text: sum }, false);
+      const sn = J().journal.find((x) => x.id === sid)?.n || 0;
+      (sc.played ||= {})[tid] = { sid, sn, at: Date.now() };
+      scen.save(s); closeDlg(); toast(`Scène inscrite dans la session ${sn}`); render();
+    };
+    onRealClose(() => resolve());
+  });
+}
+// Page de session (MJ) : scènes jouées pendant cette session, dans l'ordre joué
+function sessionScenes(sid) {
+  const t = jTid(); if (ui.screen !== 'mj' || !t) return '';
+  const out = [];
+  for (const s of scen.all()) for (const sc of s.scenes || []) if (sc.played?.[t]?.sid === sid) out.push({ s, sc, at: sc.played[t].at });
+  if (!out.length) return '';
+  return `<div class="field" style="margin-top:8px"><label>🎬 Scènes jouées <small class="muted">(visible par toi seul)</small></label><div class="jr-chips">${out.sort((a, b) => a.at - b.at).map(({ s, sc }) => `<button class="jr-chip" data-act="j-scene" data-scen="${esc(s.id)}" data-scene="${esc(sc.id)}" title="${esc(s.nom)}">🎬 ${esc(sc.nom)}</button>`).join('')}</div></div>`;
+}
 function renderSceneCard(s, sc, i) {
   const k = 'scn' + sc.id; const edit = ui.open[k];
   // Scène jouée (et pas en cours) : repliée en tiroir, on arrive directement sur la scène à jouer
   const fk = 'scx' + sc.id; const foldable = sc.done && s.cur !== sc.id && !edit;
   const title = `${i + 1}. ${esc(sc.nom.replace(/^\s*\d+\s*[.)–:-]\s*/, '') || sc.nom)}`;
   if (foldable && !ui.open[fk]) {
-    return `<section class="card scene done folded" id="scene-${esc(sc.id)}"><h2 class="click" data-act="toggle" data-key="${fk}" title="Déplier la scène"><span class="fold">▸</span>${title}<span class="badge">Jouée</span>${sc.live ? '<span class="stamp" style="margin-left:6px">Combat en cours</span>' : ''}<span class="tag">${esc(sc.lieu || scLieu(sc)?.name || '')}</span></h2></section>`;
+    return `<section class="card scene done folded" id="scene-${esc(sc.id)}"><h2 class="click" data-act="toggle" data-key="${fk}" title="Déplier la scène"><span class="fold">▸</span>${title}<span class="badge">Jouée${playedTag(sc)}</span>${sc.live ? '<span class="stamp" style="margin-left:6px">Combat en cours</span>' : ''}<span class="tag">${esc(sc.lieu || scLieu(sc)?.name || '')}</span></h2></section>`;
   }
   const rows = sc.npcs.map((n) => {
     const st = npcStats(n); const w = n.armes[0];
@@ -2479,7 +2547,7 @@ function renderSceneCard(s, sc, i) {
   }).join('');
   const isCur = s.cur === sc.id;
   return `<section class="card scene${isCur ? ' cur' : ''}${sc.done && !isCur ? ' done' : ''}" id="scene-${esc(sc.id)}">
-    <h2 ${foldable ? `class="click" data-act="toggle" data-key="${fk}" title="Replier la scène"` : ''}>${foldable ? '<span class="fold">▾</span>' : ''}${title}${isCur ? '<span class="badge cur">Scène en cours</span>' : sc.done ? '<span class="badge">Jouée</span>' : ''}${sc.live ? '<span class="stamp" style="margin-left:6px">Combat en cours</span>' : ''}<span class="tag">${esc(sc.lieu || scLieu(sc)?.name || '')}</span></h2>
+    <h2 ${foldable ? `class="click" data-act="toggle" data-key="${fk}" title="Replier la scène"` : ''}>${foldable ? '<span class="fold">▾</span>' : ''}${title}${isCur ? '<span class="badge cur">Scène en cours</span>' : sc.done ? `<span class="badge">Jouée${playedTag(sc)}</span>` : ''}${sc.live ? '<span class="stamp" style="margin-left:6px">Combat en cours</span>' : ''}<span class="tag">${esc(sc.lieu || scLieu(sc)?.name || '')}</span></h2>
     ${edit ? `<div class="grid g2" data-scform>${F.text('', 'Nom de la scène', sc.nom, '', `data-scf="nom" data-scene="${esc(sc.id)}"`)}${F.text('', 'Lieu', sc.lieu, '', `data-scf="lieu" data-scene="${esc(sc.id)}"`)}
       <div class="field" style="grid-column:1/-1"><label>Déroulement, indices, réactions des PNJ</label><textarea data-scf="notes" data-scene="${esc(sc.id)}">${esc(sc.notes)}</textarea></div></div>
       <div class="row" style="margin-top:8px"><button class="btn sm" data-act="sc-scene-up" data-key="${esc(sc.id)}" ${i ? '' : 'disabled'}>Monter</button><button class="btn sm danger" data-act="sc-scene-del" data-key="${esc(sc.id)}">Supprimer la scène</button><span class="spacer"></span><button class="btn sm pri" data-act="toggle" data-key="${k}">Terminé</button></div>`
@@ -2497,6 +2565,7 @@ function renderSceneCard(s, sc, i) {
       <button class="btn sm" data-act="sc-tab-add" data-scene="${esc(sc.id)}">Table aléatoire</button>
       ${edit ? '' : `<button class="btn sm ghost" data-act="toggle" data-key="${k}">${icon('edit')} Modifier</button>`}
       ${isCur ? '' : `<button class="btn sm ghost" data-act="sc-cur" data-key="${esc(sc.id)}">Jouer cette scène</button>`}
+      ${sc.done && jTid() ? `<button class="btn sm ghost" data-act="sc-jlog" data-scene="${esc(sc.id)}">📖 ${playedIn(sc) ? `Session ${playedIn(sc).sn} · compléter` : 'Inscrire dans la session'}</button>` : ''}
       <span class="spacer"></span>
       ${sc.npcs.length ? `<button class="btn sm pri" data-act="sc-live" data-scene="${esc(sc.id)}">${icon('sword')} ${sc.live ? `Reprendre (round ${sc.live.round})` : 'Lancer le combat'}</button>` : ''}
     </div>
@@ -3095,6 +3164,7 @@ async function scenAction(act, b) {
     });
     case 'sc-doc-open': { const d = (sc?.docs || []).find((x) => x.id === key); if (d) docViewMJ(s, sc, d); return; }
     // ---- liens avec le journal de campagne de la table ----
+    case 'sc-jlog': return sc && logSceneDialog(s, sc);
     case 'sc-jl-link': return sc && sceneLieuLink(s, sc);
     case 'sc-jl-open': { const l = sc && scLieu(sc); if (l) placeDialog(l); return; }
     case 'sc-jl-unlink': if (sc?.jl) { delete sc.jl[jTid()]; save(); } return;
@@ -3116,7 +3186,9 @@ async function scenAction(act, b) {
     }
     case 'sc-next': { // la scène en cours est jouée ; on passe à la prochaine scène non jouée
       const i = curIdx(s); if (i < 0) return;
-      s.scenes[i].done = true; delete ui.open['scn' + s.scenes[i].id]; const nx = nextScene(s, i);
+      const was = s.scenes[i]; was.done = true; delete ui.open['scn' + was.id];
+      await maybeLogScene(s, was);
+      const nx = nextScene(s, s.scenes.indexOf(was));
       if (nx) await beginScene(s, nx.id, { ask: false }); else { s.cur = null; toast('Scénario terminé'); }
       save(); return nx ? scrollToScene(nx.id) : window.scrollTo(0, 0);
     }
@@ -3136,8 +3208,9 @@ async function scenAction(act, b) {
     case 'sc-goto': return scrollToScene(key);
     case 'sc-finish': { // fin anticipée : la scène en cours compte comme jouée, les suivantes restent non jouées
       if (!(await confirmDlg('Terminer le scénario', `Marquer « ${esc(s.nom)} » comme terminé ? Les scènes suivantes resteront non jouées.`))) return;
-      const i = curIdx(s); if (i >= 0) s.scenes[i].done = true;
-      s.cur = null; s.fini = true; toast('Scénario terminé'); save(); return window.scrollTo(0, 0);
+      const i = curIdx(s); const was = s.scenes[i]; if (was) was.done = true;
+      s.cur = null; s.fini = true;
+      if (was) await maybeLogScene(s, was); toast('Scénario terminé'); save(); return window.scrollTo(0, 0);
     }
     case 'sc-reset':
       s.fini = false; s.cur = s.scenes[0]?.id || null; s.scenes.forEach((x) => { x.done = false; }); save(); return window.scrollTo(0, 0);
@@ -3675,6 +3748,7 @@ function renderJournal() {
           </div>
         </div>
         <div class="field" style="margin-top:8px"><label>PA, récompenses et objets ${jEd(cur, 'loot')}</label>${jField(sid, 'loot', cur.loot, 'rows="3" placeholder="PA gagnés, faveurs du supérieur, objets trouvés, dettes…"', true)}</div>
+        ${sessionScenes(sid)}
         ${sessionDocs(sid)}
         <div style="margin-top:8px">${secretFields('s', sid)}</div>
         <h3>Pistes et choses à faire</h3>
@@ -3720,6 +3794,12 @@ async function journalAction(act, b) {
     case 'j-place-open': { const l = placeOf(j, id); if (l) placeDialog(l); return; }
     case 'j-place-unlink': return jApply({ t: 'j:placeUnlink', sid: ui.jSession, pid: id });
     case 'j-hist-f': ui.jHistF = b.dataset.v; return render();
+    case 'j-scene': { // ouvrir la scène dans son scénario
+      const s = scen.get(b.dataset.scen); if (!s) return;
+      ui.mjSec = 'scen'; ui.scenId = s.id; ui.npcEdit = null; ui.open['scx' + b.dataset.scene] = true;
+      localStorage.setItem('insmv.mjsec', 'scen'); localStorage.setItem('insmv.scen', s.id);
+      render(); return scrollToScene(b.dataset.scene);
+    }
     case 'j-mjdoc': { const s = scen.get(b.dataset.scen); const sc = s && curScene(s, b.dataset.scene); const d = sc?.docs?.find((x) => x.id === id); if (d) docViewMJ(s, sc, d); return; }
     case 'j-doc': { const d = dw.list.find((x) => x.id === id); if (d) docViewPlayer(d); return; }
     case 'j-import-hide': { const c = C(); (c.jImportHide ||= []).push(c.table); toast('Proposition masquée'); return commit(); }

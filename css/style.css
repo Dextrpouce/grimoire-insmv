@@ -750,3 +750,8 @@ dialog .jr-pj-secrets { background: var(--bg3); }
 .doc-zoom.fs.on { display: block; overflow: auto; }
 .doc-zoom.fs.on img { width: auto; height: auto; max-width: none; object-fit: initial; }
 .doc-zoom:fullscreen { max-height: none; }
+
+/* Inscrire une scène jouée dans la session : PNJ à révéler */
+.jl-reveal { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
+.jl-reveal .chk { margin: 0; white-space: nowrap; }
+.jl-reveal .inp { flex: 1; min-width: 0; }

@@ -38,6 +38,15 @@ export function applyJournalOp(s, op) {
       x[op.field] = op.value; mark(x, op.field);
       return ok(op.field === 'title' ? `Session ${x.n} renommée « ${short(op.value)} »` : `Session ${x.n} : ${LABEL[op.field]} modifié`, `${op.sid}|${op.field}`);
     }
+    // Ligne ajoutée à la fin d'un champ (scène jouée inscrite par le MJ) : n'écrase pas une saisie en cours ailleurs
+    case 'j:append': {
+      if (!FIELDS.includes(op.field)) fail('Champ inconnu');
+      const x = ses(op.sid); const t = (op.text || '').trim();
+      if (!t) return { text: '', changed: false };
+      x[op.field] = (x[op.field] || '').replace(/\s+$/, '') ? `${x[op.field].replace(/\s+$/, '')}\n${t}` : t;
+      mark(x, op.field);
+      return ok(`Session ${x.n} : ${LABEL[op.field]} complété`, `${op.sid}|${op.field}`);
+    }
     case 'j:del': {
       const x = ses(op.sid);
       s.journal = s.journal.filter((y) => y !== x);
