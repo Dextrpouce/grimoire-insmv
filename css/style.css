@@ -689,3 +689,15 @@ nav.tabs button { min-width: 0; }
 .jr-photo.big img { object-fit: contain; }
 .mj-jr-seg { margin-bottom: 12px; }
 .jr-death-f[hidden], .jr-none[hidden] { display: none; }
+
+/* Notes secrètes (joueur) et notes du MJ dans le journal */
+.jr-secret { background: #efe6f7; border-left: 3px solid #7a4bb0; border-radius: 4px; padding: 3px 7px; white-space: pre-line; }
+.jr-secret.mj { background: #fbf1d6; border-left-color: var(--gold); }
+.jr-secret-f label small { text-transform: none; letter-spacing: 0; font-family: var(--font-body); color: var(--ink-soft); }
+.jr-secret-f textarea { background: #f6f0fb; min-height: 70px; }
+.jr-secret-f.mj textarea { background: #fdf7e6; }
+dialog .jr-secret-f textarea { color: var(--ink); }
+dialog .jr-secret-f label small { color: var(--on-dark-soft); }
+.jr-pj-secrets { margin-top: 6px; background: #efe6f7; border-radius: 6px; padding: 5px 8px; }
+.jr-pj-secrets p { margin: 2px 0; white-space: pre-line; }
+dialog .jr-pj-secrets { background: var(--bg3); }

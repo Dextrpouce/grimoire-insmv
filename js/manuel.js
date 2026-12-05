@@ -78,6 +78,7 @@ export const MANUEL_JOUEUR = [
       <li><b>PNJ</b> : chacun a sa fiche (image ou photo, rôle, nature humain/ange/démon/Troisième Force, attitude, où le trouver, notes, mort) et est relié aux sessions où on le croise. Tape son nom dans « PNJ rencontrés » d'une session pour le relier ou le créer.</li>
       <li><b>Lieux</b> : type, accès, notes, image (plan, photo), PNJ sur place, sessions où vous y êtes passés, « terminé » quand il n'y a plus rien à y faire.</li>
       <li>Sans table, le journal est rangé dans la fiche du personnage. Quand le personnage est à une table, c'est le <b>journal de la table</b> qui s'affiche : les autres joueurs et le MJ le voient et le complètent en direct, et l'onglet <b>Historique</b> dit qui a modifié quoi. « Verser mon journal perso » y copie ce que tu avais noté avant.</li>
+      <li><b>Mes notes secrètes</b> 🔒 (journal de table) : sur chaque session, PNJ et lieu, ce que tu gardes pour toi. Elles restent dans ta fiche, n'entrent pas dans le journal partagé et seul le MJ les voit.</li>
       <li>Recherche dans tout le journal. Les images sont réduites pour tenir dans le document de la table.</li>
     </ul>` },
   { id: 'fichiers', titre: 'Export, import et impression', html: `
@@ -161,7 +162,8 @@ export const MANUEL_MJ = [
   { id: 'campagne', titre: 'Journal de campagne (partagé)', html: `
     <ul>
       <li>Onglet <b>Journal</b> › <b>Journal de campagne</b> : le même journal que celui des joueurs de la table ouverte (sessions, pistes, PNJ, lieux). Tu le lis et le complètes en direct ; tes modifications sont signées « MJ » dans l'historique.</li>
-      <li>Il est partagé : n'y mets pas de secrets. Ce que les joueurs ne doivent pas voir va dans le <b>Journal des choix</b>, les notes de MJ des fiches ou les scénarios.</li>
+      <li>Il est partagé : ce que les joueurs ne doivent pas voir va dans les <b>Notes du MJ</b> 👑 de chaque session, PNJ et lieu, gardées sur cet appareil et jamais envoyées.</li>
+      <li>Sous tes notes, tu lis les <b>notes secrètes des joueurs</b> 🔒 sur la même session, le même PNJ ou le même lieu. La recherche les parcourt aussi.</li>
     </ul>` },
   { id: 'tables', titre: 'Tables aléatoires', html: `
     <ul>

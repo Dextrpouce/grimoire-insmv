@@ -3234,6 +3234,37 @@ const jEd = (o, f) => (jCtx().shared && o?.ed?.[f] ? `<small class="jr-ed" title
 const jField = (sid, f, val, attrs = '', area = false) => (area ? `<textarea data-jf="${sid}|${f}" ${attrs}>${esc(val || '')}</textarea>` : `<input data-jf="${sid}|${f}" value="${esc(val || '')}" ${attrs}>`);
 const jDay = (d) => (d ? new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
 const todayISO = () => new Date().toISOString().slice(0, 10);
+// Notes secrètes (k : s session, n PNJ, l lieu). Joueur : dans sa fiche (c.secret), jamais dans le journal
+// partagé ; elles partent avec sa fiche vers la table, où seul le MJ les affiche. MJ : sur son appareil (table.jNote).
+const jIsPlayerShared = () => ui.screen !== 'mj' && !!jCtx().shared;
+const mySecret = (k, id) => (jIsPlayerShared() ? C()?.secret?.[k]?.[id] || '' : '');
+function setMySecret(k, id, v) {
+  const c = C(); if (!c) return;
+  c.secret ||= {}; c.secret[k] ||= {};
+  if (v) c.secret[k][id] = v; else delete c.secret[k][id];
+  commit(false); // repart vers la table avec la fiche
+}
+const mjNote = (k, id) => (ui.screen === 'mj' && table.openId ? table.jNote(k, id) : '');
+const pjSecrets = (k, id) => (ui.screen === 'mj' ? table.characters().map((x) => [x.c.nom || x.player, x.c.secret?.[k]?.[id]]).filter(([, t]) => t) : []);
+const secretText = (k, id) => [mySecret(k, id), mjNote(k, id), ...pjSecrets(k, id).map(([, t]) => t)].join(' ');
+// Lignes affichées sur les cartes PNJ et lieux
+const secretLines = (k, id) => `${mySecret(k, id) ? `<p class="small jr-secret">🔒 ${esc(mySecret(k, id))}</p>` : ''}${mjNote(k, id) ? `<p class="small jr-secret mj">👑 ${esc(mjNote(k, id))}</p>` : ''}${pjSecrets(k, id).map(([n, t]) => `<p class="small jr-secret">🔒 <b>${esc(n)}</b> : ${esc(t)}</p>`).join('')}`;
+// Champs de saisie : notes secrètes du joueur ou notes du MJ, et (MJ) celles des joueurs en lecture
+function secretFields(k, id, dlgMode = false) {
+  const attr = (kind) => (dlgMode ? `name="${kind}"` : `data-${kind === 'secret' ? 'js' : 'jm'}="${k}|${id || ''}"`);
+  if (jIsPlayerShared()) return `<div class="field jr-secret-f"><label>🔒 Mes notes secrètes <small>visibles par toi et le MJ</small></label><textarea ${attr('secret')} rows="3" placeholder="Ce que tu gardes pour toi : soupçons, plans, secrets de ton personnage…">${esc(id ? mySecret(k, id) : '')}</textarea></div>`;
+  if (ui.screen === 'mj' && table.openId) {
+    const pj = id ? pjSecrets(k, id) : [];
+    return `<div class="field jr-secret-f mj"><label>👑 Notes du MJ <small>sur cet appareil, jamais montrées aux joueurs</small></label><textarea ${attr('mjnote')} rows="3" placeholder="Ce que les joueurs ignorent…">${esc(id ? mjNote(k, id) : '')}</textarea></div>
+      ${pj.length ? `<div class="jr-pj-secrets"><small class="muted">🔒 Notes secrètes des joueurs</small>${pj.map(([n, t]) => `<p class="small"><b>${esc(n)}</b> : ${esc(t)}</p>`).join('')}</div>` : ''}`;
+  }
+  return '';
+}
+// Enregistrement depuis une fiche PNJ ou lieu (les champs portent name="secret" / name="mjnote")
+function saveSecretFields(k, id, vals) {
+  if (vals.secret != null && vals.secret !== mySecret(k, id)) setMySecret(k, id, vals.secret);
+  if (vals.mjnote != null) table.setJNote(k, id, vals.mjnote);
+}
 
 // PNJ : registre du journal (j.npcs), reliés aux sessions (session.npcIds) et aux lieux (lieu.npcIds)
 const NPC_ATT = { allie: ['Allié', 'good'], neutre: ['Neutre', ''], hostile: ['Hostile', 'bad'], inconnu: ['Inconnu', 'unk'] };
@@ -3259,7 +3290,7 @@ function npcCards(j) {
   return `<div class="jr-cards">${[...j.npcs].sort((a, b) => !!a.dead - !!b.dead || a.name.localeCompare(b.name, 'fr')).map((n) => {
     const [att, cls] = NPC_ATT[n.attitude] || NPC_ATT.inconnu;
     const seen = npcSessions(j, n.id); const at = npcPlaces(j, n.id);
-    return `<article class="jr-card ${n.dead ? 'dead' : ''}" data-search="${esc(norm([n.name, n.role, NPC_NAT[n.nature], n.place, n.notes, n.dead ? 'mort' : '', n.deathNote, ...at.map((l) => l.name)].join(' ')))}">
+    return `<article class="jr-card ${n.dead ? 'dead' : ''}" data-search="${esc(norm([n.name, n.role, NPC_NAT[n.nature], n.place, n.notes, n.dead ? 'mort' : '', n.deathNote, secretText('n', n.id), ...at.map((l) => l.name)].join(' ')))}">
       <button class="jr-card-main" data-act="j-npc-open" data-id="${n.id}">
         ${npcFace(n)}
         <span class="jr-txt"><b>${npcName(n)}</b><small>${esc([n.role, n.nature && n.nature !== 'inconnu' ? NPC_NAT[n.nature] : ''].filter(Boolean).join(' · '))}</small></span>
@@ -3269,6 +3300,7 @@ function npcCards(j) {
       ${at.length ? `<div class="jr-seen"><small class="muted">Se trouve à :</small>${at.map(placeChip).join('')}</div>` : ''}
       ${n.place ? `<p class="small">📍 ${esc(n.place)}</p>` : ''}
       ${n.notes ? `<p class="small jr-notes">${esc(n.notes)}</p>` : ''}
+      ${secretLines('n', n.id)}
       ${jEd(n, 'fiche')}
       ${seen.length ? `<div class="jr-seen"><small class="muted">Rencontré :</small>${sesChips(seen)}</div>` : ''}
     </article>`;
@@ -3280,13 +3312,14 @@ function placeCards(j) {
     const [kind, ico] = placeKind(l);
     const seen = placeSessions(j, l.id);
     const npcs = (l.npcIds || []).map((id) => npcOf(j, id)).filter(Boolean);
-    return `<article class="jr-card ${l.done ? 'done' : ''}" data-search="${esc(norm([l.name, kind, l.where, l.notes, ...npcs.map((n) => n.name)].join(' ')))}">
+    return `<article class="jr-card ${l.done ? 'done' : ''}" data-search="${esc(norm([l.name, kind, l.where, l.notes, secretText('l', l.id), ...npcs.map((n) => n.name)].join(' ')))}">
       ${l.done ? '<span class="jr-done">✓ Terminé</span>' : ''}
       <button class="jr-card-main" data-act="j-place-open" data-id="${l.id}">
         ${l.img ? `<span class="jr-place-img" style="background-image:url('${l.img}')"></span>` : ''}
         <span class="jr-txt"><b>${ico} ${esc(l.name)}</b><small>${esc(kind)}${l.where ? ` · ${esc(l.where)}` : ''}</small></span>
       </button>
       ${l.notes ? `<p class="small jr-notes">${esc(l.notes)}</p>` : ''}
+      ${secretLines('l', l.id)}
       ${jEd(l, 'fiche')}
       ${npcs.length ? `<div class="jr-seen"><small class="muted">PNJ sur place :</small>${npcs.map((n) => `<button class="jr-chip ${n.dead ? 'dead' : ''}" data-act="j-npc-open" data-id="${n.id}">${npcName(n)}</button>`).join('')}</div>` : ''}
       ${seen.length ? `<div class="jr-seen"><small class="muted">Visité :</small>${sesChips(seen)}</div>` : ''}
@@ -3325,6 +3358,7 @@ function npcDialog(npc, linkTo = null) {
       ${F.select('attitude', 'Attitude envers les PJ', cur.attitude || 'inconnu', Object.entries(NPC_ATT).map(([k, [l]]) => [k, l]))}
       ${F.text('place', j.lieux.length ? 'Où le trouver (précision)' : 'Où le trouver', cur.place, 'full', 'placeholder="Ex. Commissariat du 18e"')}
       ${F.area('notes', sh ? 'Notes (partagées avec la table)' : 'Notes', cur.notes)}
+      <div class="full">${secretFields('n', npc?.id, true)}</div>
     </div>
     ${j.lieux.length ? `<p class="small" style="margin-bottom:2px"><b>Se trouve à</b> <span class="muted">(lieux du journal)</span></p><div class="annexes" style="margin-top:0">${[...j.lieux].sort((a, b) => a.name.localeCompare(b.name, 'fr')).map((l) => `<label class="chk"><input type="checkbox" name="pl" value="${l.id}" ${npc && (l.npcIds || []).includes(npc.id) ? 'checked' : ''}> ${placeKind(l)[1]} ${esc(l.name)}</label>`).join('')}</div>` : ''}
     ${seen.length ? `<p class="small muted">Rencontré : ${seen.map((s) => `session ${s.n}${s.title ? ` (${esc(s.title)})` : ''}`).join(', ')}</p>` : ''}
@@ -3341,6 +3375,7 @@ function npcDialog(npc, linkTo = null) {
     const v = { name, role: g('role').value.trim(), nature: g('nature').value, place: g('place').value.trim(), attitude: g('attitude').value, notes: g('notes').value.trim() };
     if (g('noimg')?.checked) v.img = ''; else if (fresh()) v.img = fresh();
     const nid = npc?.id || jUid();
+    const sec = { secret: g('secret')?.value.trim() ?? null, mjnote: g('mjnote')?.value.trim() ?? null };
     closeDlg();
     if (isNew) jApply({ t: 'j:npcAdd', npc: { id: nid, ...v }, sid: linkTo }, false);
     else if (Object.keys(v).some((k) => (cur[k] || '') !== v[k])) jApply({ t: 'j:npcSet', nid, v }, false);
@@ -3351,6 +3386,7 @@ function npcDialog(npc, linkTo = null) {
     // Lieux cochés : une opération par changement (même nom déjà connu : le PNJ existant a été repris)
     const jj = J(); const real = npcOf(jj, nid) || jj.npcs.find((x) => norm(x.name) === norm(name));
     const on = new Set([...dlg.querySelectorAll('[name=pl]:checked')].map((x) => x.value));
+    saveSecretFields('n', real?.id || nid, sec);
     if (real) for (const l of jj.lieux) if (dlg.querySelector(`[name=pl][value="${l.id}"]`) && on.has(l.id) !== (l.npcIds || []).includes(real.id)) jApply({ t: 'j:npcPlace', nid: real.id, pid: l.id, on: on.has(l.id) }, false);
     render();
   };
@@ -3367,6 +3403,7 @@ function placeDialog(lieu, linkTo = null) {
     <div class="grid" style="margin-top:8px">
       ${F.text('where', 'Où, comment y aller', cur.where, '', 'placeholder="Ex. Paris 5e, derrière la Contrescarpe"')}
       ${F.area('notes', sh ? 'Notes (partagées avec la table)' : 'Notes', cur.notes)}
+      ${secretFields('l', lieu?.id, true)}
     </div>
     ${j.npcs.length ? `<p class="small" style="margin-bottom:2px"><b>PNJ sur place</b></p><div class="annexes" style="margin-top:0">${[...j.npcs].sort((a, b) => a.name.localeCompare(b.name, 'fr')).map((n) => `<label class="chk"><input type="checkbox" name="npc" value="${n.id}" ${(cur.npcIds || []).includes(n.id) ? 'checked' : ''}> ${npcName(n)}</label>`).join('')}</div>` : ''}
     <label class="chk"><input type="checkbox" name="done" ${cur.done ? 'checked' : ''}> ✓ Lieu terminé : plus rien à y faire</label>
@@ -3380,9 +3417,14 @@ function placeDialog(lieu, linkTo = null) {
     const name = g('name').value.trim(); if (!name) return toast('Donne un nom au lieu');
     const v = { name, kind: g('kind').value, where: g('where').value.trim(), notes: g('notes').value.trim(), npcIds: [...dlg.querySelectorAll('[name=npc]:checked')].map((x) => x.value), done: g('done').checked };
     if (g('noimg')?.checked) v.img = ''; else if (fresh()) v.img = fresh();
+    const sec = { secret: g('secret')?.value.trim() ?? null, mjnote: g('mjnote')?.value.trim() ?? null };
     closeDlg();
-    if (isNew) jApply({ t: 'j:placeAdd', place: { id: jUid(), ...v }, sid: linkTo });
-    else jApply({ t: 'j:placeSet', pid: lieu.id, v });
+    const pid = lieu?.id || jUid();
+    if (isNew) jApply({ t: 'j:placeAdd', place: { id: pid, ...v }, sid: linkTo }, false);
+    else jApply({ t: 'j:placeSet', pid, v }, false);
+    const jj = J(); const real = placeOf(jj, pid) || jj.lieux.find((x) => norm(x.name) === norm(name));
+    saveSecretFields('l', real?.id || pid, sec);
+    render();
   };
   const del = dlg.querySelector('#jd-del');
   if (del) del.onclick = async () => { closeDlg(); if (await confirmDlg('Supprimer le lieu', `Supprimer la fiche de ${esc(lieu.name)} ? Il sera retiré des sessions où il apparaît.${sh ? ' Pour toute la table.' : ''}`)) jApply({ t: 'j:placeDel', pid: lieu.id }); };
@@ -3429,7 +3471,7 @@ function renderJournal() {
   ui.jSession = cur.id;
   const sid = cur.id;
   const open = list.flatMap((s) => (s.todos || []).map((t) => ({ s, t }))).filter((y) => !y.t.done);
-  const items = list.map((s) => `<button class="jr-item ${s === cur ? 'on' : ''}" data-act="j-open" data-id="${s.id}" data-search="${esc(norm(sessionText(s, j)))}">
+  const items = list.map((s) => `<button class="jr-item ${s === cur ? 'on' : ''}" data-act="j-open" data-id="${s.id}" data-search="${esc(norm(sessionText(s, j) + ' ' + secretText('s', s.id)))}">
       <b>S${s.n}</b><span>${esc(s.title || 'Sans titre')}</span><small>${jDay(s.date)}</small></button>`).join('');
   return `<div class="jr-grid">${side(`<button class="btn pri jr-block" data-act="j-new">${icon('plus')} Nouvelle session</button>${search('Rechercher dans le journal…')}
       <div class="jr-items">${items}</div><p class="empty jr-none" hidden>Rien ne correspond.</p>`)}
@@ -3461,6 +3503,7 @@ function renderJournal() {
           </div>
         </div>
         <div class="field" style="margin-top:8px"><label>PA, récompenses et objets ${jEd(cur, 'loot')}</label>${jField(sid, 'loot', cur.loot, 'rows="3" placeholder="PA gagnés, faveurs du supérieur, objets trouvés, dettes…"', true)}</div>
+        <div style="margin-top:8px">${secretFields('s', sid)}</div>
         <h3>Pistes et choses à faire</h3>
         ${(cur.todos || []).map((t) => `<div class="jr-todo-row ${t.done ? 'done' : ''}">
             <input type="checkbox" data-act="j-todo" data-sid="${sid}" data-tid="${t.id}" ${t.done ? 'checked' : ''}>
@@ -3535,6 +3578,10 @@ function journalChange(el) {
     jApply({ t: 'j:set', sid, field, value: field === 'date' ? el.value : el.value.replace(/\s+$/, '') }, false);
     if (field === 'title') { const it = $app.querySelector('.jr-item.on span'); if (it) it.textContent = el.value || 'Sans titre'; }
     if (field === 'date') { const it = $app.querySelector('.jr-item.on small'); if (it) it.textContent = jDay(el.value); }
+  } else if (el.dataset.js) {
+    const [k, id] = el.dataset.js.split('|'); setMySecret(k, id, el.value.trim());
+  } else if (el.dataset.jm) {
+    const [k, id] = el.dataset.jm.split('|'); table.setJNote(k, id, el.value.trim());
   } else if (el.dataset.jt) {
     const [sid, tid] = el.dataset.jt.split('|');
     const v = el.value.trim(); if (!v) return render();
@@ -3791,7 +3838,7 @@ document.addEventListener('focusout', (e) => { if ($app.contains(e.target)) rend
 document.addEventListener('change', (e) => {
   const el = e.target;
   if (dlg.contains(el)) return;
-  if (el.dataset.jf || el.dataset.jt) return journalChange(el);
+  if (el.dataset.jf || el.dataset.jt || el.dataset.js || el.dataset.jm) return journalChange(el);
   if (el.id === 'mj-note') { table.setNote(el.dataset.key, el.value); return; }
   if (el.id === 'memo-pj' || el.id === 'memo-scen') { ui.memoF[el.id.slice(5)] = el.value; return render(); }
   if (el.id === 'alea-camp') { ui.aleaCamp = el.value; return render(); }

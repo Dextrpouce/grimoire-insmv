@@ -144,6 +144,9 @@ export const table = {
   setCamp(v) { if (!data.mine[data.open]) return; data.mine[data.open].camp = v; persist(); emit(); },
   note(charId) { return data.notes[data.open]?.[charId] || ''; },
   setNote(charId, txt) { (data.notes[data.open] ||= {})[charId] = txt; persist(); },
+  // Notes du MJ sur le journal de campagne (k : s session, n PNJ, l lieu) : sur cet appareil, jamais envoyées
+  jNote(k, id) { return data.notes[data.open]?.[`j:${k}:${id}`] || ''; },
+  setJNote(k, id, txt) { const n = (data.notes[data.open] ||= {}); const key = `j:${k}:${id}`; if (txt) n[key] = txt; else delete n[key]; persist(); },
   // Pour les tests et la démonstration hors ligne
   _mock(t) { cur = t; data.open = t.id; emit(); },
 };
