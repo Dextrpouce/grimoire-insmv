@@ -715,3 +715,6 @@ dialog .jr-pj-secrets { background: var(--bg3); }
 .card.scene.folded h2 { margin: 0; }
 .card.scene h2 .fold { display: inline-block; width: 14px; color: var(--ink-soft); font-size: 14px; }
 .card.scene h2.click { cursor: pointer; }
+
+/* Scène atteinte par défilement : pas cachée sous la barre du haut */
+.card.scene { scroll-margin-top: 72px; }

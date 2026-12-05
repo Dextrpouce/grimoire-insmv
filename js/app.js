@@ -212,7 +212,7 @@ const isProg = () => ui.mode === 'prog';
 // ================= Rendu principal =================
 function render() {
   renderLater = false;
-  if (ui.screen === 'mj') { document.body.className = 'camp-mj'; $app.innerHTML = renderMJ(); if (ui.jSearch) filterJournal(); return; }
+  if (ui.screen === 'mj') { document.body.className = 'camp-mj'; $app.innerHTML = renderMJ(); if (ui.jSearch) filterJournal(); keepScenePinned(); return; }
   const c = C();
   document.body.className = c ? 'camp-' + (R.typeOf(c).camp) : '';
   if (!c) { $app.innerHTML = renderHome(); return; }
@@ -2127,7 +2127,20 @@ function renderMJFiche(x) {
 // ================= Scénarios : préparation des scènes et des combats =================
 const lvlOpts = (max = 16) => Array.from({ length: max + 1 }, (_, r) => [r, L(r)]);
 const GCOL = { BL: '#8a7a3a', BG: '#b0601c', BF: 'var(--red)', MS: '#000' };
-function scrollToScene(id) { requestAnimationFrame(() => document.getElementById('scene-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })); }
+// Défilement vers une scène : la page peut être redessinée juste après (table chargée, journal reçu),
+// ce qui déplace la scène ; on la garde donc en vue pendant 2 s, sauf si le MJ fait défiler lui-même.
+let scenePin = null;
+function scrollToScene(id) {
+  scenePin = { id, until: Date.now() + 2000 };
+  requestAnimationFrame(() => document.getElementById('scene-' + id)?.scrollIntoView({ block: 'start' }));
+}
+function keepScenePinned() {
+  if (!scenePin) return;
+  if (Date.now() > scenePin.until) { scenePin = null; return; }
+  const el = document.getElementById('scene-' + scenePin.id);
+  if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+}
+['wheel', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, () => { scenePin = null; }, { passive: true }));
 function curScene(s, id) { return s?.scenes.find((x) => x.id === id) || null; }
 function scenAlerts(npcs) {
   const st = npcs.map((n) => [n, npcStats(n)]);
