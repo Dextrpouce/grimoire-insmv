@@ -723,3 +723,20 @@ dialog .jr-pj-secrets { background: var(--bg3); }
 .sc-ins { display: flex; justify-content: center; margin: -6px 0 6px; }
 .sc-ins button { border: 1px dashed #4a4a55; background: transparent; color: var(--on-dark-soft); border-radius: 999px; padding: 2px 12px; font-size: 12.5px; opacity: .55; }
 .sc-ins button:hover, .sc-ins button:focus-visible { opacity: 1; color: var(--on-dark); }
+
+/* Documents de scène (lettre, photo, plan) */
+.sc-docs { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.doc-thumb { width: 112px; display: flex; flex-direction: column; align-items: stretch; gap: 3px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); padding: 4px; text-align: left; }
+.doc-thumb img { width: 100%; height: 80px; object-fit: cover; border-radius: 5px; background: #2a2a31; }
+.doc-thumb span { font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-thumb small { font-size: 11.5px; color: var(--ink-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-thumb.add { justify-content: center; align-items: center; border-style: dashed; background: transparent; min-height: 112px; text-align: center; }
+.docs-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.docs-grid .doc-thumb { width: auto; }
+.docs-grid .doc-thumb img { height: 120px; }
+.doc-thumb[hidden] { display: none; }
+.doc-zoom { display: block; width: 100%; border: 0; padding: 0; background: #000; border-radius: 8px; overflow: auto; max-height: 70vh; cursor: zoom-in; }
+.doc-zoom img, img.doc-full { display: block; width: 100%; height: auto; border-radius: 8px; }
+.doc-zoom.on { cursor: zoom-out; }
+.doc-zoom.on img { width: auto; max-width: none; }
+.doc-text { white-space: pre-line; background: #f6f1e4; color: #2a2418; border-radius: 6px; padding: 8px 10px; font-family: var(--font-type); }

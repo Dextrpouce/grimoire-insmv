@@ -11,6 +11,7 @@ import { HIERARCHIE, SUP_HIER } from './data/hierarchie.js';
 import { TABLES_MJ } from './data/tables-mj.js';
 import * as slot from './slot.js';
 import { applyJournalOp, logJournal, emptyJournal, jUid } from './journal.js';
+import { docImg } from './docstore.js';
 
 // ---- Ordre de parution des livres (gamme INS/MV 4e, Siroz/Asmodée) ----
 // Livre de base fév. 2003 · Écran avr. 2003 · Fire & Ice sept. et nov. 2003 · Jésus Reviens ! janv. 2004 ·
@@ -212,7 +213,8 @@ const isProg = () => ui.mode === 'prog';
 // ================= Rendu principal =================
 function render() {
   renderLater = false;
-  if (ui.screen === 'mj') { document.body.className = 'camp-mj'; $app.innerHTML = renderMJ(); if (ui.jSearch) filterJournal(); keepScenePinned(); return; }
+  docWatch(); // documents montrés par le MJ (joueur à une table)
+  if (ui.screen === 'mj') { document.body.className = 'camp-mj'; $app.innerHTML = renderMJ(); if (ui.jSearch) filterJournal(); hydrateDocImgs(); keepScenePinned(); return; }
   const c = C();
   document.body.className = c ? 'camp-' + (R.typeOf(c).camp) : '';
   if (!c) { $app.innerHTML = renderHome(); return; }
@@ -2482,6 +2484,7 @@ function renderSceneCard(s, sc, i) {
       <div class="field" style="grid-column:1/-1"><label>Déroulement, indices, réactions des PNJ</label><textarea data-scf="notes" data-scene="${esc(sc.id)}">${esc(sc.notes)}</textarea></div></div>
       <div class="row" style="margin-top:8px"><button class="btn sm" data-act="sc-scene-up" data-key="${esc(sc.id)}" ${i ? '' : 'disabled'}>Monter</button><button class="btn sm danger" data-act="sc-scene-del" data-key="${esc(sc.id)}">Supprimer la scène</button><span class="spacer"></span><button class="btn sm pri" data-act="toggle" data-key="${k}">Terminé</button></div>`
     : sc.notes ? `<p class="small" style="white-space:pre-line;margin-top:0">${esc(sc.notes)}</p>` : ''}
+    ${sceneDocs(s, sc)}
     ${sc.npcs.length ? `<div style="overflow-x:auto;margin-top:6px"><table class="ref comp npcs"><tr><th>PNJ (source)</th><th></th><th>Attaque</th><th>Déf.</th><th>Vol.</th><th>Foi</th><th>Per</th><th>BL/BG/BF/MS</th><th>PF</th><th>PP</th><th>Prot.</th></tr>${rows}</table></div>
       ${scenAlerts(sc.npcs)}` : '<div class="empty">Pas d\'adversaire préparé (scène sans combat ?)</div>'}
     ${sceneJournal(s, sc)}
@@ -3086,6 +3089,11 @@ async function scenAction(act, b) {
       if (upd && !(await confirmDlg('Bestiaire', `Remplacer le type « ${esc(upd.nom)} » du bestiaire par ce PNJ ? (Les autres scènes ne changent pas.)`))) return;
       scen.saveAsType(n); toast(upd ? 'Type mis à jour' : `${n.nom} enregistré dans le bestiaire`); return save();
     }
+    // ---- documents de scène (lettre, photo, plan) ----
+    case 'sc-doc-add': return sc && chooseImage(false, async (file) => {
+      try { docEditDialog(s, sc, null, await readPortrait(file, ...DOC_MAX)); } catch (e) { toast(e.message || 'Image illisible'); }
+    });
+    case 'sc-doc-open': { const d = (sc?.docs || []).find((x) => x.id === key); if (d) docViewMJ(s, sc, d); return; }
     // ---- liens avec le journal de campagne de la table ----
     case 'sc-jl-link': return sc && sceneLieuLink(s, sc);
     case 'sc-jl-open': { const l = sc && scLieu(sc); if (l) placeDialog(l); return; }
@@ -3339,8 +3347,9 @@ function jWatch(id) {
   if (jw.id === id) return;
   jw.stop?.(); Object.assign(jw, { id, state: null, stop: null, err: '' });
   if (!id) return;
-  store.ensureUser().then(() => {
+  store.connectedUser().then((u) => {
     if (jw.id !== id) return;
+    if (!u) { jw.err = 'Non connecté'; jRefresh(); return; }
     jw.stop = cloud.watchTable(id, (t) => { if (jw.id !== id) return; jw.state = t.state; jw.err = ''; jRefresh(); }, (e) => { jw.err = errText(e); jRefresh(); });
   }).catch((e) => { jw.err = errText(e); jRefresh(); });
 }
@@ -3594,15 +3603,19 @@ function renderJournal() {
   if (x.none) return `<section class="card"><h2>Journal de campagne</h2><p style="margin:0">Ouvre une table (onglet Joueurs) pour voir et compléter le journal de campagne partagé avec les joueurs : sessions, pistes, PNJ et lieux.</p></section>`;
   if (!x.s) return `<section class="card"><h2>Journal de campagne</h2><p class="muted" style="margin:0">${x.err ? `${esc(x.err)}. Le journal de la table « ${esc(x.name)} » est partagé en ligne : connecte-toi (nuage en haut de l’écran).` : `Chargement du journal de la table « ${esc(x.name)} »…`}</p></section>`;
   const j = J(); const list = j.journal; const c = C();
-  const view = ['sessions', 'npcs', 'lieux', 'hist'].includes(ui.jView) && (ui.jView !== 'hist' || x.shared) ? ui.jView : 'sessions';
+  const view = ['sessions', 'npcs', 'lieux', 'hist', 'docs'].includes(ui.jView) && (!['hist', 'docs'].includes(ui.jView) || x.shared) && (ui.jView !== 'docs' || !x.mj) ? ui.jView : 'sessions';
   // Journal personnel tenu avant de rejoindre la table : proposé au versement
   const mine = x.shared && !x.mj && c?.jrnl ? { s: c.jrnl.journal.filter((s) => !list.some((y) => y.id === s.id)).length, n: c.jrnl.npcs.filter((n) => !j.npcs.some((y) => y.id === n.id)).length + c.jrnl.lieux.filter((l) => !j.lieux.some((y) => y.id === l.id)).length } : null;
   const shareInfo = x.shared ? `<p class="small jr-shared">${icon('user')} Journal partagé avec la table « ${esc(x.name)} » : ${x.mj ? 'les joueurs le voient et le complètent aussi.' : 'les autres joueurs et le MJ le voient et le complètent.'}</p>
       ${mine && (mine.s || mine.n) && !(c.jImportHide || []).includes(x.id) ? `<p class="small jr-import">${icon('upload')} <a href="#" data-act="j-import">Verser mon journal perso</a> <span class="muted">(${mine.s} session(s), ${mine.n} fiche(s))</span> <button class="btn sm ghost" data-act="j-import-hide">Ne plus proposer</button></p>` : ''}`
     : `<p class="small muted">Journal personnel de ${esc(c?.nom || 'ce personnage')}, gardé dans sa fiche. Quand il rejoint une table, c’est le journal de la table qui s’affiche, partagé avec les autres joueurs et le MJ.</p>`;
-  const tabs = `<div class="seg jr-tabs">${[['sessions', `Sessions (${list.length})`], ['npcs', `PNJ (${j.npcs.length})`], ['lieux', `Lieux (${j.lieux.length})`], ...(x.shared ? [['hist', 'Historique']] : [])].map(([k, l]) => `<button class="${view === k ? 'on' : ''}" data-act="j-view" data-v="${k}">${l}</button>`).join('')}</div>`;
+  const tabs = `<div class="seg jr-tabs">${[['sessions', `Sessions (${list.length})`], ['npcs', `PNJ (${j.npcs.length})`], ['lieux', `Lieux (${j.lieux.length})`], ...(x.shared && !x.mj ? [['docs', `📜 Documents (${dw.list.length})`]] : []), ...(x.shared ? [['hist', 'Historique']] : [])].map(([k, l]) => `<button class="${view === k ? 'on' : ''}" data-act="j-view" data-v="${k}">${l}</button>`).join('')}</div>`;
   const side = (extra) => `<section class="card jr-side"><h2>Journal de campagne</h2>${shareInfo}${tabs}${extra}</section>`;
   const search = (ph) => `<input class="inp jr-q" id="jr-q" type="search" placeholder="${ph}" value="${esc(ui.jSearch || '')}">`;
+  if (view === 'docs') {
+    return `<div class="jr-grid">${side(`${search('Rechercher un document…')}<p class="small muted">Les lettres, photos et plans que le MJ t’a montrés. Toi seul (et le MJ) peux les voir.</p>`)}
+      <section class="card"><h2>Documents reçus</h2>${renderDocsReceived()}<p class="empty jr-none" hidden>Rien ne correspond.</p></section></div>`;
+  }
   if (view === 'hist') {
     const f = ui.jHistF || '';
     const log = [...(j.jlog || [])].reverse().filter((e) => !f || e.cat === f);
@@ -3706,6 +3719,7 @@ async function journalAction(act, b) {
     case 'j-place-open': { const l = placeOf(j, id); if (l) placeDialog(l); return; }
     case 'j-place-unlink': return jApply({ t: 'j:placeUnlink', sid: ui.jSession, pid: id });
     case 'j-hist-f': ui.jHistF = b.dataset.v; return render();
+    case 'j-doc': { const d = dw.list.find((x) => x.id === id); if (d) docViewPlayer(d); return; }
     case 'j-import-hide': { const c = C(); (c.jImportHide ||= []).push(c.table); toast('Proposition masquée'); return commit(); }
     case 'j-import': {
       const c = C(); const p = c?.jrnl; if (!p) return;
@@ -3753,6 +3767,147 @@ function renderMJJournal() {
   const v = ui.mjJr === 'campagne' ? 'campagne' : 'choix';
   return `<div class="seg mj-jr-seg">${[['choix', 'Journal des choix'], ['campagne', 'Journal de campagne']].map(([k, l]) => `<button class="${v === k ? 'on' : ''}" data-act="mj-jr" data-v="${k}">${l}</button>`).join('')}</div>
     ${v === 'campagne' ? renderJournal() : renderMemo()}`;
+}
+
+// ================= Documents de scène (lettre reçue, photo, plan…) =================
+// MJ : sc.docs = [{ id, title, text, shared: { [table]: { to: [id perso], at } } }], image dans IndexedDB (docImg).
+// « Montrer aux joueurs » envoie l'image dans groups/{table}/docs/{id}, lisible seulement par le MJ et les
+// comptes destinataires (règle Firestore). Le joueur la reçoit en direct et la retrouve dans Journal › Documents.
+const DOC_MAX = [1600, 1600, 650000]; // une lettre doit rester lisible ; un document Firestore fait 1 Mo au plus
+const docSharedTo = (d) => { const t = jTid(); return (t && d.shared?.[t]?.to) || []; };
+const charName = (id) => { const x = table.characters().find((y) => y.id === id); return x ? (x.c.nom || x.player || '?') : null; };
+function hydrateDocImgs() {
+  $app.querySelectorAll('img[data-docimg]:not([src])').forEach(async (im) => { const v = await docImg.get(im.dataset.docimg); if (v) im.src = v; else im.alt = 'Image absente de cet appareil'; });
+}
+function sceneDocs(s, sc) {
+  const docs = sc.docs || []; const at = `data-scene="${esc(sc.id)}"`;
+  return `<div class="sc-docs">${docs.map((d) => {
+    const to = docSharedTo(d).map(charName).filter(Boolean);
+    return `<button class="doc-thumb" data-act="sc-doc-open" ${at} data-key="${esc(d.id)}"><img data-docimg="${esc(d.id)}" alt=""><span>${esc(d.title || 'Document')}</span>${to.length ? `<small>👁 ${esc(to.join(', '))}</small>` : ''}</button>`;
+  }).join('')}<button class="doc-thumb add" data-act="sc-doc-add" ${at}>${icon('image')}<span>Document</span><small>lettre, photo…</small></button></div>`;
+}
+// Ajout ou modification d'un document (img : nouvelle image choisie)
+function docEditDialog(s, sc, d, img) {
+  const isNew = !d;
+  dialog(isNew ? 'Nouveau document' : 'Modifier le document', `<img class="doc-full" id="dd-img" src="${img || docImg.peek(d.id) || ''}" alt="">
+    <div class="grid" style="margin-top:8px">${F.text('title', 'Titre', d?.title || '', '', 'placeholder="Ex. Lettre de l’évêque"')}
+      <div class="field"><label>Transcription (facultatif)</label><textarea name="text" placeholder="Le texte de la lettre, pour les écritures difficiles à lire…">${esc(d?.text || '')}</textarea></div></div>
+    <div class="row" style="margin-top:6px">${canCamera() ? '<button class="btn sm" id="dd-cam">Photo</button>' : ''}<button class="btn sm" id="dd-file">Changer l’image</button></div>`,
+  `${isNew ? '' : `<button class="btn danger" id="dd-del">${icon('trash')}</button><span class="spacer"></span>`}<button class="btn" data-dact="close">Annuler</button><button class="btn pri" id="dd-ok">Enregistrer</button>`);
+  let fresh = img || null;
+  if (d && !fresh) docImg.get(d.id).then((v) => { const im = dlg.querySelector('#dd-img'); if (im && v && !fresh) im.src = v; });
+  const pick = (camera) => chooseImage(camera, async (file) => {
+    try { fresh = await readPortrait(file, ...DOC_MAX); dlg.querySelector('#dd-img').src = fresh; } catch (e) { toast(e.message || 'Image illisible'); }
+  });
+  dlg.querySelector('#dd-file').onclick = () => pick(false);
+  const cam = dlg.querySelector('#dd-cam'); if (cam) cam.onclick = () => pick(true);
+  if (isNew) dlg.querySelector('[name=title]').focus();
+  dlg.querySelector('#dd-ok').onclick = async () => {
+    const title = dlg.querySelector('[name=title]').value.trim() || 'Document';
+    const text = dlg.querySelector('[name=text]').value.trim();
+    const doc = d || { id: jUid(), shared: {} };
+    try { if (fresh) await docImg.put(doc.id, fresh); } catch { return toast('Image non enregistrée (stockage du navigateur plein ?)'); }
+    Object.assign(doc, { title, text });
+    if (isNew) (sc.docs ||= []).push(doc);
+    scen.save(s); closeDlg(); render();
+    // Déjà montré : les joueurs voient la version corrigée (sans nouvelle alerte)
+    for (const [tid, sh] of Object.entries(doc.shared || {})) {
+      if (!sh?.toUids?.length) continue;
+      const im = await docImg.get(doc.id);
+      cloud.shareDoc(tid, doc.id, { to: sh.toUids, title, text, img: im, at: sh.at }).catch(() => {});
+    }
+  };
+  const del = dlg.querySelector('#dd-del');
+  if (del) del.onclick = async () => {
+    closeDlg();
+    if (!(await confirmDlg('Supprimer le document', `Supprimer « ${esc(d.title)} » ?${Object.keys(d.shared || {}).length ? ' Les joueurs qui l’ont reçu ne le verront plus.' : ''}`))) return;
+    for (const tid of Object.keys(d.shared || {})) cloud.unshareDoc(tid, d.id).catch(() => {});
+    sc.docs = (sc.docs || []).filter((x) => x !== d); docImg.remove(d.id); scen.save(s); render();
+  };
+}
+function docViewMJ(s, sc, d) {
+  const to = docSharedTo(d).map(charName).filter(Boolean);
+  dialog(esc(d.title || 'Document'), `<button class="doc-zoom" id="dz"><img class="doc-full" src="${docImg.peek(d.id) || ''}" alt=""></button>
+    ${d.text ? `<p class="doc-text">${esc(d.text)}</p>` : ''}
+    <p class="small muted">${jTid() ? (to.length ? `👁 Montré à ${esc(to.join(', '))}` : 'Pas encore montré aux joueurs de cette table.') : 'Ouvre une table (onglet Joueurs) pour le montrer aux joueurs.'}</p>`,
+  `<button class="btn" id="dv-edit">${icon('edit')} Modifier</button><span class="spacer"></span>${jTid() ? `<button class="btn pri" id="dv-share">👁 Montrer aux joueurs</button>` : ''}`);
+  docImg.get(d.id).then((v) => { const im = dlg.querySelector('#dz img'); if (im && v) im.src = v; });
+  dlg.querySelector('#dz').onclick = (e) => e.currentTarget.classList.toggle('on');
+  dlg.querySelector('#dv-edit').onclick = () => docEditDialog(s, sc, d);
+  const sh = dlg.querySelector('#dv-share'); if (sh) sh.onclick = () => docShareDialog(s, sc, d);
+}
+// Choix des destinataires : un, plusieurs ou tous les personnages de la table ouverte
+function docShareDialog(s, sc, d) {
+  const tid = jTid(); const chars = table.characters();
+  if (!chars.length) return toast('Aucun personnage à cette table');
+  const cur = new Set(docSharedTo(d));
+  dialog(`Montrer « ${esc(d.title)} »`, `<label class="chk"><input type="checkbox" id="ds-all" ${chars.every((x) => cur.has(x.id)) ? 'checked' : ''}> <b>Tous les joueurs</b></label>
+    <div class="annexes" style="margin-top:6px">${chars.map((x) => `<label class="chk pjchk"><input type="checkbox" name="to" value="${esc(x.id)}" ${cur.has(x.id) ? 'checked' : ''}> ${esc(x.c.nom || 'Sans nom')} <small class="muted">(${esc(x.player || '')})</small></label>`).join('')}</div>
+    <p class="small muted">Seuls les destinataires peuvent l’ouvrir : le document s’affiche aussitôt chez eux et reste dans leur Journal › Documents. Décoche tout pour le retirer.</p>`,
+  `<button class="btn" data-dact="close">Annuler</button><button class="btn pri" id="ds-ok">Montrer</button>`);
+  const boxes = [...dlg.querySelectorAll('[name=to]')]; const all = dlg.querySelector('#ds-all');
+  all.onchange = () => boxes.forEach((b) => { b.checked = all.checked; });
+  boxes.forEach((b) => { b.onchange = () => { all.checked = boxes.every((x) => x.checked); }; });
+  dlg.querySelector('#ds-ok').onclick = async () => {
+    const ids = boxes.filter((b) => b.checked).map((b) => b.value);
+    const uids = [...new Set(chars.filter((x) => ids.includes(x.id)).map((x) => x.owner).filter(Boolean))];
+    const btn = dlg.querySelector('#ds-ok'); btn.disabled = true;
+    try {
+      await store.ensureUser();
+      if (!uids.length) {
+        if (d.shared?.[tid]) await cloud.unshareDoc(tid, d.id);
+        delete d.shared?.[tid]; toast('Document retiré');
+      } else {
+        const img = await docImg.get(d.id); if (!img) throw new Error('Image absente de cet appareil');
+        const at = Date.now();
+        await cloud.shareDoc(tid, d.id, { to: uids, title: d.title, text: d.text, img, at });
+        (d.shared ||= {})[tid] = { to: ids, toUids: uids, at };
+        toast(`Montré à ${ids.map(charName).join(', ')}`);
+      }
+      scen.save(s); closeDlg(); render();
+    } catch (e) {
+      btn.disabled = false;
+      toast(e?.code === 'permission-denied' ? 'Refusé par Firebase : ajoute la règle des documents (voir README)' : errText(e));
+    }
+  };
+}
+
+// ---- Côté joueur : documents reçus de la table du personnage ----
+const dw = { key: '', list: [], stop: null, err: '' };
+const SEEN_KEY = 'insmv.docSeen';
+const docSeen = () => { try { return new Set(JSON.parse(localStorage.getItem(SEEN_KEY)) || []); } catch { return new Set(); } };
+function docWatch() {
+  const c = ui.screen === 'perso' ? C() : null;
+  const tid = c?.table && store.configured ? c.table : null;
+  if (dw.key === (tid || '')) return;
+  dw.stop?.(); Object.assign(dw, { key: tid || '', list: [], stop: null, err: '' });
+  if (!tid) return;
+  store.connectedUser().then((u) => {
+    if (dw.key !== tid) return;
+    if (!u) { dw.err = 'Non connecté'; return; }
+    dw.stop = cloud.watchMyDocs(tid, (list) => { if (dw.key !== tid) return; dw.list = list; dw.err = ''; docArrived(); if (ui.tab === 'journal' && ui.jView === 'docs') jRefresh(); },
+      (e) => { dw.err = e?.code === 'permission-denied' ? 'Documents refusés par Firebase (règle manquante)' : errText(e); });
+  }).catch(() => {});
+}
+// Nouveau document (ou montré de nouveau) : il s'ouvre aussitôt, comme une feuille tendue à la table
+function docArrived() {
+  const seen = docSeen(); const fresh = dw.list.filter((d) => !seen.has(`${d.id}:${d.at}`));
+  if (!fresh.length) return;
+  fresh.forEach((d) => seen.add(`${d.id}:${d.at}`));
+  localStorage.setItem(SEEN_KEY, JSON.stringify([...seen].slice(-300)));
+  const d = fresh[0];
+  if (dlg.open) return toast(`📜 Document reçu : ${d.title} (Journal › Documents)`);
+  docViewPlayer(d);
+}
+function docViewPlayer(d) {
+  dialog(`📜 ${esc(d.title || 'Document')}`, `<button class="doc-zoom" id="dz"><img class="doc-full" src="${d.img}" alt=""></button>
+    ${d.text ? `<p class="doc-text">${esc(d.text)}</p>` : ''}<p class="small muted">Montré par le MJ ${ago(d.at)}. Touche l’image pour l’agrandir.</p>`);
+  dlg.querySelector('#dz').onclick = (e) => e.currentTarget.classList.toggle('on');
+}
+function renderDocsReceived() {
+  if (dw.err) return `<div class="empty">${esc(dw.err)}</div>`;
+  if (!dw.list.length) return '<div class="empty">Aucun document pour l’instant. Quand le MJ te montre une lettre, une photo ou un plan, il s’ouvre ici.</div>';
+  return `<div class="docs-grid">${dw.list.map((d) => `<button class="doc-thumb" data-act="j-doc" data-id="${esc(d.id)}" data-search="${esc(norm(d.title + ' ' + d.text))}"><img src="${d.img}" alt=""><span>${esc(d.title || 'Document')}</span><small>${ago(d.at)}</small></button>`).join('')}</div>`;
 }
 
 // ================= Évènements =================

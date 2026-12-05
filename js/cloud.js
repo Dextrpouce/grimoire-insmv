@@ -118,6 +118,24 @@ export function watchTable(id, onData, onError) {
   }, (e) => onError?.(e));
 }
 
+// ----- Documents montrés aux joueurs (lettre, photo, plan) : groups/{table}/docs/{id} -----
+// Lisibles seulement par le MJ (gm) et les comptes destinataires (to) : voir la règle Firestore du README.
+// (Pas dans groups/{table}/media : la règle des images du journal Dragonbane l'ouvre à tous les membres.)
+const docsCol = (tid) => fb.collection(db, 'groups', tid, 'docs');
+export async function shareDoc(tid, id, d) {
+  const u = me();
+  await fb.setDoc(fb.doc(docsCol(tid), id), { kind: 'insmv-doc', gm: u.uid, to: d.to, title: d.title || '', text: d.text || '', img: d.img, at: d.at || Date.now() });
+}
+export async function unshareDoc(tid, id) { me(); await fb.deleteDoc(fb.doc(docsCol(tid), id)); }
+// Documents reçus par le compte connecté, en direct
+export function watchMyDocs(tid, onData, onError) {
+  const u = me();
+  return fb.onSnapshot(fb.query(docsCol(tid), fb.where('to', 'array-contains', u.uid)), (snap) => {
+    const out = []; snap.forEach((d) => out.push({ id: d.id, ...d.data() }));
+    onData(out.sort((a, b) => (b.at || 0) - (a.at || 0)));
+  }, (e) => onError?.(e));
+}
+
 export async function push(characters, deleted, since) {
   const c = col();
   const batch = fb.writeBatch(db);

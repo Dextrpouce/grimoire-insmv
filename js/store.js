@@ -92,6 +92,12 @@ export const store = {
     }
   },
   // Connexion Google (fenêtre) si nécessaire ; utilisé par le module de table
+  // Compte déjà connecté (sans ouvrir la fenêtre de connexion) ; null sinon
+  async connectedUser() {
+    const cfg = config(); if (!cfg) return null;
+    await cloud.init(cfg);
+    return cloud.user();
+  },
   async ensureUser() {
     const cfg = config();
     if (!cfg) throw new Error('Sauvegarde en ligne non configurée');
