@@ -55,6 +55,38 @@ BOOK.sort(byBook((t) => t.book));
 const $app = document.getElementById('app');
 const dlg = document.getElementById('dlg');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+// Markdown léger des scénarios (tables, listes, titres, gras/italique), texte échappé d'abord
+function md(src) {
+  const inl = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])[*_]([^*_\s][^*_]*?)[*_](?=[\s).,;:!?]|$)/g, '$1<i>$2</i>');
+  const cells = (l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+  const lines = String(src ?? '').replace(/\r/g, '').split('\n');
+  const out = []; let para = [];
+  const flush = () => { if (para.length) out.push(`<p>${para.map(inl).join('<br>')}</p>`); para = []; };
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    if (/^\s*\|.*\|\s*$/.test(l) && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1] || '')) {
+      flush(); const head = cells(l); const rows = []; i += 2;
+      while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) rows.push(cells(lines[i++]));
+      i--;
+      out.push(`<div class="md-tw"><table class="ref md-t"><tr>${head.map((c) => `<th>${inl(c)}</th>`).join('')}</tr>${rows.map((r) => `<tr>${head.map((_, j) => `<td>${inl(r[j] || '')}</td>`).join('')}</tr>`).join('')}</table></div>`);
+      continue;
+    }
+    const li = l.match(/^\s*([-*]|\d+[.)])\s+(.*)$/);
+    if (li) {
+      flush(); const ol = /\d/.test(li[1]); const items = [];
+      while (i < lines.length) { const m = lines[i].match(/^\s*([-*]|\d+[.)])\s+(.*)$/); if (!m || /\d/.test(m[1]) !== ol) break; items.push(m[2]); i++; }
+      i--;
+      out.push(`<${ol ? 'ol' : 'ul'}>${items.map((x) => `<li>${inl(x)}</li>`).join('')}</${ol ? 'ol' : 'ul'}>`);
+      continue;
+    }
+    const h = l.match(/^\s*#{1,6}\s+(.*)$/);
+    if (h) { flush(); out.push(`<h4>${inl(h[1])}</h4>`); continue; }
+    if (!l.trim()) { flush(); continue; }
+    para.push(l);
+  }
+  flush();
+  return `<div class="md">${out.join('')}</div>`;
+}
 const C = () => store.current();
 const L = R.lvl;
 const sgn = (n) => (n > 0 ? '+' + n : String(n));
@@ -2229,6 +2261,7 @@ function renderScen(s) {
   const n = sc && sc.npcs.find((x) => x.id === ui.npcEdit.npc);
   if (n) return renderNpcEdit(s, sc, n);
   const nbPnj = s.scenes.reduce((t, x) => t + x.npcs.reduce((u, y) => u + (+y.qty || 1), 0), 0);
+  const synK = 'syn' + s.id; const synEdit = ui.open[synK] || !(s.resume || s.notes);
   return `<section class="card dark">
       <div class="row"><button class="btn sm ghost" data-act="sc-back">Scénarios</button><span class="spacer"></span>
         <button class="btn sm" data-act="sc-export">Exporter</button><button class="btn sm" data-act="sc-tab-add">Table aléatoire</button><button class="btn sm" data-act="sc-dup">Dupliquer</button><button class="btn sm danger" data-act="sc-del">Supprimer</button></div>
@@ -2236,9 +2269,14 @@ function renderScen(s) {
     </section>
     <section class="card" data-scform>
       <h2>Synopsis</h2>
-      <div class="grid">${F.text('', 'Titre du scénario', s.nom, '', 'data-sf="nom"')}
+      ${synEdit ? `<div class="grid">${F.text('', 'Titre du scénario', s.nom, '', 'data-sf="nom"')}
         <div class="field"><label>Résumé (ce que les joueurs vont vivre)</label><textarea data-sf="resume" placeholder="Accroche, enjeux, mission confiée par le supérieur…">${esc(s.resume)}</textarea></div>
         <div class="field"><label>Secrets du MJ</label><textarea data-sf="notes" placeholder="Ce qui se passe vraiment, PNJ importants, fils à tirer…">${esc(s.notes)}</textarea></div></div>
+        ${ui.open[synK] ? `<div class="row" style="margin-top:8px"><span class="spacer"></span><button class="btn sm pri" data-act="toggle" data-key="${synK}">Terminé</button></div>` : ''}`
+      : `<h3 style="margin-top:0">${esc(s.nom)}</h3>
+        ${s.resume ? `<div class="small"><b>Résumé</b>${md(s.resume)}</div>` : ''}
+        ${s.notes ? `<details class="small" open><summary><b>Secrets du MJ</b></summary>${md(s.notes)}</details>` : ''}
+        <div class="row" style="margin-top:8px"><span class="spacer"></span><button class="btn sm ghost" data-act="toggle" data-key="${synK}">${icon('edit')} Modifier</button></div>`}
     </section>
     ${renderProgress(s)}
     ${renderScenTables(s)}
@@ -2553,7 +2591,7 @@ function renderSceneCard(s, sc, i) {
     ${edit ? `<div class="grid g2" data-scform>${F.text('', 'Nom de la scène', sc.nom, '', `data-scf="nom" data-scene="${esc(sc.id)}"`)}${F.text('', 'Lieu', sc.lieu, '', `data-scf="lieu" data-scene="${esc(sc.id)}"`)}
       <div class="field" style="grid-column:1/-1"><label>Déroulement, indices, réactions des PNJ</label><textarea data-scf="notes" data-scene="${esc(sc.id)}">${esc(sc.notes)}</textarea></div></div>
       <div class="row" style="margin-top:8px"><button class="btn sm" data-act="sc-scene-up" data-key="${esc(sc.id)}" ${i ? '' : 'disabled'}>Monter</button><button class="btn sm danger" data-act="sc-scene-del" data-key="${esc(sc.id)}">Supprimer la scène</button><span class="spacer"></span><button class="btn sm pri" data-act="toggle" data-key="${k}">Terminé</button></div>`
-    : sc.notes ? `<p class="small" style="white-space:pre-line;margin-top:0">${esc(sc.notes)}</p>` : ''}
+    : sc.notes ? `<div class="small">${md(sc.notes)}</div>` : ''}
     ${sceneDocs(s, sc)}
     ${sc.npcs.length ? `<div style="overflow-x:auto;margin-top:6px"><table class="ref comp npcs"><tr><th>PNJ (source)</th><th></th><th>Attaque</th><th>Déf.</th><th>Vol.</th><th>Foi</th><th>Per</th><th>BL/BG/BF/MS</th><th>PF</th><th>PP</th><th>Prot.</th></tr>${rows}</table></div>
       ${scenAlerts(sc.npcs)}` : '<div class="empty">Pas d\'adversaire préparé (scène sans combat ?)</div>'}

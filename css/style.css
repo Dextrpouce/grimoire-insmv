@@ -243,6 +243,12 @@ dialog::backdrop { background: rgba(0, 0, 0, .7); }
 .empty { text-align: center; color: var(--ink-soft); font-style: italic; padding: 10px; }
 table.ref { width: 100%; border-collapse: collapse; font-size: 14px; }
 table.ref td, table.ref th { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+.md p { margin: 0 0 6px; }
+.md ul, .md ol { margin: 0 0 6px; padding-left: 20px; }
+.md h4 { margin: 8px 0 4px; }
+.md-tw { overflow-x: auto; margin: 4px 0 8px; }
+table.md-t { font-size: 13px; }
+table.md-t td { vertical-align: top; }
 table.ref th { font-family: var(--font-title); text-transform: uppercase; font-size: 12px; letter-spacing: .05em; color: var(--ink-soft); }
 details > summary { cursor: pointer; list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
