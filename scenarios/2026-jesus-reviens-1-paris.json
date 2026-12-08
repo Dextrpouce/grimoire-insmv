@@ -1,0 +1,3156 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "jesus-reviens-1-paris-2026",
+   "nom": "Jésus Reviens ! 2026 – 1. Paris",
+   "resume": "Lux Imperator (Pierre Dufour), ange de grade 1, dirige SOS Bébés, une association anti-IVG. SOS Bébés est la façade de Familles chrétiennes, que préside Christine Bussy-Rabutin, députée du Parti populiste bourgeois (PPB). La frange traditionaliste du PPB obéit à la Fraternité Saint-Pie-XII, inféodée à l'Opus Dei. Francesco tire les ficelles.\n\nImmaculus (l'abbé Goth), chef spirituel de Saint-Nicolas-du-Chardonnet et aumônier des scouts d'Europe, a demandé à un ange d'Emmanuel de « pimenter » la campagne anti-IVG. Emmanuel, devenu démon de Malphas, a mandaté Pallard, son ancien grade 3. Pallard a envoyé son propre groupe de démons se faire hacher par la légion Azul (des soldats de Dieu espagnols prêtés par l'Opus Dei) devant les caméras, pour accuser Mathias et se faire bien voir d'Andromalius.\n\nLe coup monté doit relancer le débat et porter la proposition de loi du PPB.\n\nStructure : une enquête ouverte, sans ordre imposé. Les scènes 2 à 14 sont des lieux à visiter. La scène 5 (les démons enquêteurs) est un fil parallèle. À part le vote de la loi, le battage médiatique et l'enquête des démons, il ne se passe rien si les PJ ne font rien. Une fois repérés, les PJ sont surveillés et mis sous pression en permanence.\n\nRécompenses : pas de PA fixes. Ils dépendent de l'IA transmis à Régine.",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « Jésus Reviens ! – 1. Paris ».\n\nPremier épisode de la campagne « Jésus Reviens ! », pour Magna Veritas, transposé en 2026. Pour des anges de grade 1 ou 2. Une « résurrection » filmée sous tous les angles devant une maternité de Montreuil, et les premiers fils de l'opération JR.\n\nAmbiance. Satire politique très grinçante et volontairement outrancière : intégristes, extrême droite, racisme, meurtre d'une aide-soignante. En 2026, le miracle de Lux Imperator fait 40 millions de vues, les chaînes d'info en continu débattent pour savoir si c'est un deepfake, et le PPB surfe sur la vague pour revenir sur la liberté d'avorter, inscrite dans la Constitution depuis 2024.\n\nCE QUI SE PASSE VRAIMENT\nLux Imperator (Pierre Dufour), ange de grade 1, dirige SOS Bébés, une association anti-IVG. SOS Bébés est la façade de Familles chrétiennes, que préside Christine Bussy-Rabutin, députée du Parti populiste bourgeois (PPB). La frange traditionaliste du PPB obéit à la Fraternité Saint-Pie-XII, inféodée à l'Opus Dei. Francesco tire les ficelles.\n\nImmaculus (l'abbé Goth), chef spirituel de Saint-Nicolas-du-Chardonnet et aumônier des scouts d'Europe, a demandé à un ange d'Emmanuel de « pimenter » la campagne anti-IVG. Emmanuel, devenu démon de Malphas, a mandaté Pallard, son ancien grade 3. Pallard a envoyé son propre groupe de démons se faire hacher par la légion Azul (des soldats de Dieu espagnols prêtés par l'Opus Dei) devant les caméras, pour accuser Mathias et se faire bien voir d'Andromalius.\n\nLe coup monté doit relancer le débat et porter la proposition de loi du PPB.\n\nStructure : une enquête ouverte, sans ordre imposé. Les scènes 2 à 14 sont des lieux à visiter. La scène 5 (les démons enquêteurs) est un fil parallèle. À part le vote de la loi, le battage médiatique et l'enquête des démons, il ne se passe rien si les PJ ne font rien. Une fois repérés, les PJ sont surveillés et mis sous pression en permanence.\n\nRécompenses : pas de PA fixes. Ils dépendent de l'IA transmis à Régine.\n\nCHRONOLOGIE\n| Quand | Événement |\n|---|---|\n| Il y a 3 semaines | À la demande de Lux, Immaculus demande à Emmanuel une équipe de démons. Emmanuel l'oriente vers Pallard, dont il aimerait se débarrasser. |\n| Il y a 2 semaines | Lux Imperator et Pallard règlent le mode opératoire. |\n| La veille | Fusillade et « résurrection ». Les démons sont abattus par les soldats de Dieu et par Pallard. |\n| J | Les PJ sont convoqués par Régine. L'Enfer envoie une équipe (dont un ange de Mathias infiltré), qui planque devant la clinique. |\n| J+1 | Les démons torturent à mort une aide-soignante et volent des dossiers inutiles chez SOS Bébés. |\n| J+2 | Les démons planquent devant Saint-Nicolas. |\n| J+3 | Pallard, Strachnov et Francesco se rencontrent au centre de l'Opus Dei et préparent l'opération Tempête Blanche en Russie. À 23 h, les démons qui ont suivi Immaculus et Guernica sont déchiquetés par la légion Azul. |\n| J+5 | Pallard contacte Katioucha pour recruter un sorcier capable de ranimer un cadavre. Iossef accepte, surveillé par Edom (ange de Mathias). |\n| J+6 | Début du congrès de Saumur (deux jours). |\n\nEnsuite, la TRIC décide de la suite (voir le cadre de campagne).\n\nTRIC : MODIFICATEURS DE L'ÉPISODE\n| Événement | TRIC |\n|---|---|\n| Fusillade et guérison miraculeuse de Lux Imperator | +5 |\n| Par mois où l'abbé Goth agit impunément depuis Saint-Nicolas | +1 |\n| Une explication scientifique crédible de la résurrection (ou la preuve que la vidéo est truquée) | −2 |\n| Par jour de battage médiatique autour de Lux Imperator et de Bussy-Rabutin (max +10) | +1 |\n| Le congrès de Saumur se déroule sans problème | +5 |\n| Prouver aux médias que la fusillade est un coup monté | −5 |\n| Empêcher la crypte de Saint-Nicolas de continuer à travailler pour JR | −2 |\n| La réunion Strachnov / Francesco / Immaculus se termine avec succès | +2 |\n| Neutraliser le camp des scouts d'Europe | −2 |\n\nINDEX D'ACCUSATION : PREUVES DE L'ÉPISODE\n| Preuve | Valeur |\n|---|---|\n| Témoignage de Lux Imperator sur JR | 0 à 1D |\n| Étude rigoureuse de la vidéo de la fusillade | 2 |\n| Témoignage de Christine Bussy-Rabutin sur JR | 1 à 2D |\n| Fichiers de SOS Bébés (contrôle par Familles chrétiennes) | 0 |\n| Témoignage d'Immaculus sur JR | 0 à 4 (moitié D, moitié L) |\n| Témoignage de Guernica sur JR | 0 à 1L |\n| Témoignage d'Helem et/ou de Luxor sur les ordres de faire pression sur les PJ | IA officiel du moment ÷ 10 |\n| Témoignage d'Ogath sur ces ordres | IA officiel du moment ÷ 5, en D |\n| Dossier sur le congrès de Saumur | 2D |\n| Dossiers complets de Saint-Nicolas-du-Chardonnet | 4L + 4D |\n| Témoignages des scouts sur l'entraînement des Pink Queens | 2L |\n| Liens entre les scouts d'Europe et Dixie Securities | 1L |\n| Dossiers de la Kommandantur | 1L |\n| Enregistrement de la réunion Strachnov / Immaculus / Francesco | 2D + 2L + 1G |\n| Dossiers de l'Opus Dei français | 2D + 1L |\n| Témoignage de Pallard sur la fusillade / sur Katioucha | 1 à 2 / 1 à 2D |",
+   "scenes": [
+    {
+     "id": "jesus-reviens-1-paris-2026-sc1",
+     "nom": "1. Antisocial, tu perds ton sang-froid : le briefing",
+     "lieu": "Salle de conférence du Novotel de Rueil-Malmaison – jour J, midi",
+     "notes": "Une douzaine d'heures après la fusillade, à midi, dans une salle de conférence du Novotel de Rueil-Malmaison. Régine, la nouvelle chargée de mission des PJ, les convoque d'urgence et passe en boucle les vidéos tournées devant la maternité Gagarine, à Montreuil : celle de France 3, qui couvrait la manifestation, et une dizaine de vidéos de téléphones, sous tous les angles, déjà vues des millions de fois.\n\nCe que l'on voit : une centaine de manifestants âgés de SOS Bébés et leurs pancartes. Pierre Dufour (Lux Imperator), énorme, hurle dans son mégaphone, perché sur un escabeau. Un œil attentif (ou un logiciel d'analyse d'image) repère une dizaine de gros bras, dont huit à oreillettes, avec des épées cachées dans les hampes des pancartes.\n\nQuatre agresseurs masqués et grotesques jaillissent d'un van : un vieillard salace en imper, armé d'une masse « décorée », une petite blonde au sac à main plombé, un jeune mannequin à dreadlocks avec un fusil à pompe, une Antillaise à deux pistolets. Le service d'ordre s'écarte pour leur laisser Dufour, qui est criblé de balles. Puis les épéistes taillent les agresseurs en pièces, tandis qu'une arme automatique tire, depuis la cabine du van, dans le dos des fuyards. Les masqués disparaissent dans de petits nuages de soufre. Le van file. Dufour, à moitié éventré, se relève et remercie le Seigneur. Un Espagnol arrache le téléphone le plus proche.\n\nIndices dans les vidéos : la discipline parfaite des huit hispanophones, qui laissent tirer une fois avant d'agir ; Dufour n'a pas l'air surpris, et une lueur argentée passe sur sa peau ; les agresseurs semblent tomber dans un piège ; l'Antillaise trouve la porte du van bloquée, et une arme braquée sur elle depuis la cabine.\n\nLa presse parle de fait divers, d'hallucination collective, de deepfake. Les complotistes s'écharpent. Dufour est en convalescence à la clinique Saint-Jean-de-Béthune, à Versailles.\n\nLa mission : comprendre pourquoi un ange et des soldats de Dieu se sont laissé filmer en pleine violation du Grand Jeu, et ramener le ou les fautifs à Notre-Dame. Le scandale n'a pas pu être étouffé : on ne fait pas disparaître des vidéos qui sont déjà sur tous les téléphones de France.\n\nTous les PNJ sont protégés par les scouts d'Europe, voire par la légion Azul, et se croient hors d'atteinte. Ils n'accepteront jamais de suivre les PJ à Notre-Dame.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "jesus-reviens-1-paris-2026-regine-tien-tyrgouz-1",
+       "nom": "Régine Tien (Tyrgouz)",
+       "source": "Ange de Marc, grade 1, chargée de mission des PJ",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 8,
+        "vo": 10,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 9,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Contrat divin",
+         "r": 4
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 2
+        },
+        {
+         "n": "Charme",
+         "r": 4
+        }
+       ],
+       "talents": "Discussion 4, Aisance sociale 4, Métier (commerce) 4, Culture générale 2 (économie 4), Défense 3, Franglais de commercial frimeur 2, Technique 2 (économie 4)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "158 cm, châtain aux yeux bleus, fort strabisme, allure de perdante qui se rêve en start-uppeuse : séminaires de management, anglicismes de consultante, tout se négocie avec elle. Nommée par Ange et Alain, elle n'a que les PJ comme équipe, est joignable en permanence et peut actionner pas mal de leviers sans en avoir l'air. Son vrai souci : réunir témoignages et pièces pour le procès."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-lux-imperator-pierre-dufour-1",
+       "nom": "Lux Imperator (Pierre Dufour)",
+       "source": "Ange de Dominique, grade 1, président de SOS Bébés",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 8,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Jugement",
+         "r": 2
+        },
+        {
+         "n": "Absorption de violence",
+         "r": 2
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 4
+        },
+        {
+         "n": "Charme",
+         "r": 4
+        },
+        {
+         "n": "Lueur insoutenable",
+         "r": 4
+        }
+       ],
+       "talents": "Défense 2, Discussion 3, Aisance sociale 3, Intimidation 3, Métier (informatique) 3, Science 1+ (gynécologie 3), Gueuler dans un hygiaphone 3, Organiser des manifs à la con 3, Savoir occulte 1 (opération JR 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "33 ans, 173 cm, 135 kg. Intégriste illuminé, arriviste, bouffi d'orgueil. Le battage autour de sa « résurrection » lui est monté à la tête : il se voit en nouveau messie et compte ses abonnés. Emploi fictif à la mairie de Versailles, détaché par Dominique auprès de l'opération JR. Armure corporelle « en argent » (la lueur argentée des vidéos)."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-legionnaires-de-la-legion-azul-1",
+       "nom": "Légionnaires de la légion Azul",
+       "source": "Soldats de Dieu espagnols au service de l'Opus Dei",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 5,
+        "pe": 6,
+        "vo": 4,
+        "pr": 2,
+        "foi": 5
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 5,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Épée lourde",
+         "att": 6,
+         "prec": -1,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Augmentation de Force",
+         "r": 2
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 2
+        }
+       ],
+       "talents": "Combat 1+ (épées 3), Corps à corps 2, Défense 2+, Discrétion 2, Hobby (chants fascistes espagnols) 3, Espagnol, Français, Latin, Savoir militaire 1 (tactique 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Soudards racistes qui se prennent pour de nouveaux SA, bras armé de l'Opus Dei (assassinats ciblés, lutte contre les indépendantistes). Simples exécutants, ils ne savent rien de JR. Huit d'entre eux formaient le « service d'ordre » aux épées cachées dans les hampes des pancartes."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "jesus-reviens-1-paris-2026-sc2",
+     "nom": "2. La maternité Gagarine",
+     "lieu": "Avenue Lénine, Montreuil",
+     "notes": "Avenue Lénine, à Montreuil : un bâtiment stalinien hideux. Depuis la fusillade, des militants de SOS Bébés campent jour et nuit sur les lieux du « miracle », chantent et prient en attendant la Vierge, et diffusent leurs veillées en direct. Fleurs et cierges autour de la poubelle contre laquelle était l'escabeau, comme au pont de l'Alma. Un planton évite les débordements. Syndicalistes et féministes viennent perturber les pseudo-offices.\n\nLe personnel, saturé, a ordre de ne plus parler aux journalistes. Baratin, fausses cartes de police ou d'une administration, ou argent délient les langues. La difficulté : trouver un vrai témoin plutôt qu'un ami d'ami. Les témoins s'accordent sur : quatre masqués disparus dans de petits éclairs souffreteux au moment de prendre balles ou coups d'épée ; huit membres du service d'ordre armés d'épées et disciplinés ; un conducteur de van, la trentaine, qui a tiré sur ses passagers avant de démarrer. Les témoignages sont noyés dans les délires de chacun.\n\nDès le premier jour vers midi, les démons enquêteurs font la même tournée, en se présentant comme des enquêteurs du ministère des Armées. Croiser leur route peut mener à une bonne bagarre (scène 5).",
+     "combat": false,
+     "npcs": [],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "jesus-reviens-1-paris-2026-sc3",
+     "nom": "3. Le commissariat de Montreuil",
+     "lieu": "Commissariat de Montreuil",
+     "notes": "Le capitaine Suir est chargé de l'enquête, et n'en fait rien. Pour avancer : des menaces d'autorités officielles, un subordonné qui le déteste, ou s'emparer du dossier.\n\nLe dossier : douilles, casier de Dufour, témoignages méthodiques, captures des vidéos. À retenir : les quatre agresseurs ont succombé, mais aucun corps n'a été retrouvé ; le service d'ordre parlait espagnol ; le van a été retrouvé carbonisé dans la forêt de Saint-Cucufa quelques heures plus tard (les caméras de lecture de plaques l'ont suivi jusqu'à l'A86, puis plus rien). L'enquête n'avance pas et n'avancera pas.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "jesus-reviens-1-paris-2026-lux-imperator-pierre-dufour-3",
+       "nom": "Lux Imperator (Pierre Dufour)",
+       "source": "Ange de Dominique, grade 1, président de SOS Bébés",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 8,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Jugement",
+         "r": 2
+        },
+        {
+         "n": "Absorption de violence",
+         "r": 2
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 4
+        },
+        {
+         "n": "Charme",
+         "r": 4
+        },
+        {
+         "n": "Lueur insoutenable",
+         "r": 4
+        }
+       ],
+       "talents": "Défense 2, Discussion 3, Aisance sociale 3, Intimidation 3, Métier (informatique) 3, Science 1+ (gynécologie 3), Gueuler dans un hygiaphone 3, Organiser des manifs à la con 3, Savoir occulte 1 (opération JR 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "33 ans, 173 cm, 135 kg. Intégriste illuminé, arriviste, bouffi d'orgueil. Le battage autour de sa « résurrection » lui est monté à la tête : il se voit en nouveau messie et compte ses abonnés. Emploi fictif à la mairie de Versailles, détaché par Dominique auprès de l'opération JR. Armure corporelle « en argent » (la lueur argentée des vidéos)."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-capitaine-jean-dominique-suir-3",
+       "nom": "Capitaine Jean-Dominique Suir",
+       "source": "Policier chargé de l'enquête au commissariat de Montreuil",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nMilitant des droits humains, SOS Bébés le révulse : il met tout son zèle à ne pas enquêter et regrette que les agresseurs n'aient pas eu le temps d'abattre quelques bigots. Seules des menaces venues d'autorités officielles le font bouger. Ses subordonnés le détestent et peuvent parler.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "jesus-reviens-1-paris-2026-sc4",
+     "nom": "4. La clinique Saint-Jean-de-Béthune",
+     "lieu": "Clinique catholique, Versailles",
+     "notes": "Lux Imperator y est alité, soigné par des médecins « dans la confidence ». Il donne des interviews enflammées sur CNews et KTO, et fait des lives sur YouTube depuis son lit, qui n'affirment ni ne nient le miracle. Les visiteurs sont fouillés par les scouts d'Europe, encadrés par des soldats de Dieu.\n\nApproches : mentir (journalistes, policiers) ou dire la vérité à un soldat de Dieu de la garde. Dans tous les cas, Lux se moque ouvertement des PJ, sûr de son immunité, et joue le miraculé jusqu'au bout (il commence à y croire). Bousculé, torturé ou kidnappé (ce qui alimente encore les médias), il avoue que l'abbé Goth et Christine Bussy-Rabutin l'ont convaincu d'agir pour sauver l'Occident chrétien, avec l'aval tacite des plus hautes autorités et la protection de l'Opus Dei. Goth et le chef de la légion Azul ont organisé le miracle pour relancer le débat sur l'avortement. Il ne sait presque rien de JR ni des deux cerveaux.\n\nLe personnel est soit naïf, soit dans le secret (une dizaine d'humains). En interroger un confirme que les blessures étaient mortelles, et que la guérison défie la médecine.\n\nEn planque : les allées et venues de l'abbé Goth (toujours avec ses gardes du corps de la légion Azul), de Christine et des scouts qui se relaient.\n\nLes démons planquent devant la clinique dès le premier soir (ils n'osent pas entrer, à cause de la chapelle et des soldats de Dieu). Puis ils enlèvent une aide-soignante, Maryvonne Dessegnol, la torturent à mort dans un entrepôt abandonné de Meudon-la-Forêt et dissolvent son corps dans la chaux vive.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "jesus-reviens-1-paris-2026-lux-imperator-pierre-dufour-4",
+       "nom": "Lux Imperator (Pierre Dufour)",
+       "source": "Ange de Dominique, grade 1, président de SOS Bébés",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 8,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Jugement",
+         "r": 2
+        },
+        {
+         "n": "Absorption de violence",
+         "r": 2
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 4
+        },
+        {
+         "n": "Charme",
+         "r": 4
+        },
+        {
+         "n": "Lueur insoutenable",
+         "r": 4
+        }
+       ],
+       "talents": "Défense 2, Discussion 3, Aisance sociale 3, Intimidation 3, Métier (informatique) 3, Science 1+ (gynécologie 3), Gueuler dans un hygiaphone 3, Organiser des manifs à la con 3, Savoir occulte 1 (opération JR 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "33 ans, 173 cm, 135 kg. Intégriste illuminé, arriviste, bouffi d'orgueil. Le battage autour de sa « résurrection » lui est monté à la tête : il se voit en nouveau messie et compte ses abonnés. Emploi fictif à la mairie de Versailles, détaché par Dominique auprès de l'opération JR. Armure corporelle « en argent » (la lueur argentée des vidéos)."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-christine-bussy-rabutin-4",
+       "nom": "Christine Bussy-Rabutin",
+       "source": "Servante de Dieu, députée PPB, présidente de Familles chrétiennes",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3, Discussion 2, Aisance sociale 2, Culture générale 1 (histoire de France 2), Métier (députée) 3, Savoir occulte 1 (opération JR 2), Hobby (chants liturgiques) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "48 ans, mariée, sept enfants. Catholique bourgeoise d'un racisme serein, jésuitique, oratrice opiniâtre, habituée des plateaux, qui n'avoue jamais ses torts. Elle traite les PJ avec le respect dû à des anges tout en essayant de les embobiner. Elle croit à une croisade morale et défendra sa proposition de loi bec et ongles."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-legionnaires-de-la-legion-azul-4",
+       "nom": "Légionnaires de la légion Azul",
+       "source": "Soldats de Dieu espagnols au service de l'Opus Dei",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 5,
+        "pe": 6,
+        "vo": 4,
+        "pr": 2,
+        "foi": 5
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 5,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Épée lourde",
+         "att": 6,
+         "prec": -1,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Augmentation de Force",
+         "r": 2
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 2
+        }
+       ],
+       "talents": "Combat 1+ (épées 3), Corps à corps 2, Défense 2+, Discrétion 2, Hobby (chants fascistes espagnols) 3, Espagnol, Français, Latin, Savoir militaire 1 (tactique 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Soudards racistes qui se prennent pour de nouveaux SA, bras armé de l'Opus Dei (assassinats ciblés, lutte contre les indépendantistes). Simples exécutants, ils ne savent rien de JR. Huit d'entre eux formaient le « service d'ordre » aux épées cachées dans les hampes des pancartes."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "jesus-reviens-1-paris-2026-sc4-ch1",
+       "q": "Comment aborder Lux Imperator ?",
+       "opts": [
+        {
+         "t": "En journalistes ou en policiers",
+         "suite": "Fouille par les scouts, puis un entretien où Lux joue le miraculé et se moque d'eux. Rien d'utile."
+        },
+        {
+         "t": "En se présentant comme anges à la garde",
+         "suite": "Même mépris ouvert. Il se sent intouchable et refuse toute convocation à Notre-Dame."
+        },
+        {
+         "t": "En le bousculant, le torturant ou l'enlevant",
+         "suite": "Combat probable contre scouts et légionnaires. S'ils le tiennent, il avoue le rôle de Goth et de Christine (0 à 1D). Un enlèvement relance le battage médiatique (TRIC +1 par jour)."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "jesus-reviens-1-paris-2026-sc5",
+     "nom": "5. Les enquêteurs du « ministère des Armées »",
+     "lieu": "Montreuil, Versailles, Le Chesnay, Paris – jours J à J+3",
+     "notes": "L'Enfer a envoyé une équipe discrète de trois démons et d'un ange de Mathias infiltré pour comprendre la faille. Mathias veut surtout retrouver l'ange d'Emmanuel qui conduisait le van. Andromalius veut un jeu subtil. Ils mènent la même enquête que les PJ, avec méthode.\n\nLeur emploi du temps :\n• J, midi : briefing au QG infernal de banlieue.\n• J, 18 h à J+1, 4 h : planque devant la clinique.\n• J+1 : enlèvement et meurtre de l'aide-soignante, puis vol de dossiers inutiles chez SOS Bébés.\n• J+2, midi : planque devant Saint-Nicolas.\n• J+3, 9 h : ils suivent Guernica et Immaculus jusqu'au centre de l'Opus Dei et se font repérer sans le savoir.\n• J+3, 23 h : Guernica et vingt légionnaires les massacrent. Leur voiture finit au fond d'une carrière inondée de Picardie.\n\nLes PJ peuvent les croiser (bagarre), les suivre ou les prévenir. Midoni est un allié potentiel s'il comprend que les PJ visent le traître d'Emmanuel. Pendant un combat, il ne se retourne contre les démons que si sa vie est menacée. Les démons peuvent aussi débarquer chez Pallard si les PJ s'y font suivre.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "jesus-reviens-1-paris-2026-immaculus-abbe-jean-luc-goth-5",
+       "nom": "Immaculus (abbé Jean-Luc Goth)",
+       "source": "Ange de Dominique, grade 2 – curé de Saint-Nicolas-du-Chardonnet",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 8,
+        "pe": 10,
+        "vo": 11,
+        "pr": 8,
+        "foi": 11
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 15,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Jugement",
+         "r": 6
+        },
+        {
+         "n": "Absorption du mal",
+         "r": 4
+        },
+        {
+         "n": "Aura de courage",
+         "r": 2
+        },
+        {
+         "n": "Chant angélique",
+         "r": 2
+        },
+        {
+         "n": "Champ de force",
+         "r": 2
+        },
+        {
+         "n": "Trait d'énergie",
+         "r": 2
+        }
+       ],
+       "talents": "Défense 4, Discussion 4, Culture générale 2+ (catholicisme 5), Hobby (maquettes de panzers) 3, Intimidation 4, Métier (curé intégriste) 3, Latin, Savoir occulte 2 (opération JR 4), Faire des déclarations de grand méchant de James Bond au moment de tuer ses ennemis 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "172 cm, 58 kg, métis indien chauve aux yeux noirs. Vit mal son corps « basané », d'où un racisme viscéral. Petit, chafouin, lunetteux, charisme de chef de block ; adore humilier ses subordonnés. Aumônier parachutiste des scouts d'Europe. En concurrence féroce avec Francesco. Toujours en soutane, entouré de gardes du corps de la légion Azul. Guernica est son meilleur ami."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-guernica-angel-torres-5",
+       "nom": "Guernica (Angel Torres)",
+       "source": "Ange de Laurent, grade 1, chef de la légion Azul",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 8,
+        "pe": 8,
+        "vo": 4,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 8,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Tolède bénie (mineure)",
+         "att": 10,
+         "prec": 2,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Automag (pénétration importante, portée moyenne) 4 (-2/+4)",
+         "att": 88,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 4
+        },
+        {
+         "n": "Juste-lame",
+         "r": 4
+        },
+        {
+         "n": "Sens surdéveloppés",
+         "r": 0
+        }
+       ],
+       "talents": "Combat 2 (épées 5), Corps à corps 4+, Défense 3, Tir 2 (armes de poing 4), Athlétisme 4, Culture générale 2 (histoire de l'Espagne fasciste 3), Français, Espagnol, Savoir militaire 2 (tactique 4+), Chants franquistes 2, Paella 3, Savoir occulte 0+ (opération JR et Grand Jeu 1+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "39 ans, 178 cm, brun. Incarné dans le petit-fils d'un général franquiste. Il voit des ennemis partout, ne sort jamais désarmé, et ses bavures sont étouffées par la police espagnole. Bon vivant entre soudards, indifférent à la politique céleste : il obéit et ne veut pas savoir."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-pallard-richard-loreaux-5",
+       "nom": "Pallard (Richard Loreaux)",
+       "source": "Ex-ange d'Emmanuel, officiellement Mathias grade 2 – devenu démon de Malphas, grade 1 (futur Zanag)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 10,
+        "pe": 8,
+        "vo": 12,
+        "pr": 6,
+        "foi": 10
+       },
+       "def": 14,
+       "prot": 0,
+       "pfFix": 10,
+       "pp": 27,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Arme automatique soviétique",
+         "att": 2,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Apparence angélique",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 6
+        },
+        {
+         "n": "Champ de force",
+         "r": 6
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 4
+        },
+        {
+         "n": "Psychométrie",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 8
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        }
+       ],
+       "talents": "Baratin 6, Défense 7, Discrétion 8, Discussion 4, Enquête 6, Fouille 9, Intrusion 9+, Séduction 3, Athlétisme 6, Acrobatie 7, Culture générale 2 (vie quotidienne du XXe siècle en Occident 6), Hobby (discuter avec les militants staliniens) 7, Informatique 4, Métier (représentant en bibles de Jérusalem) 5, Savoir criminel 2+ (cambriolage 8), Savoir occulte 2 (affaire Emmanuel 5), Pickpocket 6",
+       "esquive": false,
+       "volonte": false,
+       "notes": "174 cm, châtain aux yeux marron, bouc. Agent d'élite des infiltrations en Enfer ; il a soutenu Emmanuel par rancœur contre Mathias (grade 3 sous Emmanuel, rétrogradé grade 2 au retour de Mathias, avec son ancien souffre-douleur Medes pour supérieur). Passé en Enfer avec Emmanuel/Zanag. Il a fourni l'équipe de démons de la fusillade (en les sacrifiant : portes du van bloquées, rafale dans le dos) et le démon censé aider les Russes à ressusciter Lénine. Connaît Katioucha, Strachnov et Francesco."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-serviteurs-de-dieu-de-saint-nicolas-5",
+       "nom": "Serviteurs de Dieu de Saint-Nicolas",
+       "source": "Humains au service du Bien (bestiaire : Serviteur de Dieu typique)",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 5,
+        "pr": 4,
+        "foi": 5
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 6,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Acrobatie 2, Aisance sociale 2, Corps à corps 2, Discrétion 2, Enquête 2, Fouille 2, Intrusion 2, Métier au choix 3 ; un pouvoir utilitaire au choix au niveau 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Une centaine en permanence à Saint-Nicolas-du-Chardonnet, vitrine humaine de la Fraternité. Interrogés, ils permettent d'apprendre la partie européenne de l'opération JR. Le livre ne donne pas de fiche : profil type du livre de base."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-midoni-bong-loic-aucud-5",
+       "nom": "Midoni (« Bong », Loïc Aucud)",
+       "source": "Ange de Mathias, grade 2, infiltré en démon de Belial, grade 1",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 10,
+        "vo": 8,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 23,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 10,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Apparence démoniaque",
+         "r": 8
+        },
+        {
+         "n": "Membre blindé",
+         "r": 0
+        },
+        {
+         "n": "Polymorphie",
+         "r": 4
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 6
+        },
+        {
+         "n": "Charme",
+         "r": 2
+        }
+       ],
+       "talents": "Corps à corps 5, Défense 6, Discrétion 5, Enquête 4, Fouille 4, Intrusion 4, Aisance sociale 4, Culture générale 2 (culture des hackers 4), Hobby (bidouillage informatique) 5, Savoir d'espion 1+ (se faire passer pour quelqu'un d'autre 3), Savoir occulte 1+ (connaissance de l'affaire Mathias 3), Hobby (shiatsu) 7",
+       "esquive": false,
+       "volonte": false,
+       "notes": "25 ans, 172 cm, châtain aux yeux verts ; langage branché d'informaticien. Anti-Emmanuel, infiltré depuis deux ans dans ce groupe de démons ; il soupçonne Emmanuel d'être mêlé à l'affaire et veut coincer l'ange de Mathias derrière la fusillade. En cas de bagarre avec des anges, il ne fait pas de cadeau, sauf si sa vie est en danger : il tente alors de passer à l'ennemi, grillant sa couverture. Ne connaît ni Pallard ni Medes, mais s'allierait à Medes et lui obéirait s'il le rencontrait."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "jesus-reviens-1-paris-2026-sc5-ch1",
+       "q": "Que font les PJ de l'équipe de démons ?",
+       "opts": [
+        {
+         "t": "Ils l'affrontent",
+         "suite": "Bagarre virile. Midoni se bat jusqu'à ce que sa vie soit en danger, puis cherche à passer aux anges."
+        },
+        {
+         "t": "Ils la laissent faire ou la suivent",
+         "suite": "Les démons meurent sous les épées de la légion Azul à J+3, 23 h, sauf intervention."
+        },
+        {
+         "t": "Ils retournent Midoni",
+         "suite": "Il les renseigne sur l'Enfer et sur la fusillade, et s'allie volontiers à Medes."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "jesus-reviens-1-paris-2026-sc6",
+     "nom": "6. Le siège de SOS Bébés",
+     "lieu": "Local de l'association, Le Chesnay",
+     "notes": "Au Chesnay. Rien d'intéressant, à part la liste des membres et la comptabilité. On y voit que Familles chrétiennes tient cette association fantoche à bout de bras (c'est son bras armé pour les actions commandos dans les maternités), et que beaucoup de juges de Versailles et de Paris en sont membres, ce qui explique leur indulgence envers Dufour. Le local est mollement surveillé par des scouts qui s'ennuient ferme et jouent sur leur téléphone.\n\nLes démons y passent en plein jour : Sabine et Édouard occupent l'association pendant une bonne heure de questions, pendant que leurs deux complices pillent les archives.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "jesus-reviens-1-paris-2026-lux-imperator-pierre-dufour-6",
+       "nom": "Lux Imperator (Pierre Dufour)",
+       "source": "Ange de Dominique, grade 1, président de SOS Bébés",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 8,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Jugement",
+         "r": 2
+        },
+        {
+         "n": "Absorption de violence",
+         "r": 2
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 4
+        },
+        {
+         "n": "Charme",
+         "r": 4
+        },
+        {
+         "n": "Lueur insoutenable",
+         "r": 4
+        }
+       ],
+       "talents": "Défense 2, Discussion 3, Aisance sociale 3, Intimidation 3, Métier (informatique) 3, Science 1+ (gynécologie 3), Gueuler dans un hygiaphone 3, Organiser des manifs à la con 3, Savoir occulte 1 (opération JR 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "33 ans, 173 cm, 135 kg. Intégriste illuminé, arriviste, bouffi d'orgueil. Le battage autour de sa « résurrection » lui est monté à la tête : il se voit en nouveau messie et compte ses abonnés. Emploi fictif à la mairie de Versailles, détaché par Dominique auprès de l'opération JR. Armure corporelle « en argent » (la lueur argentée des vidéos)."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-zenif-sabine-moloko-6",
+       "nom": "Zenif (Sabine Moloko)",
+       "source": "Démon de Hornet, grade 1 – équipe d'enquête de l'Enfer",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 8,
+        "pe": 4,
+        "vo": 6,
+        "pr": 6,
+        "foi": 5
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 8,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Sac à main plombé maudit (permanent)",
+         "att": 12,
+         "prec": 1,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Résurrection macabre",
+         "r": 6
+        },
+        {
+         "n": "Jet d'acide",
+         "r": 4
+        },
+        {
+         "n": "Absorption de douleur",
+         "r": 2
+        },
+        {
+         "n": "Charme",
+         "r": 4
+        }
+       ],
+       "talents": "Combat 2 (contondantes 6), Défense 4, Baratin 6, Enquête 4, Culture générale 1 (vie d'une fille juive en métropole occidentale au troisième millénaire 2), Métier (télévendeuse chez la Redoute) 2, Faire des bougies en graisse humaine 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "26 ans, 168 cm, 102 kg. Sous l'air d'une jeune fille obèse et gentille, une âme très vicieuse qui adore se venger de ceux que ses kilos dégoûtent. Se fait passer pour une enquêtrice d'autorités diverses (grande panoplie de fausses cartes)."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-zoram-edouard-gougassian-6",
+       "nom": "Zoram (Édouard Gougassian)",
+       "source": "Démon de Malphas, grade 1 – équipe d'enquête de l'Enfer",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 8,
+        "pe": 8,
+        "vo": 11,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 12,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Discorde",
+         "r": 4
+        },
+        {
+         "n": "Charme",
+         "r": 4
+        },
+        {
+         "n": "Rebond",
+         "r": 2
+        },
+        {
+         "n": "Télépathie",
+         "r": 4
+        }
+       ],
+       "talents": "Baratin 5, Défense 5, Discrétion 4, Discussion 4, Enquête 4, Fouille 5, Intrusion 4, Séduction 4, Culture générale 1+ (histoire de l'Arménie 4), Hobby (philatélie du Pacifique Sud) 4, Métier (analyste programmeur sur langage dépassé) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "48 ans, 165 cm. Calme, réservé, inoffensif d'aspect ; s'entend bien avec Sabine (alors qu'elle sert un prince qu'il méprise) : ils se font passer ensemble pour une paire d'enquêteurs officiels pathétiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "jesus-reviens-1-paris-2026-sc7",
+     "nom": "7. Familles chrétiennes et la permanence du PPB",
+     "lieu": "Deux boutiques d'un immeuble bourgeois près de la cathédrale Saint-Louis, Versailles",
+     "notes": "Deux boutiques d'un immeuble bourgeois près de la cathédrale Saint-Louis, à Versailles. Sécurité tatillonne et foule d'allées et venues : Christine étant parlementaire, police, gendarmes, police municipale, renseignement territorial, scouts d'Europe et légion Azul montent la garde. Plus une place pour se garer, à cause des camionnettes de « fleuristes » aux vitres teintées. L'approcher discrètement est un défi ultime, mais faisable. Bousculée, elle résiste beaucoup.\n\nCe qu'elle sait : il s'agit de l'opération « Jésus Revient », un putsch politique d'une partie du Conseil divin. Son contact est l'abbé Goth, qui en fait son supérieur. Convaincue sans preuve que Francesco est un des cerveaux de JR, elle ne le dira qu'à l'extrême limite. Fanatique, elle se sait promise au Paradis si on la tue : l'interrogatoire sera viril.\n\nElle noie les PJ sous des noms de politiciens liés malgré eux à la proposition de loi, et propose de les emmener à une réunion du PPB : c'est le congrès de Saumur (scène 14). Elle sait aussi que Pallard est un ange d'Emmanuel qui ne peut pas voir Mathias, et où Goth l'a rencontré : à la permanence du PSF, rue Lamartine (scène 12).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "jesus-reviens-1-paris-2026-christine-bussy-rabutin-7",
+       "nom": "Christine Bussy-Rabutin",
+       "source": "Servante de Dieu, députée PPB, présidente de Familles chrétiennes",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3, Discussion 2, Aisance sociale 2, Culture générale 1 (histoire de France 2), Métier (députée) 3, Savoir occulte 1 (opération JR 2), Hobby (chants liturgiques) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "48 ans, mariée, sept enfants. Catholique bourgeoise d'un racisme serein, jésuitique, oratrice opiniâtre, habituée des plateaux, qui n'avoue jamais ses torts. Elle traite les PJ avec le respect dû à des anges tout en essayant de les embobiner. Elle croit à une croisade morale et défendra sa proposition de loi bec et ongles."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-pallard-richard-loreaux-7",
+       "nom": "Pallard (Richard Loreaux)",
+       "source": "Ex-ange d'Emmanuel, officiellement Mathias grade 2 – devenu démon de Malphas, grade 1 (futur Zanag)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 10,
+        "pe": 8,
+        "vo": 12,
+        "pr": 6,
+        "foi": 10
+       },
+       "def": 14,
+       "prot": 0,
+       "pfFix": 10,
+       "pp": 27,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Arme automatique soviétique",
+         "att": 2,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Apparence angélique",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 6
+        },
+        {
+         "n": "Champ de force",
+         "r": 6
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 4
+        },
+        {
+         "n": "Psychométrie",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 8
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        }
+       ],
+       "talents": "Baratin 6, Défense 7, Discrétion 8, Discussion 4, Enquête 6, Fouille 9, Intrusion 9+, Séduction 3, Athlétisme 6, Acrobatie 7, Culture générale 2 (vie quotidienne du XXe siècle en Occident 6), Hobby (discuter avec les militants staliniens) 7, Informatique 4, Métier (représentant en bibles de Jérusalem) 5, Savoir criminel 2+ (cambriolage 8), Savoir occulte 2 (affaire Emmanuel 5), Pickpocket 6",
+       "esquive": false,
+       "volonte": false,
+       "notes": "174 cm, châtain aux yeux marron, bouc. Agent d'élite des infiltrations en Enfer ; il a soutenu Emmanuel par rancœur contre Mathias (grade 3 sous Emmanuel, rétrogradé grade 2 au retour de Mathias, avec son ancien souffre-douleur Medes pour supérieur). Passé en Enfer avec Emmanuel/Zanag. Il a fourni l'équipe de démons de la fusillade (en les sacrifiant : portes du van bloquées, rafale dans le dos) et le démon censé aider les Russes à ressusciter Lénine. Connaît Katioucha, Strachnov et Francesco."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-legionnaires-de-la-legion-azul-7",
+       "nom": "Légionnaires de la légion Azul",
+       "source": "Soldats de Dieu espagnols au service de l'Opus Dei",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 5,
+        "pe": 6,
+        "vo": 4,
+        "pr": 2,
+        "foi": 5
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 5,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Épée lourde",
+         "att": 6,
+         "prec": -1,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Augmentation de Force",
+         "r": 2
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 2
+        }
+       ],
+       "talents": "Combat 1+ (épées 3), Corps à corps 2, Défense 2+, Discrétion 2, Hobby (chants fascistes espagnols) 3, Espagnol, Français, Latin, Savoir militaire 1 (tactique 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Soudards racistes qui se prennent pour de nouveaux SA, bras armé de l'Opus Dei (assassinats ciblés, lutte contre les indépendantistes). Simples exécutants, ils ne savent rien de JR. Huit d'entre eux formaient le « service d'ordre » aux épées cachées dans les hampes des pancartes."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-francesco-7",
+       "nom": "Francesco",
+       "source": "Ange de Dominique, grade 3 – dirigeant de l'Opus Dei, cerveau de l'opération JR",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nNe passe qu'une journée au centre José Maria Escriva de Balaguer pour la réunion européenne de JR (avec Guernica, Immaculus, Strachnov et les Russes). Paranoïaque, il ne dit à chacun que le strict nécessaire ; les dossiers de JR sont dans sa tête et au siège madrilène de l'Opus Dei. Le capturer donnerait aux PJ une sérieuse option sur la victoire finale.\nPas de caractéristiques."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-participants-du-congres-de-saumur-7",
+       "nom": "Participants du congrès de Saumur",
+       "source": "Notables, élus et ecclésiastiques invités par Familles chrétiennes",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nPr Archibald Douressamy (67 ans, gynécologue retraité) : violeur multirécidiviste couvert par l'Église, sadique, qui se prend pour un parangon de vertu. Mgr Amédée de Pouzillac (63 ans, évêque de Champoteux). Alain Pablin (48 ans, député PPB) : ex-militant d'extrême droite converti à l'ultralibéralisme, contre la proposition de loi. Et d'autres.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "jesus-reviens-1-paris-2026-sc7-ch1",
+       "q": "Comment obtenir quelque chose de Christine ?",
+       "opts": [
+        {
+         "t": "En douceur",
+         "suite": "Elle les noie sous les fausses pistes et les invite au congrès de Saumur."
+        },
+        {
+         "t": "En la menaçant ou en la frappant",
+         "suite": "Elle tente encore de les détourner vers Saumur. Poussée à bout, elle cite Goth, Pallard et la rue Lamartine, puis Francesco (1 à 2D)."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "jesus-reviens-1-paris-2026-sc8",
+     "nom": "8. Saint-Nicolas-du-Chardonnet",
+     "lieu": "Église du Quartier latin, Paris 5e – crypte transformée en QG",
+     "notes": "L'église du Quartier latin, siège parisien de la Fraternité Saint-Pie-XII, l'association officielle des intégristes. Sa crypte est transformée en QG. L'abbé Goth y travaille dans l'ombre avec Guernica, envoyé spécial de l'Opus Dei. Ils peaufinent l'opération, appellent Christine, les deux cerveaux, leurs contacts à Notre-Dame et dans la police, et veillent à ce que ni PJ ni démons ne viennent gêner la loi. Ils sortent rarement de la crypte, un QG à la James Bond : écrans, serveurs, cryptophones.\n\nLa garde : une vingtaine de légionnaires de la légion Azul, une centaine de serviteurs de Dieu et une dizaine de scouts. L'accès à la crypte passe par une porte blindée sous caméras. Point faible : une seconde porte blindée, sans caméra, qui donne sur les égouts et que les soldats utilisent pour aller et venir discrètement. Tout le personnel la connaît et la cachera.\n\nApproches : forcer le passage, entrer discrètement, ou cueillir les deux affreux lors d'une de leurs rares sorties. Interrogatoire très musclé ou baratin très habile.\n\nCe que sait Goth : il connaît Francesco (« LE cerveau »), les liens entre la Fraternité et l'Opus Dei, et les stages de la légion Azul aux États-Unis chez Semper Fidelis (un pur et dur). Il ne connaît pas les rapports entre Francesco et Semper.\n\nLe jackpot : leurs connaissances, plus les dossiers papier et informatiques et l'interrogatoire des serviteurs, révèlent la partie européenne de JR, les coordonnées de Dixie Securities, les dates des stages des scouts et de la légion Azul au camp de Géorgie, les traces du stage des Pink Queens au camp des scouts et son adresse, et l'adresse du centre José-María-Escrivá (siège de l'Opus Dei en Île-de-France).\n\nVisite officielle : Immaculus les fait éjecter en les injuriant. Jamais au-delà de la nef, quitte à les sortir manu militari.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "jesus-reviens-1-paris-2026-christine-bussy-rabutin-8",
+       "nom": "Christine Bussy-Rabutin",
+       "source": "Servante de Dieu, députée PPB, présidente de Familles chrétiennes",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3, Discussion 2, Aisance sociale 2, Culture générale 1 (histoire de France 2), Métier (députée) 3, Savoir occulte 1 (opération JR 2), Hobby (chants liturgiques) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "48 ans, mariée, sept enfants. Catholique bourgeoise d'un racisme serein, jésuitique, oratrice opiniâtre, habituée des plateaux, qui n'avoue jamais ses torts. Elle traite les PJ avec le respect dû à des anges tout en essayant de les embobiner. Elle croit à une croisade morale et défendra sa proposition de loi bec et ongles."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-immaculus-abbe-jean-luc-goth-8",
+       "nom": "Immaculus (abbé Jean-Luc Goth)",
+       "source": "Ange de Dominique, grade 2 – curé de Saint-Nicolas-du-Chardonnet",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 8,
+        "pe": 10,
+        "vo": 11,
+        "pr": 8,
+        "foi": 11
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 15,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Jugement",
+         "r": 6
+        },
+        {
+         "n": "Absorption du mal",
+         "r": 4
+        },
+        {
+         "n": "Aura de courage",
+         "r": 2
+        },
+        {
+         "n": "Chant angélique",
+         "r": 2
+        },
+        {
+         "n": "Champ de force",
+         "r": 2
+        },
+        {
+         "n": "Trait d'énergie",
+         "r": 2
+        }
+       ],
+       "talents": "Défense 4, Discussion 4, Culture générale 2+ (catholicisme 5), Hobby (maquettes de panzers) 3, Intimidation 4, Métier (curé intégriste) 3, Latin, Savoir occulte 2 (opération JR 4), Faire des déclarations de grand méchant de James Bond au moment de tuer ses ennemis 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "172 cm, 58 kg, métis indien chauve aux yeux noirs. Vit mal son corps « basané », d'où un racisme viscéral. Petit, chafouin, lunetteux, charisme de chef de block ; adore humilier ses subordonnés. Aumônier parachutiste des scouts d'Europe. En concurrence féroce avec Francesco. Toujours en soutane, entouré de gardes du corps de la légion Azul. Guernica est son meilleur ami."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-guernica-angel-torres-8",
+       "nom": "Guernica (Angel Torres)",
+       "source": "Ange de Laurent, grade 1, chef de la légion Azul",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 8,
+        "pe": 8,
+        "vo": 4,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 8,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Tolède bénie (mineure)",
+         "att": 10,
+         "prec": 2,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Automag (pénétration importante, portée moyenne) 4 (-2/+4)",
+         "att": 88,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 4
+        },
+        {
+         "n": "Juste-lame",
+         "r": 4
+        },
+        {
+         "n": "Sens surdéveloppés",
+         "r": 0
+        }
+       ],
+       "talents": "Combat 2 (épées 5), Corps à corps 4+, Défense 3, Tir 2 (armes de poing 4), Athlétisme 4, Culture générale 2 (histoire de l'Espagne fasciste 3), Français, Espagnol, Savoir militaire 2 (tactique 4+), Chants franquistes 2, Paella 3, Savoir occulte 0+ (opération JR et Grand Jeu 1+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "39 ans, 178 cm, brun. Incarné dans le petit-fils d'un général franquiste. Il voit des ennemis partout, ne sort jamais désarmé, et ses bavures sont étouffées par la police espagnole. Bon vivant entre soudards, indifférent à la politique céleste : il obéit et ne veut pas savoir."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-legionnaires-de-la-legion-azul-8",
+       "nom": "Légionnaires de la légion Azul",
+       "source": "Soldats de Dieu espagnols au service de l'Opus Dei",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 5,
+        "pe": 6,
+        "vo": 4,
+        "pr": 2,
+        "foi": 5
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 5,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Épée lourde",
+         "att": 6,
+         "prec": -1,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Augmentation de Force",
+         "r": 2
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 2
+        }
+       ],
+       "talents": "Combat 1+ (épées 3), Corps à corps 2, Défense 2+, Discrétion 2, Hobby (chants fascistes espagnols) 3, Espagnol, Français, Latin, Savoir militaire 1 (tactique 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Soudards racistes qui se prennent pour de nouveaux SA, bras armé de l'Opus Dei (assassinats ciblés, lutte contre les indépendantistes). Simples exécutants, ils ne savent rien de JR. Huit d'entre eux formaient le « service d'ordre » aux épées cachées dans les hampes des pancartes."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-francesco-8",
+       "nom": "Francesco",
+       "source": "Ange de Dominique, grade 3 – dirigeant de l'Opus Dei, cerveau de l'opération JR",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nNe passe qu'une journée au centre José Maria Escriva de Balaguer pour la réunion européenne de JR (avec Guernica, Immaculus, Strachnov et les Russes). Paranoïaque, il ne dit à chacun que le strict nécessaire ; les dossiers de JR sont dans sa tête et au siège madrilène de l'Opus Dei. Le capturer donnerait aux PJ une sérieuse option sur la victoire finale.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "jesus-reviens-1-paris-2026-sc8-ch1",
+       "q": "Comment entrer dans la crypte ?",
+       "opts": [
+        {
+         "t": "Par la porte principale, en force",
+         "suite": "Alerte générale. Très risqué."
+        },
+        {
+         "t": "Par la porte des égouts",
+         "suite": "Pas de caméra. Ils peuvent surprendre Goth et Guernica et saisir les dossiers (4L + 4D)."
+        },
+        {
+         "t": "En cueillant Goth ou Guernica à l'extérieur",
+         "suite": "Témoignage d'Immaculus (0 à 4) ou de Guernica (0 à 1L)."
+        },
+        {
+         "t": "Officiellement",
+         "suite": "Immaculus les injurie et les fait sortir. Aucune preuve."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "jesus-reviens-1-paris-2026-sc9",
+     "nom": "9. Les sectes : pressions à Notre-Dame",
+     "lieu": "Cafétéria et bureaux de Notre-Dame (Paradis)",
+     "notes": "Dès qu'ils sont identifiés comme « fouille-merde en mission », les PJ subissent une pression psychologique, hiérarchique et même physique.\n\nD'abord la manière douce. À la cafétéria de Notre-Dame, des collègues sympathiques leur font comprendre à demi-mot qu'il vaut mieux lâcher l'affaire, au nom des intérêts supérieurs de la chrétienté, et proposent de petits services en échange. Les principaux émissaires sont Luxor et Helem. Vous pouvez y ajouter une dizaine d'anges et une cinquantaine de soldats de Dieu chargés de les agacer.\n\nS'ils continuent, Simone Lallemand (Ogath) les convoque de manière faussement officielle : discours sur l'immoralité et l'illégalité de leur mission, menaces, sommation d'arrêter. S'ils obéissent, la campagne s'arrête. Sinon : vexations, menaces, pneus crevés à chaque passage à Notre-Dame, comptes en ligne piratés, sans gravité mais sans relâche. Ils doivent redouter d'y aller.\n\nS'ils se plaignent officiellement, on les envoie au bureau des réclamations. Richard, ange de Georges, les reçoit avec un rictus désabusé, les écoute, les interroge subtilement sur JR et rapporte tout à son archange.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "jesus-reviens-1-paris-2026-richard-9",
+       "nom": "Richard",
+       "source": "Ange de Georges, grade 1 – bureau des réclamations de Notre-Dame",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 4,
+       "prot": 4,
+       "pfFix": 8,
+       "pp": 12,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Hache bénie (permanente)",
+         "att": 8,
+         "prec": 2,
+         "puis": 5,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Augmentation de Force",
+         "r": 4
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 4
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 2
+        }
+       ],
+       "talents": "Combat 2 (haches 4), Corps à corps 4, Défense 2, Culture générale 1+ (vie des grandes compagnies militaires de la guerre de Cent Ans 3), Métier (bureau des réclamations) 1, Intimidation 4, Savoir occulte 1 (projet de Georges 2), Savoir militaire 2 (bataille rangée du Moyen Âge 4), Foutre les formulaires à la poubelle 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "188 cm, blond aux yeux verts. A refusé de passer chez Laurent quand Georges a été mis au placard et l'a suivi dans ce poste inutile, où il s'entraîne à la hache et écoute ragots et plaintes. Il connaît très bien Francesco et Immaculus et les méprise (la discipline avant tout). Très intéressé par l'opération JR : il interroge les PJ en douce, sourit, méprise et rapporte tout à Georges. Attitude volontairement ambiguë."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-helem-raymond-chora-9",
+       "nom": "Helem (Raymond Chora)",
+       "source": "Ange de Laurent, grade 2 – barbouze de Laurent",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 10,
+        "pe": 6,
+        "vo": 8,
+        "pr": 8,
+        "foi": 10
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 23,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Épée (Juste-lame)",
+         "att": 14,
+         "prec": 0,
+         "puis": 2,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Juste-lame",
+         "r": 8
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Téléportation",
+         "r": 6
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        }
+       ],
+       "talents": "Baratin 8, Combat 3 (épées 7), Corps à corps 4, Défense 6, Discrétion 8, Discussion 6, Fouille 4, Intrusion 2, Séduction 7, Athlétisme 4, Aisance sociale 6, Métier (travail à la chaîne chez Renault) 4, Savoir d'espion 2 (filature urbaine 5), Faire disparaître les corps de ses victimes 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "47 ans, 182 cm, cheveux blancs, yeux bleus. Brave type d'allure ouvrière qui joue les benêts ; en réalité exécuteur des meurtres illégaux commandés par Laurent (il a même tué un ange qui enquêtait sur la psychopathie de l'archange). Chargé avec Luxor de décourager les PJ ; s'ils s'entêtent, il leur pourrit la vie à plein temps et mobilise ses obligés de Notre-Dame. Ne s'énerve jamais."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-luxor-maude-toustous-9",
+       "nom": "Luxor (Maude Toustous)",
+       "source": "Ange de Dominique, grade 1 – police des polices de Dominique",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 8,
+        "vo": 4,
+        "pr": 5,
+        "foi": 10
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 9,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Arme de poing",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Jugement",
+         "r": 2
+        },
+        {
+         "n": "Absorption de gentillesse",
+         "r": 2
+        },
+        {
+         "n": "Caméléon",
+         "r": 4
+        },
+        {
+         "n": "Rebond",
+         "r": 2
+        }
+       ],
+       "talents": "Défense 2, Discrétion 4, Enquête 2, Intrusion 3, Fouille 4, Tir 1 (armes de poing 2), Métier (administration angélique) 5, Savoir occulte 0+ (magouilles de Dominique en France 1), Soupçonner tout le monde 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "52 ans, 162 cm, châtain aux yeux marron. Petite dame pommelée et joviale qui papote de bureau en bureau (elle n'a même pas de bureau) : en fait elle surveille les anges soupçonnés de déviance pour Dominique. Envoyée par Francesco pour seconder Helem, qu'elle n'aime pas : elle a déjà un dossier sur lui et le soupçonne d'avoir exécuté des collègues."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-ogath-simone-lallemand-9",
+       "nom": "Ogath (Simone Lallemand)",
+       "source": "Ange de Dominique, grade 2 – cheffe de service à Notre-Dame",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 8,
+        "pe": 10,
+        "vo": 13,
+        "pr": 11,
+        "foi": 12
+       },
+       "def": 14,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 28,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Jugement",
+         "r": 6
+        },
+        {
+         "n": "Voix impérieuse",
+         "r": 6
+        },
+        {
+         "n": "Polymorphie",
+         "r": 8
+        },
+        {
+         "n": "Aura de confusion",
+         "r": 8
+        },
+        {
+         "n": "Champ de force",
+         "r": 2
+        },
+        {
+         "n": "Lumière céleste",
+         "r": 4
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 6
+        }
+       ],
+       "talents": "Baratin 8, Défense 7, Discussion 7, Enquête 8, Fouille 8, Intrusion 4, Intimidation 9, Savoir occulte 3 (connaissance du Grand Jeu en France 8), Métier (administration angélique) 5, Savoir d'espion 3 (espionnage industriel dans les bureaux 9+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "86 ans, 152 cm, cheveux blancs aux yeux noirs. Tyran paranoïaque : pour elle les vrais ennemis sont les anges déviants, Jésus et le Grand Jeu sont responsables de la décadence, et une bonne théocratie réglerait tout. Elle convoque les PJ sous un vernis officiel pour les sommer d'arrêter, en toute illégalité."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-pallard-richard-loreaux-9",
+       "nom": "Pallard (Richard Loreaux)",
+       "source": "Ex-ange d'Emmanuel, officiellement Mathias grade 2 – devenu démon de Malphas, grade 1 (futur Zanag)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 10,
+        "pe": 8,
+        "vo": 12,
+        "pr": 6,
+        "foi": 10
+       },
+       "def": 14,
+       "prot": 0,
+       "pfFix": 10,
+       "pp": 27,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Arme automatique soviétique",
+         "att": 2,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Apparence angélique",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 6
+        },
+        {
+         "n": "Champ de force",
+         "r": 6
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 4
+        },
+        {
+         "n": "Psychométrie",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 8
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        }
+       ],
+       "talents": "Baratin 6, Défense 7, Discrétion 8, Discussion 4, Enquête 6, Fouille 9, Intrusion 9+, Séduction 3, Athlétisme 6, Acrobatie 7, Culture générale 2 (vie quotidienne du XXe siècle en Occident 6), Hobby (discuter avec les militants staliniens) 7, Informatique 4, Métier (représentant en bibles de Jérusalem) 5, Savoir criminel 2+ (cambriolage 8), Savoir occulte 2 (affaire Emmanuel 5), Pickpocket 6",
+       "esquive": false,
+       "volonte": false,
+       "notes": "174 cm, châtain aux yeux marron, bouc. Agent d'élite des infiltrations en Enfer ; il a soutenu Emmanuel par rancœur contre Mathias (grade 3 sous Emmanuel, rétrogradé grade 2 au retour de Mathias, avec son ancien souffre-douleur Medes pour supérieur). Passé en Enfer avec Emmanuel/Zanag. Il a fourni l'équipe de démons de la fusillade (en les sacrifiant : portes du van bloquées, rafale dans le dos) et le démon censé aider les Russes à ressusciter Lénine. Connaît Katioucha, Strachnov et Francesco."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "jesus-reviens-1-paris-2026-sc9-ch1",
+       "q": "La convocation d'Ogath ?",
+       "opts": [
+        {
+         "t": "Ils obéissent et lâchent l'enquête",
+         "suite": "La campagne s'arrête là."
+        },
+        {
+         "t": "Ils continuent",
+         "suite": "Harcèlement permanent à chaque passage à Notre-Dame."
+        },
+        {
+         "t": "Ils portent plainte officiellement",
+         "suite": "Ils atterrissent chez Richard, qui écoute tout et renseigne Georges."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "jesus-reviens-1-paris-2026-sc10",
+     "nom": "10. Sors tes griffes : Medes",
+     "lieu": "Notre-Dame (services de Mathias)",
+     "notes": "Si les PJ laissent entendre officiellement qu'un ange de Mathias est dans l'affaire, Mathias envoie Medes, son nettoyeur. Il soupçonne Pallard, sans preuve : c'est le meilleur allié possible si les PJ pensent eux aussi à Pallard.\n\nConvaincu et sollicité, Medes leur donne l'adresse de Pallard et l'accès à son dossier, qui décrit le groupe de démons qu'il infiltrait : les quatre démons correspondent aux masqués de la maternité. Si les PJ lui apportent des preuves des méfaits de Pallard, il peut les protéger et demander à Mathias de les soutenir contre le harcèlement des anges de Laurent et de Dominique.\n\nS'il assiste à la capture de Pallard, il est ravi de l'interroger à Notre-Dame (hors de la présence des PJ) et leur en donne le résultat : tout ce que sait Pallard. Si les PJ prouvent que Pallard est un démon, Medes part avec eux en Russie.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "jesus-reviens-1-paris-2026-medes-10",
+       "nom": "Medes",
+       "source": "Ange de Mathias, grade 3 – bras droit de Mathias à Paris",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 12,
+        "pe": 12,
+        "vo": 14,
+        "pr": 12,
+        "foi": 14
+       },
+       "def": 16,
+       "prot": 0,
+       "pfFix": 11,
+       "pp": 34,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Pistolet automatique chromé et béni (pénétration importante, portée moyenne)",
+         "att": 12,
+         "prec": 0,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Apparence démoniaque",
+         "r": 8
+        },
+        {
+         "n": "Aura de confusion",
+         "r": 8
+        },
+        {
+         "n": "Chant angélique",
+         "r": 2
+        },
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Jet d'eau bénite",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        }
+       ],
+       "talents": "Corps à corps 5, Défense 8, Discrétion 8, Discussion 4, Enquête 5, Fouille 6, Intrusion 7, Tir 3 (armes de poing 6), Aisance sociale 9, Métier (PAO) 7, Informatique 8, Savoir occulte 4 (histoire secrète de Mathias 9), Promener son chien 4, Ne pas faire le ménage 9+, Être bordélique 7, Être constamment débordé 7",
+       "esquive": false,
+       "volonte": false,
+       "notes": "182 cm, châtain aux yeux verts. Nettoyeur de Mathias, en pleine purge anti-Emmanuel : toutes les opérations d'infiltration de l'Enfer sont gelées. Hyper nerveux, débordé, travaille 20 heures sur 24, colle la pression à tout le monde. Il soupçonne Pallard (la description du chauffeur du van l'a mis sur la piste) mais n'a pas de preuve."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-pallard-richard-loreaux-10",
+       "nom": "Pallard (Richard Loreaux)",
+       "source": "Ex-ange d'Emmanuel, officiellement Mathias grade 2 – devenu démon de Malphas, grade 1 (futur Zanag)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 10,
+        "pe": 8,
+        "vo": 12,
+        "pr": 6,
+        "foi": 10
+       },
+       "def": 14,
+       "prot": 0,
+       "pfFix": 10,
+       "pp": 27,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Arme automatique soviétique",
+         "att": 2,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Apparence angélique",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 6
+        },
+        {
+         "n": "Champ de force",
+         "r": 6
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 4
+        },
+        {
+         "n": "Psychométrie",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 8
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        }
+       ],
+       "talents": "Baratin 6, Défense 7, Discrétion 8, Discussion 4, Enquête 6, Fouille 9, Intrusion 9+, Séduction 3, Athlétisme 6, Acrobatie 7, Culture générale 2 (vie quotidienne du XXe siècle en Occident 6), Hobby (discuter avec les militants staliniens) 7, Informatique 4, Métier (représentant en bibles de Jérusalem) 5, Savoir criminel 2+ (cambriolage 8), Savoir occulte 2 (affaire Emmanuel 5), Pickpocket 6",
+       "esquive": false,
+       "volonte": false,
+       "notes": "174 cm, châtain aux yeux marron, bouc. Agent d'élite des infiltrations en Enfer ; il a soutenu Emmanuel par rancœur contre Mathias (grade 3 sous Emmanuel, rétrogradé grade 2 au retour de Mathias, avec son ancien souffre-douleur Medes pour supérieur). Passé en Enfer avec Emmanuel/Zanag. Il a fourni l'équipe de démons de la fusillade (en les sacrifiant : portes du van bloquées, rafale dans le dos) et le démon censé aider les Russes à ressusciter Lénine. Connaît Katioucha, Strachnov et Francesco."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "jesus-reviens-1-paris-2026-sc11",
+     "nom": "11. L'Opus Dei : le centre José-María-Escrivá",
+     "lieu": "Manoir du XVIIe siècle, vallée de Chevreuse",
+     "notes": "Un manoir du XVIIe siècle dans la vallée de Chevreuse, une demeure fortifiée sur un parc d'une dizaine d'hectares, entourée de bâtiments modernes, gardée par la légion Azul. Officiellement, un centre de retraite spirituelle de l'Opus Dei. En réalité, une usine à endoctriner, qui cache le lieu des grandes réunions européennes de JR (Francesco, Guernica, Immaculus, quelques serviteurs de Dieu). Stagiaires logés à la spartiate, invités angéliques dans un confort high-tech.\n\nLes membres de la secte sont des fanatiques mous qui en savent très peu : leur arracher des bribes recoupables prend des heures. En planque, les PJ voient passer les agents de Nouvelle Russie et Pallard : l'Opus Dei sert d'intermédiaire entre les rebelles d'Emmanuel et les fascistes russes, pour leur trouver un démon capable de ressusciter Lénine. Les Russes passent quelques jours au manoir.\n\nLes démons enquêteurs y planquent aussi, et se font massacrer la première nuit par Guernica et ses légionnaires.\n\nAttaquer ou cambrioler le centre est très difficile, et délicat vis-à-vis de la hiérarchie : aucune preuve d'activité illégale, et les dossiers de JR sont dans la tête de Francesco et au siège madrilène. Une attaque frontale est suicidaire, mais peut rapporter des prisonniers. Francesco n'est là qu'une journée : le capturer donne une sérieuse option sur la victoire.\n\nLes Russes, qui refusent toute protection, sont vulnérables à l'extérieur. Se présenter officiellement : éconduits, puis nouvelle convocation de Mme Lallemand. Ils seront grillés.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "jesus-reviens-1-paris-2026-immaculus-abbe-jean-luc-goth-11",
+       "nom": "Immaculus (abbé Jean-Luc Goth)",
+       "source": "Ange de Dominique, grade 2 – curé de Saint-Nicolas-du-Chardonnet",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 8,
+        "pe": 10,
+        "vo": 11,
+        "pr": 8,
+        "foi": 11
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 15,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Jugement",
+         "r": 6
+        },
+        {
+         "n": "Absorption du mal",
+         "r": 4
+        },
+        {
+         "n": "Aura de courage",
+         "r": 2
+        },
+        {
+         "n": "Chant angélique",
+         "r": 2
+        },
+        {
+         "n": "Champ de force",
+         "r": 2
+        },
+        {
+         "n": "Trait d'énergie",
+         "r": 2
+        }
+       ],
+       "talents": "Défense 4, Discussion 4, Culture générale 2+ (catholicisme 5), Hobby (maquettes de panzers) 3, Intimidation 4, Métier (curé intégriste) 3, Latin, Savoir occulte 2 (opération JR 4), Faire des déclarations de grand méchant de James Bond au moment de tuer ses ennemis 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "172 cm, 58 kg, métis indien chauve aux yeux noirs. Vit mal son corps « basané », d'où un racisme viscéral. Petit, chafouin, lunetteux, charisme de chef de block ; adore humilier ses subordonnés. Aumônier parachutiste des scouts d'Europe. En concurrence féroce avec Francesco. Toujours en soutane, entouré de gardes du corps de la légion Azul. Guernica est son meilleur ami."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-guernica-angel-torres-11",
+       "nom": "Guernica (Angel Torres)",
+       "source": "Ange de Laurent, grade 1, chef de la légion Azul",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 8,
+        "pe": 8,
+        "vo": 4,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 8,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Tolède bénie (mineure)",
+         "att": 10,
+         "prec": 2,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Automag (pénétration importante, portée moyenne) 4 (-2/+4)",
+         "att": 88,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 4
+        },
+        {
+         "n": "Juste-lame",
+         "r": 4
+        },
+        {
+         "n": "Sens surdéveloppés",
+         "r": 0
+        }
+       ],
+       "talents": "Combat 2 (épées 5), Corps à corps 4+, Défense 3, Tir 2 (armes de poing 4), Athlétisme 4, Culture générale 2 (histoire de l'Espagne fasciste 3), Français, Espagnol, Savoir militaire 2 (tactique 4+), Chants franquistes 2, Paella 3, Savoir occulte 0+ (opération JR et Grand Jeu 1+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "39 ans, 178 cm, brun. Incarné dans le petit-fils d'un général franquiste. Il voit des ennemis partout, ne sort jamais désarmé, et ses bavures sont étouffées par la police espagnole. Bon vivant entre soudards, indifférent à la politique céleste : il obéit et ne veut pas savoir."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-ogath-simone-lallemand-11",
+       "nom": "Ogath (Simone Lallemand)",
+       "source": "Ange de Dominique, grade 2 – cheffe de service à Notre-Dame",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 8,
+        "pe": 10,
+        "vo": 13,
+        "pr": 11,
+        "foi": 12
+       },
+       "def": 14,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 28,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Jugement",
+         "r": 6
+        },
+        {
+         "n": "Voix impérieuse",
+         "r": 6
+        },
+        {
+         "n": "Polymorphie",
+         "r": 8
+        },
+        {
+         "n": "Aura de confusion",
+         "r": 8
+        },
+        {
+         "n": "Champ de force",
+         "r": 2
+        },
+        {
+         "n": "Lumière céleste",
+         "r": 4
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 6
+        }
+       ],
+       "talents": "Baratin 8, Défense 7, Discussion 7, Enquête 8, Fouille 8, Intrusion 4, Intimidation 9, Savoir occulte 3 (connaissance du Grand Jeu en France 8), Métier (administration angélique) 5, Savoir d'espion 3 (espionnage industriel dans les bureaux 9+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "86 ans, 152 cm, cheveux blancs aux yeux noirs. Tyran paranoïaque : pour elle les vrais ennemis sont les anges déviants, Jésus et le Grand Jeu sont responsables de la décadence, et une bonne théocratie réglerait tout. Elle convoque les PJ sous un vernis officiel pour les sommer d'arrêter, en toute illégalité."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-pallard-richard-loreaux-11",
+       "nom": "Pallard (Richard Loreaux)",
+       "source": "Ex-ange d'Emmanuel, officiellement Mathias grade 2 – devenu démon de Malphas, grade 1 (futur Zanag)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 10,
+        "pe": 8,
+        "vo": 12,
+        "pr": 6,
+        "foi": 10
+       },
+       "def": 14,
+       "prot": 0,
+       "pfFix": 10,
+       "pp": 27,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Arme automatique soviétique",
+         "att": 2,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Apparence angélique",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 6
+        },
+        {
+         "n": "Champ de force",
+         "r": 6
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 4
+        },
+        {
+         "n": "Psychométrie",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 8
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        }
+       ],
+       "talents": "Baratin 6, Défense 7, Discrétion 8, Discussion 4, Enquête 6, Fouille 9, Intrusion 9+, Séduction 3, Athlétisme 6, Acrobatie 7, Culture générale 2 (vie quotidienne du XXe siècle en Occident 6), Hobby (discuter avec les militants staliniens) 7, Informatique 4, Métier (représentant en bibles de Jérusalem) 5, Savoir criminel 2+ (cambriolage 8), Savoir occulte 2 (affaire Emmanuel 5), Pickpocket 6",
+       "esquive": false,
+       "volonte": false,
+       "notes": "174 cm, châtain aux yeux marron, bouc. Agent d'élite des infiltrations en Enfer ; il a soutenu Emmanuel par rancœur contre Mathias (grade 3 sous Emmanuel, rétrogradé grade 2 au retour de Mathias, avec son ancien souffre-douleur Medes pour supérieur). Passé en Enfer avec Emmanuel/Zanag. Il a fourni l'équipe de démons de la fusillade (en les sacrifiant : portes du van bloquées, rafale dans le dos) et le démon censé aider les Russes à ressusciter Lénine. Connaît Katioucha, Strachnov et Francesco."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-legionnaires-de-la-legion-azul-11",
+       "nom": "Légionnaires de la légion Azul",
+       "source": "Soldats de Dieu espagnols au service de l'Opus Dei",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 5,
+        "pe": 6,
+        "vo": 4,
+        "pr": 2,
+        "foi": 5
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 5,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Épée lourde",
+         "att": 6,
+         "prec": -1,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Augmentation de Force",
+         "r": 2
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 2
+        }
+       ],
+       "talents": "Combat 1+ (épées 3), Corps à corps 2, Défense 2+, Discrétion 2, Hobby (chants fascistes espagnols) 3, Espagnol, Français, Latin, Savoir militaire 1 (tactique 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Soudards racistes qui se prennent pour de nouveaux SA, bras armé de l'Opus Dei (assassinats ciblés, lutte contre les indépendantistes). Simples exécutants, ils ne savent rien de JR. Huit d'entre eux formaient le « service d'ordre » aux épées cachées dans les hampes des pancartes."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-francesco-11",
+       "nom": "Francesco",
+       "source": "Ange de Dominique, grade 3 – dirigeant de l'Opus Dei, cerveau de l'opération JR",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nNe passe qu'une journée au centre José Maria Escriva de Balaguer pour la réunion européenne de JR (avec Guernica, Immaculus, Strachnov et les Russes). Paranoïaque, il ne dit à chacun que le strict nécessaire ; les dossiers de JR sont dans sa tête et au siège madrilène de l'Opus Dei. Le capturer donnerait aux PJ une sérieuse option sur la victoire finale.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "jesus-reviens-1-paris-2026-sc11-ch1",
+       "q": "Que font les PJ au centre ?",
+       "opts": [
+        {
+         "t": "Ils planquent",
+         "suite": "Ils voient passer Pallard et les Russes. Piste vers Moscou."
+        },
+        {
+         "t": "Ils interceptent les Russes à l'extérieur",
+         "suite": "Cible vulnérable (voir le chapitre Moscou)."
+        },
+        {
+         "t": "Ils attaquent ou cambriolent",
+         "suite": "Suicidaire et sans preuve préalable. Prisonniers possibles, et Francesco s'il est là ce jour-là."
+        },
+        {
+         "t": "Ils se présentent officiellement",
+         "suite": "Éconduits, reconvoqués, grillés."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "jesus-reviens-1-paris-2026-sc12",
+     "nom": "12. Pallard : la permanence du PSF et son appartement",
+     "lieu": "Ancienne boutique de la rue Lamartine (9e) ; appartement rue Hippolyte-Lebas (9e)",
+     "notes": "Trois soirs par semaine, les derniers militants staliniens du 9e arrondissement se réunissent dans une ancienne boutique de la rue Lamartine. Pallard y a pris sa carte par goût ethnologique : immersion d'entraînement, et bière bon marché grâce à un militant CGT de Kronenbourg. Les PJ peuvent l'intercepter à la sortie, obtenir ses coordonnées auprès des « camarades », ou dans le fichier papier mal protégé (un coffre toujours ouvert).\n\nSon appartement, rue Hippolyte-Lebas, ne contient rien qui trahisse autre chose qu'un employé de La Poste. Paranoïaque (ange rebelle infiltré chez les démons, qui a trahi une équipe de l'Enfer, et maintenant démon), il compte sur sa discrétion, son air inoffensif et la Polymorphie.\n\nCe qu'il sait : tous les tenants et aboutissants de l'affaire SOS Bébés, dont il se moque (il agit sur ordre d'Emmanuel pour embêter Mathias). Presque rien de JR, sauf que Francesco et Goth montent de grosses affaires en France et en Russie. Il est en contact avec des anges russes, à qui il doit présenter un démon capable de ressusciter un cadavre.\n\nIntercepté, il nie tout et se réfugie derrière ses ordres de mission d'agent double de Mathias. Vraiment bousculé, il lâche ce qu'il sait de Moscou et de Paris, sans avouer être un démon, et pousse les PJ vers Strachnov. Les démons enquêteurs le cherchent aussi : ils peuvent débarquer si les PJ se sont fait suivre, voire le cueillir avant eux.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "jesus-reviens-1-paris-2026-pallard-richard-loreaux-12",
+       "nom": "Pallard (Richard Loreaux)",
+       "source": "Ex-ange d'Emmanuel, officiellement Mathias grade 2 – devenu démon de Malphas, grade 1 (futur Zanag)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 10,
+        "pe": 8,
+        "vo": 12,
+        "pr": 6,
+        "foi": 10
+       },
+       "def": 14,
+       "prot": 0,
+       "pfFix": 10,
+       "pp": 27,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Arme automatique soviétique",
+         "att": 2,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Apparence angélique",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 6
+        },
+        {
+         "n": "Champ de force",
+         "r": 6
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 4
+        },
+        {
+         "n": "Psychométrie",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 8
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        }
+       ],
+       "talents": "Baratin 6, Défense 7, Discrétion 8, Discussion 4, Enquête 6, Fouille 9, Intrusion 9+, Séduction 3, Athlétisme 6, Acrobatie 7, Culture générale 2 (vie quotidienne du XXe siècle en Occident 6), Hobby (discuter avec les militants staliniens) 7, Informatique 4, Métier (représentant en bibles de Jérusalem) 5, Savoir criminel 2+ (cambriolage 8), Savoir occulte 2 (affaire Emmanuel 5), Pickpocket 6",
+       "esquive": false,
+       "volonte": false,
+       "notes": "174 cm, châtain aux yeux marron, bouc. Agent d'élite des infiltrations en Enfer ; il a soutenu Emmanuel par rancœur contre Mathias (grade 3 sous Emmanuel, rétrogradé grade 2 au retour de Mathias, avec son ancien souffre-douleur Medes pour supérieur). Passé en Enfer avec Emmanuel/Zanag. Il a fourni l'équipe de démons de la fusillade (en les sacrifiant : portes du van bloquées, rafale dans le dos) et le démon censé aider les Russes à ressusciter Lénine. Connaît Katioucha, Strachnov et Francesco."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-francesco-12",
+       "nom": "Francesco",
+       "source": "Ange de Dominique, grade 3 – dirigeant de l'Opus Dei, cerveau de l'opération JR",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nNe passe qu'une journée au centre José Maria Escriva de Balaguer pour la réunion européenne de JR (avec Guernica, Immaculus, Strachnov et les Russes). Paranoïaque, il ne dit à chacun que le strict nécessaire ; les dossiers de JR sont dans sa tête et au siège madrilène de l'Opus Dei. Le capturer donnerait aux PJ une sérieuse option sur la victoire finale.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "jesus-reviens-1-paris-2026-sc12-ch1",
+       "q": "Que font les PJ de Pallard ?",
+       "opts": [
+        {
+         "t": "Ils le livrent à Medes",
+         "suite": "Medes l'interroge et leur transmet tout. S'ils prouvent qu'il est démon, Medes les suit en Russie."
+        },
+        {
+         "t": "Ils l'interrogent eux-mêmes",
+         "suite": "Il nie, puis livre Moscou et Paris (1 à 2 et 1 à 2D), en les orientant vers Strachnov."
+        },
+        {
+         "t": "Ils se font suivre par les démons",
+         "suite": "Les démons enquêteurs débarquent et peuvent emporter Pallard avant eux."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "jesus-reviens-1-paris-2026-sc13",
+     "nom": "13. Le camp d'entraînement des scouts d'Europe",
+     "lieu": "Parc de plus de quinze hectares au fond des Yvelines, en bordure de l'Eure",
+     "notes": "Un parc de plus de quinze hectares au fond des Yvelines, en bordure de l'Eure. Mur de pierre de trois mètres surmonté de barbelés, patrouilles de scouts avec chiens, caméras aux endroits stratégiques, et un drone de surveillance. Entrée interdite à quiconque n'est pas néofasciste ou assimilé. Une dizaine d'Algeco camouflés autour d'une place d'armes au drapeau royaliste, une vingtaine de tentes militaires, des bois et des prairies traversés par une rivière, des traces de paintball partout. Toute présence suspecte est arrosée à balles réelles sans sommation, même devant une aura angélique.\n\nEn permanence : une cinquantaine de scouts et dix à trente légionnaires, sous les ordres de Jean-Marc Voelckel.\n\nAux murs du mess des « officiers » : photos et fanions échangés avec tous les groupes venus s'entraîner, dont Nova Russkia et les instructeurs de l'Okefenokee Village (le camp de Dixie Securities). Interrogés, des scouts naïfs racontent les instructeurs étrangers. Aucune trace officielle des Pink Queens, mais le séjour de ces sept militants noirs et homosexuels, imposé par Semper Fidelis (qui ne pouvait pas les entraîner dans son propre camp de Géorgie), a laissé des souvenirs : blagues, photos crades dans les toilettes, entraînement aux explosifs, et l'étonnement qu'on les ait laissés repartir.\n\nLa Kommandantur (l'Algeco principal) : un coffre-fort enterré sous la baraque, accessible en démontant le plancher. Des archives méticuleuses : la trace de tous les stages et contacts (scouts, Dixie Securities, Pink Queens, Russes) ; les coordonnées de Semper Fidelis et de Dixie Securities ; celles des Russes et de leur stage (Nova Russkia, Miroslav Makovski et Dimitri Polzoski) ; l'existence des Pink Queens et des courriels de Semper Fidelis exigeant leur entraînement, confirmés par un courriel de Francesco expliquant que cela sert la cause blanche et chrétienne.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "jesus-reviens-1-paris-2026-jean-marc-voelckel-13",
+       "nom": "Jean-Marc Voelckel",
+       "source": "Soldat de Dieu, chef du camp des scouts d'Europe",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 7,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 6,
+        "foi": 7
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 6,
+       "seuilsFix": [
+        4,
+        9,
+        13,
+        18
+       ],
+       "armes": [
+        {
+         "n": "Matraque (non létale)",
+         "att": 6,
+         "prec": 0,
+         "puis": 1,
+         "melee": true
+        },
+        {
+         "n": "Fusil d'assaut (pénétration importante, portée longue, attaque multiple)",
+         "att": 6,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Augmentation de Force",
+         "r": 4
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 2
+        }
+       ],
+       "talents": "Combat 1+ (contondantes 3), Corps à corps 4, Défense 3, Discrétion 2, Tir 1+ (armes d'épaule 3), Athlétisme 3, Culture générale 1 (groupes fascistes européens 2), Hobby (chants fascistes) 2, Intimidation 3, Métier (entraîner des militaires) 3, Savoir militaire 1+ (tactique moderne 3), Survie 1 (forêt 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "58 ans, chauve aux yeux bleus. Ancien légionnaire, vétéran de Bosnie et d'Afrique, ancien du service d'ordre du Front Français, légende des fascistes européens. Bourru, sadique, ne pense pas : il gère le camp et s'entend avec les Espagnols, sans états d'âme."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-francesco-13",
+       "nom": "Francesco",
+       "source": "Ange de Dominique, grade 3 – dirigeant de l'Opus Dei, cerveau de l'opération JR",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nNe passe qu'une journée au centre José Maria Escriva de Balaguer pour la réunion européenne de JR (avec Guernica, Immaculus, Strachnov et les Russes). Paranoïaque, il ne dit à chacun que le strict nécessaire ; les dossiers de JR sont dans sa tête et au siège madrilène de l'Opus Dei. Le capturer donnerait aux PJ une sérieuse option sur la victoire finale.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "jesus-reviens-1-paris-2026-sc13-ch1",
+       "q": "Comment exploiter le camp ?",
+       "opts": [
+        {
+         "t": "Interroger des scouts",
+         "suite": "Témoignages sur les Pink Queens (2L) et liens avec Dixie Securities (1L)."
+        },
+        {
+         "t": "Fouiller la Kommandantur",
+         "suite": "Dossiers (1L), pistes vers Jacksonville, New York et Moscou."
+        },
+        {
+         "t": "Neutraliser le camp",
+         "suite": "TRIC −2. Combat contre Voelckel, les scouts et les légionnaires."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "jesus-reviens-1-paris-2026-sc14",
+     "nom": "14. Saumur : le congrès de Familles chrétiennes",
+     "lieu": "Vieux château de Saumur transformé en centre de conférences – J+6 et J+7",
+     "notes": "Acculée, Christine tente de couvrir la proposition de loi en lançant les PJ sur une fausse piste de complot politique national. Elle les invite (s'ils la menacent) à ce lobbying officiel de la droite chrétienne auprès des représentants des partis, deux jours durant, dans le vieux château de Saumur transformé en centre de conférences. Conférences de presse au début et à la fin, black-out total entre les deux (téléphones confisqués à l'entrée).\n\nC'est un intermède sans intérêt immédiat pour la campagne (faites-le vite comprendre aux joueurs), mais un bon moment de jeu de rôle : se faire des amis en politique, dénoncer des personnages peu catholiques.\n\nPremier jour : midi, accueil. 13 h, conférence de presse de Christine sur le « génocide franco-français », contre-manifestation de la gauche, des féministes et du planning familial. 14 h, ouverture et présentation des participants. 15 h, conférence du Pr Douressamy sur les méfaits cliniques de l'avortement. 17 h, conférence de Mgr de Pouzillac sur l'âme des non-nés. 18 h, fin. 20 h, apéritif. 21 h, dîner. 23 h 30, fin.\n\nDeuxième jour : 9 h, témoignages de trois jeunes femmes (une qui a avorté, deux heureuses d'avoir gardé l'enfant d'un viol). 10 h 30, présentation de la proposition de loi. 12 h, déjeuner-débat. 15 h, conférence de presse de clôture.\n\nSi le congrès se déroule sans accroc et sans contradiction, la TRIC grimpe (+5).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "jesus-reviens-1-paris-2026-christine-bussy-rabutin-14",
+       "nom": "Christine Bussy-Rabutin",
+       "source": "Servante de Dieu, députée PPB, présidente de Familles chrétiennes",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3, Discussion 2, Aisance sociale 2, Culture générale 1 (histoire de France 2), Métier (députée) 3, Savoir occulte 1 (opération JR 2), Hobby (chants liturgiques) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "48 ans, mariée, sept enfants. Catholique bourgeoise d'un racisme serein, jésuitique, oratrice opiniâtre, habituée des plateaux, qui n'avoue jamais ses torts. Elle traite les PJ avec le respect dû à des anges tout en essayant de les embobiner. Elle croit à une croisade morale et défendra sa proposition de loi bec et ongles."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-participants-du-congres-de-saumur-14",
+       "nom": "Participants du congrès de Saumur",
+       "source": "Notables, élus et ecclésiastiques invités par Familles chrétiennes",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nPr Archibald Douressamy (67 ans, gynécologue retraité) : violeur multirécidiviste couvert par l'Église, sadique, qui se prend pour un parangon de vertu. Mgr Amédée de Pouzillac (63 ans, évêque de Champoteux). Alain Pablin (48 ans, député PPB) : ex-militant d'extrême droite converti à l'ultralibéralisme, contre la proposition de loi. Et d'autres.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "jesus-reviens-1-paris-2026-sc14-ch1",
+       "q": "Que font les PJ au congrès ?",
+       "opts": [
+        {
+         "t": "Ils le laissent se dérouler",
+         "suite": "TRIC +5."
+        },
+        {
+         "t": "Ils réfutent les conférenciers ou font scandale",
+         "suite": "Pas de +5, et l'occasion de dénoncer Douressamy et consorts."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "jesus-reviens-1-paris-2026-sc15",
+     "nom": "15. Bilan et pistes",
+     "lieu": "Rapport à Régine",
+     "notes": "Les PJ transmettent (ou gardent pour le procès) leurs preuves. Faites le compte de la TRIC et de l'IA.\n\nPistes ouvertes : Jacksonville (Dixie Securities, Semper Fidelis, le camp de l'Okefenokee), New York (les Pink Queens), Moscou (Nouvelle Russie, Strachnov, Katioucha, le démon capable de ressusciter Lénine) et Madrid (Francesco, le siège de l'Opus Dei). Medes peut accompagner les PJ en Russie s'ils ont prouvé que Pallard est un démon.\n\nLes fiches des PNJ sont dans le fichier « Jésus Reviens 1 – Paris 2026 – PNJ ».",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "jesus-reviens-1-paris-2026-medes-15",
+       "nom": "Medes",
+       "source": "Ange de Mathias, grade 3 – bras droit de Mathias à Paris",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 12,
+        "pe": 12,
+        "vo": 14,
+        "pr": 12,
+        "foi": 14
+       },
+       "def": 16,
+       "prot": 0,
+       "pfFix": 11,
+       "pp": 34,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Pistolet automatique chromé et béni (pénétration importante, portée moyenne)",
+         "att": 12,
+         "prec": 0,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Apparence démoniaque",
+         "r": 8
+        },
+        {
+         "n": "Aura de confusion",
+         "r": 8
+        },
+        {
+         "n": "Chant angélique",
+         "r": 2
+        },
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Jet d'eau bénite",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        }
+       ],
+       "talents": "Corps à corps 5, Défense 8, Discrétion 8, Discussion 4, Enquête 5, Fouille 6, Intrusion 7, Tir 3 (armes de poing 6), Aisance sociale 9, Métier (PAO) 7, Informatique 8, Savoir occulte 4 (histoire secrète de Mathias 9), Promener son chien 4, Ne pas faire le ménage 9+, Être bordélique 7, Être constamment débordé 7",
+       "esquive": false,
+       "volonte": false,
+       "notes": "182 cm, châtain aux yeux verts. Nettoyeur de Mathias, en pleine purge anti-Emmanuel : toutes les opérations d'infiltration de l'Enfer sont gelées. Hyper nerveux, débordé, travaille 20 heures sur 24, colle la pression à tout le monde. Il soupçonne Pallard (la description du chauffeur du van l'a mis sur la piste) mais n'a pas de preuve."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-pallard-richard-loreaux-15",
+       "nom": "Pallard (Richard Loreaux)",
+       "source": "Ex-ange d'Emmanuel, officiellement Mathias grade 2 – devenu démon de Malphas, grade 1 (futur Zanag)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 10,
+        "pe": 8,
+        "vo": 12,
+        "pr": 6,
+        "foi": 10
+       },
+       "def": 14,
+       "prot": 0,
+       "pfFix": 10,
+       "pp": 27,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Arme automatique soviétique",
+         "att": 2,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Apparence angélique",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 6
+        },
+        {
+         "n": "Champ de force",
+         "r": 6
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 4
+        },
+        {
+         "n": "Psychométrie",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 8
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        }
+       ],
+       "talents": "Baratin 6, Défense 7, Discrétion 8, Discussion 4, Enquête 6, Fouille 9, Intrusion 9+, Séduction 3, Athlétisme 6, Acrobatie 7, Culture générale 2 (vie quotidienne du XXe siècle en Occident 6), Hobby (discuter avec les militants staliniens) 7, Informatique 4, Métier (représentant en bibles de Jérusalem) 5, Savoir criminel 2+ (cambriolage 8), Savoir occulte 2 (affaire Emmanuel 5), Pickpocket 6",
+       "esquive": false,
+       "volonte": false,
+       "notes": "174 cm, châtain aux yeux marron, bouc. Agent d'élite des infiltrations en Enfer ; il a soutenu Emmanuel par rancœur contre Mathias (grade 3 sous Emmanuel, rétrogradé grade 2 au retour de Mathias, avec son ancien souffre-douleur Medes pour supérieur). Passé en Enfer avec Emmanuel/Zanag. Il a fourni l'équipe de démons de la fusillade (en les sacrifiant : portes du van bloquées, rafale dans le dos) et le démon censé aider les Russes à ressusciter Lénine. Connaît Katioucha, Strachnov et Francesco."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-francesco-15",
+       "nom": "Francesco",
+       "source": "Ange de Dominique, grade 3 – dirigeant de l'Opus Dei, cerveau de l'opération JR",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nNe passe qu'une journée au centre José Maria Escriva de Balaguer pour la réunion européenne de JR (avec Guernica, Immaculus, Strachnov et les Russes). Paranoïaque, il ne dit à chacun que le strict nécessaire ; les dossiers de JR sont dans sa tête et au siège madrilène de l'Opus Dei. Le capturer donnerait aux PJ une sérieuse option sur la victoire finale.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "jesus-reviens-1-paris-2026-sc16",
+     "nom": "Autres PNJ du scénario",
+     "lieu": "",
+     "notes": "PNJ du fichier des personnages qui ne sont cités dans aucune scène en particulier (rencontres, renforts, figurants).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "jesus-reviens-1-paris-2026-scouts-d-europe-16",
+       "nom": "Scouts d'Europe",
+       "source": "Apprentis soldats de Dieu (jeunes gens de bonne famille)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 6,
+        "pe": 4,
+        "vo": 3,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "Matraque ou batte de base-ball (non létale)",
+         "att": 4,
+         "prec": 0,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Combat 1 (contondantes 2), Corps à corps 2, Défense 2, Survie 1 (forêt 2), Chants catholiques 2, Chants fascistes 1, Distribuer des tracts à la sortie des écoles privées de la banlieue ouest 2, Vendre des calendriers scouts au porte-à-porte 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Formés à la discipline et à la haine raciale, ils se rêvent chevaliers modernes. Consanguinité fréquente. Obéissants et fanatiques, ils savent manier les armes à feu mais manquent d'expérience : facilement débordés face à forte partie."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-soldats-de-dieu-harceleurs-16",
+       "nom": "Soldats de Dieu harceleurs",
+       "source": "Sympathisants de JR à Notre-Dame (bestiaire : Soldat de Dieu typique)",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 5,
+        "pe": 4,
+        "vo": 5,
+        "pr": 3,
+        "foi": 6
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 8,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Pistolet-mitrailleur",
+         "att": 6,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Grenade",
+         "att": 6,
+         "prec": -4,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Athlétisme 3, Combat 2, Conduite 2+, Corps à corps 2, Intimidation 2, Savoir militaire 2 (tactique 2+), Survie 1, Tir 2 (au choix 3) ; un pouvoir défensif et un utilitaire au choix au niveau 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Une cinquantaine de soldats de Dieu (et une dizaine d'anges) peuvent être lancés sur les PJ pour les agacer et les harceler (vexations, menaces, pneus crevés). Le livre ne donne pas de fiche : profil type du livre de base."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-policiers-et-gendarmes-16",
+       "nom": "Policiers et gendarmes",
+       "source": "Forces de l'ordre (profil rapide « Police municipale » de l'écran)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 5,
+        "vo": 5,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Arme réglementaire",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Aisance sociale 2, Athlétisme 2, Défense 2, Discrétion 2, Discussion 2+, Enquête 3, Fouille 2, Informatique 1+, Intimidation 2, Savoir militaire 1 (discipline 2+), Survie 1 (milieu urbain 2), Tir 1+ (arme réglementaire 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Planton devant la maternité, subordonnés du capitaine Suir, et surtout la garde rapprochée de Christine Bussy-Rabutin à Versailles (police, gendarmes, police municipale, RG). Le livre ne donne pas de fiche : profil de l'écran."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-marine-le-kervenec-admat-16",
+       "nom": "Marine Le Kervenec (Admat)",
+       "source": "Démone de Nybbas, grade 2, secrétaire départementale du Front Français",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\n32 ans. Moderne, très communicante, reine de TikTok, elle dirige les jeunes du Front qui ont appris à lisser leur discours. Admat s'amuse comme une folle à aider ce parti à nuire à la France. Elle se moque de l'avortement mais se déclare contre la proposition de loi, au nom de l'ordre nouveau.\nPas de caractéristiques."
+      },
+      {
+       "id": "jesus-reviens-1-paris-2026-paanchi-jean-francois-foufon-16",
+       "nom": "Paanchi (Jean-François Foufon)",
+       "source": "Démon de Nisroch, grade 0 – équipe d'enquête de l'Enfer",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 4,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 6,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Accoutumance",
+         "r": 6
+        },
+        {
+         "n": "Charme",
+         "r": 2
+        },
+        {
+         "n": "Téléportation",
+         "r": 2
+        },
+        {
+         "n": "Membre blindé",
+         "r": 0
+        }
+       ],
+       "talents": "Baratin 2, Défense 2, Discrétion 5, Fouille 7, Intrusion 5, Culture générale 1+ (histoire des Macintosh et stupéfiants au troisième millénaire 5), Métier (technicien en micro-informatique) 2, Savoir criminel 2 (vendre de la dope 4)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "28 ans, 172 cm. Zézaiement prononcé (« Jean-Français »), tête de perdant ; dealer qui ne consomme jamais, contact du groupe avec les marginaux et les jeunes. S'énerve si l'on utilise mal les drogues qu'il conseille."
+      }
+     ],
+     "live": null,
+     "choix": []
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

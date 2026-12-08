@@ -1,0 +1,1582 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "fire-and-ice-14-interzone-2026",
+   "nom": "Fire and Ice 2026 (scénario 14) – Interzone",
+   "resume": "Les humaines qui portaient les prophéties de fin du monde sont mortes. Contre toutes les règles, Beleth envoie les PJ au Purgatoire, par une porte de service via la Marche des rêves, pour interroger les sibylles défuntes. Pour leur faciliter la tâche, il a demandé une faveur à Malphas, qui a envoyé un de ses démons, Jack, fomenter une grève au Purgatoire.\n\nDéroulement : assaut du Centre de Tri → révélation de Beleth → gare des Limbes → train onirique → cage d'escalier → Purgatoire en grève → rumeurs de L'Entremonde → Centre de recoupement des informations → prophétie de Nathalie → retour.",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « Fire and Ice (scénario 14) – Interzone ».\n\nFire and Ice 2, acte « Dies Irae », scénario 2, pour In Nomine Satanis, transposé en 2026. Le Centre de Tri assiégé, Beleth qui se dévoile, un train onirique, et un Purgatoire paralysé par la première grève de son histoire.\n\nAmbiance. Exploration et ambiance, avec un scénario qui brise les règles habituelles d'INS : on visite le Purgatoire. À enchaîner juste après « La stratégie du pourtour ».\n\nCE QUI SE PASSE VRAIMENT\nLes humaines qui portaient les prophéties de fin du monde sont mortes. Contre toutes les règles, Beleth envoie les PJ au Purgatoire, par une porte de service via la Marche des rêves, pour interroger les sibylles défuntes. Pour leur faciliter la tâche, il a demandé une faveur à Malphas, qui a envoyé un de ses démons, Jack, fomenter une grève au Purgatoire.\n\nDéroulement : assaut du Centre de Tri → révélation de Beleth → gare des Limbes → train onirique → cage d'escalier → Purgatoire en grève → rumeurs de L'Entremonde → Centre de recoupement des informations → prophétie de Nathalie → retour.\n\nRÈGLES SPÉCIALES\n• Dans la Marche des rêves : PP et PF restaurés, Cauchemar mortel 1 offert par Beleth, +2 colonnes à toutes les actions (ils sont entrés par le prince). La mort équivaut à un réveil en sueur au Centre de Tri.\n• Au Purgatoire : les PJ sont de simples rêves. Leur signature énergétique est illisible et ils ne peuvent pas invoquer leurs supérieurs. Tués, ils se réveillent au Centre de Tri avec −1d6 en Volonté (récupération : 1 point par semaine ; coma à 0).\n\nTALENT « EMPATHIE AVEC LE TRAIN »\nUn talent-pouvoir qui se développe dans les trains oniriques, sur Perception, sans coût en PP. Il ne fonctionne que dans les trains.\n\n| Niveau | Pouvoirs |\n|---|---|\n| 1 ou 1+ | Caméléon 1, Détection des ennemis 1 |\n| 2 ou 2+ | Vitesse 1, Caméléon 1, Détection des ennemis 1 |\n| 3 ou 3+ | Vitesse 1, Caméléon 2, Détection des ennemis 1 |\n| 4 ou 4+ | Vitesse 2, Caméléon 3, Paralysie 1, Télékinésie 1, Détection des ennemis 2 |\n| 5 ou 5+ | Vitesse 2, Caméléon 4, Téléportation 1, Paralysie 3, Télékinésie 1, Détection des ennemis 3 |\n| 6 et + | Vitesse 3, Caméléon 5, Téléportation 2, Paralysie 5, Télékinésie 3, Détection des ennemis 4 |\n\nEffets : Vitesse (se faufiler entre banquettes et valises, hors combat) ; Caméléon (camouflage, habillé) ; Téléportation (le wagon vous avale et vous recrache plus loin) ; Paralysie (portes bloquées, ensevelissement sous les bagages) ; Télékinésie (valises, tapis, jets d'eau bouillante) ; Détection des ennemis (savoir quand et dans quelle voiture on attaque le train).\n\nCHRONOLOGIE\n• J-1 : Malphas, par Jack, déclenche la grève au Purgatoire.\n• J1 : arrivée à Paris peu après minuit, attaque du Centre de Tri par la Garde carmine, intervention de Marie-Jolie et Leviathan. Fabien révèle son identité et envoie les PJ au Purgatoire. Train onirique jusqu'à Pâle, cage d'escalier, Purgatoire. Enquête à L'Entremonde, contact avec Jack, consultation du dossier de Nathalie Hémon, entrevue avec la morte et sa prophétie.\n• J2 : retour sur Terre et débriefing dans un Centre de Tri ravagé.\n\nLa suite : « De l'œuvre d'art à l'époque de sa reproductibilité technique » (la rue Lucifer annoncée par le clochard du prologue : retrouver Satan).\n\nACTE 1 : LA MARCHE DES RÊVES\n\nACTE 2 : LE PURGATOIRE",
+   "scenes": [
+    {
+     "id": "fire-and-ice-14-interzone-2026-sc1",
+     "nom": "1. Prologue : assaut sur le Centre de Tri",
+     "lieu": "Paris, puis Centre de Tri – peu après minuit, orage",
+     "notes": "Retour de Bretagne par le dernier TGV, vers minuit, sous l'orage. À la descente, un vieux clochard aviné chuchote à l'oreille d'un PJ : « Il est là, il vous attend, c'est un cancer… les rues n'aiment pas les intrus, il n'existe pas de rue Lucifer ! », avant d'être embarqué par une patrouille Sentinelle. Il n'y a évidemment pas de rue Lucifer sur les plans, ni sur aucune appli de cartographie. C'est une graine pour le scénario suivant.\n\nAu Centre de Tri : deux camions de pompiers sur le parking, un début d'incendie, une dizaine de démons de la Garde carmine qui mitraillent les fenêtres. Gilbert leur jette du mobilier par une baie vitrée. La situation est désespérée : même avec les PJ, le Centre doit tomber.\n\nAu bout de trois tours de combat, un énorme corbeau noir crache des flammes sur un Belial, qui disparaît (« pouf »). Un second plonge dans la mêlée, puis une Coccinelle rouge se gare en trombe : Marie-Jolie, avec une hache géante, et Leviathan, avec une épée à deux mains. Ils retournent la situation. Avec les PJ, ils nettoient vite les survivants.\n\nSeule la Garde carmine est adversaire. Gilbert, Marie-Jolie et Leviathan sont des alliés.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "fire-and-ice-14-interzone-2026-garde-carmine-commando-de-belial-1",
+       "nom": "Garde carmine (commando de Belial)",
+       "source": "Démons de Belial, grade 1, Garde carmine",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 6,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 11,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 13,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Fusil d'assaut",
+         "att": 8,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Lance-flammes",
+         "att": 8,
+         "prec": -3,
+         "puis": 9,
+         "melee": false
+        },
+        {
+         "n": "Coup de poing",
+         "att": 10,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Jet de flammes",
+         "r": 6
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 4
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        }
+       ],
+       "talents": "Défense 5+, Corps à corps 5, Athlétisme 4, Tir 3 (armes de guerre 4), Conduite 4+, Pousser des cris de guerre 3, Se retourner tous en même temps 2. Feu de Prométhée 2 (pouvoir propre à la Garde carmine : langue de feu qui touche même les immunisés au feu)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Une dizaine assiègent le Centre de Tri en tirant à l'arme automatique par les fenêtres, pendant qu'un début d'incendie lèche le bâtiment. Deux faux camions de pompiers sur le parking : leur véhicule fétiche."
+      },
+      {
+       "id": "fire-and-ice-14-interzone-2026-gilbert-1",
+       "nom": "Gilbert",
+       "source": "Démon de Morax, grade 1 (Centre de Tri)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 8,
+        "vo": 8,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 18,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Œuvre d'art",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 8
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 4
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 2
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        }
+       ],
+       "talents": "Tartiner de la poésie 7, Trier du courrier 3, Conduite 4, Pilotage 3, Tir 2+ ; avertissement sans frais : gentil",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pendant l'assaut, il balance chaises de bureau et armoires de classement par une baie vitrée éclatée. Allié des PJ."
+      },
+      {
+       "id": "fire-and-ice-14-interzone-2026-marie-jolie-1",
+       "nom": "Marie-Jolie",
+       "source": "Démone de Baal, grade 3 (succube)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nGrande brune pulpeuse sortie d'une Coccinelle rouge garée en catastrophe. Elle fait apparaître une hache de bataille géante et taille la Garde carmine en pièces, se lave les mains aux toilettes, puis transmet le message de Baal.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-14-interzone-2026-leviathan-1",
+       "nom": "Leviathan",
+       "source": "Démon de Baal (colosse)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nColosse noir armé d'une épée à deux mains, qui crache des flammes en combattant. Il met genou à terre devant Monsieur Fabien et le salue comme Beleth.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-14-interzone-2026-sc2",
+     "nom": "2. Beleth se dévoile",
+     "lieu": "Perron et salle de pause du Centre de Tri – nuit",
+     "notes": "Monsieur Fabien sort sur le perron, très calme. Marie-Jolie et Leviathan mettent genou à terre. Leviathan le salue comme Beleth, prince des Cauchemars. Deux voitures de police et une horde de policiers armés débarquent. Beleth leur fait comprendre, façon Obi-Wan, qu'il ne s'est rien passé, et les vidéos de leurs caméras-piétons s'effacent. Puis tout le monde va à la machine à café.\n\nLe message de Baal, transmis par Marie-Jolie après un passage aux toilettes pour se laver du sang : le trône vacille (guerre Belial-Crocell, princes absents, défection de Satan). Baal propose une alliance pour restaurer l'unité. Il met à disposition des soldats aguerris qui n'obéiront qu'aux PJ et au Centre, en échange d'un soutien au Conseil pour une régence et contre un coup d'État. Il serait le père de l'enfant que porte Andrealphus, qu'il faut retrouver d'urgence.\n\nBeleth demande aux PJ de raconter leur histoire. C'est le moment idéal pour leur faire récapituler la campagne : Belial et Crocell rivaux à cause d'une fille que Belial veut incarner, Andrealphus enceint d'un être surpuissant, Satan lassé et recherché par son frère Gabriel, prophéties de fin du monde. Complétez avec ce que savent Beleth et les gens de Baal.\n\nLe problème : les humaines qui portaient ces prophéties sont mortes. Beleth envoie donc les PJ au Purgatoire, discrètement. Consigne : discrétion totale, ne pas se frotter à l'administration du Purgatoire. Il les installe dans une remise et les endort d'un geste : « Cherchez la gare dans les limbes. »",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-14-interzone-2026-monsieur-fabien-2",
+       "nom": "Monsieur Fabien",
+       "source": "Beleth, prince des Cauchemars, sous les traits de Monsieur Fabien",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 10,
+        "vo": 8,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 24,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 10
+        },
+        {
+         "n": "Boomerang",
+         "r": 6
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Onde de choc",
+         "r": 4
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (administration) 7, Discussion 6, Baratin 4 ; avantage matériel : le Centre de Tri",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Il se révèle : Leviathan le salue de tous ses titres. Il calme les policiers façon Obi-Wan, écoute le message de Baal, puis endort les PJ d'un geste pour les envoyer au Purgatoire. Au retour, il les récompense."
+      },
+      {
+       "id": "fire-and-ice-14-interzone-2026-marie-jolie-2",
+       "nom": "Marie-Jolie",
+       "source": "Démone de Baal, grade 3 (succube)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nGrande brune pulpeuse sortie d'une Coccinelle rouge garée en catastrophe. Elle fait apparaître une hache de bataille géante et taille la Garde carmine en pièces, se lave les mains aux toilettes, puis transmet le message de Baal.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-14-interzone-2026-leviathan-2",
+       "nom": "Leviathan",
+       "source": "Démon de Baal (colosse)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nColosse noir armé d'une épée à deux mains, qui crache des flammes en combattant. Il met genou à terre devant Monsieur Fabien et le salue comme Beleth.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-14-interzone-2026-sc3",
+     "nom": "3. La gare dans les limbes",
+     "lieu": "Centre de Tri onirique, RER A, station Limbes – MRC",
+     "notes": "Réveil dans la Marche des rêves : PP et PF au maximum, blessures refermées. Beleth leur accorde Cauchemar mortel au niveau 1 (+1 niveau pour qui l'a déjà).\n\nLe Centre de Tri onirique est désert et poussiéreux. La gare : le RER A, juste après Marne-la-Vallée, une station « Limbes ». Dans la rame, une jeune femme très belle, balafrée, mi-mendiante gitane mi-mannequin, dépose un carton « Aidez-nous », refuse l'argent, reste muette et descend à l'arrêt suivant. C'est un écho de la meuf.\n\nUne station déserte en plein air, dans la brume, à la lisière de la Marche. Correspondance vers la Grande Ceinture : une petite gare de province en briques. Neil attend sur le quai avec un gros chat. Il remet des billets de première classe, une clé et des instructions : descendre à la station Pâle, forcer les objets trouvés, ouvrir la petite porte grise, descendre d'un étage, prendre la porte 000. Et deux conseils : pas de bazar dans l'escalier, et méfiance envers le mécano espagnol.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-14-interzone-2026-neil-nielle-3",
+       "nom": "Neil (Nielle)",
+       "source": "Démon de Beleth, grade 2, gardien de la MRC",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 10,
+        "pe": 7,
+        "vo": 10,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 22,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Cauchemar mortel",
+         "r": 10
+        },
+        {
+         "n": "Sommeil",
+         "r": 8
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Télépathie",
+         "r": 6
+        },
+        {
+         "n": "Trait d'énergie",
+         "r": 6
+        },
+        {
+         "n": "Non-détection",
+         "r": 6
+        }
+       ],
+       "talents": "Écrire des histoires qui déchirent leur mère 6, Vol onirique 6, Sonner une cloche en chocolat 5, Écumer des bouges infâmes 5, Piloter une montgolfière des rêves 5, Baratin 4, Tilleul-menthe 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Mince, cheveux noirs en bataille, blouson de cuir, jean, tee-shirt noir. Il joue avec un gros chat brun sur le quai de la gare des Limbes, remet billets, clé et instructions."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-14-interzone-2026-sc4",
+     "nom": "4. Le Midnightmare Express",
+     "lieu": "Train onirique entre Limbes et Pâle – environ six heures de trajet",
+     "notes": "Une locomotive à vapeur noire tire un bric-à-brac de wagons de toutes les époques, nés des rêves et des catastrophes ferroviaires. Stewart contrôle les billets peu après le départ. Environ six heures de trajet.\n\nLe trajet : brume épaisse et îlots oniriques. Duster, une gare abandonnée criblée de balles, odeur de vanille, des voyageurs à l'accent germanique qui ne montent pas. Une plaine cendrée, des tunnels et des ponts au-dessus de canyons. Éther, un simple panneau et un puits de pétrole abandonné. Une plaine lisse et grise, des enseignes au néon. Nowhere, une gare ultramoderne vide, un Las Vegas fantôme. Une plaine d'ossements sous une bruine tiède. Arrivée à Pâle, une gare de métal et de boulons.\n\nUne vingtaine de rêveurs voyagent, plus des Ombres (des silhouettes sans visage). Les wagons et leurs péripéties, au choix :\n\n| Wagon | Péripétie |\n|---|---|\n| Locomotive 241P | René (chauffeur dans le coma) et Miguel (ange de Blandine, mécano). Aide possible s'ils respectent le train. |\n| Locomotive brisée (Austerlitz) | Test d'Agilité facile pour y circuler en marche. |\n| Orient-Express (salon-restaurant) | Les repas se préparent seuls. Un rêveur façon 007 et sa blonde, poursuivis par des tueurs jusqu'au wagon-lit (fantasmes contre son flegme et son Walther PPK). |\n| Wagon-lit Pullman | Randolph Carter lutte pour ne pas retomber dans ses cauchemars lovecraftiens. |\n| Voitures de TGV | Une femme enceinte accouche seule dans un cauchemar. |\n| Voiture de RER déraillée (Brétigny) | Des voyageurs hagards qui consultent en boucle l'appli d'info trafic : « retard indéterminé ». |\n| Wagon de marchandises américain | La solde confédérée, gardée par une Calamity Jane onirique. Une dizaine d'Indiens à cheval attaquent entre Duster et Éther. |\n| TER | José, militant basque mort en tombant du train, attire des contrôleurs fantômes qui veulent le dévorer. Si on l'aide, il suit les PJ, mais descend, pâle, à Nowhere. |\n| Autorail (Vierzy) | Pouvoir Peur 3 dans les tunnels : qui a peur doit fuir la voiture. |\n| Voiture anglaise (Paddington) | Absorption de douleur 2. À 10 PP, Télékinésie 2 (mobilier projeté) jusqu'à épuisement. Un jeune Anglais qui se croit dans Incassable s'interpose avec ses 9 mm. |\n| Vieille voiture indienne | Un Thug onirique monte après Éther et massacre les Ombres une à une. |\n| Wagon à bestiaux | Poules, vaches, chiens, et un tigre en cage qui peut s'échapper. |\n| Autre wagon à bestiaux (déportation) | Vide, glacial. Deux sans-papiers maliens sans billet, que Stewart enferme pour les livrer à des policiers fantasmatiques. |",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "fire-and-ice-14-interzone-2026-rene-4",
+       "nom": "René",
+       "source": "Humain dans le coma, le chauffeur du train",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 2,
+        "pe": 8,
+        "vo": 6,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Conduire un train 4+, Réparer un train 3, Empathie avec le train 5, Siffloter 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Ancien chauffeur de 241P : il a évité une catastrophe en freinant à fond et s'est ouvert le crâne. Dans le coma depuis, dans un sanatorium du sud de la France. Plus de soixante ans, il en paraît trente dans le rêve (uniforme des années 1960, casquette, tabac brun roulé). Calme, laconique, sauf sur l'épopée du rail. Il sent sa fin approcher."
+      },
+      {
+       "id": "fire-and-ice-14-interzone-2026-miguel-4",
+       "nom": "Miguel",
+       "source": "Ange de Blandine, grade 1, mécanicien du train",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 10,
+        "vo": 10,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 14,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Énorme clé à molette",
+         "att": 6,
+         "prec": -1,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Aura de pacification",
+         "r": 4
+        },
+        {
+         "n": "Sommeil",
+         "r": 6
+        },
+        {
+         "n": "Rêve",
+         "r": 4
+        },
+        {
+         "n": "Rêve divin",
+         "r": 4
+        },
+        {
+         "n": "Charme",
+         "r": 2
+        }
+       ],
+       "talents": "Technique 3 (mécanique 6), Combat 3, Discussion 4, Empathie avec le train 2, Histoire du chemin de fer 5 ; avertissement sans frais : accès de colère",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Ange espagnol en poste à Madrid, qui dort la plupart du temps. Petit, osseux, teint cireux, salopette tachée de graisse, il joue sans cesse avec sa clé à molette. Sympathique mais soupe au lait. Il voit bien que les PJ sont des démons, mais les laisse tranquilles tant qu'ils ne s'en prennent ni au train ni à René, son seul ami."
+      },
+      {
+       "id": "fire-and-ice-14-interzone-2026-stewart-4",
+       "nom": "Stewart",
+       "source": "Rêve matérialisé, serveur et contrôleur",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 8,
+        "pr": 6,
+        "foi": 4
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 0,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Pistolet de service",
+         "att": 9,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Aisance sociale 4, Discussion 3, Défense 4, Tir 4+, Empathie avec le train 5+, Être obséquieux 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Né avec la voiture de l'Orient-Express, il n'existe que tant que le train roule. Il sert en cuisine pendant les trajets et contrôle les billets après chaque arrêt. Aimable et serviable, impitoyable avec les resquilleurs. Toute agression contre le train lui fait perdre son calme."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-14-interzone-2026-sc4-ch1",
+       "q": "Les clandestins maliens ?",
+       "opts": [
+        {
+         "t": "Les PJ paient leurs billets",
+         "suite": "Stewart reste aimable, les deux passagers échappent aux policiers oniriques."
+        },
+        {
+         "t": "Ils affrontent Stewart",
+         "suite": "Combat contre un contrôleur que toute agression rend furieux. Risque de se mettre Miguel à dos si le train souffre."
+        },
+        {
+         "t": "Ils ne font rien",
+         "suite": "Les Maliens sont débarqués à l'arrêt suivant et traînés dans un commissariat onirique."
+        }
+       ],
+       "entry": null
+      },
+      {
+       "id": "fire-and-ice-14-interzone-2026-sc4-ch2",
+       "q": "José, le passager du TER ?",
+       "opts": [
+        {
+         "t": "Ils l'aident",
+         "suite": "Reconnaissant, il les suit partout dans le train, terrifié de rester seul, jusqu'à Nowhere."
+        },
+        {
+         "t": "Ils le rabrouent",
+         "suite": "Les contrôleurs fantômes reviennent aussitôt. L'épisode recommence."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-14-interzone-2026-sc5",
+     "nom": "5. Le Concierge est dans l'escalier",
+     "lieu": "Gare de Pâle, objets trouvés, cage d'escalier des Marches intermédiaires",
+     "notes": "Le bureau des objets trouvés de la gare de Pâle est fermé à clé : il faut forcer la porte. Une grande salle poussiéreuse d'étagères, où les PJ peuvent retrouver des objets perdus lors des scénarios précédents (un téléphone, une arme, un portefeuille) et, à votre gré, un coffret capitonné de velours rouge, vide, fait pour une grande épée : celle de Gabriel, à retrouver plus tard.\n\nLa clé de Neil ouvre la petite porte grise sur une cage d'escalier bien tenue, qui relie les Marches intermédiaires du Paradis à l'Enfer. Descendre vite et sans faire les malins : rien ne se passe. Explorer, ou salir par terre, fait surgir le Concierge, qui ne les lâchera pas tant qu'ils restent là.\n\nUn étage plus bas, deux portes : « 000 » (le Purgatoire) et « V41 », qui ressort d'un placard à balais de la gare de King's Cross St Pancras, à Londres.\n\nLe passage donne la sensation de traverser de la mélasse.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "fire-and-ice-14-interzone-2026-neil-nielle-5",
+       "nom": "Neil (Nielle)",
+       "source": "Démon de Beleth, grade 2, gardien de la MRC",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 10,
+        "pe": 7,
+        "vo": 10,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 22,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Cauchemar mortel",
+         "r": 10
+        },
+        {
+         "n": "Sommeil",
+         "r": 8
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Télépathie",
+         "r": 6
+        },
+        {
+         "n": "Trait d'énergie",
+         "r": 6
+        },
+        {
+         "n": "Non-détection",
+         "r": 6
+        }
+       ],
+       "talents": "Écrire des histoires qui déchirent leur mère 6, Vol onirique 6, Sonner une cloche en chocolat 5, Écumer des bouges infâmes 5, Piloter une montgolfière des rêves 5, Baratin 4, Tilleul-menthe 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Mince, cheveux noirs en bataille, blouson de cuir, jean, tee-shirt noir. Il joue avec un gros chat brun sur le quai de la gare des Limbes, remet billets, clé et instructions."
+      },
+      {
+       "id": "fire-and-ice-14-interzone-2026-le-concierge-5",
+       "nom": "Le Concierge",
+       "source": "Entité non euclidienne, gardien de la cage d'escalier des Marches intermédiaires",
+       "type": "monstre",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 10,
+        "pe": 8,
+        "vo": 12,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 13,
+       "prot": 0,
+       "pfFix": 10,
+       "pp": 34,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Griffes",
+         "att": 14,
+         "prec": 0,
+         "puis": 4,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Arts martiaux",
+         "r": 12
+        },
+        {
+         "n": "Esquive acrobatique",
+         "r": 8
+        },
+        {
+         "n": "Membre exotique : griffes",
+         "r": 0
+        },
+        {
+         "n": "Douleur",
+         "r": 8
+        },
+        {
+         "n": "Peur",
+         "r": 12
+        },
+        {
+         "n": "Régénération",
+         "r": 8
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 12
+        },
+        {
+         "n": "Non-détection",
+         "r": 12
+        }
+       ],
+       "talents": "Corps à corps 7, Défense 6+, Connaissance de l'escalier 7, Nettoyer par terre 7. Téléportation 6 (uniquement dans la cage d'escalier)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Très mince, énormes moustaches brunes, survêtement Adidas bleu élimé. Bourru, il ne parle que pour signaler une infraction à un règlement obscur qui change sans arrêt. Si on le menace ou lui désobéit, il cogne, mais ne quitte jamais la cage d'escalier."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-14-interzone-2026-sc5-ch1",
+       "q": "Quelle porte ?",
+       "opts": [
+        {
+         "t": "La porte 000",
+         "suite": "Le Purgatoire."
+        },
+        {
+         "t": "La porte V41",
+         "suite": "Un placard à balais à Londres. Il faut retrouver le chemin, et Beleth ne sera pas ravi."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-14-interzone-2026-sc6",
+     "nom": "6. Le grand nulle part en grève",
+     "lieu": "Purgatoire – grand flou gris sous la bruine",
+     "notes": "Le Purgatoire : une Marche intermédiaire immense entre le Paradis et l'Enfer, transformée par Yves (avec Kronos) en drain magique à âmes autour d'un puits temporel. Les morts y arrivent nus, et on leur colle une toge grise. Il n'y a rien à visiter : du gris, une bruine d'octobre breton, des files d'attente et des tickets numérotés. La durée du jugement est inversement proportionnelle à la gravité des péchés. Les machines de transmigration sont réglées par des équipes d'anges et de démons qui se disputent l'interprétation des dogmes. La neutralité du lieu ramollit tout le monde : jamais de révolte… jusqu'à maintenant.\n\nJack, démon de Malphas, a poussé Henri, un vieux mort pas encore ramolli, à lancer la première grève de l'histoire de la Marche. Une vingtaine de centres de dispatching et d'administrations sont à l'arrêt. Les toges ne sont plus distribuées, les nouveaux venus sont parqués dans des préfabriqués. Piquets de grève, tracts, unités anti-émeute partout.\n\nLes PJ passent inaperçus dans ce chaos, mais l'administration ne leur répondra pas. Ils ne connaissent que deux noms (Nathalie Hémon, Jocelyne Rochot) parmi des dizaines de milliards d'âmes. Il faut faire la tournée du bar.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-14-interzone-2026-jack-6",
+       "nom": "Jack",
+       "source": "Démon de Malphas, grade 3, meneur caché de la grève",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 6,
+        "vo": 10,
+        "pr": 8,
+        "foi": 10
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 28,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Discorde",
+         "r": 10
+        },
+        {
+         "n": "Charme",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 10
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 8
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        }
+       ],
+       "talents": "Discussion 6, Baratin 7, Séduction 4+, Prendre un air innocent 7+ ; avertissement sans frais : besoin de perversion",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petit, maigre, nerveux, l'air d'avoir vingt ans. Malphas l'a chargé, à la demande de Beleth, de semer le chaos. Mesquin jusque dans les détails. Sympa avec les PJ, il nie tout d'abord, puis se range à leurs côtés dès qu'ils parlent de Beleth."
+      },
+      {
+       "id": "fire-and-ice-14-interzone-2026-henri-6",
+       "nom": "Henri",
+       "source": "Âme humaine récemment décédée, leader des grévistes",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nGrand vieillard maigre et chauve, élocution difficile, communiste, pas encore ramolli par le Purgatoire. Lui mettre la pression le fait parler de Jack.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-14-interzone-2026-nathalie-hemon-6",
+       "nom": "Nathalie Hémon",
+       "source": "Âme d'une morte, sibylle possédée par la meuf",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nLa jeune reine de beauté bretonne du scénario précédent. Elle a fait un scandale à son arrivée (sa mort n'était pas naturelle). Méfiante, elle parle si les PJ promettent de l'aider.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-14-interzone-2026-jocelyne-rochot-6",
+       "nom": "Jocelyne Rochot",
+       "source": "Âme d'une morte, autre incarnation de la meuf",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nElle a prophétisé à qui voulait l'entendre, cherchait une fille, puis a hurlé des visions de fin du monde un soir avant de disparaître.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-14-interzone-2026-sc7",
+     "nom": "7. Brèves de comptoir à L'Entremonde",
+     "lieu": "L'Entremonde, seul bar du Purgatoire (licence IV) – au centre de la Marche",
+     "notes": "Le seul bar du Purgatoire, licence IV, au centre de la Marche : un petit troquet façon bistrot parisien qui rappelle Chez Régis, une terrasse à perte de vue, des boissons du monde entier. Lazare le tient seul, sans jamais se fatiguer. Il peut embaucher les PJ comme serveurs, en les scrutant d'un regard un peu trop perçant.\n\nLes rumeurs. Fiabilité : 0 faux, 1 à moitié vrai, 2 fiable. Jouez-les en roleplay avec des âmes pittoresques. Si les PJ insistent trop, des anges ou des démons s'intéressent à eux.\n\n| Sujet | Rumeurs |\n|---|---|\n| La grève | Partie du centre de dispatching annexe n° 12 782 (2). Un coup des rouges (1 : Henri est communiste, Jack un démon). Le leader s'appelle Henri (2). Un type a refusé d'aller en Enfer (0). Henri reste à son centre (1 : il fait aussi une tournée d'une heure par jour). Un démon est derrière tout ça (2). Henri est un démon (0). Le meneur a parlé avec un petit nerveux de l'administration (2). Un certain Jack a discuté des revendications (1). Coup monté des anges (0). Revendications acceptées (0). Les grévistes veulent autogérer le Purgatoire (1). Ils demandent des attentes plus courtes et l'accès à leur dossier (2). Une équipe d'anges et de démons négocie (2). Les anges sont prêts à charger (2). |\n| Jack | C'est un démon (2). Théologien à la machine n° 12 (1 : c'est la n° 11). Archange infiltré (0). Traîne avec les grévistes (1). Vrai fouteur de merde (2). |\n| L'Entremonde | Construit sur le centre du Purgatoire (2). Des micros partout (0). Des hindous y conspirent (2). Jésus y a bu une Corona (1 : pas de bière de fillette). Archanges et princes passent parfois (2). Le bar existe partout dans l'Univers (1). L'Univers a été créé ici (0). Tous les secrets du monde sont sous le bar (2). Une rafle est prévue (1). Les boissons rendent mou (0). Le patron cache des gens qui refusent d'être jugés (1). |\n| Le patron | Espion (0). Connaît bien Jésus (2). Ange (0). Jamais mort (1). Des entrées dans l'administration (0). Connaît tous les secrets (1). Juif (2). Toujours prêt à rendre service (2). Chef secret des grévistes (0). |\n| Nathalie Hémon | Jolie fille paumée (2). Au Paradis depuis longtemps (0). Gréviste (1). Scandale à l'administration à son arrivée (2). Travaille au 3e bureau des files de patience (0). L'administration a un dossier sur elle, car elle dérange (1). |\n| Jocelyne Rochot | En Enfer direct (0). Cherchait quelqu'un, une fille (2). Vit près du 121e centre de contrôle des arrivants (0). Poursuivie par un ange amoureux (0). A parlé au patron (1 : elle a commandé un verre). A hurlé la fin du monde un soir, puis est partie (2). |\n| La guerre infernale | Yves est Dieu (0). Deux princes se battent pour une fille connue avant le Schisme (2). Les anges vont envahir l'Enfer, c'est l'Apocalypse (0). Tout est la faute de Malphas (1). |",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-14-interzone-2026-lazare-7",
+       "nom": "Lazare",
+       "source": "Patron et barman de L'Entremonde",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 8,
+        "vo": 8,
+        "pr": 8,
+        "foi": 7
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 0,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Batte sous le comptoir",
+         "att": 10,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 5, Combat 5, Commerce 5, Défense 5, Tirer de la bière 5+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petit homme au teint mat d'une quarantaine d'années, barbe noire taillée en pointe, longs doigts fins, regard d'une sagesse millénaire. Il tient seul le seul bar du Purgatoire, jour et nuit, sans jamais se fatiguer. Bonne oreille, bons conseils, prêt à rendre service si on lui raconte toute l'histoire."
+      },
+      {
+       "id": "fire-and-ice-14-interzone-2026-jack-7",
+       "nom": "Jack",
+       "source": "Démon de Malphas, grade 3, meneur caché de la grève",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 6,
+        "vo": 10,
+        "pr": 8,
+        "foi": 10
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 28,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Discorde",
+         "r": 10
+        },
+        {
+         "n": "Charme",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 10
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 8
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        }
+       ],
+       "talents": "Discussion 6, Baratin 7, Séduction 4+, Prendre un air innocent 7+ ; avertissement sans frais : besoin de perversion",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petit, maigre, nerveux, l'air d'avoir vingt ans. Malphas l'a chargé, à la demande de Beleth, de semer le chaos. Mesquin jusque dans les détails. Sympa avec les PJ, il nie tout d'abord, puis se range à leurs côtés dès qu'ils parlent de Beleth."
+      },
+      {
+       "id": "fire-and-ice-14-interzone-2026-henri-7",
+       "nom": "Henri",
+       "source": "Âme humaine récemment décédée, leader des grévistes",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nGrand vieillard maigre et chauve, élocution difficile, communiste, pas encore ramolli par le Purgatoire. Lui mettre la pression le fait parler de Jack.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-14-interzone-2026-nathalie-hemon-7",
+       "nom": "Nathalie Hémon",
+       "source": "Âme d'une morte, sibylle possédée par la meuf",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nLa jeune reine de beauté bretonne du scénario précédent. Elle a fait un scandale à son arrivée (sa mort n'était pas naturelle). Méfiante, elle parle si les PJ promettent de l'aider.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-14-interzone-2026-jocelyne-rochot-7",
+       "nom": "Jocelyne Rochot",
+       "source": "Âme d'une morte, autre incarnation de la meuf",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nElle a prophétisé à qui voulait l'entendre, cherchait une fille, puis a hurlé des visions de fin du monde un soir avant de disparaître.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-14-interzone-2026-sc8",
+     "nom": "8. Ce n'est qu'un début, continuons le combat",
+     "lieu": "Centre de recoupement des informations (CRI) du Purgatoire",
+     "notes": "La seule vraie piste : la plainte de Nathalie. L'employé qui a rempli son dossier de contentieux s'en souvient. Le dossier est parti au CRI, le Centre de recoupement des informations, qui gère plaintes et inspections… et qui est entouré d'un piquet de grève.\n\nDès que les PJ s'approchent de la piste, la grève se durcit : négociations rompues, arrestations arbitraires, quadrillage militaire. Une vingtaine d'hommes de la Sécurité dégagent les piquets et s'installent devant le CRI.\n\nPour atteindre le dossier, il faut une issue au mouvement. Faire pression sur Henri le fait parler de Jack (ou les rumeurs mènent à lui). Jack nie tout, puis demande pourquoi ça les intéresse. S'ils parlent de Beleth, il se range de leur côté. Deux options :\n\n• Arrêter la grève : Jack sème la discorde chez les grévistes, mais il faut attendre que tout reprenne pour consulter les dossiers du CRI.\n• Fomenter une émeute contre le CRI : une action commando à l'intérieur pendant que les grévistes saccagent et se barricadent et que la Sécurité matraque tout le monde. Les humains redeviennent vite mous. Le rapport de force fait céder l'administration, qui lance quelques réformes prudentes, vite oubliées.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "fire-and-ice-14-interzone-2026-jack-8",
+       "nom": "Jack",
+       "source": "Démon de Malphas, grade 3, meneur caché de la grève",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 6,
+        "vo": 10,
+        "pr": 8,
+        "foi": 10
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 28,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Discorde",
+         "r": 10
+        },
+        {
+         "n": "Charme",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 10
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 8
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        }
+       ],
+       "talents": "Discussion 6, Baratin 7, Séduction 4+, Prendre un air innocent 7+ ; avertissement sans frais : besoin de perversion",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petit, maigre, nerveux, l'air d'avoir vingt ans. Malphas l'a chargé, à la demande de Beleth, de semer le chaos. Mesquin jusque dans les détails. Sympa avec les PJ, il nie tout d'abord, puis se range à leurs côtés dès qu'ils parlent de Beleth."
+      },
+      {
+       "id": "fire-and-ice-14-interzone-2026-henri-8",
+       "nom": "Henri",
+       "source": "Âme humaine récemment décédée, leader des grévistes",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nGrand vieillard maigre et chauve, élocution difficile, communiste, pas encore ramolli par le Purgatoire. Lui mettre la pression le fait parler de Jack.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-14-interzone-2026-la-securite-soldats-du-purgatoire-8",
+       "nom": "La Sécurité (soldats du Purgatoire)",
+       "source": "Forces de maintien de l'ordre en uniforme gris",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 8,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 12,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Tonfa béni mineur (non-létal)",
+         "att": 8,
+         "prec": 2,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Membre blindé",
+         "r": 0
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 4
+        },
+        {
+         "n": "Décharge électrique",
+         "r": 3
+        }
+       ],
+       "talents": "Corps à corps 3, Combat 4, Défense 4, Marcher au pas 2+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Peu d'initiative, mais obéissance absolue à l'administration et inflexibilité totale."
+      },
+      {
+       "id": "fire-and-ice-14-interzone-2026-nathalie-hemon-8",
+       "nom": "Nathalie Hémon",
+       "source": "Âme d'une morte, sibylle possédée par la meuf",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nLa jeune reine de beauté bretonne du scénario précédent. Elle a fait un scandale à son arrivée (sa mort n'était pas naturelle). Méfiante, elle parle si les PJ promettent de l'aider.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-14-interzone-2026-sc8-ch1",
+       "q": "Comment débloquer l'accès au dossier ?",
+       "opts": [
+        {
+         "t": "Faire cesser la grève avec Jack",
+         "suite": "Après un temps d'attente, retour à la normale et consultation tranquille des dossiers."
+        },
+        {
+         "t": "Lancer une émeute contre le CRI",
+         "suite": "Action commando au milieu du saccage, face à la Sécurité."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-14-interzone-2026-sc9",
+     "nom": "9. Dark visions from the dead ones",
+     "lieu": "Zone d'attente 432 du Purgatoire",
+     "notes": "Le dossier localise Nathalie dans la zone d'attente 432. Méfiante, elle prend les PJ pour des fonctionnaires. S'ils promettent de l'aider pour son cas (promesse creuse), elle parle.\n\nSon récit, en substance : des flashs d'un pays lointain, une jeune fille qui se baigne dans une rivière, et qu'elle était en même temps. Un ange grand, fort et fier, qui l'a emmenée ; des « sorciers » venus libérer son peuple de la peur. Il l'a confiée à son frère, plus doux, qui est tombé amoureux d'elle. La colère et la haine entre les deux frères. Puis ils sont partis. Celui qui l'appelle aujourd'hui par-delà la mort veut en faire sa promise et régner avec elle, mais « ça n'a pas marché ». Ensuite, prisonnière dans un coin de sa tête, elle hurlait ses visions : la neige en flammes, un trône vide, une meute de loups qui se le disputent, du sang, un rire d'enfant, un homme qui ne veut plus du trône ni plus rien être. Si le trône reste vide, le monde s'arrête, explose, se fige : c'est la fin du monde.\n\nPour le MJ. La meuf est l'amour d'avant le Schisme des deux frères, Belial et Crocell. Belial tente de l'incarner. Satan ne veut plus du trône.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-14-interzone-2026-nathalie-hemon-9",
+       "nom": "Nathalie Hémon",
+       "source": "Âme d'une morte, sibylle possédée par la meuf",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nLa jeune reine de beauté bretonne du scénario précédent. Elle a fait un scandale à son arrivée (sa mort n'était pas naturelle). Méfiante, elle parle si les PJ promettent de l'aider.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-14-interzone-2026-sc10",
+     "nom": "10. Retour et débriefing",
+     "lieu": "L'Entremonde ou réveil au Centre de Tri – puis un Centre de Tri ravagé",
+     "notes": "La porte d'entrée s'est refermée définitivement. Deux solutions : mourir et se réveiller au Centre de Tri (perte de 1d6 en Volonté), ou demander un coup de main à Lazare, qui leur ouvre une porte dérobée dans sa cave… qui donne sur Chez Régis.\n\nDébriefing dans un Centre de Tri ravagé. Beleth les remercie : +2 niveaux dans le pouvoir de grade Cauchemars et +1 PP. Il conclut qu'une chose devient urgente : retrouver Satan.\n\nLes fiches des PNJ sont dans le fichier « Fire and Ice 14 – Interzone 2026 – PNJ ».",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-14-interzone-2026-lazare-10",
+       "nom": "Lazare",
+       "source": "Patron et barman de L'Entremonde",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 8,
+        "vo": 8,
+        "pr": 8,
+        "foi": 7
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 0,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Batte sous le comptoir",
+         "att": 10,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 5, Combat 5, Commerce 5, Défense 5, Tirer de la bière 5+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petit homme au teint mat d'une quarantaine d'années, barbe noire taillée en pointe, longs doigts fins, regard d'une sagesse millénaire. Il tient seul le seul bar du Purgatoire, jour et nuit, sans jamais se fatiguer. Bonne oreille, bons conseils, prêt à rendre service si on lui raconte toute l'histoire."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-14-interzone-2026-sc10-ch1",
+       "q": "Comment quitter le Purgatoire ?",
+       "opts": [
+        {
+         "t": "Lazare leur ouvre la porte de sa cave",
+         "suite": "Ils ressortent Chez Régis, sans perte."
+        },
+        {
+         "t": "Ils se font tuer pour se réveiller",
+         "suite": "Réveil au Centre de Tri avec 1d6 points de Volonté en moins."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-14-interzone-2026-sc11",
+     "nom": "Autres PNJ du scénario",
+     "lieu": "",
+     "notes": "PNJ du fichier des personnages qui ne sont cités dans aucune scène en particulier (rencontres, renforts, figurants).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-14-interzone-2026-fantasmes-oniriques-11",
+       "nom": "Fantasmes oniriques",
+       "source": "Créatures de rêve (tueurs de film d'espionnage, contrôleurs sadiques, Indiens, Thug…)",
+       "type": "monstre",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 2,
+        "vo": 8,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 10,
+       "seuilsFix": [
+        4,
+        9,
+        13,
+        18
+       ],
+       "armes": [
+        {
+         "n": "Griffes",
+         "att": 8,
+         "prec": 0,
+         "puis": 4,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Peur",
+         "r": 4
+        },
+        {
+         "n": "Membre exotique : griffes",
+         "r": 0
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        }
+       ],
+       "talents": "Divers (Combat, Séduction, etc.) 4, Défense 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Profil de base à adapter : trois pouvoirs au choix entre les niveaux 1 et 3 parmi Peur, Membre exotique (griffes), Corps gazeux, Invisibilité, Déphasage, Absorption de force. Remplacez les griffes par l'arme du fantasme."
+      }
+     ],
+     "live": null,
+     "choix": []
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

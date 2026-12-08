@@ -1,0 +1,742 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "pa7-kiti-kon-2026",
+   "nom": "Petites Apocalypses 2026 – L'épopée du Kiti-Kon",
+   "resume": "Avec le délitement des marches, Asgard s'affaiblit et manque d'énergie onirique. Les fidèles se font rares. Njord mise sur un exploit médiatique pour toucher le grand public : un langskip traditionnel qui relie Rouen à Tahiti, avec documentaire, direct permanent et comptes sur tous les réseaux.\n\nL'enjeu, c'est l'audience. Chaque péripétie spectaculaire (et réussie) fait monter l'énergie. Chaque échec ridicule la fait retomber, et transforme le Kiti-Kon en mème.\n\nItinéraire : Rouen, Atlantique, canal de Panama, Pacifique, Tahiti.\n\nEnnemis : des démons qui s'amusent (sabotages), un démon de Velphar (serpent de mer), Dominique (gardes-côtes), des pirates.\n\nRécompenses : le livre n'en donne pas. Suggestion : un contrat de la DTC payé selon l'issue (plein tarif à l'arrivée, moitié pour un naufrage héroïque), et la reconnaissance de Njord.\n\nPour des anges ou des démons. Le livre ne propose rien. Suggestion : en MV, remplacez Njord par un archange qui soutient le projet (Christophe, pour les jeunes, par exemple). En INS, inversez le point de vue et faites jouer les saboteurs.",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « Petites Apocalypses – L'épopée du Kiti-Kon ».\n\nMini-scénario de protection pour des agents de la troisième Force employés par la DTC d'Hercule, transposé en 2026. Pour regagner des fidèles, Njord fait construire un drakkar traditionnel, le Kiti-Kon, et lance une traversée Rouen-Tahiti suivie en direct par des millions de spectateurs. Les PJ escortent le professeur Aimé Tapelku et ses étudiants à travers les sabotages, un serpent de mer, des gardes-côtes kafkaïens et des pirates.\n\nAmbiance. Pas d'enquête, mais une mission de protection peu détaillée et ouverte, à jouer en interlude à n'importe quel moment de la campagne. Les incidents s'ajoutent, se retirent ou se déplacent à volonté, et le voyage peut s'allonger.\n\nCE QUI SE PASSE VRAIMENT\nAvec le délitement des marches, Asgard s'affaiblit et manque d'énergie onirique. Les fidèles se font rares. Njord mise sur un exploit médiatique pour toucher le grand public : un langskip traditionnel qui relie Rouen à Tahiti, avec documentaire, direct permanent et comptes sur tous les réseaux.\n\nL'enjeu, c'est l'audience. Chaque péripétie spectaculaire (et réussie) fait monter l'énergie. Chaque échec ridicule la fait retomber, et transforme le Kiti-Kon en mème.\n\nItinéraire : Rouen, Atlantique, canal de Panama, Pacifique, Tahiti.\n\nEnnemis : des démons qui s'amusent (sabotages), un démon de Velphar (serpent de mer), Dominique (gardes-côtes), des pirates.\n\nRécompenses : le livre n'en donne pas. Suggestion : un contrat de la DTC payé selon l'issue (plein tarif à l'arrivée, moitié pour un naufrage héroïque), et la reconnaissance de Njord.\n\nPour des anges ou des démons. Le livre ne propose rien. Suggestion : en MV, remplacez Njord par un archange qui soutient le projet (Christophe, pour les jeunes, par exemple). En INS, inversez le point de vue et faites jouer les saboteurs.",
+   "scenes": [
+    {
+     "id": "pa7-kiti-kon-2026-sc1",
+     "nom": "1. Le contrat de Njord",
+     "lieu": "Locaux de la DTC, puis Rouen",
+     "notes": "Njord passe commande à la DTC : protéger le Kiti-Kon et son équipage, de la construction à l'arrivée. Hercule confie la mission aux PJ. L'objectif est simple à énoncer : que le bateau arrive à Tahiti avec tout le monde en un seul morceau.\n\nPrésentez Aimé Tapelku, qui supervise la construction et commandera la traversée. Les PJ rejoignent l'équipage.\n\nLe bateau : un langskip en bois goudronné d'une quinzaine de mètres sur quatre, 24 rames, une grande voile carrée. Coque renforcée pour la haute mer. Une boîte noire et des caméras reliées par satellite pour le direct (l'équipage n'y a pas accès), mais ni radio, ni GPS, ni téléphone : la règle de l'expédition est zéro électronique de navigation. Les téléphones de l'équipage sont confisqués et scellés au départ.\n\nLes médias sont là dès le début. Une équipe tourne un documentaire de bout en bout pour une plateforme de streaming.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "pa7-kiti-kon-2026-professeur-aime-tapelku-1",
+       "nom": "Professeur Aimé Tapelku",
+       "source": "Héros païen viking, chef de l'expédition",
+       "type": "paien",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 6,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Navigation 4, Savoir (histoire viking) 5, Métier : charpentier de marine 3, Discussion 3 (valeurs estimées)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Grand, la cinquantaine, crâne dégarni et couronne de cheveux blancs, yeux bleus, sourire franc. D'origine scandinave, installé en France après une quinzaine d'années aux États-Unis ; connu pour ses reconstitutions vikings. Courageux, digne, dévoué au panthéon viking, engagé dans l'écologie et les droits de l'homme. Adore naviguer."
+      },
+      {
+       "id": "pa7-kiti-kon-2026-njord-1",
+       "nom": "Njord",
+       "source": "Dieu viking du voyage, commanditaire",
+       "type": "paien",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nVeut recharger Asgard en énergie onirique par un exploit médiatique : un langskip traditionnel qui relie Rouen à Tahiti. Engage la DTC pour protéger le bateau et son équipage.\nPas de caractéristiques."
+      },
+      {
+       "id": "pa7-kiti-kon-2026-hercule-1",
+       "nom": "Hercule",
+       "source": "Patron de la DTC, héros païen",
+       "type": "paien",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nAccepte le contrat de Njord et choisit les PJ. Peut affecter d'autres agents de la DTC à la surveillance du chantier pour garder les PJ pour les moments chauds.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "pa7-kiti-kon-2026-sc2",
+     "nom": "2. Le chantier de Rouen",
+     "lieu": "Hangar de construction, Rouen (plusieurs mois)",
+     "notes": "Plusieurs mois dans un hangar de construction. Des artisans venus de Norvège, du Danemark, du Japon et du Canada, des étudiants en histoire triés par Tapelku. Les PJ peuvent sympathiser avec l'équipage et repérer les personnalités (dont un éventuel futur traître).\n\nPremier sabotage, au bout d'une semaine : des démons qui s'amusent mettent le feu à la réserve de bois. Selon l'organisation choisie, les PJ arrivent après coup (enquête sur les traces) ou sont là pour éteindre et chasser les fauteurs de trouble.\n\nRouen, capitale historique des Vikings de France : profitez de la ville (vieux centre piéton, monuments).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "pa7-kiti-kon-2026-professeur-aime-tapelku-2",
+       "nom": "Professeur Aimé Tapelku",
+       "source": "Héros païen viking, chef de l'expédition",
+       "type": "paien",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 6,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Navigation 4, Savoir (histoire viking) 5, Métier : charpentier de marine 3, Discussion 3 (valeurs estimées)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Grand, la cinquantaine, crâne dégarni et couronne de cheveux blancs, yeux bleus, sourire franc. D'origine scandinave, installé en France après une quinzaine d'années aux États-Unis ; connu pour ses reconstitutions vikings. Courageux, digne, dévoué au panthéon viking, engagé dans l'écologie et les droits de l'homme. Adore naviguer."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "pa7-kiti-kon-2026-sc2-ch1",
+       "q": "Qui surveille le chantier ?",
+       "opts": [
+        {
+         "t": "Les PJ eux-mêmes",
+         "suite": "Ils affrontent les saboteurs dès l'incendie de la réserve de bois."
+        },
+        {
+         "t": "D'autres agents de la DTC",
+         "suite": "Hercule garde les PJ pour d'autres missions en parallèle. Ils sont rappelés pour la seconde tentative."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "pa7-kiti-kon-2026-sc3",
+     "nom": "3. Second sabotage et poursuite nocturne",
+     "lieu": "Hangar presque achevé, puis rues de Rouen la nuit",
+     "notes": "Vers la fin de la construction, les démons reviennent pour détruire purement et simplement le hangar et le bateau presque terminé. Idéalement, les PJ sont sur place : bagarre, puis course-poursuite dans le centre de Rouen, désert la nuit (personne pour gêner).\n\nSi les PJ échouent, le chantier prend du retard et la presse s'en mêle, mais le projet reste viable.",
+     "combat": false,
+     "npcs": [],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "pa7-kiti-kon-2026-sc4",
+     "nom": "4. Le serpent de mer",
+     "lieu": "Plein océan Atlantique",
+     "notes": "Une fois en mer, un démon de Velphar, sous forme de serpent de mer, attaque le drakkar. Le plan de Njord marche trop bien à son goût : le public suit la vie à bord, et l'énergie onirique remonte vers Asgard.\n\nL'attaque doit être spectaculaire : rameurs renversés, rames brisées, coque menacée. Il faut protéger Tapelku et les étudiants autant que le bateau.\n\nLa question médiatique : un monstre marin en direct, ça ne passe pas inaperçu. Décidez si les caméras enregistrent tout, si l'image est inexploitable (embruns, roulis), ou si elles sont neutralisées (par le démon ou par les PJ).",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "pa7-kiti-kon-2026-professeur-aime-tapelku-4",
+       "nom": "Professeur Aimé Tapelku",
+       "source": "Héros païen viking, chef de l'expédition",
+       "type": "paien",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 6,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Navigation 4, Savoir (histoire viking) 5, Métier : charpentier de marine 3, Discussion 3 (valeurs estimées)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Grand, la cinquantaine, crâne dégarni et couronne de cheveux blancs, yeux bleus, sourire franc. D'origine scandinave, installé en France après une quinzaine d'années aux États-Unis ; connu pour ses reconstitutions vikings. Courageux, digne, dévoué au panthéon viking, engagé dans l'écologie et les droits de l'homme. Adore naviguer."
+      },
+      {
+       "id": "pa7-kiti-kon-2026-njord-4",
+       "nom": "Njord",
+       "source": "Dieu viking du voyage, commanditaire",
+       "type": "paien",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nVeut recharger Asgard en énergie onirique par un exploit médiatique : un langskip traditionnel qui relie Rouen à Tahiti. Engage la DTC pour protéger le bateau et son équipage.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "pa7-kiti-kon-2026-sc4-ch1",
+       "q": "Qu'enregistrent les caméras pendant l'attaque ?",
+       "opts": [
+        {
+         "t": "Tout",
+         "suite": "Images sensationnelles, des centaines de millions de vues, mais des questions gênantes et l'attention de tous les camps. La moitié d'Internet crie au trucage par IA."
+        },
+        {
+         "t": "Des images floues",
+         "suite": "Rumeurs et débats sans preuve. La légende du Kiti-Kon grandit."
+        },
+        {
+         "t": "Rien (caméras neutralisées)",
+         "suite": "La discrétion est préservée, mais il faut expliquer aux médias une coupure du direct suspecte."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "pa7-kiti-kon-2026-sc5",
+     "nom": "5. Arraisonnés par les gardes-côtes",
+     "lieu": "Eaux territoriales des États-Unis",
+     "notes": "Dominique, agacé par tout ce tapage, veut faire échouer l'expédition sans gloire. Il manipule des gardes-côtes américains, qui arraisonnent le drakkar et soumettent Tapelku, les PJ et les étudiants à un interrogatoire long et absurde.\n\nQuestions possibles (à pousser plus loin dans l'absurde) : substances illicites à bord ? But de la visite ? Animaux ? Vaccins à jour ? Hygiène dentaire ? Fréquence de changement de chaussettes ? Coca ou Pepsi ? Interdiction (imaginaire) des vêtements orange sur un bateau dans les eaux américaines ? Contrôle des réseaux sociaux de chacun, à la recherche d'un message désobligeant envers les États-Unis ? Examen médical en prime.\n\nIssues possibles : escale forcée le temps des vérifications, passager déclaré porteur d'une maladie indésirable, cannabis trouvé sur un étudiant ou un PJ… Les PJ doivent combiner diplomatie et initiative pour repartir. Un échec ici est le pire : l'expédition tombe vite dans l'oubli.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "pa7-kiti-kon-2026-professeur-aime-tapelku-5",
+       "nom": "Professeur Aimé Tapelku",
+       "source": "Héros païen viking, chef de l'expédition",
+       "type": "paien",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 6,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Navigation 4, Savoir (histoire viking) 5, Métier : charpentier de marine 3, Discussion 3 (valeurs estimées)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Grand, la cinquantaine, crâne dégarni et couronne de cheveux blancs, yeux bleus, sourire franc. D'origine scandinave, installé en France après une quinzaine d'années aux États-Unis ; connu pour ses reconstitutions vikings. Courageux, digne, dévoué au panthéon viking, engagé dans l'écologie et les droits de l'homme. Adore naviguer."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "pa7-kiti-kon-2026-sc5-ch1",
+       "q": "Comment le Kiti-Kon se sort-il de l'arraisonnement ?",
+       "opts": [
+        {
+         "t": "Diplomatie ou astuce",
+         "suite": "Le drakkar repart, avec un peu de retard et une anecdote de plus pour le documentaire."
+        },
+        {
+         "t": "Escale forcée",
+         "suite": "Retard important et vérifications. Nouvelle occasion pour Dominique de compliquer les choses."
+        },
+        {
+         "t": "Expédition arrêtée",
+         "suite": "Échec sans gloire. Tapelku préférera peut-être un sabordage spectaculaire (voir la conclusion)."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "pa7-kiti-kon-2026-sc6",
+     "nom": "6. Pirates des Caraïbes",
+     "lieu": "Mer des Caraïbes",
+     "notes": "À partir des Caraïbes, des pirates attaquent le drakkar. Jouez-les en pirates de roman : ricanants, désorganisés, sabre entre les dents et téléphone à la ceinture, en train de filmer l'abordage pour leurs propres réseaux.\n\nUne bagarre héroïque et filmée contre des méchants caricaturaux : exactement ce qu'attend le public. Elle devrait bien finir, les PJ ne sont pas venus les mains vides.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "pa7-kiti-kon-2026-pirate-des-caraibes-6",
+       "nom": "Pirate des Caraïbes",
+       "source": "Pirate de roman, déjanté et désorganisé",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 4,
+        "vo": 2,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 0,
+       "seuilsFix": [
+        4,
+        9,
+        13,
+        18
+       ],
+       "armes": [
+        {
+         "n": "Sabre ébréché",
+         "att": 4,
+         "prec": 0,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Pistolet",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Combat 2, Tir 2, Navigation 2, Intimidation 1, Ricaner bêtement 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Sabre usé entre les dents, téléphone à la ceinture : à jouer dans le cliché. La bagarre, filmée, ravit le public et dope l'énergie onirique."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "pa7-kiti-kon-2026-sc7",
+     "nom": "7. Les aléas de la traversée",
+     "lieu": "Atlantique, canal de Panama, Pacifique (triangle des Bermudes en passant)",
+     "notes": "Des incidents à placer à volonté entre les grandes scènes, sur l'Atlantique, dans le canal de Panama et sur le Pacifique (en passant par le triangle des Bermudes) :\n• le Kiti-Kon se perd (pas d'électronique) ;\n• pénurie d'eau ;\n• avarie de voile ou de gouvernail ;\n• tempête soudaine et violente ;\n• un étudiant traître ou insupportable monte l'équipage les uns contre les autres, provoque des pannes, jette du matériel par-dessus bord ;\n• près du triangle des Bermudes, tout peut arriver.\n\nCes incidents peuvent faire échouer l'expédition de façon ridicule (rebrousser chemin, accoster faute d'eau), ce qui ferait ricaner le monde entier.",
+     "combat": false,
+     "npcs": [],
+     "live": null,
+     "choix": [
+      {
+       "id": "pa7-kiti-kon-2026-sc7-ch1",
+       "q": "Y a-t-il un traître parmi les étudiants ?",
+       "opts": [
+        {
+         "t": "Oui",
+         "suite": "À démasquer avant qu'il ne sabote une étape cruciale. Pour qui travaille-t-il ? Les démons, Dominique, ou c'est un simple jaloux ?"
+        },
+        {
+         "t": "Juste un pénible",
+         "suite": "Tensions à bord, disputes, petites pannes. Du jeu de rôle à bord plutôt qu'un ennemi."
+        },
+        {
+         "t": "Non",
+         "suite": "L'équipage reste soudé. Gardez les autres aléas."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "pa7-kiti-kon-2026-sc8",
+     "nom": "8. Arrivée à Tahiti (ou naufrage héroïque)",
+     "lieu": "Papeete, Tahiti",
+     "notes": "Réussite : accueil en héros à Papeete. Njord a remis les Vikings à la mode et Asgard reprend des forces. Tapelku gère l'après : best-sellers, jouets et maquettes vikings, série dérivée, prolongation de l'effet médiatique.\n\nÉchec : l'opération peut quand même avoir porté ses fruits, selon la manière. Couler sous les crocs d'un serpent de mer reste glorieux. Être stoppé par les gardes-côtes, se perdre ou manquer d'eau fait sombrer le projet dans l'oubli ou le ridicule. Face à un échec humiliant, Tapelku saborde lui-même le drakkar et met en scène un naufrage héroïque.\n\nLes fiches des PNJ sont dans le fichier « Petites Apocalypses 7 – L'épopée du Kiti-Kon 2026 – PNJ ».",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "pa7-kiti-kon-2026-professeur-aime-tapelku-8",
+       "nom": "Professeur Aimé Tapelku",
+       "source": "Héros païen viking, chef de l'expédition",
+       "type": "paien",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 6,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Navigation 4, Savoir (histoire viking) 5, Métier : charpentier de marine 3, Discussion 3 (valeurs estimées)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Grand, la cinquantaine, crâne dégarni et couronne de cheveux blancs, yeux bleus, sourire franc. D'origine scandinave, installé en France après une quinzaine d'années aux États-Unis ; connu pour ses reconstitutions vikings. Courageux, digne, dévoué au panthéon viking, engagé dans l'écologie et les droits de l'homme. Adore naviguer."
+      },
+      {
+       "id": "pa7-kiti-kon-2026-njord-8",
+       "nom": "Njord",
+       "source": "Dieu viking du voyage, commanditaire",
+       "type": "paien",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nVeut recharger Asgard en énergie onirique par un exploit médiatique : un langskip traditionnel qui relie Rouen à Tahiti. Engage la DTC pour protéger le bateau et son équipage.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "pa7-kiti-kon-2026-sc8-ch1",
+       "q": "Comment se termine l'épopée ?",
+       "opts": [
+        {
+         "t": "Arrivée triomphale",
+         "suite": "Plein succès pour Njord. Énergie onirique pour Asgard, contrat rempli pour la DTC."
+        },
+        {
+         "t": "Naufrage héroïque",
+         "suite": "Succès partiel. L'émotion du public profite encore au panthéon viking."
+        },
+        {
+         "t": "Échec ridicule",
+         "suite": "Effet médiatique quasi nul. Njord est mécontent de la DTC."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "pa7-kiti-kon-2026-sc9",
+     "nom": "Autres PNJ du scénario",
+     "lieu": "",
+     "notes": "PNJ du fichier des personnages qui ne sont cités dans aucune scène en particulier (rencontres, renforts, figurants).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "pa7-kiti-kon-2026-etudiant-d-equipage-9",
+       "nom": "Étudiant d'équipage",
+       "source": "Étudiant en histoire, bâtisseur puis rameur",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Savoir (histoire) 2, Navigation 1, Athlétisme 1 (valeurs estimées)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Jeunes gens choisis par Tapelku : dynamiques, compétents, sympathisants de la cause viking. Certains restent à bord pour la traversée."
+      },
+      {
+       "id": "pa7-kiti-kon-2026-demon-saboteur-9",
+       "nom": "Démon saboteur",
+       "source": "Démon de grade 1 qui s'amuse (chantier de Rouen)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 11,
+        "ag": 8,
+        "pe": 6,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 13,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 15,
+       "seuilsFix": [
+        7,
+        15,
+        22,
+        30
+       ],
+       "armes": [
+        {
+         "n": "Griffes",
+         "att": 12,
+         "prec": 0,
+         "puis": 9,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 4
+        },
+        {
+         "n": "Forme de combat",
+         "r": 4
+        },
+        {
+         "n": "Membre exotique : griffes",
+         "r": 0
+        }
+       ],
+       "talents": "Corps à corps 7+, Discrétion 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Auteurs des deux sabotages (incendie de la réserve de bois, puis tentative de raser le hangar presque terminé). Fuient dès qu'ils sont repérés : prétexte à une poursuite nocturne dans le centre de Rouen."
+      },
+      {
+       "id": "pa7-kiti-kon-2026-serpent-de-mer-9",
+       "nom": "Serpent de mer",
+       "source": "Démon de Velphar, grade 2, transformé",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 14,
+        "ag": 8,
+        "pe": 6,
+        "vo": 6,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 12,
+       "prot": 4,
+       "pfFix": 10,
+       "pp": 25,
+       "seuilsFix": [
+        10,
+        20,
+        30,
+        40
+       ],
+       "armes": [
+        {
+         "n": "Morsure",
+         "att": 16,
+         "prec": 0,
+         "puis": 10,
+         "melee": true
+        },
+        {
+         "n": "Coup de queue (renverse les rameurs)",
+         "att": 14,
+         "prec": 0,
+         "puis": 8,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Transformation",
+         "r": 8
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Membre exotique : crocs",
+         "r": 0
+        }
+       ],
+       "talents": "Corps à corps 8, Natation 8, Discrétion 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Agacé par le regain d'intérêt pour les vikings : un Asgard en déclin arrangeait bien les démons. Attaque le drakkar en pleine mer ; l'assaut doit être terrible, voire faire chavirer le bateau."
+      },
+      {
+       "id": "pa7-kiti-kon-2026-garde-cote-americain-9",
+       "nom": "Garde-côte américain",
+       "source": "Agent des US Coast Guard, manipulé par Dominique",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Pistolet de service",
+         "att": 4,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Tir 2, Administration 3, Poser des questions idiotes 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Arraisonnent le drakkar dans les eaux des États-Unis et infligent un interrogatoire interminable. Ne cherchent pas le combat : frapper un garde-côte ferait un scandale qui couperait court à l'expédition, exactement ce que veut Dominique."
+      }
+     ],
+     "live": null,
+     "choix": []
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

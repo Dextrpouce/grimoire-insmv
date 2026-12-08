@@ -1,0 +1,1210 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "ag3-ca-complote-2026",
+   "nom": "Angelots en gelée 2026 – Ça complote dans la compote",
+   "resume": "Henry Potier, 42 ans, a inventé la compote par accident : une compote ratée renversée sur un plan de travail où il avait fait des expériences de chimie. Avec des copains du foot, il a monté l'entreprise Poterne, mais il a fait breveter la recette à son seul nom. Volage, il couvre ses escapades avec l'alibi de son collègue Dutilleul.\n\nCe week-end-là, à Honfleur avec sa maîtresse Élisabeth, il a rencontré par hasard sa fille cachée, Brune. Puis il est parti à Brest vendre en secret son brevet à Ellèmol (ange de Marc) pour Jerbé, filiale d'une multinationale angélique. Il a prêté sa voiture à Élisabeth, qui se l'est fait voler par Lou Zeur. L'accident de Lou fait croire à la mort d'Henry.\n\nLe fil de l'enquête : domicile et bureau, puis la voiture dans le champ, la ferme (Lou Zeur, relevé de compte), Élisabeth, Strasbourg et Dutilleul (facultatif), le restaurant AAA de Honfleur (Augustin, Romain De Ségur), Brune à Pont-l'Évêque, et enfin Brest (l'hôtel d'Henry, puis Jerbé).\n\nLa gestion du temps : vous décidez si les PJ arrivent avant ou après la vente, selon leur rapidité.\n\nRécompenses : pas de barème de PA dans le livre. Succès seulement si le secret est détruit ou rapporté avec preuves. Bonus pour les anges contrariés et pour les mauvaises actions commises en route.\n\nNote. Une page de la source manquait (la fin de la ferme et le début de la piste vers Élisabeth). La scène 5 est reconstituée.",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « Angelots en gelée – Ça complote dans la compote ».\n\nScénario INS parodique et linéaire, transposé en 2026. La compote Poterne rend les gens heureux et gentils. Un lapin démoniaque d'animalerie charge les PJ d'éliminer Henry Potier, le dernier humain qui connaît l'ingrédient secret, et de détruire la recette. De fausse piste en fausse piste, ils remontent jusqu'à Brest, où Henry s'apprête à vendre son brevet à une filiale tenue par des anges.\n\nAmbiance. Une enquête de vaudeville : maîtresse, fille cachée, alibi de collègue, voiture volée. Chaque témoin mène au suivant. La seule vraie tension est le temps : arriver avant ou après la vente change tout.\n\nCE QUI SE PASSE VRAIMENT\nHenry Potier, 42 ans, a inventé la compote par accident : une compote ratée renversée sur un plan de travail où il avait fait des expériences de chimie. Avec des copains du foot, il a monté l'entreprise Poterne, mais il a fait breveter la recette à son seul nom. Volage, il couvre ses escapades avec l'alibi de son collègue Dutilleul.\n\nCe week-end-là, à Honfleur avec sa maîtresse Élisabeth, il a rencontré par hasard sa fille cachée, Brune. Puis il est parti à Brest vendre en secret son brevet à Ellèmol (ange de Marc) pour Jerbé, filiale d'une multinationale angélique. Il a prêté sa voiture à Élisabeth, qui se l'est fait voler par Lou Zeur. L'accident de Lou fait croire à la mort d'Henry.\n\nLe fil de l'enquête : domicile et bureau, puis la voiture dans le champ, la ferme (Lou Zeur, relevé de compte), Élisabeth, Strasbourg et Dutilleul (facultatif), le restaurant AAA de Honfleur (Augustin, Romain De Ségur), Brune à Pont-l'Évêque, et enfin Brest (l'hôtel d'Henry, puis Jerbé).\n\nLa gestion du temps : vous décidez si les PJ arrivent avant ou après la vente, selon leur rapidité.\n\nRécompenses : pas de barème de PA dans le livre. Succès seulement si le secret est détruit ou rapporté avec preuves. Bonus pour les anges contrariés et pour les mauvaises actions commises en route.\n\nNote. Une page de la source manquait (la fin de la ferme et le début de la piste vers Élisabeth). La scène 5 est reconstituée.",
+   "scenes": [
+    {
+     "id": "ag3-ca-complote-2026-sc1",
+     "nom": "1. La Maison du Lapin",
+     "lieu": "Animalerie du quartier des PJ",
+     "notes": "Convocation par la poste : une enveloppe rose ornée d'un lapin, rendez-vous à l'animalerie « La Maison du Lapin », dans le quartier des PJ. Un magasin banal, une vendeuse humaine qui ne sait rien.\n\nEntre les cages, un petit lapin noir et blanc les interpelle et leur donne la mission : saboter la production de la compote Poterne, qui rend les gens heureux… et gentils les uns envers les autres. C'est insupportable pour l'Enfer, sans parler de la pub et de son refrain, que tout le monde fredonne et que les réseaux ont transformé en trend.\n\nTrois personnes connaissent l'ingrédient secret. Gérard Manvussat et Jean Évudotre seront éliminés par d'autres équipes. Les PJ doivent s'occuper de la troisième, Henry Potier (le tuer ou l'enlever), et détruire ou récupérer toute trace écrite de la recette, discrètement.\n\nLe lapin donne la description et l'adresse d'Henry, et prévient que la compote pourrait être une opération angélique, ou au moins protégée par des anges.\n\nCe que les PJ ignorent : Henry n'est pas en danger. Il est simplement parti vendre en douce sa recette à Jerbé, une filiale angélique de Brest.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-vigiles-de-jerbe-1",
+       "nom": "Vigiles de Jerbé",
+       "source": "Sécurité de l'usine (humains incorruptibles)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 4,
+        "pe": 5,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Matraque",
+         "att": 4,
+         "prec": 0,
+         "puis": 1,
+         "melee": true
+        },
+        {
+         "n": "Revolver",
+         "att": 4,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Athlétisme 2, Corps à corps 2, Défense 2, Tir 2, Vigilance 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Un vigile à chaque coin de couloir, maîtres-chiens la nuit ; aucun ne se laisse corrompre."
+      },
+      {
+       "id": "ag3-ca-complote-2026-anges-de-jerbe-1",
+       "nom": "Anges de Jerbé",
+       "source": "Anges dirigeants de la filiale (profil estimé : ange de Marc, PNJ rapide de grade 0)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 10,
+        "pr": 10,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 10,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Arme de prédilection",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 2
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 2
+        }
+       ],
+       "talents": "Attaque 2, Défense 4, Physique 3, Mental 5, Social 6",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Les anges qui tiennent la direction et gardent le coffre du PDG, « dévoués corps et âme » à leur cause. Le livre ne les chiffre pas : profil « ange de Marc » des PNJ rapides (livret de l'écran), arme estimée ; nombre au choix du MJ."
+      },
+      {
+       "id": "ag3-ca-complote-2026-le-lapin-de-la-maison-du-lapin-1",
+       "nom": "Le lapin de la Maison du Lapin",
+       "source": "Démon commanditaire (petit lapin noir et blanc d'animalerie)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nDonne la mission aux PJ au milieu des cages ; la vendeuse n'est au courant de rien. Les prévient que la compote pourrait être protégée par des anges.\nPas de caractéristiques."
+      },
+      {
+       "id": "ag3-ca-complote-2026-henry-potier-1",
+       "nom": "Henry Potier",
+       "source": "Inventeur de la compote Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie, BTS de vente. Une compote ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la compote qui rend heureux ; il a fait breveter la recette à son seul nom. Marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son hôtel de Brest, dont une falsifiée."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag3-ca-complote-2026-sc2",
+     "nom": "2. La scène du futur crime",
+     "lieu": "Domicile et bureau d'Henry Potier",
+     "notes": "Chez Henry : personne. Sa femme, Anne-Sophie, est en tournée de réunions « Boîtes-en-plastique ». Un enfant est en colonie, l'autre en Bretagne chez une copine. Quand les PJ la trouvent, elle croit Henry au colloque de Strasbourg sur les quotas européens de pommes, à la place de son collègue Dutilleul, empêché au dernier moment (Henry disait avoir une intervention importante à y faire).\n\nAu bureau : personne ne s'inquiète, son absence était prévue. Dutilleul ? Parti à Strasbourg, injoignable en journée (téléphone éteint pendant les conférences), au restaurant le soir.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-henry-potier-2",
+       "nom": "Henry Potier",
+       "source": "Inventeur de la compote Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie, BTS de vente. Une compote ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la compote qui rend heureux ; il a fait breveter la recette à son seul nom. Marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son hôtel de Brest, dont une falsifiée."
+      },
+      {
+       "id": "ag3-ca-complote-2026-dutilleul-2",
+       "nom": "Dutilleul",
+       "source": "Collègue d'Henry chez Poterne, son alibi habituel",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nOfficiellement au colloque de Strasbourg à la place d'Henry. Sait qu'Henry était en week-end avec sa maîtresse. Méfiant (il croit à des détectives de l'épouse) mais facile à impressionner. Peut révéler que le brevet est au nom d'Henry et que la concurrence fait des offres juteuses.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag3-ca-complote-2026-sc3",
+     "nom": "3. La voiture dans le champ",
+     "lieu": "Parking de Poterne, puis un champ en pleine campagne",
+     "notes": "La piste passe par la voiture d'Henry. Sa place réservée au parking de Poterne (avec l'immatriculation), un contact policier, la presse locale, France 3 (voire le JT national), un coup de chance ou la géolocalisation de la voiture mènent au véhicule abandonné dans un champ, en pleine campagne.\n\nElle est cabossée, inutilisable, avec du sang récent côté conducteur. Si les PJ concluent à la mort d'Henry et s'arrêtent là, leur hiérarchie leur tombera dessus.\n\nDes traces de passage et de sang, de plus en plus rares, mènent à la seule ferme des environs. Si la police est passée, elle n'a rien trouvé : l'analyse du sang est en cours, les fermiers n'ont rien vu.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-henry-potier-3",
+       "nom": "Henry Potier",
+       "source": "Inventeur de la compote Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie, BTS de vente. Une compote ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la compote qui rend heureux ; il a fait breveter la recette à son seul nom. Marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son hôtel de Brest, dont une falsifiée."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag3-ca-complote-2026-sc4",
+     "nom": "4. La ferme, sans célébrités dedans",
+     "lieu": "Ferme isolée (vieux cheval, moutons, poules, oies)",
+     "notes": "Une ferme isolée : un vieux cheval, des moutons, des poules, des oies. Un couple de fermiers robustes et rougeauds, la cinquantaine, qui vit du potager et des marchés. Interrogés ou non par la police, ils voient les PJ d'un mauvais œil, n'ont « rien vu » et pressent tout le monde de partir (un empressement suspect). Autour, d'autres traces de sang : le blessé s'est traîné, ou a été porté, jusqu'à la ferme.\n\nPour entrer : se faire inviter (un duel à la liqueur d'oignon ?) ou fureter discrètement.\n\nAu grenier : Lou Zeur, leur fils unique, presque trente ans, blessé et soigné à la maison. Ce n'est pas Henry. Il a volé la voiture à Rambouillet, rue Victor-Huguenot, et s'est planté près de chez ses parents, qui le protègent.\n\nIndice : la mère a vidé la voiture et tout brûlé (papiers, courrier, un préservatif usagé), sauf un rouge à lèvres qu'elle a gardé. Un bout de relevé de compte a échappé aux flammes. Avec l'adresse du vol, il mène à Élisabeth, chez qui la voiture était garée.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-henry-potier-4",
+       "nom": "Henry Potier",
+       "source": "Inventeur de la compote Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie, BTS de vente. Une compote ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la compote qui rend heureux ; il a fait breveter la recette à son seul nom. Marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son hôtel de Brest, dont une falsifiée."
+      },
+      {
+       "id": "ag3-ca-complote-2026-elisabeth-4",
+       "nom": "Élisabeth",
+       "source": "Maîtresse d'Henry (mariée, phobie des trains)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nA passé le week-end à Honfleur avec Henry ; il lui a prêté sa voiture pour rentrer et elle l'a garée dans sa rue, à Rambouillet, où Lou Zeur l'a volée. Elle a remarqué la jolie blonde du restaurant AAA. Selon l'attitude des PJ, elle peut se mettre à douter de son amant, voire péter les plombs.\nPas de caractéristiques."
+      },
+      {
+       "id": "ag3-ca-complote-2026-lou-zeur-4",
+       "nom": "Lou Zeur",
+       "source": "Voleur de la voiture, fils des fermiers (près de trente ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nA volé la voiture d'Henry rue Victor-Huguenot à Rambouillet et s'est planté près de la ferme de ses parents. Blessé, caché au grenier, il a peur et s'ennuie.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag3-ca-complote-2026-sc5",
+     "nom": "5. Élisabeth",
+     "lieu": "Rambouillet, chez Élisabeth",
+     "notes": "Rambouillet, chez Élisabeth (scène reconstituée).\n\nÉlisabeth a passé le week-end avec Henry à Honfleur. Au restaurant AAA, une jolie jeune femme, à la table voisine, regardait Henry. Il s'est absenté en même temps qu'elle. Ensuite, Henry a écourté le week-end en prétextant une urgence liée à la compote. Comme elle a la phobie des trains, il lui a prêté sa voiture (garée dans sa rue, d'où le vol), a refusé qu'elle reste seule à l'hôtel, puis devait prendre le train pour Paris et Strasbourg.\n\nElle peut se mettre à douter de son amant selon ce que disent les PJ (surtout s'ils ont déjà semé la zizanie chez Anne-Sophie), ou péter les plombs et compliquer l'enquête. Elle n'en sait pas plus, mais peut donner le nom du restaurant.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-henry-potier-5",
+       "nom": "Henry Potier",
+       "source": "Inventeur de la compote Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie, BTS de vente. Une compote ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la compote qui rend heureux ; il a fait breveter la recette à son seul nom. Marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son hôtel de Brest, dont une falsifiée."
+      },
+      {
+       "id": "ag3-ca-complote-2026-elisabeth-5",
+       "nom": "Élisabeth",
+       "source": "Maîtresse d'Henry (mariée, phobie des trains)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nA passé le week-end à Honfleur avec Henry ; il lui a prêté sa voiture pour rentrer et elle l'a garée dans sa rue, à Rambouillet, où Lou Zeur l'a volée. Elle a remarqué la jolie blonde du restaurant AAA. Selon l'attitude des PJ, elle peut se mettre à douter de son amant, voire péter les plombs.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag3-ca-complote-2026-sc5-ch1",
+       "q": "Comment Élisabeth réagit-elle aux questions des PJ ?",
+       "opts": [
+        {
+         "t": "Elle doute de son amant",
+         "suite": "Elle confie l'épisode de la jolie blonde du restaurant AAA."
+        },
+        {
+         "t": "Elle pète les plombs",
+         "suite": "Scandale, crise de nerfs. Les PJ devront retrouver le restaurant par eux-mêmes (le paiement sur son relevé bancaire, par exemple)."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag3-ca-complote-2026-sc6",
+     "nom": "6. Colloque à Strasbourg (facultatif)",
+     "lieu": "Colloque « Les pommes en question », Strasbourg",
+     "notes": "Le colloque « Les pommes en question » : producteurs, transformateurs et cuisiniers de pommes. Les PJ peuvent y aller dès qu'ils en entendent parler. Dutilleul s'apprête à présenter la compote Poterne.\n\nDutilleul n'a pas de nouvelles d'Henry. Au téléphone, Henry lui a dit partir en week-end avec sa maîtresse et l'a pris pour alibi, comme d'habitude (ils se rendent ce service). Méfiant au début (des détectives privés de l'épouse ?), il cède vite si on le menace.\n\nIl peut décrire Henry et laisser entendre que le vrai patron, c'est lui (le brevet est à son nom), que la concurrence bave d'envie et qu'Henry refuse régulièrement des offres juteuses. Distillez ces infos sans que les PJ devinent trop vite qu'Henry est parti vendre sa recette.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-henry-potier-6",
+       "nom": "Henry Potier",
+       "source": "Inventeur de la compote Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie, BTS de vente. Une compote ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la compote qui rend heureux ; il a fait breveter la recette à son seul nom. Marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son hôtel de Brest, dont une falsifiée."
+      },
+      {
+       "id": "ag3-ca-complote-2026-dutilleul-6",
+       "nom": "Dutilleul",
+       "source": "Collègue d'Henry chez Poterne, son alibi habituel",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nOfficiellement au colloque de Strasbourg à la place d'Henry. Sait qu'Henry était en week-end avec sa maîtresse. Méfiant (il croit à des détectives de l'épouse) mais facile à impressionner. Peut révéler que le brevet est au nom d'Henry et que la concurrence fait des offres juteuses.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag3-ca-complote-2026-sc7",
+     "nom": "7. Honfleur la romantique",
+     "lieu": "Restaurant AAA, Honfleur",
+     "notes": "Passage obligé au restaurant AAA : la jeune femme mènera les PJ jusqu'à Henry.\n\nAugustin, le maître d'hôtel (grand, mince, vieux, digne), ne parle pas des clients aux inconnus. Mais le logiciel de réservation (nom et numéro de table) et les paiements par carte permettent de retrouver les clients. Il se souvient qu'une jeune fille de la table derrière Henry lui a demandé, contre un bon pourboire, de faire appeler Henry au téléphone du restaurant. Elle est revenue ravie. Il ne parle que s'il y trouve un intérêt moral ou financier, ou par instinct de survie.\n\nLes trois tables voisines :\n• Alain Delamotte, professeur d'université à Caen, déjeunait avec sa vieille mère : fausse piste vite écartée.\n• Eliott Warsaw, jeune Anglais en vacances dans un hôtel de Honfleur avec sa copine : fausse piste.\n• Romain De Ségur, peintre de Honfleur, avait invité ses amis pour fêter sa première expo dans une galerie connue (affiches partout, et des stories en pagaille sur son compte). Sympathique et lunaire, il répond volontiers : un bobard crédible suffit pour avoir les adresses. Avec lui : Antoine Bergeaux, Lucille Fère (laide, ce n'est pas elle), Brune Lampion (jolie blonde) et Sylvain Martine. Il a une photo du groupe, sait que Brune travaille chez un fleuriste à Pont-l'Évêque, et a son numéro et son compte Instagram.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-henry-potier-7",
+       "nom": "Henry Potier",
+       "source": "Inventeur de la compote Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie, BTS de vente. Une compote ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la compote qui rend heureux ; il a fait breveter la recette à son seul nom. Marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son hôtel de Brest, dont une falsifiée."
+      },
+      {
+       "id": "ag3-ca-complote-2026-brune-lampion-7",
+       "nom": "Brune Lampion",
+       "source": "Fleuriste à Pont-l'Évêque, 21 ans, fille cachée d'Henry",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nPetite blonde timide, élevée par une mère instable morte il y a deux ans. Au restaurant AAA de Honfleur, elle a reconnu son père (Henry) et l'a fait demander au téléphone ; ils ont passé la journée suivante ensemble. Elle a son numéro et sait qu'il est parti à Brest pour un déplacement « décisif ». Coopère plus ou moins selon la manière des PJ. Levier possible (menace) contre Henry.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag3-ca-complote-2026-sc8",
+     "nom": "8. Pont-l'Évêque",
+     "lieu": "Pont-l'Évêque : petit immeuble du centre, puis boutique de fleuriste",
+     "notes": "Brune se trouve facilement en ligne. Elle n'est pas chez elle, dans un petit immeuble du centre (elle travaille), et les voisins peuvent indiquer la boutique de fleurs du centre-ville. Elle compose un bouquet et vient accueillir les PJ.\n\nCe qu'elle sait : née d'une mère instable et d'un homme de passage, elle avait vu des photos de son père sans connaître son nom. Au restaurant, l'homme qui s'est retourné pour leur demander moins de bruit, c'était lui. Elle l'a fait appeler au téléphone et s'est présentée. Il s'est souvenu de sa mère et a accepté de la revoir. Le lendemain, journée idyllique (glace, cadeaux, « je peux t'appeler papa ? »). Henry écoutait plus qu'il ne parlait.\n\nLe soir, il est parti pour un déplacement d'affaires très important à Brest, « un tournant dans sa carrière ». Ils ont échangé leurs numéros, et il l'a appelée la veille au soir depuis Brest.\n\nSa coopération dépend de la façon dont les PJ présentent les choses. C'est aussi un levier possible (une menace) contre Henry.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-henry-potier-8",
+       "nom": "Henry Potier",
+       "source": "Inventeur de la compote Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie, BTS de vente. Une compote ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la compote qui rend heureux ; il a fait breveter la recette à son seul nom. Marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son hôtel de Brest, dont une falsifiée."
+      },
+      {
+       "id": "ag3-ca-complote-2026-brune-lampion-8",
+       "nom": "Brune Lampion",
+       "source": "Fleuriste à Pont-l'Évêque, 21 ans, fille cachée d'Henry",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nPetite blonde timide, élevée par une mère instable morte il y a deux ans. Au restaurant AAA de Honfleur, elle a reconnu son père (Henry) et l'a fait demander au téléphone ; ils ont passé la journée suivante ensemble. Elle a son numéro et sait qu'il est parti à Brest pour un déplacement « décisif ». Coopère plus ou moins selon la manière des PJ. Levier possible (menace) contre Henry.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag3-ca-complote-2026-sc9",
+     "nom": "9. Brest la venteuse",
+     "lieu": "Brest : hôtel de luxe d'Henry, puis siège de Jerbé",
+     "notes": "Henry loge dans un hôtel chic. En périphérie, une entreprise agroalimentaire affiche le slogan « Manger bon rend meilleur » : Jerbé, filiale d'une multinationale (agroalimentaire, textile, services) dirigée par des anges pour rendre la vie des gens plus douce et les rendre meilleurs. La compote Poterne est leur rêve.\n\nEllèmol, ange de Marc, a proposé à Henry une somme astronomique et une rente pour son brevet. Henry hésite encore, mais a accepté de le rencontrer. Ses associés ne savent rien (le brevet est à son seul nom, alors que l'entreprise appartient à plusieurs). Ellèmol le fait surveiller et protéger.\n\nAvant la vente : l'enveloppe est dans le coffre de l'hôtel, que seul Henry peut ouvrir. Il y en a deux, dont une falsifiée. Moyens de pression : menacer Henry ou sa fille, le faire chanter avec sa double vie… Henry ruse au maximum ou exige une compensation au moins égale à l'offre d'Ellèmol. S'en prendre physiquement à lui, c'est attirer les anges, qui ont peut-être déjà repéré les PJ et peuvent tenter de les capturer et de les garder à l'usine. Victime de chantage, Henry peut prévenir Ellèmol.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-ellemol-9",
+       "nom": "Ellèmol",
+       "source": "Ange de Marc, grade 2 (Jerbé, filiale angélique de Brest)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 8,
+        "vo": 10,
+        "pr": 10,
+        "foi": 8
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 25,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Détection des ennemis",
+         "r": 6
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 6
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 6
+        }
+       ],
+       "talents": "Baratin 7, Défense 4, Discussion 6",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Chargé par la multinationale angélique de racheter le secret de la compote : il a proposé à Henry une somme astronomique et une rente pour son brevet, et fait surveiller (et protéger) Henry jusqu'à la vente. Négociateur redoutable, pas un combattant."
+      },
+      {
+       "id": "ag3-ca-complote-2026-vigiles-de-jerbe-9",
+       "nom": "Vigiles de Jerbé",
+       "source": "Sécurité de l'usine (humains incorruptibles)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 4,
+        "pe": 5,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Matraque",
+         "att": 4,
+         "prec": 0,
+         "puis": 1,
+         "melee": true
+        },
+        {
+         "n": "Revolver",
+         "att": 4,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Athlétisme 2, Corps à corps 2, Défense 2, Tir 2, Vigilance 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Un vigile à chaque coin de couloir, maîtres-chiens la nuit ; aucun ne se laisse corrompre."
+      },
+      {
+       "id": "ag3-ca-complote-2026-anges-de-jerbe-9",
+       "nom": "Anges de Jerbé",
+       "source": "Anges dirigeants de la filiale (profil estimé : ange de Marc, PNJ rapide de grade 0)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 10,
+        "pr": 10,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 10,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Arme de prédilection",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 2
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 2
+        }
+       ],
+       "talents": "Attaque 2, Défense 4, Physique 3, Mental 5, Social 6",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Les anges qui tiennent la direction et gardent le coffre du PDG, « dévoués corps et âme » à leur cause. Le livre ne les chiffre pas : profil « ange de Marc » des PNJ rapides (livret de l'écran), arme estimée ; nombre au choix du MJ."
+      },
+      {
+       "id": "ag3-ca-complote-2026-henry-potier-9",
+       "nom": "Henry Potier",
+       "source": "Inventeur de la compote Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie, BTS de vente. Une compote ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la compote qui rend heureux ; il a fait breveter la recette à son seul nom. Marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son hôtel de Brest, dont une falsifiée."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag3-ca-complote-2026-sc9-ch1",
+       "q": "Les PJ arrivent-ils avant que Henry ait vendu son secret ?",
+       "opts": [
+        {
+         "t": "Oui, avant la vente",
+         "suite": "Il faut obtenir la vraie enveloppe du coffre de l'hôtel par la ruse, la menace ou le chantage."
+        },
+        {
+         "t": "Non, trop tard",
+         "suite": "La recette est chez Jerbé. Infiltration de l'usine et baston avec les anges (scène 10)."
+        }
+       ],
+       "entry": null
+      },
+      {
+       "id": "ag3-ca-complote-2026-sc9-ch2",
+       "q": "Que deviennent Henry et son secret ?",
+       "opts": [
+        {
+         "t": "Les PJ récupèrent la vraie enveloppe",
+         "suite": "Recette détruite ou rapportée. Mission réussie."
+        },
+        {
+         "t": "Ils récupèrent l'enveloppe falsifiée",
+         "suite": "Les PJ se font avoir. Le secret court toujours."
+        },
+        {
+         "t": "Henry prévient Ellèmol",
+         "suite": "Les anges protègent Henry et traquent les PJ."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag3-ca-complote-2026-sc10",
+     "nom": "10. La forteresse de la bouffe",
+     "lieu": "Usine et siège social de Jerbé, périphérie de Brest",
+     "notes": "L'usine et le siège social de Jerbé, en périphérie de Brest. Un site immense, grillagé et barbelé, des chiens et des maîtres-chiens la nuit, une barrière gardée (il faut être attendu), un accueil où des hôtesses gardent une pièce d'identité « pour vérification », des badges partout. Un vigile à chaque coin de couloir, incorruptible. Faites confiance aux idées des joueurs pour entrer.\n\nQuatre pôles :\n• l'entrée (accueil, commercial, commandes, SAV, réclamations) ;\n• la conception (les grosses têtes) ;\n• l'administration et les chefs ;\n• la fabrication, le plus gros bâtiment.\n\nLe secret est dans le coffre du bureau du PDG, côté administration, là où se trouvent les anges, décidés à le garder. Mais rien ne garantit qu'il y soit : un des anges dirigeants, voire Ellèmol, peut l'avoir gardé sur lui ou mis à l'abri.\n\nLes PJ peuvent chercher l'enveloppe ou tout faire sauter.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-ellemol-10",
+       "nom": "Ellèmol",
+       "source": "Ange de Marc, grade 2 (Jerbé, filiale angélique de Brest)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 8,
+        "vo": 10,
+        "pr": 10,
+        "foi": 8
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 25,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Détection des ennemis",
+         "r": 6
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 6
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 6
+        }
+       ],
+       "talents": "Baratin 7, Défense 4, Discussion 6",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Chargé par la multinationale angélique de racheter le secret de la compote : il a proposé à Henry une somme astronomique et une rente pour son brevet, et fait surveiller (et protéger) Henry jusqu'à la vente. Négociateur redoutable, pas un combattant."
+      },
+      {
+       "id": "ag3-ca-complote-2026-vigiles-de-jerbe-10",
+       "nom": "Vigiles de Jerbé",
+       "source": "Sécurité de l'usine (humains incorruptibles)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 4,
+        "pe": 5,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Matraque",
+         "att": 4,
+         "prec": 0,
+         "puis": 1,
+         "melee": true
+        },
+        {
+         "n": "Revolver",
+         "att": 4,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Athlétisme 2, Corps à corps 2, Défense 2, Tir 2, Vigilance 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Un vigile à chaque coin de couloir, maîtres-chiens la nuit ; aucun ne se laisse corrompre."
+      },
+      {
+       "id": "ag3-ca-complote-2026-anges-de-jerbe-10",
+       "nom": "Anges de Jerbé",
+       "source": "Anges dirigeants de la filiale (profil estimé : ange de Marc, PNJ rapide de grade 0)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 10,
+        "pr": 10,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 10,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Arme de prédilection",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 2
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 2
+        }
+       ],
+       "talents": "Attaque 2, Défense 4, Physique 3, Mental 5, Social 6",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Les anges qui tiennent la direction et gardent le coffre du PDG, « dévoués corps et âme » à leur cause. Le livre ne les chiffre pas : profil « ange de Marc » des PNJ rapides (livret de l'écran), arme estimée ; nombre au choix du MJ."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag3-ca-complote-2026-sc10-ch1",
+       "q": "Comment se termine l'infiltration ?",
+       "opts": [
+        {
+         "t": "Ils récupèrent le secret",
+         "suite": "Mission accomplie. Les anges savent désormais qui les a doublés."
+        },
+        {
+         "t": "Ils font tout sauter",
+         "suite": "Le secret est sans doute détruit, mais impossible d'en être sûr. À prouver à la hiérarchie."
+        },
+        {
+         "t": "Ils sont capturés",
+         "suite": "Les anges les gardent dans l'usine pour les interroger et décider de leur sort."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag3-ca-complote-2026-sc11",
+     "nom": "11. La fin",
+     "lieu": "Retour chez le lapin",
+     "notes": "Retour chez le lapin. Le succès n'est reconnu que si le secret est rapporté ou détruit, preuves à l'appui. Le sort d'Henry importe peu, tant que les gens cessent de se gaver de compote avec cet air béat.\n\nBonus appréciés : avoir contrecarré les plans des anges et leur avoir cassé la figure, et toutes les mauvaises actions commises en route.\n\nÉchec : la hiérarchie n'est pas contente. Les PJ doivent se racheter vite, ou se faire oublier.\n\nLes fiches des PNJ sont dans le fichier « Angelots en gelée 3 – Ça complote dans la compote 2026 – PNJ ».",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-henry-potier-11",
+       "nom": "Henry Potier",
+       "source": "Inventeur de la compote Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie, BTS de vente. Une compote ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la compote qui rend heureux ; il a fait breveter la recette à son seul nom. Marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son hôtel de Brest, dont une falsifiée."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag3-ca-complote-2026-sc11-ch1",
+       "q": "Bilan de la mission ?",
+       "opts": [
+        {
+         "t": "Secret détruit ou rapporté, preuves à l'appui",
+         "suite": "Succès. Bonus si les anges ont été humiliés."
+        },
+        {
+         "t": "Échec",
+         "suite": "Colère des patrons. Se racheter, ou se faire tout petit."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

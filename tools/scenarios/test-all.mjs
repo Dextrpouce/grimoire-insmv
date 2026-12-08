@@ -18,7 +18,7 @@ for (const f of files) {
     for (const n of sc.npcs) {
       const st = S.npcStats(n);
       if (![st.pf, st.bl, st.bg, st.bf, st.ms].every(Number.isFinite)) bad.push(n.nom + ' stats');
-      if (!n.typeId || !S.scen.getType(n.typeId)) bad.push(n.nom + ' sans type');
+      if (!f.startsWith('2026-') && (!n.typeId || !S.scen.getType(n.typeId))) bad.push(n.nom + ' sans type'); // les PNJ 2026 n'ont pas de type de bestiaire
       n.pouvoirs.forEach((p) => { if (!known.has(p.n.toLowerCase())) bad.push(n.nom + ' pouvoir ' + p.n); });
       n.armes.forEach((a) => { if (![a.att, a.prec, a.puis].every(Number.isFinite)) bad.push(n.nom + ' arme ' + a.n); });
     }

@@ -1,0 +1,4600 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "jr4-salt-lake-city-2026",
+   "nom": "Jésus Reviens ! 2026 – 4. Salt Lake City",
+   "resume": "• Début du XIXe siècle. Moroni, grade 3 de Laurent dégoûté par l'Europe post-napoléonienne, s'associe à Mormon, un ange d'Yves renégat. Ils écrivent le Livre de Mormon et le font « découvrir » à Joseph Smith, qui fonde l'Église des Saints des Derniers Jours. La polygamie sert à canaliser les appétits du prophète.\n• Après le lynchage de Smith, Brigham Young prend la tête de l'Église : exode vers l'Ouest, fondation de Salt Lake City, théocratie du Deseret (1848), fortune tirée de l'or de Californie, massacre des dissidents.\n• 1894. Le Paradis découvre l'affaire. Accord négocié par Sharah, Semper Fidelis et Yves : l'Utah rejoint les États-Unis, rattaché à la Confédération de Semper Fidelis. Fin officielle de la polygamie. Moroni est arrêté, dégradé et mis au placard. Mormon est envoyé au Purgatoire.\n• 1978. Révélation opportune qui autorise les Noirs à la prêtrise.\n• L'opération JR. Laurent laisse Moroni « s'évader » de sa résidence surveillée. Semper Fidelis lui expose son plan. Moroni s'incarne dans l'apôtre Boyd K. Pickett, fait passer la succession à l'élection, et tue le prophète quand l'opération commence. Plan à long terme : prendre l'Utah, puis les États-Unis, puis le monde.\n\nL'Église : un président (prophète et voyant), deux conseillers, le Quorum des Douze Apôtres, les Soixante-dix, un évêque par paroisse. Tout homme est prêtre dès 12 ans, et part deux ans en mission à 18 ans. Doctrine secrète : Dieu est un homme exalté, et tout homme peut devenir Dieu. Les temples mormons ne sont pas des lieux sacrés au regard du Grand Jeu. En 2026, l'Église pèse plus de 250 milliards de dollars en investissements, et ses missionnaires font des vidéos TikTok.\n\nLe Quorum : Moroni (Boyd K. Pickett), Viatix (L. Tom Parry), David B. Whitney (le psy), Neal A. Mortensen, Russell M. Nyborg, Dallin H. Ostler, M. Russell Barlow, Joseph B. Wardell, Richard G. Stoddard, Robert D. Harding, Jeffrey R. Hollister, Henry B. Ellsworth. Les conseillers de la Première Présidence : Thomas S. Madsen et James E. Farr.",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « Jésus Reviens ! – 4. Salt Lake City ».\n\nÉpisode de la campagne « Jésus Reviens ! », pour Magna Veritas, transposé en 2026. Le prophète mormon vient d'être assassiné par Moroni, ange de Laurent et cofondateur du mormonisme, incarné dans un apôtre. Une semaine d'élection au Quorum des Douze, entre un démon de Scox infiltré, un psy qui s'ignore, une équipe de démons de Denver et les renforts sudistes de Semper Fidelis.\n\nAmbiance. Huis clos urbain dans les hautes sphères mormones. Le scénario n'est pas linéaire : la chronologie (J à J+7) décrit ce qui se passe sans les PJ. Improvisez selon les motivations des PNJ.\n\nNote. Les apôtres de l'original étaient ceux du Quorum de 2003, presque tous morts depuis. Ils sont remplacés ici par des apôtres inventés, avec les mêmes rôles et les mêmes vices.\n\nCE QUI SE PASSE VRAIMENT\n• Début du XIXe siècle. Moroni, grade 3 de Laurent dégoûté par l'Europe post-napoléonienne, s'associe à Mormon, un ange d'Yves renégat. Ils écrivent le Livre de Mormon et le font « découvrir » à Joseph Smith, qui fonde l'Église des Saints des Derniers Jours. La polygamie sert à canaliser les appétits du prophète.\n• Après le lynchage de Smith, Brigham Young prend la tête de l'Église : exode vers l'Ouest, fondation de Salt Lake City, théocratie du Deseret (1848), fortune tirée de l'or de Californie, massacre des dissidents.\n• 1894. Le Paradis découvre l'affaire. Accord négocié par Sharah, Semper Fidelis et Yves : l'Utah rejoint les États-Unis, rattaché à la Confédération de Semper Fidelis. Fin officielle de la polygamie. Moroni est arrêté, dégradé et mis au placard. Mormon est envoyé au Purgatoire.\n• 1978. Révélation opportune qui autorise les Noirs à la prêtrise.\n• L'opération JR. Laurent laisse Moroni « s'évader » de sa résidence surveillée. Semper Fidelis lui expose son plan. Moroni s'incarne dans l'apôtre Boyd K. Pickett, fait passer la succession à l'élection, et tue le prophète quand l'opération commence. Plan à long terme : prendre l'Utah, puis les États-Unis, puis le monde.\n\nL'Église : un président (prophète et voyant), deux conseillers, le Quorum des Douze Apôtres, les Soixante-dix, un évêque par paroisse. Tout homme est prêtre dès 12 ans, et part deux ans en mission à 18 ans. Doctrine secrète : Dieu est un homme exalté, et tout homme peut devenir Dieu. Les temples mormons ne sont pas des lieux sacrés au regard du Grand Jeu. En 2026, l'Église pèse plus de 250 milliards de dollars en investissements, et ses missionnaires font des vidéos TikTok.\n\nLe Quorum : Moroni (Boyd K. Pickett), Viatix (L. Tom Parry), David B. Whitney (le psy), Neal A. Mortensen, Russell M. Nyborg, Dallin H. Ostler, M. Russell Barlow, Joseph B. Wardell, Richard G. Stoddard, Robert D. Harding, Jeffrey R. Hollister, Henry B. Ellsworth. Les conseillers de la Première Présidence : Thomas S. Madsen et James E. Farr.\n\nTRIC : MODIFICATEURS\n| Événement | TRIC |\n|---|---|\n| Vade retro satanas dans la cathédrale catholique de SLC | +1 |\n| Moroni est neutralisé | −1 |\n| Thomas S. Madsen devient prophète et dénonce l'arnaque mormone | −5 |\n| Viatix devient prophète et commence à pervertir l'Église | −3 |\n| Ve'eem lo ach'shav photographié ivre sous l'apparence de David Whitney | −5 |\n| Richard G. Stoddard devient prophète | +1 |\n| Par scandale révélé sur un apôtre | −2 |\n| Un autre humain que Madsen ou Stoddard devient prophète | −1 |\n| Moroni devient prophète / par semaine où il l'est | +10 / +3 |\n| Moroni déclenche la sécession de l'Utah | +10 |\n| (Jacksonville) La coalition soutient la sécession | +10 |\n\nSeuils liés : 15, Semper Fidelis fait libérer Moroni ; 25, Moroni tue le prophète et, sans les PJ, devient prophète au bout d'une semaine (+10) ; 60, si Moroni est prophète, l'Utah fait sécession (+10), soutenu par la coalition si elle a fusionné (+10).\n\nINDEX D'ACCUSATION\n| Preuve | Valeur |\n|---|---|\n| Témoignage de Moroni | 2 à 6L |\n| Témoignage de Mormon | 2L |\n| Témoignage de Thomas S. Madsen / ses dossiers | 1 / 2 |\n| Témoignage des apôtres | 0 |\n| Témoignage de Viatix | 1 |\n| Témoignage des marshals de la Confédération | 2L |",
+   "scenes": [
+    {
+     "id": "jr4-salt-lake-city-2026-sc1",
+     "nom": "1. Arrivée à Salt Lake City",
+     "lieu": "Salt Lake City (Utah), territoire de la Confédération – Jour J",
+     "notes": "Les PJ arrivent sur une piste laissée, plus ou moins volontairement, par Semper Fidelis ou ses proches, en pleine « campagne électorale ». Le prophète vient de mourir (officiellement d'une crise cardiaque, à 101 ans) et le Quorum des Douze doit désigner son successeur, pour la première fois par un vote.\n\nObjectif : empêcher Moroni de prendre l'Église en main, et rassembler des preuves.\n\nContraintes :\n• Le clergé mormon refuse toute ingérence des forces du Bien et ne pense qu'à l'élection.\n• Sharah ne peut aider qu'indirectement : intervenir en Confédération romprait son statu quo avec Semper Fidelis. Si les PJ lui font remarquer que Semper ne s'est pas gêné à New York, il devient plus généreux (scène 11).\n• Moroni veut rester discret : le meurtre du prophète était déjà « limite ». Le Quorum cache aussi un démon de Scox (Viatix, alias Tom Parry) et un psy (David Whitney), qui s'ignorent mutuellement. Moroni sait qu'il y a des êtres à pouvoirs parmi les apôtres et espère, à tort, qu'il s'agit d'un espion de Dominique.\n• La ville : un quadrillage de blocs sans vrai centre-ville. Temple Square, le « Vatican » des mormons (le temple est interdit aux non-mormons), le gratte-ciel des bureaux de l'Église, un musée de la foi kitsch, un tramway, un lac salé immense qui s'assèche. Deux communautés qui se côtoient sans se mélanger : les gentiles (les non-mormons) et les mormons. Police et presse locales sont contrôlées par l'Église. Racisme ambiant : des PJ blancs et bien portants passent inaperçus, d'autres beaucoup moins.\n• Plus la TRIC est haute, plus les méchants sont sûrs d'eux.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "jr4-salt-lake-city-2026-moroni-boyd-k-pickett-1",
+       "nom": "Moroni (Boyd K. Pickett)",
+       "source": "Ange de Laurent, grade 3 (officiellement dégradé, mais avec ses pouvoirs), apôtre",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 13,
+        "ag": 12,
+        "pe": 10,
+        "vo": 14,
+        "pr": 15,
+        "foi": 10
+       },
+       "def": 18,
+       "prot": 0,
+       "pfFix": 13,
+       "pp": 56,
+       "seuilsFix": [
+        9,
+        19,
+        28,
+        38
+       ],
+       "armes": [
+        {
+         "n": "Épée bâtarde du Moyen-Âge ancienne",
+         "att": 20,
+         "prec": 6,
+         "puis": 8,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Juste-lame",
+         "r": 16
+        },
+        {
+         "n": "Télépathie",
+         "r": 14
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Bénédiction",
+         "r": 4
+        },
+        {
+         "n": "Chant angélique",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Caméléon",
+         "r": 4
+        },
+        {
+         "n": "Polymorphie",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        },
+        {
+         "n": "Supériorité martiale",
+         "r": 12
+        },
+        {
+         "n": "Vitesse",
+         "r": 8
+        },
+        {
+         "n": "Illusions",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 4 (épées 10), Défense 9, Discrétion 7, Discussion 6, Aisance sociale 5, Athlétisme 7, Culture générale 2 (vie des USA au XIXe siècle et Confédération de Laurent 5), Savoir occulte 3 (Église des Saints des Derniers Jours 10+), Intimidation 8, Langue bidon du Livre de Mormon, Savoir militaire 1 (tactique en bataille rangée du Moyen-Âge 6), Survie 2 (montagne 6), Français, Allemand",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le grand méchant de l'épisode. Cofondateur du mormonisme avec Mormon, mis au placard depuis 1894, libéré en douce grâce à Semper Fidelis et à la complaisance de Laurent, incarné dans l'apôtre Boyd K. Pickett. Il a fait changer la règle de succession, puis étouffé le prophète avec un oreiller. Il veut être élu. Sinon, il se révélera comme ange fondateur."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-viatix-l-tom-parry-1",
+       "nom": "Viatix (L. Tom Parry)",
+       "source": "Démon de Scox, grade 2, apôtre",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 10,
+        "pe": 10,
+        "vo": 13,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 22,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Griffes (Membre exotique)",
+         "att": 8,
+         "prec": 0,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Illusions",
+         "r": 6
+        },
+        {
+         "n": "Télépathie",
+         "r": 10
+        },
+        {
+         "n": "Possession",
+         "r": 6
+        },
+        {
+         "n": "Hurlement démoniaque",
+         "r": 4
+        },
+        {
+         "n": "Malédiction",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 4
+        },
+        {
+         "n": "Télékinésie",
+         "r": 6
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        }
+       ],
+       "talents": "Baratin 5, Corps à corps 4, Défense 3, Discrétion 3, Séduction 5, Discussion 5, Aisance sociale 4, Savoir occulte 3 (témoins de Jéhovah 5), Métier (prêtre témoin de Jéhovah) 3, Métier (apôtre mormon) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Manipulateur formé chez les témoins de Jéhovah, premier démon à infiltrer durablement les mormons : incarné depuis près de cinquante ans dans L. Tom Parry (mort dans un peep-show de Las Vegas). Il veut mettre l'Église au service du Mal. Il sait que le prophète a été assassiné et cherche l'ange infiltré."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-david-b-whitney-1",
+       "nom": "David B. Whitney",
+       "source": "Psy indépendant, apôtre",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 4,
+        "pe": 6,
+        "vo": 7,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 8,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3, Discussion 3, Défense 2, Aisance sociale 4, Savoir occulte 1 (Église des Saints des Derniers Jours 3), Métier (apôtre mormon) 3, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Tchèque. Pouvoirs psioniques : Pouvoirs psychiques 3 (Télépathie 3), Pouvoirs offensifs 2 (Lire les pensées 2), Pouvoirs martiaux 2 (Détection des ennemis 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le plus jeune et le plus sympathique du Quorum : un psy qui s'ignore, converti parce que les mormons trouvent normal d'entendre des voix. Honnête, pieux, persuadé d'être l'élu. Blocage psychologique : il n'utilise ses pouvoirs qu'en priant ou dans un temple."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-marshals-de-la-confederation-walther-mac-1",
+       "nom": "Marshals de la Confédération (Walther MacDougall et William Golding)",
+       "source": "Serviteurs de Dieu de Semper Fidelis, marshals fédéraux (37 et 42 ans)",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 4,
+        "pe": 6,
+        "vo": 5,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 5,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "Revolver de cowboy",
+         "att": 4,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Fusil à pompe",
+         "att": 6,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Coup de poing",
+         "att": 5,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Peur",
+         "r": 2
+        }
+       ],
+       "talents": "Baratin 1, Corps à corps 2+, Défense 3, Enquête 3, Fouille 2+, Intrusion 2+, Métier (marshal fédéral) 2, Athlétisme 2, Culture générale 1 (droit fédéral américain et vie aux USA au troisième millénaire 2+), Savoir occulte 1 (la Confédération de Laurent 2), Être raciste sans en donner l'air 2, Intimidation 2+, Savoir occulte 1 (KKK 2), Tir 2 (armes d'épaule 3)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pros, calmes, sûrs de leur bon droit, pères de famille honnêtes ; leur plaque leur permet d'enquêter dans tous les États. Arrivent à J+3 escortés par les soldats de Dieu d'Alabama. Leur témoignage vaut 2L à l'IA."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-ve-eem-lo-ach-shav-david-deitzer-1",
+       "nom": "Ve'eem lo ach'shav (David Deitzer)",
+       "source": "Démon de Hornet, grade 2, force d'intervention",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 10,
+        "pe": 8,
+        "vo": 6,
+        "pr": 5,
+        "foi": 8
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 25,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Nécrose",
+         "r": 4
+        },
+        {
+         "n": "Larves sous-cutanées",
+         "r": 6
+        },
+        {
+         "n": "Résurrection macabre",
+         "r": 8
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Augmentation de Force",
+         "r": 8
+        },
+        {
+         "n": "Éventration",
+         "r": 8
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 6
+        },
+        {
+         "n": "Malédiction",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        }
+       ],
+       "talents": "Culture générale 1 (vie au XIXe siècle 3), Savoir occulte 1 (le Grand Jeu aux USA 3), Hobby (thé) 4, Paraître hors du coup 4, Baratin 3, Corps à corps 4, Défense 5, Discussion 4, Anglais du XIXe siècle 5, Enquête 4, Savoir militaire 2 (commander une escouade de zombies 4)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarné depuis plus d'un siècle, resté à la fin du XIXe : courtois, gentleman de la côte Est, sportivité très britannique même au combat. Seul péché : le thé à la bergamote. Maître des neuf zombies cachés dans son van. C'est lui qui prend l'apparence de David Whitney au Nevada, puis d'une infirmière pour tuer Robert Harding."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "jr4-salt-lake-city-2026-sc2",
+     "nom": "2. J : la prophétie de Russell Nyborg",
+     "lieu": "Temple de Temple Square, puis hôtel Wigham – Jour J",
+     "notes": "• Tôt le matin, le Quorum prie au temple. Moroni envoie des messages subliminaux à Russell Nyborg, qui entend pour la première fois une voix étrangère et répète qu'un nouveau prophète doit être désigné avant quinze jours.\n• David Whitney panique (les voix parlent à un autre que lui), mitraille Russell de questions et lit ses pensées. Moroni et Tom Parry sentent le pouvoir, prennent chacun David pour un ennemi infiltré, et ne remarquent pas leur propre étrangeté.\n• Richard G. Stoddard fait fixer une date butoir : trois heures de débat pour retenir « dans une semaine pile ».\n• En sortant, Tom, convaincu qu'un ange est infiltré au Quorum, appelle ses collègues. L'après-midi, une équipe de trois démons décolle de Denver. Elle atterrit à SLC dans la nuit et s'installe à l'hôtel Wigham, à côté de Temple Square. Tom leur rend visite : trouver l'ange et le neutraliser discrètement.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "jr4-salt-lake-city-2026-moroni-boyd-k-pickett-2",
+       "nom": "Moroni (Boyd K. Pickett)",
+       "source": "Ange de Laurent, grade 3 (officiellement dégradé, mais avec ses pouvoirs), apôtre",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 13,
+        "ag": 12,
+        "pe": 10,
+        "vo": 14,
+        "pr": 15,
+        "foi": 10
+       },
+       "def": 18,
+       "prot": 0,
+       "pfFix": 13,
+       "pp": 56,
+       "seuilsFix": [
+        9,
+        19,
+        28,
+        38
+       ],
+       "armes": [
+        {
+         "n": "Épée bâtarde du Moyen-Âge ancienne",
+         "att": 20,
+         "prec": 6,
+         "puis": 8,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Juste-lame",
+         "r": 16
+        },
+        {
+         "n": "Télépathie",
+         "r": 14
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Bénédiction",
+         "r": 4
+        },
+        {
+         "n": "Chant angélique",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Caméléon",
+         "r": 4
+        },
+        {
+         "n": "Polymorphie",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        },
+        {
+         "n": "Supériorité martiale",
+         "r": 12
+        },
+        {
+         "n": "Vitesse",
+         "r": 8
+        },
+        {
+         "n": "Illusions",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 4 (épées 10), Défense 9, Discrétion 7, Discussion 6, Aisance sociale 5, Athlétisme 7, Culture générale 2 (vie des USA au XIXe siècle et Confédération de Laurent 5), Savoir occulte 3 (Église des Saints des Derniers Jours 10+), Intimidation 8, Langue bidon du Livre de Mormon, Savoir militaire 1 (tactique en bataille rangée du Moyen-Âge 6), Survie 2 (montagne 6), Français, Allemand",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le grand méchant de l'épisode. Cofondateur du mormonisme avec Mormon, mis au placard depuis 1894, libéré en douce grâce à Semper Fidelis et à la complaisance de Laurent, incarné dans l'apôtre Boyd K. Pickett. Il a fait changer la règle de succession, puis étouffé le prophète avec un oreiller. Il veut être élu. Sinon, il se révélera comme ange fondateur."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-viatix-l-tom-parry-2",
+       "nom": "Viatix (L. Tom Parry)",
+       "source": "Démon de Scox, grade 2, apôtre",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 10,
+        "pe": 10,
+        "vo": 13,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 22,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Griffes (Membre exotique)",
+         "att": 8,
+         "prec": 0,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Illusions",
+         "r": 6
+        },
+        {
+         "n": "Télépathie",
+         "r": 10
+        },
+        {
+         "n": "Possession",
+         "r": 6
+        },
+        {
+         "n": "Hurlement démoniaque",
+         "r": 4
+        },
+        {
+         "n": "Malédiction",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 4
+        },
+        {
+         "n": "Télékinésie",
+         "r": 6
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        }
+       ],
+       "talents": "Baratin 5, Corps à corps 4, Défense 3, Discrétion 3, Séduction 5, Discussion 5, Aisance sociale 4, Savoir occulte 3 (témoins de Jéhovah 5), Métier (prêtre témoin de Jéhovah) 3, Métier (apôtre mormon) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Manipulateur formé chez les témoins de Jéhovah, premier démon à infiltrer durablement les mormons : incarné depuis près de cinquante ans dans L. Tom Parry (mort dans un peep-show de Las Vegas). Il veut mettre l'Église au service du Mal. Il sait que le prophète a été assassiné et cherche l'ange infiltré."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-david-b-whitney-2",
+       "nom": "David B. Whitney",
+       "source": "Psy indépendant, apôtre",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 4,
+        "pe": 6,
+        "vo": 7,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 8,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3, Discussion 3, Défense 2, Aisance sociale 4, Savoir occulte 1 (Église des Saints des Derniers Jours 3), Métier (apôtre mormon) 3, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Tchèque. Pouvoirs psioniques : Pouvoirs psychiques 3 (Télépathie 3), Pouvoirs offensifs 2 (Lire les pensées 2), Pouvoirs martiaux 2 (Détection des ennemis 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le plus jeune et le plus sympathique du Quorum : un psy qui s'ignore, converti parce que les mormons trouvent normal d'entendre des voix. Honnête, pieux, persuadé d'être l'élu. Blocage psychologique : il n'utilise ses pouvoirs qu'en priant ou dans un temple."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-russell-m-nyborg-2",
+       "nom": "Russell M. Nyborg",
+       "source": "Apôtre (79 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 3,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3, Baratin 2, Savoir occulte 1 (Église des Saints des Derniers Jours 3), Métier (apôtre mormon) 3, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Entendre des voix 2+, Changer d'avis subitement 2+, Portugais",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Vieillard schizophrène, heureux et mystique : il entend des voix (son subconscient), demande la réponse au Seigneur à la moindre question et change d'avis à chaque fois. Moroni se sert de lui pour « prophétiser »."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-richard-g-stoddard-2",
+       "nom": "Richard G. Stoddard",
+       "source": "Apôtre (58 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 3,
+        "vo": 4,
+        "pr": 4,
+        "foi": 3
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3+, Baratin 3, Savoir occulte 0+ (Église des Saints des Derniers Jours 1+), Métier (apôtre mormon) 1, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Aisance sociale 3+, Vomir sur les gens 2, Faire des sous-entendus mesquins 3+, Écraser les autres 2, Séduction 2+, Espagnol, Humilier les gens 2, Flagorner 3+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Arriviste obséquieux, sans morale, lâche et mesquin, qui se croit le seul candidat possible. Détesté jusque dans sa famille. Relation sadomasochiste psychologique avec Jeffrey Hollister, qu'il humilie en public."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-ve-eem-lo-ach-shav-david-deitzer-2",
+       "nom": "Ve'eem lo ach'shav (David Deitzer)",
+       "source": "Démon de Hornet, grade 2, force d'intervention",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 10,
+        "pe": 8,
+        "vo": 6,
+        "pr": 5,
+        "foi": 8
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 25,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Nécrose",
+         "r": 4
+        },
+        {
+         "n": "Larves sous-cutanées",
+         "r": 6
+        },
+        {
+         "n": "Résurrection macabre",
+         "r": 8
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Augmentation de Force",
+         "r": 8
+        },
+        {
+         "n": "Éventration",
+         "r": 8
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 6
+        },
+        {
+         "n": "Malédiction",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        }
+       ],
+       "talents": "Culture générale 1 (vie au XIXe siècle 3), Savoir occulte 1 (le Grand Jeu aux USA 3), Hobby (thé) 4, Paraître hors du coup 4, Baratin 3, Corps à corps 4, Défense 5, Discussion 4, Anglais du XIXe siècle 5, Enquête 4, Savoir militaire 2 (commander une escouade de zombies 4)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarné depuis plus d'un siècle, resté à la fin du XIXe : courtois, gentleman de la côte Est, sportivité très britannique même au combat. Seul péché : le thé à la bergamote. Maître des neuf zombies cachés dans son van. C'est lui qui prend l'apparence de David Whitney au Nevada, puis d'une infirmière pour tuer Robert Harding."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "jr4-salt-lake-city-2026-sc3",
+     "nom": "3. J+1 : la campagne électorale",
+     "lieu": "Gratte-ciel de l'Église et ville – J+1",
+     "notes": "• Les démons repèrent la ville séparément, déguisés en touristes, et recensent les présences angéliques autour du temple. Les PJ doivent rester discrets.\n• Au gratte-ciel, les apôtres se rendent visite de bureau en bureau. Candidats déclarés : Thomas Madsen, Moroni, Tom Parry, David Whitney, Richard Stoddard, Robert Harding (Jeffrey Hollister fait campagne pour Stoddard).\n• Méthodes : Madsen invoque sa place de premier conseiller. Moroni joue la doctrine et la tradition (efficace sur les croyants). Tom joue la psychologie et laisse entendre à Neal Mortensen que certains secrets pourraient sortir (sans preuve). Stoddard et Hollister flattent et menacent à mots couverts. Harding, depuis son fauteuil médicalisé, vend une candidature de transition, puisqu'il va mourir.\n\nC'est le bon moment pour que les PJ rencontrent les apôtres.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "jr4-salt-lake-city-2026-thomas-s-madsen-3",
+       "nom": "Thomas S. Madsen",
+       "source": "Premier conseiller de la Première Présidence (86 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 2,
+        "pe": 3,
+        "vo": 5,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3, Savoir occulte 1 (Église des Saints des Derniers Jours 3+), Métier (vice-président mormon) 1+, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Être convaincu de la supercherie de l'Église 2+, Soupçonner tout le monde 2, Vouloir détruire l'Église 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le plus âgé des conseillers, persuadé qu'il deviendrait prophète d'office : grosse déception. Secret : une « révélation » lui a montré que Joseph Smith était un imposteur. Depuis, il accumule en cachette les preuves des incohérences de la doctrine. Il se prend un peu pour le vrai prophète qui chassera les marchands du temple, mais il est trop vieux, indécis et passif pour agir."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-moroni-boyd-k-pickett-3",
+       "nom": "Moroni (Boyd K. Pickett)",
+       "source": "Ange de Laurent, grade 3 (officiellement dégradé, mais avec ses pouvoirs), apôtre",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 13,
+        "ag": 12,
+        "pe": 10,
+        "vo": 14,
+        "pr": 15,
+        "foi": 10
+       },
+       "def": 18,
+       "prot": 0,
+       "pfFix": 13,
+       "pp": 56,
+       "seuilsFix": [
+        9,
+        19,
+        28,
+        38
+       ],
+       "armes": [
+        {
+         "n": "Épée bâtarde du Moyen-Âge ancienne",
+         "att": 20,
+         "prec": 6,
+         "puis": 8,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Juste-lame",
+         "r": 16
+        },
+        {
+         "n": "Télépathie",
+         "r": 14
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Bénédiction",
+         "r": 4
+        },
+        {
+         "n": "Chant angélique",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Caméléon",
+         "r": 4
+        },
+        {
+         "n": "Polymorphie",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        },
+        {
+         "n": "Supériorité martiale",
+         "r": 12
+        },
+        {
+         "n": "Vitesse",
+         "r": 8
+        },
+        {
+         "n": "Illusions",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 4 (épées 10), Défense 9, Discrétion 7, Discussion 6, Aisance sociale 5, Athlétisme 7, Culture générale 2 (vie des USA au XIXe siècle et Confédération de Laurent 5), Savoir occulte 3 (Église des Saints des Derniers Jours 10+), Intimidation 8, Langue bidon du Livre de Mormon, Savoir militaire 1 (tactique en bataille rangée du Moyen-Âge 6), Survie 2 (montagne 6), Français, Allemand",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le grand méchant de l'épisode. Cofondateur du mormonisme avec Mormon, mis au placard depuis 1894, libéré en douce grâce à Semper Fidelis et à la complaisance de Laurent, incarné dans l'apôtre Boyd K. Pickett. Il a fait changer la règle de succession, puis étouffé le prophète avec un oreiller. Il veut être élu. Sinon, il se révélera comme ange fondateur."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-viatix-l-tom-parry-3",
+       "nom": "Viatix (L. Tom Parry)",
+       "source": "Démon de Scox, grade 2, apôtre",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 10,
+        "pe": 10,
+        "vo": 13,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 22,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Griffes (Membre exotique)",
+         "att": 8,
+         "prec": 0,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Illusions",
+         "r": 6
+        },
+        {
+         "n": "Télépathie",
+         "r": 10
+        },
+        {
+         "n": "Possession",
+         "r": 6
+        },
+        {
+         "n": "Hurlement démoniaque",
+         "r": 4
+        },
+        {
+         "n": "Malédiction",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 4
+        },
+        {
+         "n": "Télékinésie",
+         "r": 6
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        }
+       ],
+       "talents": "Baratin 5, Corps à corps 4, Défense 3, Discrétion 3, Séduction 5, Discussion 5, Aisance sociale 4, Savoir occulte 3 (témoins de Jéhovah 5), Métier (prêtre témoin de Jéhovah) 3, Métier (apôtre mormon) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Manipulateur formé chez les témoins de Jéhovah, premier démon à infiltrer durablement les mormons : incarné depuis près de cinquante ans dans L. Tom Parry (mort dans un peep-show de Las Vegas). Il veut mettre l'Église au service du Mal. Il sait que le prophète a été assassiné et cherche l'ange infiltré."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-david-b-whitney-3",
+       "nom": "David B. Whitney",
+       "source": "Psy indépendant, apôtre",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 4,
+        "pe": 6,
+        "vo": 7,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 8,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3, Discussion 3, Défense 2, Aisance sociale 4, Savoir occulte 1 (Église des Saints des Derniers Jours 3), Métier (apôtre mormon) 3, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Tchèque. Pouvoirs psioniques : Pouvoirs psychiques 3 (Télépathie 3), Pouvoirs offensifs 2 (Lire les pensées 2), Pouvoirs martiaux 2 (Détection des ennemis 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le plus jeune et le plus sympathique du Quorum : un psy qui s'ignore, converti parce que les mormons trouvent normal d'entendre des voix. Honnête, pieux, persuadé d'être l'élu. Blocage psychologique : il n'utilise ses pouvoirs qu'en priant ou dans un temple."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-neal-a-mortensen-3",
+       "nom": "Neal A. Mortensen",
+       "source": "Apôtre (81 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 3,
+        "pe": 4,
+        "vo": 6,
+        "pr": 5,
+        "foi": 3
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 2, Baratin 1, Savoir occulte 1 (Église des Saints des Derniers Jours 2), Métier (apôtre mormon) 2, Culture générale 1 (vie dans l'Utah au XXIe siècle et films pornos trash 2+), Torture 3, Viol 3+, Séduction 3+, Hobby (photo) 2, Hobby (vidéo) 2, Russe",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Ancien enfant martyrisé, sauvé de la rue par les missions mormones, devenu un pervers sexuel : polygame en secret (dix-sept épouses qu'il maltraite). Soutenu par la branche la plus réactionnaire. Non-candidat, mais son appui est indispensable. Donjon sadomaso chez lui, vidéos et photos."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-richard-g-stoddard-3",
+       "nom": "Richard G. Stoddard",
+       "source": "Apôtre (58 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 3,
+        "vo": 4,
+        "pr": 4,
+        "foi": 3
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3+, Baratin 3, Savoir occulte 0+ (Église des Saints des Derniers Jours 1+), Métier (apôtre mormon) 1, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Aisance sociale 3+, Vomir sur les gens 2, Faire des sous-entendus mesquins 3+, Écraser les autres 2, Séduction 2+, Espagnol, Humilier les gens 2, Flagorner 3+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Arriviste obséquieux, sans morale, lâche et mesquin, qui se croit le seul candidat possible. Détesté jusque dans sa famille. Relation sadomasochiste psychologique avec Jeffrey Hollister, qu'il humilie en public."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-robert-d-harding-3",
+       "nom": "Robert D. Harding",
+       "source": "Apôtre (83 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 3,
+        "pe": 5,
+        "vo": 7,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3, Savoir occulte 1+ (Église des Saints des Derniers Jours 3), Métier (apôtre mormon) 3+, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Avoir le cancer de la prostate 3+, Perdre ses cheveux 3+, Faire chier le monde 2+, En vouloir au monde entier 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Cancer en phase terminale, perfusion et infirmières jour et nuit, veuf. Candidat : Dieu ne laisserait pas mourir son prophète… et un prophète mourant ferait une trêve. Assassiné à J+5 dans la chronologie par défaut."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-jeffrey-r-hollister-3",
+       "nom": "Jeffrey R. Hollister",
+       "source": "Apôtre (71 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 7,
+        "vo": 4,
+        "pr": 3,
+        "foi": 3
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 2, Baratin 3+, Savoir occulte 0+ (Église des Saints des Derniers Jours 1), Métier (apôtre mormon) 1, Culture générale 1 (vie dans l'Utah au XXIe siècle et films de peplum 2+), Médire 2, Soutenir Richard G. Scott 2, Se faire humilier par Richard G. Scott 3+, Hobby (sado-masochisme) 2, Aisance sociale 2+, Savoir d'espion 1 (espionnage culturel 3+), Arabe",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Bras droit et souffre-douleur de Richard Stoddard, à qui il doit tout. Célibataire. Matériel porno masochiste caché dans un coffre-fort."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-ve-eem-lo-ach-shav-david-deitzer-3",
+       "nom": "Ve'eem lo ach'shav (David Deitzer)",
+       "source": "Démon de Hornet, grade 2, force d'intervention",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 10,
+        "pe": 8,
+        "vo": 6,
+        "pr": 5,
+        "foi": 8
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 25,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Nécrose",
+         "r": 4
+        },
+        {
+         "n": "Larves sous-cutanées",
+         "r": 6
+        },
+        {
+         "n": "Résurrection macabre",
+         "r": 8
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Augmentation de Force",
+         "r": 8
+        },
+        {
+         "n": "Éventration",
+         "r": 8
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 6
+        },
+        {
+         "n": "Malédiction",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        }
+       ],
+       "talents": "Culture générale 1 (vie au XIXe siècle 3), Savoir occulte 1 (le Grand Jeu aux USA 3), Hobby (thé) 4, Paraître hors du coup 4, Baratin 3, Corps à corps 4, Défense 5, Discussion 4, Anglais du XIXe siècle 5, Enquête 4, Savoir militaire 2 (commander une escouade de zombies 4)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarné depuis plus d'un siècle, resté à la fin du XIXe : courtois, gentleman de la côte Est, sportivité très britannique même au combat. Seul péché : le thé à la bergamote. Maître des neuf zombies cachés dans son van. C'est lui qui prend l'apparence de David Whitney au Nevada, puis d'une infirmière pour tuer Robert Harding."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "jr4-salt-lake-city-2026-sc4",
+     "nom": "4. J+2 : la journée œcuménique",
+     "lieu": "Cathédrale catholique de SLC, puis appartement de l'évêque – J+2",
+     "notes": "• Après avoir vérifié auprès de Semper Fidelis qu'aucun ange de la Confédération n'est infiltré, Moroni organise une journée œcuménique à la cathédrale catholique pour démasquer David. Sont absents : Tom (il dénigre la visite chez les « papistes »), qui a rallié Joseph Wardell et Henry Ellsworth ; Dallin Ostler (fauteuil) ; Robert Harding (il reste avec ses infirmières).\n• Pendant la messe, Moroni envoie des visions à l'évêque, qui se jette sur David en hurlant « Vade retro satanas » et l'asperge d'eau bénite. Mêlée, fidèles en fuite, apôtres outrés, vidéos sur les réseaux (TRIC +1). Moroni est critiqué, perd du crédit, et conclut que David est un ange de l'Union.\n• Au retour des apôtres, Tom comprend que la journée était un piège tendu par quelqu'un qui croit David démon. Le piégeur est donc un ange, sans doute Boyd Pickett, l'organisateur. Il demande à ses démons d'accélérer et de surveiller Pickett. Les démons arpentent la ville à la recherche d'anges en mission.\n• Le soir, les démons torturent l'évêque chez lui (un ange télépathe l'a manipulé, sans savoir lequel), puis lestent son corps de béton et le jettent dans le Grand Lac Salé. David y voit une épreuve divine.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "jr4-salt-lake-city-2026-moroni-boyd-k-pickett-4",
+       "nom": "Moroni (Boyd K. Pickett)",
+       "source": "Ange de Laurent, grade 3 (officiellement dégradé, mais avec ses pouvoirs), apôtre",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 13,
+        "ag": 12,
+        "pe": 10,
+        "vo": 14,
+        "pr": 15,
+        "foi": 10
+       },
+       "def": 18,
+       "prot": 0,
+       "pfFix": 13,
+       "pp": 56,
+       "seuilsFix": [
+        9,
+        19,
+        28,
+        38
+       ],
+       "armes": [
+        {
+         "n": "Épée bâtarde du Moyen-Âge ancienne",
+         "att": 20,
+         "prec": 6,
+         "puis": 8,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Juste-lame",
+         "r": 16
+        },
+        {
+         "n": "Télépathie",
+         "r": 14
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Bénédiction",
+         "r": 4
+        },
+        {
+         "n": "Chant angélique",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Caméléon",
+         "r": 4
+        },
+        {
+         "n": "Polymorphie",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        },
+        {
+         "n": "Supériorité martiale",
+         "r": 12
+        },
+        {
+         "n": "Vitesse",
+         "r": 8
+        },
+        {
+         "n": "Illusions",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 4 (épées 10), Défense 9, Discrétion 7, Discussion 6, Aisance sociale 5, Athlétisme 7, Culture générale 2 (vie des USA au XIXe siècle et Confédération de Laurent 5), Savoir occulte 3 (Église des Saints des Derniers Jours 10+), Intimidation 8, Langue bidon du Livre de Mormon, Savoir militaire 1 (tactique en bataille rangée du Moyen-Âge 6), Survie 2 (montagne 6), Français, Allemand",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le grand méchant de l'épisode. Cofondateur du mormonisme avec Mormon, mis au placard depuis 1894, libéré en douce grâce à Semper Fidelis et à la complaisance de Laurent, incarné dans l'apôtre Boyd K. Pickett. Il a fait changer la règle de succession, puis étouffé le prophète avec un oreiller. Il veut être élu. Sinon, il se révélera comme ange fondateur."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-david-b-whitney-4",
+       "nom": "David B. Whitney",
+       "source": "Psy indépendant, apôtre",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 4,
+        "pe": 6,
+        "vo": 7,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 8,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3, Discussion 3, Défense 2, Aisance sociale 4, Savoir occulte 1 (Église des Saints des Derniers Jours 3), Métier (apôtre mormon) 3, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Tchèque. Pouvoirs psioniques : Pouvoirs psychiques 3 (Télépathie 3), Pouvoirs offensifs 2 (Lire les pensées 2), Pouvoirs martiaux 2 (Détection des ennemis 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le plus jeune et le plus sympathique du Quorum : un psy qui s'ignore, converti parce que les mormons trouvent normal d'entendre des voix. Honnête, pieux, persuadé d'être l'élu. Blocage psychologique : il n'utilise ses pouvoirs qu'en priant ou dans un temple."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-dallin-h-ostler-4",
+       "nom": "Dallin H. Ostler",
+       "source": "Apôtre, doyen du Quorum (91 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 3,
+        "vo": 2,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 2,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baver 3+, Faire pipi sous lui 1, Ânonner 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Totalement sénile, en fauteuil roulant dans son bureau médicalisé. Doyen, il aurait dû succéder d'office, ce qui a servi à Moroni pour faire voter l'élection."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-joseph-b-wardell-4",
+       "nom": "Joseph B. Wardell",
+       "source": "Apôtre (67 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 4,
+        "pe": 4,
+        "vo": 7,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 1, Savoir occulte 1 (Église des Saints des Derniers Jours 3+), Métier (apôtre mormon) 3+, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Ne pas choisir 3, Français",
+       "esquive": false,
+       "volonte": false,
+       "notes": "L'indécis de la majorité silencieuse : il suit toujours la majorité ou le plus bruyant. Peu estimé de ses pairs. Rallié à Tom Parry."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-robert-d-harding-4",
+       "nom": "Robert D. Harding",
+       "source": "Apôtre (83 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 3,
+        "pe": 5,
+        "vo": 7,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3, Savoir occulte 1+ (Église des Saints des Derniers Jours 3), Métier (apôtre mormon) 3+, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Avoir le cancer de la prostate 3+, Perdre ses cheveux 3+, Faire chier le monde 2+, En vouloir au monde entier 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Cancer en phase terminale, perfusion et infirmières jour et nuit, veuf. Candidat : Dieu ne laisserait pas mourir son prophète… et un prophète mourant ferait une trêve. Assassiné à J+5 dans la chronologie par défaut."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-henry-b-ellsworth-4",
+       "nom": "Henry B. Ellsworth",
+       "source": "Apôtre (64 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 5,
+        "vo": 7,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3+, Savoir occulte 1+ (Église des Saints des Derniers Jours 3+), Métier (apôtre mormon) 3, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Aisance sociale 2+, Démonter l'argumentation de quelqu'un 3+, Se prendre la tête sur un problème 2+, Hobby (chasse) 2, Allemand",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Apôtre consciencieux et sans a priori, l'esprit le plus ouvert du Quorum, prêt à être prophète seulement s'il peut apporter quelque chose. Rallié à Tom Parry à J+2. Un interlocuteur possible pour les PJ."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-marshals-de-la-confederation-walther-mac-4",
+       "nom": "Marshals de la Confédération (Walther MacDougall et William Golding)",
+       "source": "Serviteurs de Dieu de Semper Fidelis, marshals fédéraux (37 et 42 ans)",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 4,
+        "pe": 6,
+        "vo": 5,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 5,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "Revolver de cowboy",
+         "att": 4,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Fusil à pompe",
+         "att": 6,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Coup de poing",
+         "att": 5,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Peur",
+         "r": 2
+        }
+       ],
+       "talents": "Baratin 1, Corps à corps 2+, Défense 3, Enquête 3, Fouille 2+, Intrusion 2+, Métier (marshal fédéral) 2, Athlétisme 2, Culture générale 1 (droit fédéral américain et vie aux USA au troisième millénaire 2+), Savoir occulte 1 (la Confédération de Laurent 2), Être raciste sans en donner l'air 2, Intimidation 2+, Savoir occulte 1 (KKK 2), Tir 2 (armes d'épaule 3)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pros, calmes, sûrs de leur bon droit, pères de famille honnêtes ; leur plaque leur permet d'enquêter dans tous les États. Arrivent à J+3 escortés par les soldats de Dieu d'Alabama. Leur témoignage vaut 2L à l'IA."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-ve-eem-lo-ach-shav-david-deitzer-4",
+       "nom": "Ve'eem lo ach'shav (David Deitzer)",
+       "source": "Démon de Hornet, grade 2, force d'intervention",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 10,
+        "pe": 8,
+        "vo": 6,
+        "pr": 5,
+        "foi": 8
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 25,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Nécrose",
+         "r": 4
+        },
+        {
+         "n": "Larves sous-cutanées",
+         "r": 6
+        },
+        {
+         "n": "Résurrection macabre",
+         "r": 8
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Augmentation de Force",
+         "r": 8
+        },
+        {
+         "n": "Éventration",
+         "r": 8
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 6
+        },
+        {
+         "n": "Malédiction",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        }
+       ],
+       "talents": "Culture générale 1 (vie au XIXe siècle 3), Savoir occulte 1 (le Grand Jeu aux USA 3), Hobby (thé) 4, Paraître hors du coup 4, Baratin 3, Corps à corps 4, Défense 5, Discussion 4, Anglais du XIXe siècle 5, Enquête 4, Savoir militaire 2 (commander une escouade de zombies 4)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarné depuis plus d'un siècle, resté à la fin du XIXe : courtois, gentleman de la côte Est, sportivité très britannique même au combat. Seul péché : le thé à la bergamote. Maître des neuf zombies cachés dans son van. C'est lui qui prend l'apparence de David Whitney au Nevada, puis d'une infirmière pour tuer Robert Harding."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "jr4-salt-lake-city-2026-sc4-ch1",
+       "q": "Les PJ interviennent-ils pour l'évêque ?",
+       "opts": [
+        {
+         "t": "Oui, ils le protègent",
+         "suite": "Affrontement avec la force d'intervention. L'évêque devient un témoin. Les démons savent qu'il y a d'autres anges en ville."
+        },
+        {
+         "t": "Non",
+         "suite": "L'évêque disparaît dans le lac. Sa disparition, signalée à J+3, sert de prétexte à Semper Fidelis pour envoyer des renforts."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "jr4-salt-lake-city-2026-sc5",
+     "nom": "5. J+3 : la chute de David Whitney",
+     "lieu": "Salle du conseil du gratte-ciel ; casino du Nevada – J+3",
+     "notes": "• Débriefing du Quorum. Moroni est critiqué. David affirme sincèrement que les papistes démoniaques ne veulent pas de lui, donc qu'il doit être élu. Euphorique, il prie à voix haute et envoie des messages télépathiques à Robert Harding, Jeffrey Hollister et Richard Stoddard. Moroni, persuadé que David est un ange de l'Union, envoie des contre-messages. Robert, affaibli, fait une crise : séance levée. David sent un autre télépathe, sans l'identifier.\n• Tom fait cambrioler la maison de David par ses démons (vêtements, cartes bancaires). David prie au temple tout l'après-midi. Thomas Madsen se retire et soutient David, qui devient favori.\n• La police note mollement la disparition de l'évêque. Moroni appelle Semper Fidelis, qui envoie une vingtaine de soldats de Dieu d'Alabama, escortant deux marshals fédéraux de la Confédération.\n• La nuit, Ve'eem lo ach'shav prend l'apparence de David, va se saouler dans un casino du Nevada avec des prostituées, se fait arrêter et photographier par la presse locale. Les photos sont partout le lendemain matin. Sa Polymorphie est limitée : il ne se transforme qu'en présence des journalistes. Il paie sa caution et disparaît. Ses collègues surveillent la maison de David, dont la famille jure qu'il n'est pas sorti.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "jr4-salt-lake-city-2026-thomas-s-madsen-5",
+       "nom": "Thomas S. Madsen",
+       "source": "Premier conseiller de la Première Présidence (86 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 2,
+        "pe": 3,
+        "vo": 5,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3, Savoir occulte 1 (Église des Saints des Derniers Jours 3+), Métier (vice-président mormon) 1+, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Être convaincu de la supercherie de l'Église 2+, Soupçonner tout le monde 2, Vouloir détruire l'Église 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le plus âgé des conseillers, persuadé qu'il deviendrait prophète d'office : grosse déception. Secret : une « révélation » lui a montré que Joseph Smith était un imposteur. Depuis, il accumule en cachette les preuves des incohérences de la doctrine. Il se prend un peu pour le vrai prophète qui chassera les marchands du temple, mais il est trop vieux, indécis et passif pour agir."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-moroni-boyd-k-pickett-5",
+       "nom": "Moroni (Boyd K. Pickett)",
+       "source": "Ange de Laurent, grade 3 (officiellement dégradé, mais avec ses pouvoirs), apôtre",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 13,
+        "ag": 12,
+        "pe": 10,
+        "vo": 14,
+        "pr": 15,
+        "foi": 10
+       },
+       "def": 18,
+       "prot": 0,
+       "pfFix": 13,
+       "pp": 56,
+       "seuilsFix": [
+        9,
+        19,
+        28,
+        38
+       ],
+       "armes": [
+        {
+         "n": "Épée bâtarde du Moyen-Âge ancienne",
+         "att": 20,
+         "prec": 6,
+         "puis": 8,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Juste-lame",
+         "r": 16
+        },
+        {
+         "n": "Télépathie",
+         "r": 14
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Bénédiction",
+         "r": 4
+        },
+        {
+         "n": "Chant angélique",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Caméléon",
+         "r": 4
+        },
+        {
+         "n": "Polymorphie",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        },
+        {
+         "n": "Supériorité martiale",
+         "r": 12
+        },
+        {
+         "n": "Vitesse",
+         "r": 8
+        },
+        {
+         "n": "Illusions",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 4 (épées 10), Défense 9, Discrétion 7, Discussion 6, Aisance sociale 5, Athlétisme 7, Culture générale 2 (vie des USA au XIXe siècle et Confédération de Laurent 5), Savoir occulte 3 (Église des Saints des Derniers Jours 10+), Intimidation 8, Langue bidon du Livre de Mormon, Savoir militaire 1 (tactique en bataille rangée du Moyen-Âge 6), Survie 2 (montagne 6), Français, Allemand",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le grand méchant de l'épisode. Cofondateur du mormonisme avec Mormon, mis au placard depuis 1894, libéré en douce grâce à Semper Fidelis et à la complaisance de Laurent, incarné dans l'apôtre Boyd K. Pickett. Il a fait changer la règle de succession, puis étouffé le prophète avec un oreiller. Il veut être élu. Sinon, il se révélera comme ange fondateur."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-david-b-whitney-5",
+       "nom": "David B. Whitney",
+       "source": "Psy indépendant, apôtre",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 4,
+        "pe": 6,
+        "vo": 7,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 8,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3, Discussion 3, Défense 2, Aisance sociale 4, Savoir occulte 1 (Église des Saints des Derniers Jours 3), Métier (apôtre mormon) 3, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Tchèque. Pouvoirs psioniques : Pouvoirs psychiques 3 (Télépathie 3), Pouvoirs offensifs 2 (Lire les pensées 2), Pouvoirs martiaux 2 (Détection des ennemis 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le plus jeune et le plus sympathique du Quorum : un psy qui s'ignore, converti parce que les mormons trouvent normal d'entendre des voix. Honnête, pieux, persuadé d'être l'élu. Blocage psychologique : il n'utilise ses pouvoirs qu'en priant ou dans un temple."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-richard-g-stoddard-5",
+       "nom": "Richard G. Stoddard",
+       "source": "Apôtre (58 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 3,
+        "vo": 4,
+        "pr": 4,
+        "foi": 3
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3+, Baratin 3, Savoir occulte 0+ (Église des Saints des Derniers Jours 1+), Métier (apôtre mormon) 1, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Aisance sociale 3+, Vomir sur les gens 2, Faire des sous-entendus mesquins 3+, Écraser les autres 2, Séduction 2+, Espagnol, Humilier les gens 2, Flagorner 3+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Arriviste obséquieux, sans morale, lâche et mesquin, qui se croit le seul candidat possible. Détesté jusque dans sa famille. Relation sadomasochiste psychologique avec Jeffrey Hollister, qu'il humilie en public."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-robert-d-harding-5",
+       "nom": "Robert D. Harding",
+       "source": "Apôtre (83 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 3,
+        "pe": 5,
+        "vo": 7,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3, Savoir occulte 1+ (Église des Saints des Derniers Jours 3), Métier (apôtre mormon) 3+, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Avoir le cancer de la prostate 3+, Perdre ses cheveux 3+, Faire chier le monde 2+, En vouloir au monde entier 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Cancer en phase terminale, perfusion et infirmières jour et nuit, veuf. Candidat : Dieu ne laisserait pas mourir son prophète… et un prophète mourant ferait une trêve. Assassiné à J+5 dans la chronologie par défaut."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-jeffrey-r-hollister-5",
+       "nom": "Jeffrey R. Hollister",
+       "source": "Apôtre (71 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 7,
+        "vo": 4,
+        "pr": 3,
+        "foi": 3
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 2, Baratin 3+, Savoir occulte 0+ (Église des Saints des Derniers Jours 1), Métier (apôtre mormon) 1, Culture générale 1 (vie dans l'Utah au XXIe siècle et films de peplum 2+), Médire 2, Soutenir Richard G. Scott 2, Se faire humilier par Richard G. Scott 3+, Hobby (sado-masochisme) 2, Aisance sociale 2+, Savoir d'espion 1 (espionnage culturel 3+), Arabe",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Bras droit et souffre-douleur de Richard Stoddard, à qui il doit tout. Célibataire. Matériel porno masochiste caché dans un coffre-fort."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-marshals-de-la-confederation-walther-mac-5",
+       "nom": "Marshals de la Confédération (Walther MacDougall et William Golding)",
+       "source": "Serviteurs de Dieu de Semper Fidelis, marshals fédéraux (37 et 42 ans)",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 4,
+        "pe": 6,
+        "vo": 5,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 5,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "Revolver de cowboy",
+         "att": 4,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Fusil à pompe",
+         "att": 6,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Coup de poing",
+         "att": 5,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Peur",
+         "r": 2
+        }
+       ],
+       "talents": "Baratin 1, Corps à corps 2+, Défense 3, Enquête 3, Fouille 2+, Intrusion 2+, Métier (marshal fédéral) 2, Athlétisme 2, Culture générale 1 (droit fédéral américain et vie aux USA au troisième millénaire 2+), Savoir occulte 1 (la Confédération de Laurent 2), Être raciste sans en donner l'air 2, Intimidation 2+, Savoir occulte 1 (KKK 2), Tir 2 (armes d'épaule 3)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pros, calmes, sûrs de leur bon droit, pères de famille honnêtes ; leur plaque leur permet d'enquêter dans tous les États. Arrivent à J+3 escortés par les soldats de Dieu d'Alabama. Leur témoignage vaut 2L à l'IA."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-ve-eem-lo-ach-shav-david-deitzer-5",
+       "nom": "Ve'eem lo ach'shav (David Deitzer)",
+       "source": "Démon de Hornet, grade 2, force d'intervention",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 10,
+        "pe": 8,
+        "vo": 6,
+        "pr": 5,
+        "foi": 8
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 25,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Nécrose",
+         "r": 4
+        },
+        {
+         "n": "Larves sous-cutanées",
+         "r": 6
+        },
+        {
+         "n": "Résurrection macabre",
+         "r": 8
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Augmentation de Force",
+         "r": 8
+        },
+        {
+         "n": "Éventration",
+         "r": 8
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 6
+        },
+        {
+         "n": "Malédiction",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        }
+       ],
+       "talents": "Culture générale 1 (vie au XIXe siècle 3), Savoir occulte 1 (le Grand Jeu aux USA 3), Hobby (thé) 4, Paraître hors du coup 4, Baratin 3, Corps à corps 4, Défense 5, Discussion 4, Anglais du XIXe siècle 5, Enquête 4, Savoir militaire 2 (commander une escouade de zombies 4)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarné depuis plus d'un siècle, resté à la fin du XIXe : courtois, gentleman de la côte Est, sportivité très britannique même au combat. Seul péché : le thé à la bergamote. Maître des neuf zombies cachés dans son van. C'est lui qui prend l'apparence de David Whitney au Nevada, puis d'une infirmière pour tuer Robert Harding."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-zombies-de-ve-eem-5",
+       "nom": "Zombies de Ve'eem",
+       "source": "Morts-vivants (9) cachés dans le van de leur maître",
+       "type": "mortvivant",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 2,
+        "pe": 4,
+        "vo": 2,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 5,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Ongles d'acier (Membre exotique)",
+         "att": 7,
+         "prec": 0,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Apparence horrifique",
+         "r": 2
+        },
+        {
+         "n": "Jeûne",
+         "r": 0
+        },
+        {
+         "n": "Immunité contre les maladies et les poisons",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        },
+        {
+         "n": "Régénération",
+         "r": 2
+        }
+       ],
+       "talents": "Athlétisme 2, Corps à corps 3+, Intimidation 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Calmes, obéissants, et cherchent sincèrement leur tante Alice."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "jr4-salt-lake-city-2026-sc5-ch1",
+       "q": "La mise en scène du Nevada ?",
+       "opts": [
+        {
+         "t": "Les PJ l'empêchent",
+         "suite": "David reste favori. Tom doit trouver autre chose. Affrontement probable avec Ve'eem et ses zombies."
+        },
+        {
+         "t": "Ils la prouvent publiquement",
+         "suite": "(images de vidéosurveillance de la maison de David, par exemple) : TRIC −5. David est blanchi, les démons sont repérés."
+        },
+        {
+         "t": "Ils ne voient rien",
+         "suite": "Le scandale accable David à J+4."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "jr4-salt-lake-city-2026-sc6",
+     "nom": "6. J+4 : le conseil de discipline",
+     "lieu": "Gratte-ciel de l'Église ; temple (enterrement du prophète) – J+4",
+     "notes": "• À midi, séance extraordinaire du Quorum sur les « écarts » de David. Rapport de police du Nevada, photos, presse : tout l'accable. Tom insinue en plus que David a acheté l'évêque, puis l'a fait disparaître par la mafia du Nevada. Sans vrai procès, David ne peut pas se défendre.\n• Richard Stoddard fait reporter le « procès » après la désignation et propose une déclaration de soutien, jésuitique. David est à moitié blanchi, mais hors course.\n• Les deux marshals enquêtent et apprennent, par des petits-enfants, les vices de Neal Mortensen. Ils préviennent Moroni.\n• En fin d'après-midi, enterrement du prophète au temple devant une foule recueillie (fenêtre pour examiner le corps avant : scène 10).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "jr4-salt-lake-city-2026-moroni-boyd-k-pickett-6",
+       "nom": "Moroni (Boyd K. Pickett)",
+       "source": "Ange de Laurent, grade 3 (officiellement dégradé, mais avec ses pouvoirs), apôtre",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 13,
+        "ag": 12,
+        "pe": 10,
+        "vo": 14,
+        "pr": 15,
+        "foi": 10
+       },
+       "def": 18,
+       "prot": 0,
+       "pfFix": 13,
+       "pp": 56,
+       "seuilsFix": [
+        9,
+        19,
+        28,
+        38
+       ],
+       "armes": [
+        {
+         "n": "Épée bâtarde du Moyen-Âge ancienne",
+         "att": 20,
+         "prec": 6,
+         "puis": 8,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Juste-lame",
+         "r": 16
+        },
+        {
+         "n": "Télépathie",
+         "r": 14
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Bénédiction",
+         "r": 4
+        },
+        {
+         "n": "Chant angélique",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Caméléon",
+         "r": 4
+        },
+        {
+         "n": "Polymorphie",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        },
+        {
+         "n": "Supériorité martiale",
+         "r": 12
+        },
+        {
+         "n": "Vitesse",
+         "r": 8
+        },
+        {
+         "n": "Illusions",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 4 (épées 10), Défense 9, Discrétion 7, Discussion 6, Aisance sociale 5, Athlétisme 7, Culture générale 2 (vie des USA au XIXe siècle et Confédération de Laurent 5), Savoir occulte 3 (Église des Saints des Derniers Jours 10+), Intimidation 8, Langue bidon du Livre de Mormon, Savoir militaire 1 (tactique en bataille rangée du Moyen-Âge 6), Survie 2 (montagne 6), Français, Allemand",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le grand méchant de l'épisode. Cofondateur du mormonisme avec Mormon, mis au placard depuis 1894, libéré en douce grâce à Semper Fidelis et à la complaisance de Laurent, incarné dans l'apôtre Boyd K. Pickett. Il a fait changer la règle de succession, puis étouffé le prophète avec un oreiller. Il veut être élu. Sinon, il se révélera comme ange fondateur."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-david-b-whitney-6",
+       "nom": "David B. Whitney",
+       "source": "Psy indépendant, apôtre",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 4,
+        "pe": 6,
+        "vo": 7,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 8,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3, Discussion 3, Défense 2, Aisance sociale 4, Savoir occulte 1 (Église des Saints des Derniers Jours 3), Métier (apôtre mormon) 3, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Tchèque. Pouvoirs psioniques : Pouvoirs psychiques 3 (Télépathie 3), Pouvoirs offensifs 2 (Lire les pensées 2), Pouvoirs martiaux 2 (Détection des ennemis 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le plus jeune et le plus sympathique du Quorum : un psy qui s'ignore, converti parce que les mormons trouvent normal d'entendre des voix. Honnête, pieux, persuadé d'être l'élu. Blocage psychologique : il n'utilise ses pouvoirs qu'en priant ou dans un temple."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-neal-a-mortensen-6",
+       "nom": "Neal A. Mortensen",
+       "source": "Apôtre (81 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 3,
+        "pe": 4,
+        "vo": 6,
+        "pr": 5,
+        "foi": 3
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 2, Baratin 1, Savoir occulte 1 (Église des Saints des Derniers Jours 2), Métier (apôtre mormon) 2, Culture générale 1 (vie dans l'Utah au XXIe siècle et films pornos trash 2+), Torture 3, Viol 3+, Séduction 3+, Hobby (photo) 2, Hobby (vidéo) 2, Russe",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Ancien enfant martyrisé, sauvé de la rue par les missions mormones, devenu un pervers sexuel : polygame en secret (dix-sept épouses qu'il maltraite). Soutenu par la branche la plus réactionnaire. Non-candidat, mais son appui est indispensable. Donjon sadomaso chez lui, vidéos et photos."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-richard-g-stoddard-6",
+       "nom": "Richard G. Stoddard",
+       "source": "Apôtre (58 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 3,
+        "vo": 4,
+        "pr": 4,
+        "foi": 3
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3+, Baratin 3, Savoir occulte 0+ (Église des Saints des Derniers Jours 1+), Métier (apôtre mormon) 1, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Aisance sociale 3+, Vomir sur les gens 2, Faire des sous-entendus mesquins 3+, Écraser les autres 2, Séduction 2+, Espagnol, Humilier les gens 2, Flagorner 3+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Arriviste obséquieux, sans morale, lâche et mesquin, qui se croit le seul candidat possible. Détesté jusque dans sa famille. Relation sadomasochiste psychologique avec Jeffrey Hollister, qu'il humilie en public."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-ve-eem-lo-ach-shav-david-deitzer-6",
+       "nom": "Ve'eem lo ach'shav (David Deitzer)",
+       "source": "Démon de Hornet, grade 2, force d'intervention",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 10,
+        "pe": 8,
+        "vo": 6,
+        "pr": 5,
+        "foi": 8
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 25,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Nécrose",
+         "r": 4
+        },
+        {
+         "n": "Larves sous-cutanées",
+         "r": 6
+        },
+        {
+         "n": "Résurrection macabre",
+         "r": 8
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Augmentation de Force",
+         "r": 8
+        },
+        {
+         "n": "Éventration",
+         "r": 8
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 6
+        },
+        {
+         "n": "Malédiction",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        }
+       ],
+       "talents": "Culture générale 1 (vie au XIXe siècle 3), Savoir occulte 1 (le Grand Jeu aux USA 3), Hobby (thé) 4, Paraître hors du coup 4, Baratin 3, Corps à corps 4, Défense 5, Discussion 4, Anglais du XIXe siècle 5, Enquête 4, Savoir militaire 2 (commander une escouade de zombies 4)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarné depuis plus d'un siècle, resté à la fin du XIXe : courtois, gentleman de la côte Est, sportivité très britannique même au combat. Seul péché : le thé à la bergamote. Maître des neuf zombies cachés dans son van. C'est lui qui prend l'apparence de David Whitney au Nevada, puis d'une infirmière pour tuer Robert Harding."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "jr4-salt-lake-city-2026-sc7",
+     "nom": "7. J+5 : chantage et meurtre à l'hôpital",
+     "lieu": "Bureaux de l'Église ; chevet de Robert Harding ; maison de Neal Mortensen – J+5",
+     "notes": "• Restent en course : Tom, Stoddard, Harding et Moroni. Stoddard et Hollister font la tournée des apôtres. Moroni, mal vu depuis la cathédrale, en fait autant et fait chanter Neal Mortensen (les marshals ont découvert ses travers) : Neal fait campagne pour lui, efficacement. Moroni soupçonne désormais qu'un démon a monté l'affaire du Nevada.\n• Tom comprend l'accord entre Neal et Moroni et passe aux grands moyens. Le soir, ses démons assomment l'infirmière de relève de Robert Harding. Ve'eem prend son apparence et tue Robert d'une bulle d'air dans la perfusion. L'infirmière est replacée dans son fauteuil après avoir été forcée à fumer du crack, pour expliquer « l'erreur médicale ».\n• La nuit, les démons fouillent la maison de Neal, découvrent son donjon et emportent photos, vidéos et gadgets.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "jr4-salt-lake-city-2026-moroni-boyd-k-pickett-7",
+       "nom": "Moroni (Boyd K. Pickett)",
+       "source": "Ange de Laurent, grade 3 (officiellement dégradé, mais avec ses pouvoirs), apôtre",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 13,
+        "ag": 12,
+        "pe": 10,
+        "vo": 14,
+        "pr": 15,
+        "foi": 10
+       },
+       "def": 18,
+       "prot": 0,
+       "pfFix": 13,
+       "pp": 56,
+       "seuilsFix": [
+        9,
+        19,
+        28,
+        38
+       ],
+       "armes": [
+        {
+         "n": "Épée bâtarde du Moyen-Âge ancienne",
+         "att": 20,
+         "prec": 6,
+         "puis": 8,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Juste-lame",
+         "r": 16
+        },
+        {
+         "n": "Télépathie",
+         "r": 14
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Bénédiction",
+         "r": 4
+        },
+        {
+         "n": "Chant angélique",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Caméléon",
+         "r": 4
+        },
+        {
+         "n": "Polymorphie",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        },
+        {
+         "n": "Supériorité martiale",
+         "r": 12
+        },
+        {
+         "n": "Vitesse",
+         "r": 8
+        },
+        {
+         "n": "Illusions",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 4 (épées 10), Défense 9, Discrétion 7, Discussion 6, Aisance sociale 5, Athlétisme 7, Culture générale 2 (vie des USA au XIXe siècle et Confédération de Laurent 5), Savoir occulte 3 (Église des Saints des Derniers Jours 10+), Intimidation 8, Langue bidon du Livre de Mormon, Savoir militaire 1 (tactique en bataille rangée du Moyen-Âge 6), Survie 2 (montagne 6), Français, Allemand",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le grand méchant de l'épisode. Cofondateur du mormonisme avec Mormon, mis au placard depuis 1894, libéré en douce grâce à Semper Fidelis et à la complaisance de Laurent, incarné dans l'apôtre Boyd K. Pickett. Il a fait changer la règle de succession, puis étouffé le prophète avec un oreiller. Il veut être élu. Sinon, il se révélera comme ange fondateur."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-neal-a-mortensen-7",
+       "nom": "Neal A. Mortensen",
+       "source": "Apôtre (81 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 3,
+        "pe": 4,
+        "vo": 6,
+        "pr": 5,
+        "foi": 3
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 2, Baratin 1, Savoir occulte 1 (Église des Saints des Derniers Jours 2), Métier (apôtre mormon) 2, Culture générale 1 (vie dans l'Utah au XXIe siècle et films pornos trash 2+), Torture 3, Viol 3+, Séduction 3+, Hobby (photo) 2, Hobby (vidéo) 2, Russe",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Ancien enfant martyrisé, sauvé de la rue par les missions mormones, devenu un pervers sexuel : polygame en secret (dix-sept épouses qu'il maltraite). Soutenu par la branche la plus réactionnaire. Non-candidat, mais son appui est indispensable. Donjon sadomaso chez lui, vidéos et photos."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-richard-g-stoddard-7",
+       "nom": "Richard G. Stoddard",
+       "source": "Apôtre (58 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 3,
+        "vo": 4,
+        "pr": 4,
+        "foi": 3
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3+, Baratin 3, Savoir occulte 0+ (Église des Saints des Derniers Jours 1+), Métier (apôtre mormon) 1, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Aisance sociale 3+, Vomir sur les gens 2, Faire des sous-entendus mesquins 3+, Écraser les autres 2, Séduction 2+, Espagnol, Humilier les gens 2, Flagorner 3+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Arriviste obséquieux, sans morale, lâche et mesquin, qui se croit le seul candidat possible. Détesté jusque dans sa famille. Relation sadomasochiste psychologique avec Jeffrey Hollister, qu'il humilie en public."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-robert-d-harding-7",
+       "nom": "Robert D. Harding",
+       "source": "Apôtre (83 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 3,
+        "pe": 5,
+        "vo": 7,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3, Savoir occulte 1+ (Église des Saints des Derniers Jours 3), Métier (apôtre mormon) 3+, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Avoir le cancer de la prostate 3+, Perdre ses cheveux 3+, Faire chier le monde 2+, En vouloir au monde entier 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Cancer en phase terminale, perfusion et infirmières jour et nuit, veuf. Candidat : Dieu ne laisserait pas mourir son prophète… et un prophète mourant ferait une trêve. Assassiné à J+5 dans la chronologie par défaut."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-jeffrey-r-hollister-7",
+       "nom": "Jeffrey R. Hollister",
+       "source": "Apôtre (71 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 7,
+        "vo": 4,
+        "pr": 3,
+        "foi": 3
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 2, Baratin 3+, Savoir occulte 0+ (Église des Saints des Derniers Jours 1), Métier (apôtre mormon) 1, Culture générale 1 (vie dans l'Utah au XXIe siècle et films de peplum 2+), Médire 2, Soutenir Richard G. Scott 2, Se faire humilier par Richard G. Scott 3+, Hobby (sado-masochisme) 2, Aisance sociale 2+, Savoir d'espion 1 (espionnage culturel 3+), Arabe",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Bras droit et souffre-douleur de Richard Stoddard, à qui il doit tout. Célibataire. Matériel porno masochiste caché dans un coffre-fort."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-ve-eem-lo-ach-shav-david-deitzer-7",
+       "nom": "Ve'eem lo ach'shav (David Deitzer)",
+       "source": "Démon de Hornet, grade 2, force d'intervention",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 10,
+        "pe": 8,
+        "vo": 6,
+        "pr": 5,
+        "foi": 8
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 25,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Nécrose",
+         "r": 4
+        },
+        {
+         "n": "Larves sous-cutanées",
+         "r": 6
+        },
+        {
+         "n": "Résurrection macabre",
+         "r": 8
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Augmentation de Force",
+         "r": 8
+        },
+        {
+         "n": "Éventration",
+         "r": 8
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 6
+        },
+        {
+         "n": "Malédiction",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        }
+       ],
+       "talents": "Culture générale 1 (vie au XIXe siècle 3), Savoir occulte 1 (le Grand Jeu aux USA 3), Hobby (thé) 4, Paraître hors du coup 4, Baratin 3, Corps à corps 4, Défense 5, Discussion 4, Anglais du XIXe siècle 5, Enquête 4, Savoir militaire 2 (commander une escouade de zombies 4)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarné depuis plus d'un siècle, resté à la fin du XIXe : courtois, gentleman de la côte Est, sportivité très britannique même au combat. Seul péché : le thé à la bergamote. Maître des neuf zombies cachés dans son van. C'est lui qui prend l'apparence de David Whitney au Nevada, puis d'une infirmière pour tuer Robert Harding."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-zombies-de-ve-eem-7",
+       "nom": "Zombies de Ve'eem",
+       "source": "Morts-vivants (9) cachés dans le van de leur maître",
+       "type": "mortvivant",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 2,
+        "pe": 4,
+        "vo": 2,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 5,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Ongles d'acier (Membre exotique)",
+         "att": 7,
+         "prec": 0,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Apparence horrifique",
+         "r": 2
+        },
+        {
+         "n": "Jeûne",
+         "r": 0
+        },
+        {
+         "n": "Immunité contre les maladies et les poisons",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        },
+        {
+         "n": "Régénération",
+         "r": 2
+        }
+       ],
+       "talents": "Athlétisme 2, Corps à corps 3+, Intimidation 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Calmes, obéissants, et cherchent sincèrement leur tante Alice."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "jr4-salt-lake-city-2026-sc7-ch1",
+       "q": "Robert Harding survit-il à la nuit ?",
+       "opts": [
+        {
+         "t": "Oui, les PJ déjouent le meurtre",
+         "suite": "Affrontement avec les démons. L'infirmière droguée devient une piste."
+        },
+        {
+         "t": "Non",
+         "suite": "Un second « accident » au Quorum. La pression monte."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "jr4-salt-lake-city-2026-sc8",
+     "nom": "8. J+6 : le massacre chez Boyd Pickett",
+     "lieu": "Gratte-ciel (25e étage) ; villa de Boyd Pickett au bord du lac – J+6",
+     "notes": "• Tom montre à Neal les photos et objets volés, apprend que Pickett le faisait chanter et le « reprend » à son compte. Paniqué, Neal se jette du 25e étage du gratte-ciel.\n• Le Quorum se réunit malgré les deux morts : consensus vers un vote à un tour. David, sans chance, frappe un grand coup. Il souffle aux conseillers que le Seigneur choisira lui-même son prophète, par un miracle. Le Quorum crie au miracle et adopte l'idée. Stoddard passe la nuit à prier. Tom craint que Pickett, s'il est vraiment un ange, fabrique ce miracle : il envoie ses démons le tuer et prendre sa place.\n• La nuit, les trois démons massacrent la femme et les sept enfants de Pickett. Moroni est absent (il cherchait David avec les soldats de Dieu et les marshals). Il repère l'anomalie et appelle ses renforts : assaut de la villa. Dans la chronologie par défaut, les démons retournent en Enfer après avoir tué un marshal et douze soldats de Dieu.\n• Moroni maquille tout. Ses soldats et le marshal survivant ramènent quatre ou cinq jeunes Afro-Américains, de préférence des rappeurs, qu'il abat au fusil à pompe et dispose parmi les corps. Les morts de son camp sont enterrés dans les étendues salées. Il joue la victime face à la police. La presse et les chaînes conservatrices font de lui un héros de l'autodéfense contre des « gangsters drogués ». Soldats et marshal survivants filent vers l'Alabama.\n\nCombat probable : démons et zombies d'un côté, Moroni et ses troupes de l'autre, tous hostiles aux PJ. Des PJ témoins du maquillage tiennent une preuve énorme contre Moroni.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "jr4-salt-lake-city-2026-moroni-boyd-k-pickett-8",
+       "nom": "Moroni (Boyd K. Pickett)",
+       "source": "Ange de Laurent, grade 3 (officiellement dégradé, mais avec ses pouvoirs), apôtre",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 13,
+        "ag": 12,
+        "pe": 10,
+        "vo": 14,
+        "pr": 15,
+        "foi": 10
+       },
+       "def": 18,
+       "prot": 0,
+       "pfFix": 13,
+       "pp": 56,
+       "seuilsFix": [
+        9,
+        19,
+        28,
+        38
+       ],
+       "armes": [
+        {
+         "n": "Épée bâtarde du Moyen-Âge ancienne",
+         "att": 20,
+         "prec": 6,
+         "puis": 8,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Juste-lame",
+         "r": 16
+        },
+        {
+         "n": "Télépathie",
+         "r": 14
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Bénédiction",
+         "r": 4
+        },
+        {
+         "n": "Chant angélique",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Caméléon",
+         "r": 4
+        },
+        {
+         "n": "Polymorphie",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        },
+        {
+         "n": "Supériorité martiale",
+         "r": 12
+        },
+        {
+         "n": "Vitesse",
+         "r": 8
+        },
+        {
+         "n": "Illusions",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 4 (épées 10), Défense 9, Discrétion 7, Discussion 6, Aisance sociale 5, Athlétisme 7, Culture générale 2 (vie des USA au XIXe siècle et Confédération de Laurent 5), Savoir occulte 3 (Église des Saints des Derniers Jours 10+), Intimidation 8, Langue bidon du Livre de Mormon, Savoir militaire 1 (tactique en bataille rangée du Moyen-Âge 6), Survie 2 (montagne 6), Français, Allemand",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le grand méchant de l'épisode. Cofondateur du mormonisme avec Mormon, mis au placard depuis 1894, libéré en douce grâce à Semper Fidelis et à la complaisance de Laurent, incarné dans l'apôtre Boyd K. Pickett. Il a fait changer la règle de succession, puis étouffé le prophète avec un oreiller. Il veut être élu. Sinon, il se révélera comme ange fondateur."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-david-b-whitney-8",
+       "nom": "David B. Whitney",
+       "source": "Psy indépendant, apôtre",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 4,
+        "pe": 6,
+        "vo": 7,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 8,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3, Discussion 3, Défense 2, Aisance sociale 4, Savoir occulte 1 (Église des Saints des Derniers Jours 3), Métier (apôtre mormon) 3, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Tchèque. Pouvoirs psioniques : Pouvoirs psychiques 3 (Télépathie 3), Pouvoirs offensifs 2 (Lire les pensées 2), Pouvoirs martiaux 2 (Détection des ennemis 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le plus jeune et le plus sympathique du Quorum : un psy qui s'ignore, converti parce que les mormons trouvent normal d'entendre des voix. Honnête, pieux, persuadé d'être l'élu. Blocage psychologique : il n'utilise ses pouvoirs qu'en priant ou dans un temple."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-neal-a-mortensen-8",
+       "nom": "Neal A. Mortensen",
+       "source": "Apôtre (81 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 3,
+        "pe": 4,
+        "vo": 6,
+        "pr": 5,
+        "foi": 3
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 2, Baratin 1, Savoir occulte 1 (Église des Saints des Derniers Jours 2), Métier (apôtre mormon) 2, Culture générale 1 (vie dans l'Utah au XXIe siècle et films pornos trash 2+), Torture 3, Viol 3+, Séduction 3+, Hobby (photo) 2, Hobby (vidéo) 2, Russe",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Ancien enfant martyrisé, sauvé de la rue par les missions mormones, devenu un pervers sexuel : polygame en secret (dix-sept épouses qu'il maltraite). Soutenu par la branche la plus réactionnaire. Non-candidat, mais son appui est indispensable. Donjon sadomaso chez lui, vidéos et photos."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-richard-g-stoddard-8",
+       "nom": "Richard G. Stoddard",
+       "source": "Apôtre (58 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 3,
+        "vo": 4,
+        "pr": 4,
+        "foi": 3
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3+, Baratin 3, Savoir occulte 0+ (Église des Saints des Derniers Jours 1+), Métier (apôtre mormon) 1, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Aisance sociale 3+, Vomir sur les gens 2, Faire des sous-entendus mesquins 3+, Écraser les autres 2, Séduction 2+, Espagnol, Humilier les gens 2, Flagorner 3+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Arriviste obséquieux, sans morale, lâche et mesquin, qui se croit le seul candidat possible. Détesté jusque dans sa famille. Relation sadomasochiste psychologique avec Jeffrey Hollister, qu'il humilie en public."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-ve-eem-lo-ach-shav-david-deitzer-8",
+       "nom": "Ve'eem lo ach'shav (David Deitzer)",
+       "source": "Démon de Hornet, grade 2, force d'intervention",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 10,
+        "pe": 8,
+        "vo": 6,
+        "pr": 5,
+        "foi": 8
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 25,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Nécrose",
+         "r": 4
+        },
+        {
+         "n": "Larves sous-cutanées",
+         "r": 6
+        },
+        {
+         "n": "Résurrection macabre",
+         "r": 8
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Augmentation de Force",
+         "r": 8
+        },
+        {
+         "n": "Éventration",
+         "r": 8
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 6
+        },
+        {
+         "n": "Malédiction",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        }
+       ],
+       "talents": "Culture générale 1 (vie au XIXe siècle 3), Savoir occulte 1 (le Grand Jeu aux USA 3), Hobby (thé) 4, Paraître hors du coup 4, Baratin 3, Corps à corps 4, Défense 5, Discussion 4, Anglais du XIXe siècle 5, Enquête 4, Savoir militaire 2 (commander une escouade de zombies 4)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarné depuis plus d'un siècle, resté à la fin du XIXe : courtois, gentleman de la côte Est, sportivité très britannique même au combat. Seul péché : le thé à la bergamote. Maître des neuf zombies cachés dans son van. C'est lui qui prend l'apparence de David Whitney au Nevada, puis d'une infirmière pour tuer Robert Harding."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "jr4-salt-lake-city-2026-sc8-ch1",
+       "q": "Les témoins du massacre ?",
+       "opts": [
+        {
+         "t": "Les PJ ont des preuves du maquillage",
+         "suite": "Témoignages, corps dans les étendues salées. Le scandale peut empêcher Moroni d'être prophète."
+        },
+        {
+         "t": "Ils capturent un soldat de Dieu ou le marshal survivant",
+         "suite": "Témoignage des marshals (2L)."
+        },
+        {
+         "t": "Rien",
+         "suite": "Moroni passe pour un héros. L'enquête de police est bâclée et orientée."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "jr4-salt-lake-city-2026-sc9",
+     "nom": "9. J+7 : le miracle qui ne vient pas",
+     "lieu": "Temple de Temple Square – J+7, vers 10 h",
+     "notes": "Chronologie par défaut, en cas d'échec total des PJ.\n\n• Grande prière du Quorum au temple : chacun attend le miracle. David envoie à tous un message télépathique disant qu'il est le prophète.\n• Tom se lève, se déclare ange, accuse David d'être l'agent de Satan et s'entoure d'un halo (Illusions). Moroni se lève à son tour, se révèle comme l'ange fondateur, fait apparaître son épée bénie et attaque Tom en hurlant en angélique. Combat bref : Tom part en nuage de soufre après un Hurlement démoniaque qui glace l'assistance.\n• Moroni fait avouer ses pouvoirs à David, l'absout… et le décapite. Il dissout le Quorum, exige la fidélité des apôtres et des conseillers et le secret, puis s'installe dans les bureaux de l'Église pour restaurer la théocratie (TRIC +10, puis +3 par semaine ; il peut ensuite déclencher la sécession de l'Utah, +10).\n\nLes PJ doivent l'empêcher de se révéler ou de parader devant ses ouailles, avec l'aide éventuelle des catholiques de SLC et de Sharah.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "jr4-salt-lake-city-2026-moroni-boyd-k-pickett-9",
+       "nom": "Moroni (Boyd K. Pickett)",
+       "source": "Ange de Laurent, grade 3 (officiellement dégradé, mais avec ses pouvoirs), apôtre",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 13,
+        "ag": 12,
+        "pe": 10,
+        "vo": 14,
+        "pr": 15,
+        "foi": 10
+       },
+       "def": 18,
+       "prot": 0,
+       "pfFix": 13,
+       "pp": 56,
+       "seuilsFix": [
+        9,
+        19,
+        28,
+        38
+       ],
+       "armes": [
+        {
+         "n": "Épée bâtarde du Moyen-Âge ancienne",
+         "att": 20,
+         "prec": 6,
+         "puis": 8,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Juste-lame",
+         "r": 16
+        },
+        {
+         "n": "Télépathie",
+         "r": 14
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Bénédiction",
+         "r": 4
+        },
+        {
+         "n": "Chant angélique",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Caméléon",
+         "r": 4
+        },
+        {
+         "n": "Polymorphie",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        },
+        {
+         "n": "Supériorité martiale",
+         "r": 12
+        },
+        {
+         "n": "Vitesse",
+         "r": 8
+        },
+        {
+         "n": "Illusions",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 4 (épées 10), Défense 9, Discrétion 7, Discussion 6, Aisance sociale 5, Athlétisme 7, Culture générale 2 (vie des USA au XIXe siècle et Confédération de Laurent 5), Savoir occulte 3 (Église des Saints des Derniers Jours 10+), Intimidation 8, Langue bidon du Livre de Mormon, Savoir militaire 1 (tactique en bataille rangée du Moyen-Âge 6), Survie 2 (montagne 6), Français, Allemand",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le grand méchant de l'épisode. Cofondateur du mormonisme avec Mormon, mis au placard depuis 1894, libéré en douce grâce à Semper Fidelis et à la complaisance de Laurent, incarné dans l'apôtre Boyd K. Pickett. Il a fait changer la règle de succession, puis étouffé le prophète avec un oreiller. Il veut être élu. Sinon, il se révélera comme ange fondateur."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-david-b-whitney-9",
+       "nom": "David B. Whitney",
+       "source": "Psy indépendant, apôtre",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 4,
+        "pe": 6,
+        "vo": 7,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 8,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3, Discussion 3, Défense 2, Aisance sociale 4, Savoir occulte 1 (Église des Saints des Derniers Jours 3), Métier (apôtre mormon) 3, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Tchèque. Pouvoirs psioniques : Pouvoirs psychiques 3 (Télépathie 3), Pouvoirs offensifs 2 (Lire les pensées 2), Pouvoirs martiaux 2 (Détection des ennemis 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le plus jeune et le plus sympathique du Quorum : un psy qui s'ignore, converti parce que les mormons trouvent normal d'entendre des voix. Honnête, pieux, persuadé d'être l'élu. Blocage psychologique : il n'utilise ses pouvoirs qu'en priant ou dans un temple."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-ve-eem-lo-ach-shav-david-deitzer-9",
+       "nom": "Ve'eem lo ach'shav (David Deitzer)",
+       "source": "Démon de Hornet, grade 2, force d'intervention",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 10,
+        "pe": 8,
+        "vo": 6,
+        "pr": 5,
+        "foi": 8
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 25,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Nécrose",
+         "r": 4
+        },
+        {
+         "n": "Larves sous-cutanées",
+         "r": 6
+        },
+        {
+         "n": "Résurrection macabre",
+         "r": 8
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Augmentation de Force",
+         "r": 8
+        },
+        {
+         "n": "Éventration",
+         "r": 8
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 6
+        },
+        {
+         "n": "Malédiction",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        }
+       ],
+       "talents": "Culture générale 1 (vie au XIXe siècle 3), Savoir occulte 1 (le Grand Jeu aux USA 3), Hobby (thé) 4, Paraître hors du coup 4, Baratin 3, Corps à corps 4, Défense 5, Discussion 4, Anglais du XIXe siècle 5, Enquête 4, Savoir militaire 2 (commander une escouade de zombies 4)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarné depuis plus d'un siècle, resté à la fin du XIXe : courtois, gentleman de la côte Est, sportivité très britannique même au combat. Seul péché : le thé à la bergamote. Maître des neuf zombies cachés dans son van. C'est lui qui prend l'apparence de David Whitney au Nevada, puis d'une infirmière pour tuer Robert Harding."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "jr4-salt-lake-city-2026-sc9-ch1",
+       "q": "Qui devient prophète ?",
+       "opts": [
+        {
+         "t": "Moroni",
+         "suite": "TRIC +10, puis +3 par semaine. À 60, sécession de l'Utah."
+        },
+        {
+         "t": "Thomas S. Madsen",
+         "suite": "(il dénonce l'arnaque) : TRIC −5. L'Église s'effondre."
+        },
+        {
+         "t": "Viatix",
+         "suite": "TRIC −3. Il commence à pervertir l'Église (un problème pour plus tard)."
+        },
+        {
+         "t": "Richard G. Stoddard",
+         "suite": "TRIC +1."
+        },
+        {
+         "t": "Un autre humain",
+         "suite": "TRIC −1."
+        }
+       ],
+       "entry": null
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-sc9-ch2",
+       "q": "Moroni est-il neutralisé ?",
+       "opts": [
+        {
+         "t": "Oui",
+         "suite": "TRIC −1. Son témoignage peut être obtenu (2 à 6L)."
+        },
+        {
+         "t": "Non",
+         "suite": "Il reste dans l'Église, prophète ou non, et peut se révéler."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "jr4-salt-lake-city-2026-sc10",
+     "nom": "10. L'enquête : maisons, coffres et témoins",
+     "lieu": "Collines au bord du Grand Lac Salé, morgue, Régine – à tout moment",
+     "notes": "Les maisons des apôtres et des conseillers : de grandes villas de plain-pied sur les collines du lac, modestes d'aspect, rarement équipées d'alarme (criminalité très basse), toujours pleines d'enfants et de petits-enfants. Exceptions : Robert Harding (veuf, avec ses infirmières), Jeffrey Hollister (célibataire), Dallin Ostler (bureau médicalisé).\n\n| Apôtre | Ce qu'on trouve |\n|---|---|\n| Thomas Madsen | Un coffre-fort avec ses notes, des preuves extérieures et son journal de recherche sur l'escroquerie mormone, et son projet de la révéler. |\n| Neal Mortensen | Un donjon sadomaso. Ses femmes, enfants et petits-enfants parlent. Vidéos et photos prises par des caméras automatiques. |\n| Russell Nyborg | Rien de caché. Sa femme raconte longuement ses délires et ses revirements. Ses voisins non mormons ont des dizaines d'anecdotes sur sa nullité. |\n| Tom Parry | Dans son coffre, son agenda de démon : numéros codés des contacts, supérieurs et équipe d'intervention. |\n| Jeffrey Hollister | Du matériel porno masochiste dans un coffre. |\n| David Whitney | Sa famille se vante auprès des voisins qu'il entend des voix. |\n| Richard Stoddard | Détesté jusque dans sa famille : les gens parlent facilement, et Jeffrey en prend aussi pour son grade. Sa femme le méprise, mais parle plus difficilement. |\n\nLa mort du prophète. Version officielle : crise cardiaque dans son lit. En vérité, Moroni lui rendait visite (sa femme et son secrétaire particulier, Simon Nattanun, étaient présents). Vers 22 h 30, il s'est absenté « aux toilettes », est monté invisible et l'a étouffé avec l'oreiller, puis est reparti vers 23 h 30. Le rapport de police et les témoignages des trois témoins de la soirée sont disponibles. Moroni a étouffé les questions et évité l'autopsie. À la morgue, avant l'enterrement (J+4), un examen du corps révèle des fibres de housse d'oreiller dans la bouche et de légères ecchymoses sur le visage.\n\nMormon est au Purgatoire pour quelques siècles. Si les PJ en parlent à Régine, ses supérieurs demanderont à Yves de l'interroger : son témoignage s'ajoute au dossier (2L).\n\nChoix : faire interroger Mormon ? Oui : témoignage versé au dossier (2L).\n\nChoix : révéler des scandales sur les apôtres ? Oui : TRIC −2 par scandale (Mortensen, Hollister, Stoddard…). Barlow est le plus choqué.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "jr4-salt-lake-city-2026-thomas-s-madsen-10",
+       "nom": "Thomas S. Madsen",
+       "source": "Premier conseiller de la Première Présidence (86 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 2,
+        "pe": 3,
+        "vo": 5,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3, Savoir occulte 1 (Église des Saints des Derniers Jours 3+), Métier (vice-président mormon) 1+, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Être convaincu de la supercherie de l'Église 2+, Soupçonner tout le monde 2, Vouloir détruire l'Église 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le plus âgé des conseillers, persuadé qu'il deviendrait prophète d'office : grosse déception. Secret : une « révélation » lui a montré que Joseph Smith était un imposteur. Depuis, il accumule en cachette les preuves des incohérences de la doctrine. Il se prend un peu pour le vrai prophète qui chassera les marchands du temple, mais il est trop vieux, indécis et passif pour agir."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-moroni-boyd-k-pickett-10",
+       "nom": "Moroni (Boyd K. Pickett)",
+       "source": "Ange de Laurent, grade 3 (officiellement dégradé, mais avec ses pouvoirs), apôtre",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 13,
+        "ag": 12,
+        "pe": 10,
+        "vo": 14,
+        "pr": 15,
+        "foi": 10
+       },
+       "def": 18,
+       "prot": 0,
+       "pfFix": 13,
+       "pp": 56,
+       "seuilsFix": [
+        9,
+        19,
+        28,
+        38
+       ],
+       "armes": [
+        {
+         "n": "Épée bâtarde du Moyen-Âge ancienne",
+         "att": 20,
+         "prec": 6,
+         "puis": 8,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Juste-lame",
+         "r": 16
+        },
+        {
+         "n": "Télépathie",
+         "r": 14
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Bénédiction",
+         "r": 4
+        },
+        {
+         "n": "Chant angélique",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Caméléon",
+         "r": 4
+        },
+        {
+         "n": "Polymorphie",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        },
+        {
+         "n": "Supériorité martiale",
+         "r": 12
+        },
+        {
+         "n": "Vitesse",
+         "r": 8
+        },
+        {
+         "n": "Illusions",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 4 (épées 10), Défense 9, Discrétion 7, Discussion 6, Aisance sociale 5, Athlétisme 7, Culture générale 2 (vie des USA au XIXe siècle et Confédération de Laurent 5), Savoir occulte 3 (Église des Saints des Derniers Jours 10+), Intimidation 8, Langue bidon du Livre de Mormon, Savoir militaire 1 (tactique en bataille rangée du Moyen-Âge 6), Survie 2 (montagne 6), Français, Allemand",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le grand méchant de l'épisode. Cofondateur du mormonisme avec Mormon, mis au placard depuis 1894, libéré en douce grâce à Semper Fidelis et à la complaisance de Laurent, incarné dans l'apôtre Boyd K. Pickett. Il a fait changer la règle de succession, puis étouffé le prophète avec un oreiller. Il veut être élu. Sinon, il se révélera comme ange fondateur."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-viatix-l-tom-parry-10",
+       "nom": "Viatix (L. Tom Parry)",
+       "source": "Démon de Scox, grade 2, apôtre",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 10,
+        "pe": 10,
+        "vo": 13,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 22,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Griffes (Membre exotique)",
+         "att": 8,
+         "prec": 0,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Illusions",
+         "r": 6
+        },
+        {
+         "n": "Télépathie",
+         "r": 10
+        },
+        {
+         "n": "Possession",
+         "r": 6
+        },
+        {
+         "n": "Hurlement démoniaque",
+         "r": 4
+        },
+        {
+         "n": "Malédiction",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 4
+        },
+        {
+         "n": "Télékinésie",
+         "r": 6
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        }
+       ],
+       "talents": "Baratin 5, Corps à corps 4, Défense 3, Discrétion 3, Séduction 5, Discussion 5, Aisance sociale 4, Savoir occulte 3 (témoins de Jéhovah 5), Métier (prêtre témoin de Jéhovah) 3, Métier (apôtre mormon) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Manipulateur formé chez les témoins de Jéhovah, premier démon à infiltrer durablement les mormons : incarné depuis près de cinquante ans dans L. Tom Parry (mort dans un peep-show de Las Vegas). Il veut mettre l'Église au service du Mal. Il sait que le prophète a été assassiné et cherche l'ange infiltré."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-david-b-whitney-10",
+       "nom": "David B. Whitney",
+       "source": "Psy indépendant, apôtre",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 4,
+        "pe": 6,
+        "vo": 7,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 8,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3, Discussion 3, Défense 2, Aisance sociale 4, Savoir occulte 1 (Église des Saints des Derniers Jours 3), Métier (apôtre mormon) 3, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Tchèque. Pouvoirs psioniques : Pouvoirs psychiques 3 (Télépathie 3), Pouvoirs offensifs 2 (Lire les pensées 2), Pouvoirs martiaux 2 (Détection des ennemis 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le plus jeune et le plus sympathique du Quorum : un psy qui s'ignore, converti parce que les mormons trouvent normal d'entendre des voix. Honnête, pieux, persuadé d'être l'élu. Blocage psychologique : il n'utilise ses pouvoirs qu'en priant ou dans un temple."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-neal-a-mortensen-10",
+       "nom": "Neal A. Mortensen",
+       "source": "Apôtre (81 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 3,
+        "pe": 4,
+        "vo": 6,
+        "pr": 5,
+        "foi": 3
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 2, Baratin 1, Savoir occulte 1 (Église des Saints des Derniers Jours 2), Métier (apôtre mormon) 2, Culture générale 1 (vie dans l'Utah au XXIe siècle et films pornos trash 2+), Torture 3, Viol 3+, Séduction 3+, Hobby (photo) 2, Hobby (vidéo) 2, Russe",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Ancien enfant martyrisé, sauvé de la rue par les missions mormones, devenu un pervers sexuel : polygame en secret (dix-sept épouses qu'il maltraite). Soutenu par la branche la plus réactionnaire. Non-candidat, mais son appui est indispensable. Donjon sadomaso chez lui, vidéos et photos."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-russell-m-nyborg-10",
+       "nom": "Russell M. Nyborg",
+       "source": "Apôtre (79 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 3,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3, Baratin 2, Savoir occulte 1 (Église des Saints des Derniers Jours 3), Métier (apôtre mormon) 3, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Entendre des voix 2+, Changer d'avis subitement 2+, Portugais",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Vieillard schizophrène, heureux et mystique : il entend des voix (son subconscient), demande la réponse au Seigneur à la moindre question et change d'avis à chaque fois. Moroni se sert de lui pour « prophétiser »."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-dallin-h-ostler-10",
+       "nom": "Dallin H. Ostler",
+       "source": "Apôtre, doyen du Quorum (91 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 3,
+        "vo": 2,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 2,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baver 3+, Faire pipi sous lui 1, Ânonner 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Totalement sénile, en fauteuil roulant dans son bureau médicalisé. Doyen, il aurait dû succéder d'office, ce qui a servi à Moroni pour faire voter l'élection."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-m-russell-barlow-10",
+       "nom": "M. Russell Barlow",
+       "source": "Apôtre (88 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 3,
+        "pe": 4,
+        "vo": 6,
+        "pr": 6,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3, Savoir occulte 1 (Église des Saints des Derniers Jours 3), Métier (apôtre mormon) 3+, Culture générale 1 (vie dans l'Utah au XXIe siècle 3), Prêcher avec conviction 3, Allemand",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Bien conservé, croyant sincère, humble et honnête, un des modérateurs du Quorum. Il rêve d'être élu, mais sa modestie l'empêche de se déclarer. Le plus choqué en cas de scandale moral."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-richard-g-stoddard-10",
+       "nom": "Richard G. Stoddard",
+       "source": "Apôtre (58 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 3,
+        "vo": 4,
+        "pr": 4,
+        "foi": 3
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3+, Baratin 3, Savoir occulte 0+ (Église des Saints des Derniers Jours 1+), Métier (apôtre mormon) 1, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Aisance sociale 3+, Vomir sur les gens 2, Faire des sous-entendus mesquins 3+, Écraser les autres 2, Séduction 2+, Espagnol, Humilier les gens 2, Flagorner 3+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Arriviste obséquieux, sans morale, lâche et mesquin, qui se croit le seul candidat possible. Détesté jusque dans sa famille. Relation sadomasochiste psychologique avec Jeffrey Hollister, qu'il humilie en public."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-robert-d-harding-10",
+       "nom": "Robert D. Harding",
+       "source": "Apôtre (83 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 3,
+        "pe": 5,
+        "vo": 7,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3, Savoir occulte 1+ (Église des Saints des Derniers Jours 3), Métier (apôtre mormon) 3+, Culture générale 1 (vie dans l'Utah au XXIe siècle 2), Avoir le cancer de la prostate 3+, Perdre ses cheveux 3+, Faire chier le monde 2+, En vouloir au monde entier 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Cancer en phase terminale, perfusion et infirmières jour et nuit, veuf. Candidat : Dieu ne laisserait pas mourir son prophète… et un prophète mourant ferait une trêve. Assassiné à J+5 dans la chronologie par défaut."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-jeffrey-r-hollister-10",
+       "nom": "Jeffrey R. Hollister",
+       "source": "Apôtre (71 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 7,
+        "vo": 4,
+        "pr": 3,
+        "foi": 3
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 2, Baratin 3+, Savoir occulte 0+ (Église des Saints des Derniers Jours 1), Métier (apôtre mormon) 1, Culture générale 1 (vie dans l'Utah au XXIe siècle et films de peplum 2+), Médire 2, Soutenir Richard G. Scott 2, Se faire humilier par Richard G. Scott 3+, Hobby (sado-masochisme) 2, Aisance sociale 2+, Savoir d'espion 1 (espionnage culturel 3+), Arabe",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Bras droit et souffre-douleur de Richard Stoddard, à qui il doit tout. Célibataire. Matériel porno masochiste caché dans un coffre-fort."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-ve-eem-lo-ach-shav-david-deitzer-10",
+       "nom": "Ve'eem lo ach'shav (David Deitzer)",
+       "source": "Démon de Hornet, grade 2, force d'intervention",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 10,
+        "pe": 8,
+        "vo": 6,
+        "pr": 5,
+        "foi": 8
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 25,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Nécrose",
+         "r": 4
+        },
+        {
+         "n": "Larves sous-cutanées",
+         "r": 6
+        },
+        {
+         "n": "Résurrection macabre",
+         "r": 8
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Augmentation de Force",
+         "r": 8
+        },
+        {
+         "n": "Éventration",
+         "r": 8
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 6
+        },
+        {
+         "n": "Malédiction",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        }
+       ],
+       "talents": "Culture générale 1 (vie au XIXe siècle 3), Savoir occulte 1 (le Grand Jeu aux USA 3), Hobby (thé) 4, Paraître hors du coup 4, Baratin 3, Corps à corps 4, Défense 5, Discussion 4, Anglais du XIXe siècle 5, Enquête 4, Savoir militaire 2 (commander une escouade de zombies 4)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarné depuis plus d'un siècle, resté à la fin du XIXe : courtois, gentleman de la côte Est, sportivité très britannique même au combat. Seul péché : le thé à la bergamote. Maître des neuf zombies cachés dans son van. C'est lui qui prend l'apparence de David Whitney au Nevada, puis d'une infirmière pour tuer Robert Harding."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "jr4-salt-lake-city-2026-sc11",
+     "nom": "11. Les renforts de Sharah",
+     "lieu": "Planque des PJ à SLC – si Sharah est convaincu",
+     "notes": "Si les PJ convainquent Sharah que Semper Fidelis a rompu le statu quo (attentat de New York, soldats d'Alabama à SLC…), il envoie du matériel, des renseignements, voire vingt soldats de Dieu californiens : surfeurs bronzés en chemise hawaïenne, bons combattants, capables d'initiative, qui respectent les anges à condition d'être respectés. Ce sont des alliés des PJ.",
+     "combat": false,
+     "npcs": [],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "jr4-salt-lake-city-2026-sc12",
+     "nom": "12. Bilan",
+     "lieu": "Après la désignation du prophète",
+     "notes": "Faites le compte de la TRIC et des preuves transmises.\n\nSuites possibles : sécession de l'Utah (TRIC 60) si Moroni est prophète ; Viatix prophète, une Église pervertie à surveiller ; soldats et marshal survivants repartis en Alabama (pistes vers Jacksonville).\n\nLes fiches des PNJ sont dans le fichier « Jésus Reviens 4 – Salt Lake City 2026 – PNJ ».",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "jr4-salt-lake-city-2026-moroni-boyd-k-pickett-12",
+       "nom": "Moroni (Boyd K. Pickett)",
+       "source": "Ange de Laurent, grade 3 (officiellement dégradé, mais avec ses pouvoirs), apôtre",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 13,
+        "ag": 12,
+        "pe": 10,
+        "vo": 14,
+        "pr": 15,
+        "foi": 10
+       },
+       "def": 18,
+       "prot": 0,
+       "pfFix": 13,
+       "pp": 56,
+       "seuilsFix": [
+        9,
+        19,
+        28,
+        38
+       ],
+       "armes": [
+        {
+         "n": "Épée bâtarde du Moyen-Âge ancienne",
+         "att": 20,
+         "prec": 6,
+         "puis": 8,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Juste-lame",
+         "r": 16
+        },
+        {
+         "n": "Télépathie",
+         "r": 14
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Bénédiction",
+         "r": 4
+        },
+        {
+         "n": "Chant angélique",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Caméléon",
+         "r": 4
+        },
+        {
+         "n": "Polymorphie",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        },
+        {
+         "n": "Supériorité martiale",
+         "r": 12
+        },
+        {
+         "n": "Vitesse",
+         "r": 8
+        },
+        {
+         "n": "Illusions",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 4 (épées 10), Défense 9, Discrétion 7, Discussion 6, Aisance sociale 5, Athlétisme 7, Culture générale 2 (vie des USA au XIXe siècle et Confédération de Laurent 5), Savoir occulte 3 (Église des Saints des Derniers Jours 10+), Intimidation 8, Langue bidon du Livre de Mormon, Savoir militaire 1 (tactique en bataille rangée du Moyen-Âge 6), Survie 2 (montagne 6), Français, Allemand",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le grand méchant de l'épisode. Cofondateur du mormonisme avec Mormon, mis au placard depuis 1894, libéré en douce grâce à Semper Fidelis et à la complaisance de Laurent, incarné dans l'apôtre Boyd K. Pickett. Il a fait changer la règle de succession, puis étouffé le prophète avec un oreiller. Il veut être élu. Sinon, il se révélera comme ange fondateur."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-viatix-l-tom-parry-12",
+       "nom": "Viatix (L. Tom Parry)",
+       "source": "Démon de Scox, grade 2, apôtre",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 10,
+        "pe": 10,
+        "vo": 13,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 22,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Griffes (Membre exotique)",
+         "att": 8,
+         "prec": 0,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Illusions",
+         "r": 6
+        },
+        {
+         "n": "Télépathie",
+         "r": 10
+        },
+        {
+         "n": "Possession",
+         "r": 6
+        },
+        {
+         "n": "Hurlement démoniaque",
+         "r": 4
+        },
+        {
+         "n": "Malédiction",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 4
+        },
+        {
+         "n": "Télékinésie",
+         "r": 6
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        }
+       ],
+       "talents": "Baratin 5, Corps à corps 4, Défense 3, Discrétion 3, Séduction 5, Discussion 5, Aisance sociale 4, Savoir occulte 3 (témoins de Jéhovah 5), Métier (prêtre témoin de Jéhovah) 3, Métier (apôtre mormon) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Manipulateur formé chez les témoins de Jéhovah, premier démon à infiltrer durablement les mormons : incarné depuis près de cinquante ans dans L. Tom Parry (mort dans un peep-show de Las Vegas). Il veut mettre l'Église au service du Mal. Il sait que le prophète a été assassiné et cherche l'ange infiltré."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "jr4-salt-lake-city-2026-sc13",
+     "nom": "Autres PNJ du scénario",
+     "lieu": "",
+     "notes": "PNJ du fichier des personnages qui ne sont cités dans aucune scène en particulier (rencontres, renforts, figurants).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "jr4-salt-lake-city-2026-james-e-farr-13",
+       "nom": "James E. Farr",
+       "source": "Second conseiller de la Première Présidence (78 ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 3,
+        "pe": 4,
+        "vo": 3,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3, Baratin 2, Savoir occulte 0+ (Église des Saints des Derniers Jours 1), Métier (vice-président mormon) 1+, Culture générale 1 (vie dans l'Utah au XXIe siècle 3), Paraître concerné en ne faisant rien 2, Se contenter de ce qu'il a 2+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Apparatchik issu d'une vieille famille riche de l'Utah, très mauvais prêtre qui trouve les rites grotesques. Il aime le pouvoir sans les responsabilités : il ne veut surtout pas être prophète et espère un successeur peu réformateur. En réunion, silencieux, l'air inspiré."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-soldats-de-dieu-californiens-13",
+       "nom": "Soldats de Dieu californiens",
+       "source": "Renforts envoyés par Sharah (20 hommes) – alliés des PJ",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 7,
+        "ag": 5,
+        "pe": 5,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 5,
+       "seuilsFix": [
+        4,
+        9,
+        13,
+        18
+       ],
+       "armes": [
+        {
+         "n": "Pistolet",
+         "att": 6,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Coup de poing",
+         "att": 6,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Anaérobiose",
+         "r": 2
+        },
+        {
+         "n": "Vitesse",
+         "r": 4
+        }
+       ],
+       "talents": "Surfer 2, Bronzer 2, Corps à corps 3, Défense 3, Tir 1+ (armes de poing 3), Séduction 3+, Athlétisme 2, Rouler des mécaniques en calbut de bain et chemise hawaïenne 2, Culture générale 1 (vie de surfer de la Côte Ouest 2), Savoir occulte 1 (l'Union de Laurent 2+), Espagnol, Savoir militaire 1 (tactique 2), Se mettre du gel 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Beaux gosses bronzés et cools, holster sous la chemise hawaïenne : détonnent à SLC. Motivés, protestants ouverts, capables d'initiative ; respectent les anges si le respect est réciproque."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-soldats-de-dieu-d-alabama-dixiemen-13",
+       "nom": "Soldats de Dieu d'Alabama (Dixiemen)",
+       "source": "Groupe d'intervention de Semper Fidelis (20 hommes)",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 5,
+        "vo": 3,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 5,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Barre de fer",
+         "att": 5,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Fusil à pompe",
+         "att": 4,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Augmentation de Force",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 2
+        }
+       ],
+       "talents": "Corps à corps 2+, Combat 1 (contondantes 2+), Défense 2+, Fouille 2, Tir 1 (armes d'épaule 2), Athlétisme 2+, Culture générale 1 (vie du sud des USA 2), Savoir occulte 1 (KKK et Confédération de Laurent 2), Savoir militaire 1 (tactique 2), Hobby (lynchage) 2+, Regarder le super-bowl en rotant de la Bud 2+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Bœufs sponsorisés en T-shirts sudistes, grandes gueules, surarmés, brutaux et pas discrets : Moroni a du mal à les employer en pleine ville. Obéissent tant que ça va dans le sens de leurs convictions. Arrivent à J+3 ; douze d'entre eux meurent dans l'assaut de J+6 (chronologie par défaut)."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-u-kshe-gerry-carjaval-13",
+       "nom": "U'kshe (Gerry Carjaval)",
+       "source": "Démon de Baal, grade 3 – chef de la force d'intervention",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 13,
+        "ag": 12,
+        "pe": 13,
+        "vo": 6,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 16,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 48,
+       "seuilsFix": [
+        8,
+        17,
+        25,
+        34
+       ],
+       "armes": [
+        {
+         "n": "Hache de pompier (inadaptée à la parade)",
+         "att": 16,
+         "prec": 0,
+         "puis": 3,
+         "melee": true
+        },
+        {
+         "n": "Lance-roquettes maudit ancien et rapide (attaque multiple)",
+         "att": 14,
+         "prec": -1,
+         "puis": 19,
+         "melee": false
+        },
+        {
+         "n": "Griffes (Membre exotique)",
+         "att": 21,
+         "prec": 0,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Art de combat",
+         "r": 12
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Douleur",
+         "r": 8
+        },
+        {
+         "n": "Éventration",
+         "r": 6
+        },
+        {
+         "n": "Supériorité martiale",
+         "r": 6
+        },
+        {
+         "n": "Vitesse",
+         "r": 6
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        }
+       ],
+       "talents": "Baratin 3, Corps à corps 10+, Défense 8, Combat 3 (haches 8), Discrétion 5, Discussion 5, Enquête 5, Fouille 6, Intrusion 6, Tir 3 (armes de guerre 7), Acrobatie 8, Hobby (collection de cartes de joueurs de base-ball) 3, Athlétisme 6, Intimidation 4, Savoir d'espion 2 (se déguiser 5), Savoir militaire 2 (tactique 6), Culture générale 2 (vie aux USA au troisième millénaire 5), Savoir occulte 2 (le Grand Jeu aux USA 4)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Professionnel méthodique qui planifie tout ; quand le plan déraille, il passe en force. Discipliné, indifférent à la mort de ses équipiers (28 partenaires morts avant ceux-ci). Se déguise selon la mission : à SLC, en missionnaire mormon avec badge et cravate."
+      },
+      {
+       "id": "jr4-salt-lake-city-2026-metatron-colleen-dunn-13",
+       "nom": "Métatron (Colleen Dunn)",
+       "source": "Démon de Furfur, grade 1 – force d'intervention",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 11,
+        "ag": 8,
+        "pe": 6,
+        "vo": 4,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 15,
+       "seuilsFix": [
+        7,
+        15,
+        22,
+        30
+       ],
+       "armes": [
+        {
+         "n": "Guitare électrique maudite mineure (inadaptée à la parade)",
+         "att": 14,
+         "prec": 1,
+         "puis": 4,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Suicide",
+         "r": 4
+        },
+        {
+         "n": "Hurlement démoniaque",
+         "r": 4
+        },
+        {
+         "n": "Onde de choc",
+         "r": 4
+        },
+        {
+         "n": "Absorption de violence",
+         "r": 4
+        },
+        {
+         "n": "Esquive acrobatique",
+         "r": 4
+        }
+       ],
+       "talents": "Art 1 (chant 1+), Culture générale 1 (hardcore américain 3), Savoir occulte 1 (le Grand Jeu 2), Combat 2+ (armes improvisées 7), Défense 2, Acrobatie 5, Athlétisme 4, Hobby (slam diving) 4, Parler en argot sans articuler et en mangeant ses cheveux 5, Survie 1 (concerts 4)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le guignol de l'équipe : métalleux sympathique, limité mais enthousiaste, se bat en hurlant du Napalm Death. Refuse de quitter son look de hardeux, déteste l'ambiance puritaine de SLC."
+      }
+     ],
+     "live": null,
+     "choix": []
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

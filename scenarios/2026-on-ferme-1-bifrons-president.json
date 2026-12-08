@@ -1,0 +1,2407 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "of1-bifrons-president-2026",
+   "nom": "On Ferme 2026 – Bifrons président !",
+   "resume": "Hornet s'est incarné dans un instituteur, Jean Koundja, et en a fait en quelques mois le chef du Parti du Cœur Africain (PCA). Des milliers de miliciens, surtout chrétiens, des opposants ralliés ou remplacés par des démons, et une escalade vers le génocide des populations musulmanes du nord. N'Djamena est encore épargnée à l'arrivée des PJ.\n\nSon but secret : 6 666 666 sacrifices humains, pour un rituel qui fera de lui l'invocateur de Satan.\n\nRègles spéciales : à partir de l'acte 2, plus de récupération de PP, plus d'invocation, plus de Réticulum. Vous pouvez rendre quelques PP près de la brasserie.\n\nPJ mort : le joueur reprend un ange de grade 1 du poste de N'Djamena, qui rentre opportunément.\n\nNouveaux pouvoirs cités : Hystérie collective, Martyre, Disparition.\n\nRécompenses : pas de barème de PA dans le livre. La vraie récompense, c'est d'être épargnés par Satan. À votre appréciation.\n\nNote. Les troupes françaises ont quitté le Tchad début 2025. Ici, un contingent d'un millier d'hommes est revenu « pour protéger les ressortissants » quand la guerre du PCA a éclaté. Le président tchadien est celui de 2026 (Mahamat Idriss Déby).",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « On Ferme – Bifrons président ! ».\n\nScénario MV pour un groupe d'anges de toute taille et de toute puissance, en trois actes, transposé en 2026. Envoyés au Tchad en pleine guerre civile pour protéger civils et ressortissants, les PJ découvrent que le chef rebelle Jean Koundja est Hornet, le sorcier qui a pris la place de Bifrons. Ils doivent survivre dans N'Djamena envahie par les néo-zombies, puis interrompre à Moundou le rituel qui doit invoquer Satan.\n\nAmbiance. Le Tchad n'est qu'une toile de fond pour un « film décomplexé », sans prétention documentaire. Trois ambiances : l'acte 1 est dirigiste et rapide (les PJ suivent le mouvement) ; l'acte 2 est un film de zombies et de survie (prenez votre temps, faites sentir l'impuissance) ; l'acte 3 est un film d'action au final spectaculaire.\n\nCE QUI SE PASSE VRAIMENT\nHornet s'est incarné dans un instituteur, Jean Koundja, et en a fait en quelques mois le chef du Parti du Cœur Africain (PCA). Des milliers de miliciens, surtout chrétiens, des opposants ralliés ou remplacés par des démons, et une escalade vers le génocide des populations musulmanes du nord. N'Djamena est encore épargnée à l'arrivée des PJ.\n\nSon but secret : 6 666 666 sacrifices humains, pour un rituel qui fera de lui l'invocateur de Satan.\n\nRègles spéciales : à partir de l'acte 2, plus de récupération de PP, plus d'invocation, plus de Réticulum. Vous pouvez rendre quelques PP près de la brasserie.\n\nPJ mort : le joueur reprend un ange de grade 1 du poste de N'Djamena, qui rentre opportunément.\n\nNouveaux pouvoirs cités : Hystérie collective, Martyre, Disparition.\n\nRécompenses : pas de barème de PA dans le livre. La vraie récompense, c'est d'être épargnés par Satan. À votre appréciation.\n\nNote. Les troupes françaises ont quitté le Tchad début 2025. Ici, un contingent d'un millier d'hommes est revenu « pour protéger les ressortissants » quand la guerre du PCA a éclaté. Le président tchadien est celui de 2026 (Mahamat Idriss Déby).",
+   "scenes": [
+    {
+     "id": "of1-bifrons-president-2026-sc1",
+     "nom": "1. La cathédrale",
+     "lieu": "Sous-sols de la cathédrale de N'Djamena (QG du Bien au Tchad)",
+     "notes": "N'Djamena, sous-sols de la cathédrale.\n\nArrivée en avion (le voyage se fait pendant le générique), puis taxi jusqu'à la cathédrale : un long bâtiment moderne sans clocher, QG du Bien au Tchad.\n\nSur place : Félix Furtin (Dominique, grade 2, commandant), Gérard Martin (Guy, grade 2, accueil), cinq anges de grade 1 et une douzaine de serviteurs, tous en mission ailleurs.\n\nCe que les PJ apprennent :\n• la guerre du PCA a fait en deux mois autant de victimes que le régime en quinze ans ;\n• plus aucun contact avec les villages pris par le PCA (antennes et communications coupées) ;\n• un millier de soldats français, officiellement là pour les ressortissants, soutiennent en fait le président ;\n• des miliciens mal armés et indisciplinés gagnent toutes leurs batailles : une aide démoniaque est probable ;\n• deux escouades de soldats de Dieu (12 hommes et le sergent Willy Gill) passent sous leurs ordres.\n\nLes scènes suivantes décrivent ce qui arrive si les PJ « suivent le mouvement ». Toute initiative est permise : adaptez (les soldats de Dieu peuvent les accompagner).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "of1-bifrons-president-2026-soldats-de-dieu-1",
+       "nom": "Soldats de Dieu",
+       "source": "Deux escouades au service des anges (12 + un sergent)",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 3,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 9,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Pistolet-mitrailleur (attaque multiple, pénétration importante)",
+         "att": 4,
+         "prec": 0,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Grenade (×2)",
+         "att": 6,
+         "prec": -4,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Combat 3, Conduite 2, Corps à corps 2, Défense 3, Tir 3, Jouer à la belote 2, Raconter des blagues racistes 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pouvoirs : deux au choix du MJ (le livre conseille de ne pas s'en soucier, ils changent rarement quelque chose)."
+      },
+      {
+       "id": "of1-bifrons-president-2026-willy-gill-1",
+       "nom": "Willy Gill",
+       "source": "Sergent de Dieu",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 7,
+        "ag": 2,
+        "pe": 6,
+        "vo": 6,
+        "pr": 6,
+        "foi": 4
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 12,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Pistolet-mitrailleur (attaque multiple, pénétration importante)",
+         "att": 6,
+         "prec": 0,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Jet d'eau du robinet (1 PP, pénétration réduite)",
+         "att": 10,
+         "prec": 0,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Grenade (×2)",
+         "att": 8,
+         "prec": -4,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Aura de courage",
+         "r": 4
+        },
+        {
+         "n": "Jet d'eau du robinet",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 3, Conduite 1, Corps à corps 3, Défense 4, Tir 4, Avoir l'air excédé 3, Murmurer dans sa moustache 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Chef des deux escouades de soldats de Dieu confiées aux PJ. Râleur moustachu."
+      },
+      {
+       "id": "of1-bifrons-president-2026-felix-furtin-1",
+       "nom": "Félix Furtin",
+       "source": "Ange de Dominique, grade 2 (agent du Labyrinthe)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nBrun, toujours tendu, commandant des forces du Bien au Tchad (QG dans les sous-sols de la cathédrale de N'Djamena). Donne les missions.\nPas de caractéristiques."
+      },
+      {
+       "id": "of1-bifrons-president-2026-gerard-martin-1",
+       "nom": "Gérard Martin",
+       "source": "Ange de Guy, grade 2",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nGrand, mince, dégarni et jovial ; accueille les PJ et les accompagne à l'aéroport.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc2",
+     "nom": "2. Un tour à la campagne",
+     "lieu": "Mongo, ville occupée par le PCA (400 km à l'est, une journée de route)",
+     "notes": "Mongo, ville occupée par le PCA, à 400 km à l'est (une journée de route).\n\nLa mission : faire le point et rapatrier les derniers Blancs (Patrick et Florence Dupuis, Hubert Delatrique). Une ville de 30 000 habitants quasi déserte. Les rares passants fuient la voiture.\n\nLes PJ sont arrêtés par des miliciens du PCA très énervés, qui exigent qu'on les suive au commissariat « pour enregistrement ». On peut les acheter, ou se battre.\n\nAu commissariat : fouille, voiture, armes, téléphones et objets de valeur confisqués, prison sans explication. Le soir, le sergent du PCA les interroge.\n\nChez Delatrique : son cadavre, battu à mort. Sa voiture est là, mais sans clés (Intrusion ou Technologie pour la démarrer).\n\nChez les Dupuis : une maison barricadée, Patrick armé et à cran. Ils ont été attaqués la nuit, et un assaillant a encaissé deux balles, dont une dans la tête, avant de se relever (un zombie). Leur voiture a été réquisitionnée.\n\nSans voiture : en voler une, ou récupérer celle de Delatrique (attendre un camion est inutile, ou il est plein de miliciens). Retour à N'Djamena sans incident.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "of1-bifrons-president-2026-patrick-et-florence-dupuis-2",
+       "nom": "Patrick et Florence Dupuis",
+       "source": "Couple de Français réfugiés à Mongo",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nBarricadés chez eux, volets fermés. Patrick, très nerveux, a tiré deux balles (dont une en pleine tête) sur un assaillant nocturne qui s'est relevé : un zombie. Leur voiture a été réquisitionnée.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "of1-bifrons-president-2026-sc2-ch1",
+       "q": "Face aux miliciens du barrage ?",
+       "opts": [
+        {
+         "t": "Les suivre au commissariat",
+         "suite": "Prison, voiture et équipement confisqués. Interrogatoire par le sergent le soir."
+        },
+        {
+         "t": "Les acheter",
+         "suite": "Ils laissent passer. Voiture et équipement conservés."
+        },
+        {
+         "t": "Se battre",
+         "suite": "Combat contre les miliciens (gourdins, machettes)."
+        }
+       ],
+       "entry": null
+      },
+      {
+       "id": "of1-bifrons-president-2026-sc2-ch2",
+       "q": "À l'interrogatoire du sergent, les PJ disent-ils venir de la cathédrale ?",
+       "opts": [
+        {
+         "t": "Oui",
+         "suite": "Libérés en « bons chrétiens », mais à pied : la voiture a disparu."
+        },
+        {
+         "t": "Non",
+         "suite": "Ordre de les abattre. À genoux derrière le commissariat, une balle dans la tête par PJ (Mort subite automatique) s'ils se laissent faire."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc3",
+     "nom": "3. Une discussion au calme",
+     "lieu": "Université de N'djamena",
+     "notes": "Université de N'Djamena.\n\nUne réunion de conciliation entre le gouvernement et les rebelles, organisée par l'Association des citoyens pour la paix (journalistes, intellectuels). Félix veut que les PJ assurent la sécurité. Des précautions sont possibles, si elles sont rapides.\n\nCôté gouvernement : quelques ministres et officiers, une dizaine de soldats. Côté PCA : une poignée d'hommes menés par le « capitaine » Massa Traoré, inconnu de tous.\n\nTraoré est un simple milicien fanatisé sous Martyre (par un démon de Ouikka allié du PCA). Sa ceinture de dynamite est rendue invisible par Disparition, et réapparaîtra au bout d'une heure. La fouille ne donne rien. Lire ses pensées révèle son intention de se faire sauter.\n\nIl fait traîner : insultes et exigences absurdes (raser les mosquées, christianisme d'État, Koundja président…). Quand les explosifs reviennent et que la salle est pleine : rire dément et explosion.\n\nTous les humains de la salle meurent. Un ange présent fait un test d'Agilité difficile pour plonger ; dégâts 20, −1 par mètre, −MR. Se jeter sur lui, c'est mourir sans rien changer.\n\nProlongez la scène : des victimes impossibles à sauver (sauf, peut-être, par un ange de Guy), des secours dérisoires, la panique dans le bâtiment, un incendie possible, des vidéos qui font le tour du monde en une heure.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "of1-bifrons-president-2026-felix-furtin-3",
+       "nom": "Félix Furtin",
+       "source": "Ange de Dominique, grade 2 (agent du Labyrinthe)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nBrun, toujours tendu, commandant des forces du Bien au Tchad (QG dans les sous-sols de la cathédrale de N'Djamena). Donne les missions.\nPas de caractéristiques."
+      },
+      {
+       "id": "of1-bifrons-president-2026-massa-traore-3",
+       "nom": "Massa Traoré",
+       "source": "« Capitaine » du PCA, kamikaze",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 4,
+        "vo": 6,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 2, Corps à corps 2, Défense 3, Discussion 2, Tir 3, Paraître déterminé 3, Parler d'une traite sans reprendre sa respiration 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Simple milicien fanatisé, victime du pouvoir Martyre d'un démon de Ouikka. Ceinture de dynamite rendue invisible par Disparition : elle réapparaît au bout d'une heure."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "of1-bifrons-president-2026-sc3-ch1",
+       "q": "Les PJ démasquent-ils Traoré à temps ?",
+       "opts": [
+        {
+         "t": "Oui (lecture des pensées, intuition)",
+         "suite": "Ils peuvent l'isoler ou évacuer avant que la ceinture réapparaisse. La réunion échoue, mais sans carnage."
+        },
+        {
+         "t": "Non",
+         "suite": "Explosion. Tous les humains présents meurent, et les anges subissent des dégâts selon la distance."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc4",
+     "nom": "4. La liberté ou la mort",
+     "lieu": "Aéroport de N'djamena",
+     "notes": "Aéroport de N'Djamena.\n\nLe lendemain, Félix envoie les PJ et Gérard à l'aéroport. Une foule de plusieurs milliers de manifestants assiège les bâtiments administratifs et la tour de contrôle : pierres, cocktails Molotov, symboles du PCA, deux avions en feu.\n\nLa foule est quasi désarmée (quelques bâtons), mais sous Hystérie collective (Bob Trémolo, Furfur) et sous Voix impérieuse (Julio Ray, Samigina, juché sur le toit d'une voiture) : elle ne recule devant rien.\n\nPercer jusqu'aux bâtiments (en voiture, par exemple) permet de se barricader et de les défendre. La foule tient jusqu'à ce que la tour brûle, toute la nuit s'il le faut, et défonce la piste à la pioche.\n\nLe seul moyen de la disperser : tirer dans le tas à l'arme automatique (une centaine de morts). Les démons restent à l'écart. Éliminer Julio fait baisser la pression, puis tout s'arrête une heure après. La foule se disperse au petit matin quoi qu'il arrive.\n\nLe but n'est pas le combat, mais la décision désagréable : massacrer la foule, ou la laisser faire.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "of1-bifrons-president-2026-felix-furtin-4",
+       "nom": "Félix Furtin",
+       "source": "Ange de Dominique, grade 2 (agent du Labyrinthe)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nBrun, toujours tendu, commandant des forces du Bien au Tchad (QG dans les sous-sols de la cathédrale de N'Djamena). Donne les missions.\nPas de caractéristiques."
+      },
+      {
+       "id": "of1-bifrons-president-2026-gerard-martin-4",
+       "nom": "Gérard Martin",
+       "source": "Ange de Guy, grade 2",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nGrand, mince, dégarni et jovial ; accueille les PJ et les accompagne à l'aéroport.\nPas de caractéristiques."
+      },
+      {
+       "id": "of1-bifrons-president-2026-bob-tremolo-4",
+       "nom": "Bob Trémolo",
+       "source": "Démon de Furfur, grade 2",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 4,
+        "pe": 2,
+        "vo": 6,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 24,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Gros revolver (pénétration importante)",
+         "att": 8,
+         "prec": 0,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Onde de choc (2 PP, pénétration importante, aire d'effet rayon court, non létale)",
+         "att": 14,
+         "prec": 0,
+         "puis": 7,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 6
+        },
+        {
+         "n": "Onde de choc",
+         "r": 10
+        },
+        {
+         "n": "Suicide",
+         "r": 10
+        }
+       ],
+       "talents": "Conduite 4, Corps à corps 4, Défense 5, Tir 5, Replacer une mèche rebelle d'un coup de tête 3, Faire craquer ses articulations 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Entretient la fureur de la foule de l'aéroport avec Hystérie collective. Reste à l'écart et n'attaque pas les anges lui-même.\n\nPouvoir : Hystérie collective 5 (nouveau pouvoir d'On Ferme p. 104, absent des règles de l'application)."
+      },
+      {
+       "id": "of1-bifrons-president-2026-julio-ray-4",
+       "nom": "Julio Ray",
+       "source": "Démon de Samigina, grade 2",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 4,
+        "vo": 6,
+        "pr": 10,
+        "foi": 8
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 28,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Machette",
+         "att": 8,
+         "prec": 0,
+         "puis": 5,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Augmentation de Force",
+         "r": 8
+        },
+        {
+         "n": "Baiser vampirique",
+         "r": 10
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        },
+        {
+         "n": "Voix impérieuse",
+         "r": 10
+        }
+       ],
+       "talents": "Baratin 4, Combat 4, Corps à corps 5, Défense 5, Plisser les yeux quand il parle 2, Ne jamais rester immobile 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Meneur de l'émeute : harangue la foule debout sur le toit d'une voiture. S'il est éliminé, les assauts faiblissent puis cessent une heure plus tard."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "of1-bifrons-president-2026-sc4-ch1",
+       "q": "Que font les PJ face à la foule ?",
+       "opts": [
+        {
+         "t": "Tirer dans le tas",
+         "suite": "Une centaine de morts, et la foule abandonne. L'aéroport est sauvé, la conscience est lourde."
+        },
+        {
+         "t": "Éliminer Julio Ray",
+         "suite": "Les assauts faiblissent, puis cessent une heure plus tard."
+        },
+        {
+         "t": "Laisser faire, se barricader",
+         "suite": "La tour finit en flammes. Dispersion au petit matin, aéroport hors service."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc5",
+     "nom": "5. Le palais des merveilles",
+     "lieu": "Route du palais présidentiel, N'djamena",
+     "notes": "Route du palais présidentiel, N'Djamena.\n\nDe retour à la cathédrale, les PJ apprennent que l'armée tchadienne et le contingent français ont été écrasés en périphérie. Le palais va tomber.\n\nSur la route, les PJ arrivent trop tard et sont attaqués par des miliciens désormais bien armés (un arsenal pillé) : une rafale rend leur voiture inutilisable, puis c'est le tir dans le tas. Tuez quelques soldats de Dieu au passage.\n\nSi les joueurs veulent sauver le président, laissez-leur la chance de le faire : le palais n'est pas encore pris, et ils peuvent couvrir sa fuite. Sinon, le palais est aux mains du PCA, et Jean Koundja prononce son discours de victoire au balcon.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "of1-bifrons-president-2026-soldats-de-dieu-5",
+       "nom": "Soldats de Dieu",
+       "source": "Deux escouades au service des anges (12 + un sergent)",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 3,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 9,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Pistolet-mitrailleur (attaque multiple, pénétration importante)",
+         "att": 4,
+         "prec": 0,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Grenade (×2)",
+         "att": 6,
+         "prec": -4,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Combat 3, Conduite 2, Corps à corps 2, Défense 3, Tir 3, Jouer à la belote 2, Raconter des blagues racistes 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pouvoirs : deux au choix du MJ (le livre conseille de ne pas s'en soucier, ils changent rarement quelque chose)."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "of1-bifrons-president-2026-sc5-ch1",
+       "q": "Les PJ ont-ils voulu sauver le président ?",
+       "opts": [
+        {
+         "t": "Oui",
+         "suite": "Ils peuvent protéger sa fuite. Il devient un civil à protéger dans l'acte 2."
+        },
+        {
+         "t": "Non",
+         "suite": "Le palais est tombé, Koundja est au balcon. Le président et les ministres seront condamnés à mort par une « cour martiale extraordinaire »."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc6",
+     "nom": "6. N'Djamena sous le PCA",
+     "lieu": "N'Djamena sous le PCA (jour et nuit)",
+     "notes": "Le nouveau régime : président et ministres condamnés à mort, gouvernement d'urgence et pleins pouvoirs pour Koundja. Liaisons satellite, antennes, radios et aéroport sont détruits, Internet est coupé, les frontières fermées.\n\nL'influence de Koundja-Bifrons-Hornet : plus aucune récupération de PP, plus d'invocation, plus d'accès au Réticulum. Pas de fuite facile, pas de renfort.\n\nLe jour : des bandes de miliciens attaquent les Blancs, contrôlent les Noirs qui ne portent pas de croix (il faut réciter le Notre Père), raflent journalistes, intellectuels et porteurs de téléphones ou d'appareils photo, harcèlent les femmes seules. Les raflés partent en camion vers les camps.\n\nLa nuit (couvre-feu à 20 h) : des fourgons de miliciens, des néo-zombies (contagieux), quelques vampires pour les humains récalcitrants, et autant de démons de Bifrons, de Samigina et consorts que nécessaire. Ils vident les maisons une à une pour grossir l'armée de Bifrons. Les miliciens savent vaguement, et laissent faire.\n\nLes camps de conversion : des mouroirs grillagés. Hornet veut 6 666 666 sacrifices humains pour son rituel. Il se moque de la discrétion, et compte sur l'inertie internationale et l'incrédulité occidentale.\n\nAmbiance survival : donnez aux PJ des gens à protéger (soldats de Dieu, les Dupuis, le président, ou un PNJ cliché : un enfant, une jolie fille, un futur traître). Faites monter la tension lentement, laissez l'initiative aux joueurs, multipliez les questions de détail (tours de garde, pièces, toilettes…). Tout est difficile : manger, trouver un véhicule. Quitter la ville est impossible. S'ils s'en sortent sans dépenser de PP, sortez les démons. Tuez des PNJ de façon injuste et inattendue (le soldat de Dieu happé par la fenêtre).",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "of1-bifrons-president-2026-soldats-de-dieu-6",
+       "nom": "Soldats de Dieu",
+       "source": "Deux escouades au service des anges (12 + un sergent)",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 3,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 9,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Pistolet-mitrailleur (attaque multiple, pénétration importante)",
+         "att": 4,
+         "prec": 0,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Grenade (×2)",
+         "att": 6,
+         "prec": -4,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Combat 3, Conduite 2, Corps à corps 2, Défense 3, Tir 3, Jouer à la belote 2, Raconter des blagues racistes 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pouvoirs : deux au choix du MJ (le livre conseille de ne pas s'en soucier, ils changent rarement quelque chose)."
+      },
+      {
+       "id": "of1-bifrons-president-2026-patrick-et-florence-dupuis-6",
+       "nom": "Patrick et Florence Dupuis",
+       "source": "Couple de Français réfugiés à Mongo",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nBarricadés chez eux, volets fermés. Patrick, très nerveux, a tiré deux balles (dont une en pleine tête) sur un assaillant nocturne qui s'est relevé : un zombie. Leur voiture a été réquisitionnée.\nPas de caractéristiques."
+      },
+      {
+       "id": "of1-bifrons-president-2026-hornet-monde-des-reves-6",
+       "nom": "Hornet (monde des rêves)",
+       "source": "Sorcier dans le corps de Bifrons, alias Jean Koundja",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 11,
+        "pe": 13,
+        "vo": 14,
+        "pr": 11,
+        "foi": 8
+       },
+       "def": 18,
+       "prot": 0,
+       "pfFix": 11,
+       "pp": 49,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Dague maudite ancienne",
+         "att": 24,
+         "prec": 0,
+         "puis": 10,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Douleur",
+         "r": 8
+        },
+        {
+         "n": "Larves sous-cutanées",
+         "r": 14
+        },
+        {
+         "n": "Nécrose",
+         "r": 20
+        },
+        {
+         "n": "Peur",
+         "r": 14
+        },
+        {
+         "n": "Poison",
+         "r": 8
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 9, Défense 9, Discussion 5+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Version très affaiblie, valable seulement dans son propre esprit (cité onirique géante et crasseuse, place bordée d'arbres morts) ; il y paraît un peu perdu. 49 PP « plus une grosse réserve »."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc7",
+     "nom": "7. Le retour au QG",
+     "lieu": "Cathédrale de N'djamena",
+     "notes": "Cathédrale de N'Djamena.\n\n• Si les PJ étaient sortis (vers le palais) : la cathédrale est occupée par les miliciens, en pleine messe. Les sous-sols sont saccagés, les anges introuvables.\n• S'ils étaient restés : assaut massif en direct. Félix juge la cathédrale perdue (« de si dévoués chrétiens ! »), ordonne de l'abandonner, et file discrètement le premier.\n\nIl n'y a ici ni protections ni garde angélique. Un assaut des PJ est stupide, mais possible à grand renfort de pouvoirs : il attire une escouade de démons au round suivant. Mieux vaut se faire oublier… ce qui est difficile quand on est les seuls Blancs d'une ville de près d'un million d'habitants.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "of1-bifrons-president-2026-felix-furtin-7",
+       "nom": "Félix Furtin",
+       "source": "Ange de Dominique, grade 2 (agent du Labyrinthe)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nBrun, toujours tendu, commandant des forces du Bien au Tchad (QG dans les sous-sols de la cathédrale de N'Djamena). Donne les missions.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "of1-bifrons-president-2026-sc7-ch1",
+       "q": "Les PJ tentent-ils de reprendre la cathédrale ?",
+       "opts": [
+        {
+         "t": "Oui",
+         "suite": "C'est possible à coups de pouvoirs, mais une escouade de démons les prend en chasse ensuite."
+        },
+        {
+         "t": "Non, ils se cachent",
+         "suite": "Début de la survie en ville."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc8",
+     "nom": "8. Réagir ou ne pas réagir",
+     "lieu": "Rue de N'djamena, la nuit",
+     "notes": "Une rue de N'Djamena, la nuit.\n\nPlanqués, les anges entendent une clameur : quelques centaines de personnes poussent deux Blancs (un quadragénaire et une jeune femme) vers une pendaison.\n\nIl n'y a pas de forces surnaturelles dans la foule, mais le surnombre est écrasant. Intervenir trahit leur position : le PCA envoie ensuite une escouade de miliciens accompagnée de quelques démons.",
+     "combat": false,
+     "npcs": [],
+     "live": null,
+     "choix": [
+      {
+       "id": "of1-bifrons-president-2026-sc8-ch1",
+       "q": "Les PJ interviennent-ils ?",
+       "opts": [
+        {
+         "t": "Oui",
+         "suite": "Deux civils de plus à protéger, et une escouade de miliciens et de démons à leurs trousses."
+        },
+        {
+         "t": "Non",
+         "suite": "Les deux Blancs sont pendus sous leurs yeux."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc9",
+     "nom": "9. L'escouade",
+     "lieu": "N'djamena",
+     "notes": "Conséquence possible de la scène précédente (ou de tout éclat) : une escouade de miliciens bien armés et de démons est lancée à la recherche des PJ. Ajustez le nombre à l'état du groupe.",
+     "combat": false,
+     "npcs": [],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc10",
+     "nom": "10. Le zoo dans la rue",
+     "lieu": "Larges avenues de N'djamena",
+     "notes": "Les larges avenues de N'Djamena.\n\nUne meute de lions conduite par un démon de Caym transformé flaire les PJ, même cachés. Manœuvre d'encerclement : quatre lions avancent à découvert pendant que deux groupes aussi nombreux contournent par les côtés.",
+     "combat": false,
+     "npcs": [],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc11",
+     "nom": "11. Faux espoir",
+     "lieu": "N'djamena, la nuit",
+     "notes": "N'Djamena, la nuit.\n\nUn bruit d'hélicoptère : une Gazelle de l'armée française balaie le sol de son projecteur. Se signaler est une mauvaise idée : l'appareil a été réquisitionné par le PCA, et transporte six miliciens bien armés.",
+     "combat": false,
+     "npcs": [],
+     "live": null,
+     "choix": [
+      {
+       "id": "of1-bifrons-president-2026-sc11-ch1",
+       "q": "Les PJ se signalent-ils à l'hélicoptère ?",
+       "opts": [
+        {
+         "t": "Oui",
+         "suite": "Six miliciens bien armés débarquent."
+        },
+        {
+         "t": "Non",
+         "suite": "L'hélicoptère passe son chemin."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc12",
+     "nom": "12. Les soldats sont sympas",
+     "lieu": "Caserne française de N'djamena",
+     "notes": "La caserne française de N'Djamena.\n\nDe jour : calme, désert, des traces de combat sans corps. De nuit : des dizaines de soldats français néo-zombifiés, fusil d'assaut en main, sortent des caves et attaquent tout ce qui bouge. Si les PJ insistent, sortez les lance-roquettes, voire un char Leclerc.",
+     "combat": false,
+     "npcs": [],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc13",
+     "nom": "13. Par ici la sortie",
+     "lieu": "Hors de N'djamena",
+     "notes": "Quitter la ville n'apporte rien : le PCA tient toutes les villes voisines (déportation et zombification, villes fantômes). À pied, il faut des jours pour atteindre une frontière en évitant routes et postes. En voiture, le PCA ou les démons repèrent vite les PJ.\n\nDe toute façon, la fuite n'est pas une solution : il faut arrêter ce qui se passe au Tchad.",
+     "combat": false,
+     "npcs": [],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc14",
+     "nom": "14. Le briefing",
+     "lieu": "Planque des PJ, puis le fleuve Logone",
+     "notes": "La planque des PJ, puis le fleuve Logone.\n\nEn coulisses : Félix, agent du Labyrinthe, a contacté son homologue d'Andromalius (l'Enfer communique normalement). Andromalius, venu en personne sans être reconnu, a identifié Bifrons en Koundja. Il s'allie à Beleth (humiliée par Hornet depuis Gothic Horror, et liée à l'Afrique par la Meuf) et à Kronos (pour qui ce nœud des futurs possibles est très sombre).\n\nQuand les joueurs ont eu leur dose de l'acte 2, Félix retrouve les PJ (Sens surdéveloppés) et les enrôle. Koundja est Hornet, un sorcier « introduit en Enfer ». Depuis deux ans, il incarne des démons dans des sorciers du monde entier, désormais plusieurs dizaines au Tchad, chacun à la tête d'un camp. Dès demain, ils sacrifient tous les prisonniers pour alimenter un rituel géant (plusieurs millions de morts). Le QG d'Hornet est la brasserie industrielle de Moundou. Le rituel s'achève dans quatre jours, en pleine nuit. Impossible de couvrir tous les camps : il faut frapper Hornet.\n\nLes civils restent : un serviteur de Dieu de Félix les évacue (on peut aussi les garder si un lien fort s'est noué).\n\nUn petit tour en bateau : un pilote serviteur de Dieu, les PJ cachés sous une couche de purin. Un ou deux contrôles, sinon aucun accroc. Les miliciens gèrent maintenant les sacrifices, et les morts-vivants tiennent les villes.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "of1-bifrons-president-2026-soldats-de-dieu-14",
+       "nom": "Soldats de Dieu",
+       "source": "Deux escouades au service des anges (12 + un sergent)",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 3,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 9,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Pistolet-mitrailleur (attaque multiple, pénétration importante)",
+         "att": 4,
+         "prec": 0,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Grenade (×2)",
+         "att": 6,
+         "prec": -4,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Combat 3, Conduite 2, Corps à corps 2, Défense 3, Tir 3, Jouer à la belote 2, Raconter des blagues racistes 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pouvoirs : deux au choix du MJ (le livre conseille de ne pas s'en soucier, ils changent rarement quelque chose)."
+      },
+      {
+       "id": "of1-bifrons-president-2026-felix-furtin-14",
+       "nom": "Félix Furtin",
+       "source": "Ange de Dominique, grade 2 (agent du Labyrinthe)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nBrun, toujours tendu, commandant des forces du Bien au Tchad (QG dans les sous-sols de la cathédrale de N'Djamena). Donne les missions.\nPas de caractéristiques."
+      },
+      {
+       "id": "of1-bifrons-president-2026-hornet-monde-des-reves-14",
+       "nom": "Hornet (monde des rêves)",
+       "source": "Sorcier dans le corps de Bifrons, alias Jean Koundja",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 11,
+        "pe": 13,
+        "vo": 14,
+        "pr": 11,
+        "foi": 8
+       },
+       "def": 18,
+       "prot": 0,
+       "pfFix": 11,
+       "pp": 49,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Dague maudite ancienne",
+         "att": 24,
+         "prec": 0,
+         "puis": 10,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Douleur",
+         "r": 8
+        },
+        {
+         "n": "Larves sous-cutanées",
+         "r": 14
+        },
+        {
+         "n": "Nécrose",
+         "r": 20
+        },
+        {
+         "n": "Peur",
+         "r": 14
+        },
+        {
+         "n": "Poison",
+         "r": 8
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 9, Défense 9, Discussion 5+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Version très affaiblie, valable seulement dans son propre esprit (cité onirique géante et crasseuse, place bordée d'arbres morts) ; il y paraît un peu perdu. 49 PP « plus une grosse réserve »."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc15",
+     "nom": "15. Moundou",
+     "lieu": "Moundou",
+     "notes": "Une ville presque entièrement peuplée de néo-zombies (environ douze mille) et de démons de toutes sortes, qui s'ennuient (télé, partie de Magna Veritas) et comptent sur les morts-vivants pour repérer les intrus.\n\nSelon la Discrétion des PJ, une ou deux attaques de néo-zombies. L'enjeu : les empêcher de donner l'alerte, alors que les PP manquent cruellement.",
+     "combat": false,
+     "npcs": [],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc16",
+     "nom": "16. La brasserie du Logone",
+     "lieu": "Brasserie industrielle de Moundou",
+     "notes": "La brasserie industrielle de Moundou.\n\nUn grand bâtiment de pierre à deux étages : une entrée administrative sur un côté (les bureaux), une grande porte de livraison en façade. Des équipes de démons sur le toit, devant chaque porte et en patrouille dans les rues voisines (chacune avec une meute de zombies). Grade et nombre libres : l'assaut est très risqué, mais pas impossible.\n\nL'air est saturé de l'énergie des sacrifices : vous pouvez en profiter pour rendre quelques PP aux PJ.\n\nLaissez les joueurs bâtir un plan spectaculaire (déguisement en morts-vivants, camion volé lancé contre le portail, téléportation sur le toit, sniper…). Félix rappelle qu'il faut entrer à tout prix. Évitez que le groupe se sépare : un PJ qui se sacrifie en diversion doit pouvoir rejoindre les autres.\n\nTout faire sauter à la dynamite est festif mais inutile : le sanctuaire d'Hornet est protégé magiquement. Quelques combats, puis on entre.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "of1-bifrons-president-2026-felix-furtin-16",
+       "nom": "Félix Furtin",
+       "source": "Ange de Dominique, grade 2 (agent du Labyrinthe)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nBrun, toujours tendu, commandant des forces du Bien au Tchad (QG dans les sous-sols de la cathédrale de N'Djamena). Donne les missions.\nPas de caractéristiques."
+      },
+      {
+       "id": "of1-bifrons-president-2026-hornet-monde-des-reves-16",
+       "nom": "Hornet (monde des rêves)",
+       "source": "Sorcier dans le corps de Bifrons, alias Jean Koundja",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 11,
+        "pe": 13,
+        "vo": 14,
+        "pr": 11,
+        "foi": 8
+       },
+       "def": 18,
+       "prot": 0,
+       "pfFix": 11,
+       "pp": 49,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Dague maudite ancienne",
+         "att": 24,
+         "prec": 0,
+         "puis": 10,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Douleur",
+         "r": 8
+        },
+        {
+         "n": "Larves sous-cutanées",
+         "r": 14
+        },
+        {
+         "n": "Nécrose",
+         "r": 20
+        },
+        {
+         "n": "Peur",
+         "r": 14
+        },
+        {
+         "n": "Poison",
+         "r": 8
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 9, Défense 9, Discussion 5+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Version très affaiblie, valable seulement dans son propre esprit (cité onirique géante et crasseuse, place bordée d'arbres morts) ; il y paraît un peu perdu. 49 PP « plus une grosse réserve »."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc17",
+     "nom": "17. Le pentacle",
+     "lieu": "Intérieur de la brasserie",
+     "notes": "L'intérieur de la brasserie.\n\nUne usine vide, une psalmodie au fond. Hornet, en toge noire brodée de rouge, bras levés et yeux fermés, se tient au centre d'un pentacle de quelques mètres. Devant lui, un second pentacle vide, à part des composantes mineures (une arme, un préservatif usagé, un cœur humain, une tête de chèvre…).\n\nDeux grades 3 de Bifrons le gardent, Cysto et Balto. Aucun autre démon ni mort-vivant n'entre : Hornet ne veut pas de témoins. Il faut les vaincre.\n\nEnsuite, Hornet est intouchable (ni coups, ni armes, ni pouvoirs). Seule issue : qu'il sorte de lui-même du pentacle (provocation, moquerie, réflexe idiot : lui lancer une balle, lui offrir une bière), ce qui a peu de chances de marcher. Disperser les composantes du second pentacle l'énerve et le gêne, sans plus.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "of1-bifrons-president-2026-cysto-et-balto-17",
+       "nom": "Cysto et Balto",
+       "source": "Démons de Bifrons, grade 3 (gardes du corps d'Hornet)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 10,
+        "pe": 8,
+        "vo": 8,
+        "pr": 5,
+        "foi": 10
+       },
+       "def": 14,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 35,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Épée maudite",
+         "att": 18,
+         "prec": 0,
+         "puis": 9,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 10
+        },
+        {
+         "n": "Nécrose",
+         "r": 6
+        },
+        {
+         "n": "Peur",
+         "r": 10
+        },
+        {
+         "n": "Résurrection macabre",
+         "r": 10
+        }
+       ],
+       "talents": "Combat 8, Défense 7, Combattre sans dire un mot 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Gardent le pentacle dans la brasserie ; les autres démons et morts-vivants n'ont pas le droit d'entrer. Il faut leur passer sur le corps."
+      },
+      {
+       "id": "of1-bifrons-president-2026-hornet-monde-des-reves-17",
+       "nom": "Hornet (monde des rêves)",
+       "source": "Sorcier dans le corps de Bifrons, alias Jean Koundja",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 11,
+        "pe": 13,
+        "vo": 14,
+        "pr": 11,
+        "foi": 8
+       },
+       "def": 18,
+       "prot": 0,
+       "pfFix": 11,
+       "pp": 49,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Dague maudite ancienne",
+         "att": 24,
+         "prec": 0,
+         "puis": 10,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Douleur",
+         "r": 8
+        },
+        {
+         "n": "Larves sous-cutanées",
+         "r": 14
+        },
+        {
+         "n": "Nécrose",
+         "r": 20
+        },
+        {
+         "n": "Peur",
+         "r": 14
+        },
+        {
+         "n": "Poison",
+         "r": 8
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 9, Défense 9, Discussion 5+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Version très affaiblie, valable seulement dans son propre esprit (cité onirique géante et crasseuse, place bordée d'arbres morts) ; il y paraît un peu perdu. 49 PP « plus une grosse réserve »."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "of1-bifrons-president-2026-sc17-ch1",
+       "q": "Les PJ parviennent-ils à faire sortir Hornet du pentacle ?",
+       "opts": [
+        {
+         "t": "Oui (un miracle)",
+         "suite": "Le rituel est interrompu. Passez directement à « le rituel échoue »."
+        },
+        {
+         "t": "Non",
+         "suite": "L'invocation va à son terme (scène suivante)."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc18",
+     "nom": "18. Ben tout ça pour ça ?",
+     "lieu": "Brasserie, pentacle d'invocation",
+     "notes": "Brasserie, pentacle d'invocation.\n\nLes anges ne peuvent en fait rien faire pour l'instant : la fin dépend de la suite que vous voulez donner à votre campagne. Hornet, devenu prince-démon, invoque… Satan (un jeune homme au regard de braise, à la puissance infernale palpable).\n\n• Le rituel réussit : Satan se met à son service. Fin du Grand Jeu : la Terre devient un monde de zombies régné par Hornet, et Dieu part fonder une autre réalité.\n• Le rituel échoue (intervention des PJ, ou invocation prévue pour Samael plutôt que pour Damien) : Satan, détendu, traite Hornet de sorcier de pacotille et le réduit en cendres.\n• Le rituel réussit… avec un mais (l'option préférée de l'auteur) : Kronos fige Hornet dans une stase, Andromalius ouvre une brèche noircie dans la barrière du pentacle, et Beleth projette l'esprit des PJ dans celui d'Hornet pour l'y vaincre, vite.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "of1-bifrons-president-2026-soldats-de-dieu-18",
+       "nom": "Soldats de Dieu",
+       "source": "Deux escouades au service des anges (12 + un sergent)",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 3,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 9,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Pistolet-mitrailleur (attaque multiple, pénétration importante)",
+         "att": 4,
+         "prec": 0,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Grenade (×2)",
+         "att": 6,
+         "prec": -4,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Combat 3, Conduite 2, Corps à corps 2, Défense 3, Tir 3, Jouer à la belote 2, Raconter des blagues racistes 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pouvoirs : deux au choix du MJ (le livre conseille de ne pas s'en soucier, ils changent rarement quelque chose)."
+      },
+      {
+       "id": "of1-bifrons-president-2026-hornet-monde-des-reves-18",
+       "nom": "Hornet (monde des rêves)",
+       "source": "Sorcier dans le corps de Bifrons, alias Jean Koundja",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 11,
+        "pe": 13,
+        "vo": 14,
+        "pr": 11,
+        "foi": 8
+       },
+       "def": 18,
+       "prot": 0,
+       "pfFix": 11,
+       "pp": 49,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Dague maudite ancienne",
+         "att": 24,
+         "prec": 0,
+         "puis": 10,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Douleur",
+         "r": 8
+        },
+        {
+         "n": "Larves sous-cutanées",
+         "r": 14
+        },
+        {
+         "n": "Nécrose",
+         "r": 20
+        },
+        {
+         "n": "Peur",
+         "r": 14
+        },
+        {
+         "n": "Poison",
+         "r": 8
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 9, Défense 9, Discussion 5+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Version très affaiblie, valable seulement dans son propre esprit (cité onirique géante et crasseuse, place bordée d'arbres morts) ; il y paraît un peu perdu. 49 PP « plus une grosse réserve »."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "of1-bifrons-president-2026-sc18-ch1",
+       "q": "Quelle fin choisissez-vous ?",
+       "opts": [
+        {
+         "t": "Le rituel réussit",
+         "suite": "Fin du monde. Hornet règne sur une Terre de zombies."
+        },
+        {
+         "t": "Le rituel échoue",
+         "suite": "Satan anéantit Hornet. Voir l'épilogue."
+        },
+        {
+         "t": "Réussite avec un mais",
+         "suite": "Combat dans l'esprit d'Hornet (scène suivante)."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc19",
+     "nom": "19. Dans l'esprit d'Hornet",
+     "lieu": "Cité onirique gigantesque et crasseuse, place bordée d'arbres morts",
+     "notes": "Une cité onirique gigantesque et crasseuse, une place bordée d'arbres morts.\n\nHornet fait face aux PJ, un peu perdu, avec des caractéristiques très réduites (fiche « monde des rêves »). Si les PJ perdent, ils meurent et Hornet reprend ses esprits : retour à la fin du monde.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "of1-bifrons-president-2026-hornet-monde-des-reves-19",
+       "nom": "Hornet (monde des rêves)",
+       "source": "Sorcier dans le corps de Bifrons, alias Jean Koundja",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 11,
+        "pe": 13,
+        "vo": 14,
+        "pr": 11,
+        "foi": 8
+       },
+       "def": 18,
+       "prot": 0,
+       "pfFix": 11,
+       "pp": 49,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Dague maudite ancienne",
+         "att": 24,
+         "prec": 0,
+         "puis": 10,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Douleur",
+         "r": 8
+        },
+        {
+         "n": "Larves sous-cutanées",
+         "r": 14
+        },
+        {
+         "n": "Nécrose",
+         "r": 20
+        },
+        {
+         "n": "Peur",
+         "r": 14
+        },
+        {
+         "n": "Poison",
+         "r": 8
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 9, Défense 9, Discussion 5+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Version très affaiblie, valable seulement dans son propre esprit (cité onirique géante et crasseuse, place bordée d'arbres morts) ; il y paraît un peu perdu. 49 PP « plus une grosse réserve »."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "of1-bifrons-president-2026-sc19-ch1",
+       "q": "Issue du combat onirique ?",
+       "opts": [
+        {
+         "t": "Les PJ gagnent",
+         "suite": "Retour dans la brasserie. Épilogue."
+        },
+        {
+         "t": "Les PJ perdent",
+         "suite": "Ils meurent. Hornet achève le rituel, et c'est la fin du monde."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc20",
+     "nom": "20. Épilogue",
+     "lieu": "Brasserie, puis le Tchad",
+     "notes": "La brasserie, puis le Tchad.\n\nVictoire : les PJ se réveillent. Andromalius pousse du pied le corps vide d'Hornet et l'emporte sur l'épaule. Satan, sorti de sa transe, épargne les anges (« c'est votre récompense ») et disparaît avec les princes.\n\nLes communications avec le Paradis reviennent : on peut invoquer Dominique ou un autre archange. Les démons impliqués sont déclarés renégats, traqués par Andromalius et par les services de Damien. Les néo-zombies peuvent encore causer des problèmes, ou s'effondrer à court de PP. Le PCA, sans chef, se délite : la guerre civile qui s'éternise expliquera au monde les millions de morts.\n\nHornet survit, prisonnier d'un univers de poche grand comme un bocal dans la MRC, où Beleth vient le taquiner. Le corps de Bifrons est animé par un fidèle d'Andromalius infiltré chez le prince des morts : un prince décérébré, fan de grosses motos et de hard rock, ami de tout le monde. « Bifrons est redevenu lui-même ! »\n\nLes fiches des PNJ sont dans le fichier « On Ferme 1 – Bifrons président ! 2026 – PNJ ».",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "of1-bifrons-president-2026-hornet-monde-des-reves-20",
+       "nom": "Hornet (monde des rêves)",
+       "source": "Sorcier dans le corps de Bifrons, alias Jean Koundja",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 11,
+        "pe": 13,
+        "vo": 14,
+        "pr": 11,
+        "foi": 8
+       },
+       "def": 18,
+       "prot": 0,
+       "pfFix": 11,
+       "pp": 49,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Dague maudite ancienne",
+         "att": 24,
+         "prec": 0,
+         "puis": 10,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Douleur",
+         "r": 8
+        },
+        {
+         "n": "Larves sous-cutanées",
+         "r": 14
+        },
+        {
+         "n": "Nécrose",
+         "r": 20
+        },
+        {
+         "n": "Peur",
+         "r": 14
+        },
+        {
+         "n": "Poison",
+         "r": 8
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 9, Défense 9, Discussion 5+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Version très affaiblie, valable seulement dans son propre esprit (cité onirique géante et crasseuse, place bordée d'arbres morts) ; il y paraît un peu perdu. 49 PP « plus une grosse réserve »."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "of1-bifrons-president-2026-sc21",
+     "nom": "Autres PNJ du scénario",
+     "lieu": "",
+     "notes": "PNJ du fichier des personnages qui ne sont cités dans aucune scène en particulier (rencontres, renforts, figurants).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "of1-bifrons-president-2026-miliciens-du-pca-21",
+       "nom": "Miliciens du PCA",
+       "source": "Rebelles du Parti du Cœur Africain (première partie)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 5,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 2
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "Gourdin",
+         "att": 4,
+         "prec": 0,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Machette",
+         "att": 6,
+         "prec": 0,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 2+, Combat 3, Corps à corps 3, Défense 3, Tir 2, Faire semblant de ne pas comprendre le français 2, Avoir l'air très en colère 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Symbole en forme de cœur humain sur la chemise. Nerveux, agressifs, armés de bric et de broc (gourdins, machettes, une pétoire hors d'âge). Ils gagnent pourtant toutes leurs batailles : aide démoniaque."
+      },
+      {
+       "id": "of1-bifrons-president-2026-sergent-du-pca-21",
+       "nom": "Sergent du PCA",
+       "source": "Chef des miliciens de Mongo",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 5,
+        "vo": 6,
+        "pr": 6,
+        "foi": 4
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Petit revolver (pénétration importante)",
+         "att": 4,
+         "prec": 0,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3+, Combat 2, Corps à corps 2, Défense 3, Tir 3, Torture 2, Se faire obéir 3+, S'en foutre plein les poches 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": ""
+      },
+      {
+       "id": "of1-bifrons-president-2026-manifestant-en-colere-21",
+       "nom": "Manifestant en colère",
+       "source": "Foule de l'aéroport (plusieurs milliers)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 4,
+        "vo": 2,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Gourdin",
+         "att": 2,
+         "prec": 0,
+         "puis": 5,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Combat 2, Corps à corps 2, Défense 2, Tout casser 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Sous Hystérie collective (démon de Furfur) et Voix impérieuse (démon de Samigina) : ils ne reculent pas, même face aux soldats de Dieu. Mêmes valeurs que la fiche du bestiaire de l'application (On Ferme)."
+      },
+      {
+       "id": "of1-bifrons-president-2026-miliciens-du-pca-bien-armes-21",
+       "nom": "Miliciens du PCA bien armés",
+       "source": "Milice rebelle après le pillage d'un arsenal",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 2
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "Machette",
+         "att": 4,
+         "prec": 0,
+         "puis": 3,
+         "melee": true
+        },
+        {
+         "n": "Pistolet-mitrailleur (attaque multiple, pénétration importante)",
+         "att": 4,
+         "prec": 0,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 2+, Combat 2, Corps à corps 3, Défense 3, Tir 3, Porter des lunettes de soleil 2, Se prendre pour Rambo 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fiche donnée p. 116 ; ils apparaissent dès l'attaque sur la route du palais. Mêmes valeurs que la fiche du bestiaire de l'application (On Ferme)."
+      },
+      {
+       "id": "of1-bifrons-president-2026-neo-zombie-21",
+       "nom": "Néo-zombie",
+       "source": "Mort-vivant contagieux de Bifrons/Hornet",
+       "type": "mortvivant",
+       "qty": 1,
+       "car": {
+        "fo": 9,
+        "ag": 2,
+        "pe": 2,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 8,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Ongles d'acier",
+         "att": 10,
+         "prec": 0,
+         "puis": 6,
+         "melee": true
+        },
+        {
+         "n": "Crocs (poison)",
+         "att": 10,
+         "prec": 0,
+         "puis": 5,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Membre exotique : crocs",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique : ongles d'acier",
+         "r": 0
+        },
+        {
+         "n": "Poison",
+         "r": 6
+        }
+       ],
+       "talents": "Corps à corps 4, Défense 4, Avancer les bras ballants 2, Avoir les yeux dans le vague 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Croisement de zombie et de familier : plus malin et plus costaud qu'un zombie ordinaire, capable d'initiative. Contagieux : toute victime blessée par le poison devient néo-zombie dans l'heure. Mêmes valeurs que la fiche du bestiaire de l'application (On Ferme)."
+      },
+      {
+       "id": "of1-bifrons-president-2026-soldat-francais-neo-zombifie-21",
+       "nom": "Soldat français néo-zombifié",
+       "source": "Garnison française de N'Djamena",
+       "type": "mortvivant",
+       "qty": 1,
+       "car": {
+        "fo": 9,
+        "ag": 2,
+        "pe": 2,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 8,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Ongles d'acier",
+         "att": 10,
+         "prec": 0,
+         "puis": 6,
+         "melee": true
+        },
+        {
+         "n": "Crocs (poison)",
+         "att": 10,
+         "prec": 0,
+         "puis": 5,
+         "melee": true
+        },
+        {
+         "n": "HK416 (Tir 2+, attaque multiple, pénétration importante)",
+         "att": 2,
+         "prec": 0,
+         "puis": 6,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Membre exotique : crocs",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique : ongles d'acier",
+         "r": 0
+        },
+        {
+         "n": "Poison",
+         "r": 6
+        }
+       ],
+       "talents": "Corps à corps 4, Défense 4, Avancer les bras ballants 2, Avoir les yeux dans le vague 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Mêmes caractéristiques que les néo-zombies. Ordre de faire de nouveaux zombies : le HK416 ne sert qu'en dernier recours."
+      },
+      {
+       "id": "of1-bifrons-president-2026-vampire-21",
+       "nom": "Vampire",
+       "source": "Chef de milice mort-vivant",
+       "type": "monstre",
+       "qty": 1,
+       "car": {
+        "fo": 7,
+        "ag": 7,
+        "pe": 4,
+        "vo": 6,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 10,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Crocs (portée lutte)",
+         "att": 8,
+         "prec": 0,
+         "puis": 4,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Apparence horrifique",
+         "r": 6
+        },
+        {
+         "n": "Baiser vampirique",
+         "r": 4
+        },
+        {
+         "n": "Membre exotique : crocs",
+         "r": 0
+        },
+        {
+         "n": "Obscurité",
+         "r": 4
+        }
+       ],
+       "talents": "Corps à corps 3, Défense 3, Discrétion 3, Séduction 3, Grimacer ridiculement 2, Sauter partout 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Épaulent les néo-zombies et s'occupent des humains récalcitrants (policiers, militaires). Mêmes valeurs que la fiche du bestiaire de l'application (On Ferme)."
+      },
+      {
+       "id": "of1-bifrons-president-2026-lion-21",
+       "nom": "Lion",
+       "source": "Meute menée par un démon de Caym transformé",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 4,
+        "pe": 6,
+        "vo": 2,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Griffes",
+         "att": 6,
+         "prec": 0,
+         "puis": 5,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Corps à corps 3, Défense 3, Rugir 2, Avancer nonchalamment 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Douze lions en tout : quatre de face, deux groupes de quatre qui contournent. Mêmes valeurs que la fiche du bestiaire de l'application (On Ferme)."
+      },
+      {
+       "id": "of1-bifrons-president-2026-demon-de-caym-transforme-21",
+       "nom": "Démon de Caym transformé",
+       "source": "Meneur de la meute de lions",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nPas de caractéristiques."
+      },
+      {
+       "id": "of1-bifrons-president-2026-demon-bourrin-grade-1-21",
+       "nom": "Démon bourrin, grade 1",
+       "source": "Bifrons, Crocell, Furfur ou Uphir",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 11,
+        "ag": 8,
+        "pe": 6,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 13,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 15,
+       "seuilsFix": [
+        7,
+        15,
+        22,
+        30
+       ],
+       "armes": [
+        {
+         "n": "Griffes",
+         "att": 12,
+         "prec": 0,
+         "puis": 9,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 4
+        },
+        {
+         "n": "Forme de combat",
+         "r": 4
+        },
+        {
+         "n": "Membre exotique : griffes",
+         "r": 0
+        }
+       ],
+       "talents": "Corps à corps 7+, Défense 6+, Apparaître sans prévenir 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Selon le prince : Bifrons Peur 2, Éventration 1 ; Crocell Éclats de glace 2, Paralysie 1 ; Furfur Onde de choc 3 ; Uphir Jet d'acide 3, Vengeance toxique 2."
+      },
+      {
+       "id": "of1-bifrons-president-2026-demon-bourrin-grade-2-21",
+       "nom": "Démon bourrin, grade 2",
+       "source": "Bifrons, Crocell, Furfur ou Uphir",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 9,
+        "pe": 7,
+        "vo": 4,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 14,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 25,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Griffes",
+         "att": 16,
+         "prec": 0,
+         "puis": 10,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Forme de combat",
+         "r": 8
+        },
+        {
+         "n": "Membre exotique : griffes",
+         "r": 0
+        }
+       ],
+       "talents": "Corps à corps 8+, Défense 7, Faire pleurer ta mère 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Selon le prince : Bifrons Peur 4, Éventration 3, Douleur 3 ; Crocell Éclats de glace 4, Paralysie 3, Peur 2 ; Furfur Onde de choc 5, Hurlement démoniaque 2 ; Uphir Jet d'acide 5, Vengeance toxique 4, Corps liquide, Poison 2."
+      },
+      {
+       "id": "of1-bifrons-president-2026-demon-plutot-fin-grade-1-21",
+       "nom": "Démon plutôt fin, grade 1",
+       "source": "Samigina, Malthus, Shaytan ou Ouikka",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 8,
+        "pe": 6,
+        "vo": 6,
+        "pr": 6,
+        "foi": 4
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 15,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Griffes",
+         "att": 10,
+         "prec": 0,
+         "puis": 7,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ magnétique",
+         "r": 2
+        },
+        {
+         "n": "Charme",
+         "r": 4
+        },
+        {
+         "n": "Membre exotique : griffes",
+         "r": 0
+        }
+       ],
+       "talents": "Baratin 5, Corps à corps 5, Défense 5, Attirer les emmerdes 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Selon le prince : Samigina Baiser vampirique 3, Corps gazeux ; Malthus Infection 3, Douleur 1 ; Shaytan Décrépitude 3, Peur 2 ; Ouikka Invisibilité 3, Non-détection 2, Téléportation 1."
+      },
+      {
+       "id": "of1-bifrons-president-2026-demon-plutot-fin-grade-2-21",
+       "nom": "Démon plutôt fin, grade 2",
+       "source": "Samigina, Malthus, Shaytan ou Ouikka",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 7,
+        "ag": 9,
+        "pe": 7,
+        "vo": 7,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 15,
+       "seuilsFix": [
+        5,
+        11,
+        16,
+        22
+       ],
+       "armes": [
+        {
+         "n": "Griffes",
+         "att": 12,
+         "prec": 0,
+         "puis": 7,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ magnétique",
+         "r": 4
+        },
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Membre exotique : griffes",
+         "r": 0
+        }
+       ],
+       "talents": "Baratin 6, Corps à corps 6, Défense 6, Attirer de grosses emmerdes 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Selon le prince : Samigina Baiser vampirique 5, Corps gazeux, Contrôle des animaux 2, Peur 1 ; Malthus Infection 4, Douleur 3, Ténèbres sataniques 2 ; Shaytan Décrépitude 5, Peur 4, Armure corporelle 3 ; Ouikka Invisibilité 5, Non-détection 4, Téléportation 3, Vol 2, Jet de flammes 1."
+      }
+     ],
+     "live": null,
+     "choix": []
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

@@ -1,0 +1,1780 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "ag2-j-aime-beaucoup-2026",
+   "nom": "Angelots en gelée 2026 – J'aime beaucoup ce que vous faites",
+   "resume": "L'Enfer finance ses opérations par le blanchiment : Nisroch fournit l'argent sale, Mammon le nettoie et le redistribue. À Paris, une dizaine de démons de Mammon, cadres de la finance le jour, blanchissent la nuit au « Siège », sous la coupe d'Hilaire. Sociétés écrans, cryptoactifs, fonds luxembourgeois : tout y passe.\n\nLes objectifs sont chiffrés et la compétition féroce. Barakiel (Ludovic Laboutade), meilleur commercial trois ans de suite, se croit cette année parmi les derniers et risque de perdre son familier de fonction (Bethor). Il fait dénoncer son rival Chaldkydri (Sébastien Maillet) à l'Église par un faux témoin, Magnier, prévient Maillet « en ami » et lui paie trois gardes du corps. Il compte récupérer ses actifs pendant qu'il se cache… puis livrer sa planque aux anges.\n\nLe plan de Laboutade, en bref :\n1. Les anges sont repérés, et Maillet est évacué au Siège.\n2. Hilaire oblige Maillet à confier son portefeuille à Laboutade.\n3. Maillet se planque au Comptoir de la Main d'Or.\n4. Un tuyau arrive au curé (via Magnier ou Pamela).\n5. Les anges tuent Maillet et ses gardes.\n\nPamela élimine Magnier dès qu'il devient gênant.\n\nRécompenses : aucun barème chiffré dans le livre. La réussite se juge à la conclusion (scène 10). Démasquer Laboutade et démanteler le Siège valent un vrai bonus de carrière (PA à votre appréciation).",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « Angelots en gelée – J'aime beaucoup ce que vous faites ».\n\nScénario MV à Paris, transposé en 2026. Une dénonciation « de routine » envoie les anges enquêter sur Sébastien Maillet, trader soupçonné d'être un démon. Il en est bien un, mais la dénonciation est un coup monté par son rival, qui veut lui voler son portefeuille de blanchiment au « Siège », la cellule financière infernale cachée sous les Galeries Lafayette.\n\nAmbiance. Polar financier dans le 9e arrondissement : salles des marchés, bars branchés, concierges et démons en costume. Les PJ peuvent se contenter d'abattre le gibier qu'on leur désigne, ou voir clair dans la manipulation.\n\nCE QUI SE PASSE VRAIMENT\nL'Enfer finance ses opérations par le blanchiment : Nisroch fournit l'argent sale, Mammon le nettoie et le redistribue. À Paris, une dizaine de démons de Mammon, cadres de la finance le jour, blanchissent la nuit au « Siège », sous la coupe d'Hilaire. Sociétés écrans, cryptoactifs, fonds luxembourgeois : tout y passe.\n\nLes objectifs sont chiffrés et la compétition féroce. Barakiel (Ludovic Laboutade), meilleur commercial trois ans de suite, se croit cette année parmi les derniers et risque de perdre son familier de fonction (Bethor). Il fait dénoncer son rival Chaldkydri (Sébastien Maillet) à l'Église par un faux témoin, Magnier, prévient Maillet « en ami » et lui paie trois gardes du corps. Il compte récupérer ses actifs pendant qu'il se cache… puis livrer sa planque aux anges.\n\nLe plan de Laboutade, en bref :\n1. Les anges sont repérés, et Maillet est évacué au Siège.\n2. Hilaire oblige Maillet à confier son portefeuille à Laboutade.\n3. Maillet se planque au Comptoir de la Main d'Or.\n4. Un tuyau arrive au curé (via Magnier ou Pamela).\n5. Les anges tuent Maillet et ses gardes.\n\nPamela élimine Magnier dès qu'il devient gênant.\n\nRécompenses : aucun barème chiffré dans le livre. La réussite se juge à la conclusion (scène 10). Démasquer Laboutade et démanteler le Siège valent un vrai bonus de carrière (PA à votre appréciation).",
+   "scenes": [
+    {
+     "id": "ag2-j-aime-beaucoup-2026-sc1",
+     "nom": "1. La routine, toujours la routine",
+     "lieu": "Chez le chargé de mission des PJ – Paris",
+     "notes": "Prologue possible : lisez ou résumez la confession de Magnier au curé. Un « démon » cornu qui crache le feu rue de Provence, suivi jusqu'à sa boîte aux lettres.\n\nLe supérieur convoque les PJ sans urgence, presque en s'excusant : une dénonciation enregistrée par un curé « aware ». Ce genre d'enquête tombe à l'eau 99 fois sur 100, mais il faut ménager le clergé.\n\nInfos données : Sébastien Maillet (le dénoncé, 9e), Gilles Magnier (le délateur, 9e), le père Patrick Mimpontel (Notre-Dame de Pentecôte, La Défense).\n\nLa mission : vérifier si Maillet est un démon et, si oui, l'appréhender avec ses complices. Conseil appuyé : aller rassurer le curé.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag2-j-aime-beaucoup-2026-chaldkydri-sebastien-maillet-1",
+       "nom": "Chaldkydri (Sébastien Maillet)",
+       "source": "Démon de Mammon, grade 1 – courtier chez BNP Paribas",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 7,
+        "pe": 6,
+        "vo": 5,
+        "pr": 9,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 5,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 6,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        },
+        {
+         "n": "Flingue sans permis",
+         "att": 2,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Corruption",
+         "r": 4
+        },
+        {
+         "n": "Charme",
+         "r": 2
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        }
+       ],
+       "talents": "Métier (finance) 4, Intimidation 3, Discussion 3, Aérobic 2, Danse 3, Défense 3, Corps à corps 3, Conduite 2, Informatique 2, Kama-sutra 3, Aisance sociale 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "29 ans, blond décoloré. Le démon dénoncé : bien un démon, mais victime du coup monté de Barakiel. Trader immonde, arrogant et inculte ; seul compte pour lui son travail au Siège."
+      },
+      {
+       "id": "ag2-j-aime-beaucoup-2026-gilles-magnier-1",
+       "nom": "Gilles Magnier",
+       "source": "Truand aux petits pieds, faux témoin",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 2,
+        "vo": 3,
+        "pr": 6,
+        "foi": 2
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Séduction 3, Baratin 2, Loto 3, PMU 3, Tenir le comptoir avec le coude droit 2, Défense 2, Kama-sutra 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "28 ans. Gigolo fainéant recherché pour escroquerie, plusieurs faux papiers. Squatte à Montreuil chez une employée de banque ; l'adresse donnée au curé (17 rue Joubert) est fausse. Croit à un canular entre bourgeois. A rencontré Barakiel à La Baraque (11e), ignore son nom ; a le numéro de Pamela."
+      },
+      {
+       "id": "ag2-j-aime-beaucoup-2026-pere-patrick-mimpontel-1",
+       "nom": "Père Patrick Mimpontel",
+       "source": "Prêtre de Notre-Dame de Pentecôte (La Défense), « aware »",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 3,
+        "pe": 4,
+        "vo": 5,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Métier (prêtre catholique) 2, Savoir occulte 1 (Grand Jeu 2), Discussion 2, Métier (gestion) 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Curé vieille France qui conforte les cadres de La Défense dans leur capitalisme. Croit dur comme fer que Maillet est un démon et poussera les PJ à prendre l'affaire au sérieux. C'est par lui que passe le deuxième tuyau (la planque du Comptoir)."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag2-j-aime-beaucoup-2026-sc2",
+     "nom": "2. Notre-Dame de Pentecôte",
+     "lieu": "Église de La Défense (« la dalle »)",
+     "notes": "Une église moderne d'une laideur remarquable, sur la dalle de La Défense, fréquentée par des cadres. Mimpontel, ravi qu'on le prenne au sérieux, raconte le témoignage. Trois jours avant la confession, rue de Provence, des jeunes ont agressé un passant qui s'est transformé (cornes, feu, langue sulfureuse) et a tué l'un d'eux. Magnier, caché dans une poubelle, l'a suivi jusqu'à son immeuble et a lu son nom sur la boîte aux lettres.\n\nIndices : Magnier semblait mal à l'aise dans un costume trop grand, il récitait une leçon avec un vocabulaire d'emprunt. Il a laissé un numéro de téléphone que le curé a rappelé le lendemain. Pour le prêtre, c'est un pauvre garçon qui s'en sort par la foi.\n\nFausses pistes vérifiables : aucun procès-verbal, aucun cadavre brûlé, aucune vidéo sur les réseaux, aucune trace rue de Provence (commissariat du 9e, hôpitaux, morgue). Il y a anguille sous roche.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag2-j-aime-beaucoup-2026-gilles-magnier-2",
+       "nom": "Gilles Magnier",
+       "source": "Truand aux petits pieds, faux témoin",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 2,
+        "vo": 3,
+        "pr": 6,
+        "foi": 2
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Séduction 3, Baratin 2, Loto 3, PMU 3, Tenir le comptoir avec le coude droit 2, Défense 2, Kama-sutra 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "28 ans. Gigolo fainéant recherché pour escroquerie, plusieurs faux papiers. Squatte à Montreuil chez une employée de banque ; l'adresse donnée au curé (17 rue Joubert) est fausse. Croit à un canular entre bourgeois. A rencontré Barakiel à La Baraque (11e), ignore son nom ; a le numéro de Pamela."
+      },
+      {
+       "id": "ag2-j-aime-beaucoup-2026-pere-patrick-mimpontel-2",
+       "nom": "Père Patrick Mimpontel",
+       "source": "Prêtre de Notre-Dame de Pentecôte (La Défense), « aware »",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 3,
+        "pe": 4,
+        "vo": 5,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Métier (prêtre catholique) 2, Savoir occulte 1 (Grand Jeu 2), Discussion 2, Métier (gestion) 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Curé vieille France qui conforte les cadres de La Défense dans leur capitalisme. Croit dur comme fer que Maillet est un démon et poussera les PJ à prendre l'affaire au sérieux. C'est par lui que passe le deuxième tuyau (la planque du Comptoir)."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag2-j-aime-beaucoup-2026-sc3",
+     "nom": "3. Gilles Magnier",
+     "lieu": "17 rue Joubert (adresse bidon), puis Montreuil",
+     "notes": "Personne ne connaît de Magnier au 17 rue Joubert, l'adresse donnée : il squatte à Montreuil chez une employée de banque. Son téléphone (dernier modèle, cadeau de Laboutade) répond. Magnier, surpris, rejoue mal son rôle de cadre dévot, et ne peut justifier ni son adresse ni sa présence dans le 9e. Pris en défaut, il raccroche et jette le téléphone.\n\nIl appelle alors Pamela, qui lui donne rendez-vous dans une station de métro de Montreuil et le tue dans la nuit (vertèbres brisées, corps sur les rails), puis jette son propre téléphone.\n\nSi les PJ le localisent avant (bornage téléphonique, si vous l'admettez), ils le trouvent chez sa logeuse ou dans ses bistrots. Il avoue tout : 5 000 €, un costume Hugo Boss et un téléphone pour un faux témoignage, demandé à La Baraque (11e) par un homme accompagné d'une blonde sublime. Il a le numéro de Pamela, mais ignore les noms.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag2-j-aime-beaucoup-2026-barakiel-ludovic-laboutade-3",
+       "nom": "Barakiel (Ludovic Laboutade)",
+       "source": "Démon de Mammon, grade 1 – actuaire à la Scor",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 4,
+        "vo": 6,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 7,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Corruption",
+         "r": 6
+        },
+        {
+         "n": "Charme",
+         "r": 4
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (finance) 4, Discussion 4, Baratin 4, Intimidation 5, Défense 3, Séduction 4, Informatique 2, Aisance sociale 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "36 ans, brun. Le vrai manipulateur du scénario : meilleur commercial du Siège trois ans de suite, il se croit cette année parmi les derniers et dénonce son rival Chaldkydri à l'Église pour lui prendre son portefeuille de blanchiment. Il a payé Magnier (5 000 €, costume, téléphone) pour la fausse dénonciation et les trois gardes du corps de Maillet."
+      },
+      {
+       "id": "ag2-j-aime-beaucoup-2026-bethor-pamela-latouffe-3",
+       "nom": "Bethor (Pamela Latouffe)",
+       "source": "Familier de Barakiel – « secrétaire »",
+       "type": "familier",
+       "qty": 1,
+       "car": {
+        "fo": 9,
+        "ag": 6,
+        "pe": 9,
+        "vo": 5,
+        "pr": 6,
+        "foi": 4
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 4,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Pistolet",
+         "att": 8,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        },
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        },
+        {
+         "n": "Crocs",
+         "att": 8,
+         "prec": -2,
+         "puis": -1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 2
+        },
+        {
+         "n": "Membre exotique : crocs",
+         "r": 0
+        }
+       ],
+       "talents": "Métier (secrétariat) 4, Défense 3, Corps à corps 4, Tir 3 (armes de poing 4), Enquête 3, Intimidation 3, Discussion 4, Baratin 4, Séduction 3, Kama-sutra 3, Aisance sociale 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "21 ans d'apparence, grande blonde « bombasse » qui joue l'idiote pour passer inaperçue. Nettoyeuse de Barakiel : elle tue Magnier dès qu'il risque de parler (vertèbres brisées, corps déposé sur les voies du métro à Montreuil, ou plus tard sous la dalle de La Défense) et jette chaque fois son téléphone."
+      },
+      {
+       "id": "ag2-j-aime-beaucoup-2026-gilles-magnier-3",
+       "nom": "Gilles Magnier",
+       "source": "Truand aux petits pieds, faux témoin",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 2,
+        "vo": 3,
+        "pr": 6,
+        "foi": 2
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Séduction 3, Baratin 2, Loto 3, PMU 3, Tenir le comptoir avec le coude droit 2, Défense 2, Kama-sutra 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "28 ans. Gigolo fainéant recherché pour escroquerie, plusieurs faux papiers. Squatte à Montreuil chez une employée de banque ; l'adresse donnée au curé (17 rue Joubert) est fausse. Croit à un canular entre bourgeois. A rencontré Barakiel à La Baraque (11e), ignore son nom ; a le numéro de Pamela."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag2-j-aime-beaucoup-2026-sc3-ch1",
+       "q": "Comment les PJ abordent-ils Magnier ?",
+       "opts": [
+        {
+         "t": "Par téléphone, et il se trahit",
+         "suite": "Il raccroche, prévient Pamela et meurt dans la nuit à Montreuil. La piste humaine est coupée."
+        },
+        {
+         "t": "Ils le retrouvent en personne avant Pamela",
+         "suite": "Il avoue le coup monté, décrit La Baraque et donne le numéro de Pamela."
+        },
+        {
+         "t": "Ils le laissent tranquille",
+         "suite": "Il reste vivant. C'est lui qui donnera plus tard la planque du Comptoir au curé."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag2-j-aime-beaucoup-2026-sc4",
+     "nom": "4. Le bonheur, c'est simple comme un coup de fil",
+     "lieu": "Téléphone",
+     "notes": "Si les PJ appellent Pamela avant que Magnier ne l'ait prévenue, elle devine qui appelle, joue l'amie effrayée et idiote, refuse de donner son nom, raccroche et jette le téléphone. Puis elle va voir Magnier, lui fait dire ce qu'il a raconté aux PJ et le tue pour couper toute piste vers elle et Laboutade.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag2-j-aime-beaucoup-2026-barakiel-ludovic-laboutade-4",
+       "nom": "Barakiel (Ludovic Laboutade)",
+       "source": "Démon de Mammon, grade 1 – actuaire à la Scor",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 4,
+        "vo": 6,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 7,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Corruption",
+         "r": 6
+        },
+        {
+         "n": "Charme",
+         "r": 4
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (finance) 4, Discussion 4, Baratin 4, Intimidation 5, Défense 3, Séduction 4, Informatique 2, Aisance sociale 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "36 ans, brun. Le vrai manipulateur du scénario : meilleur commercial du Siège trois ans de suite, il se croit cette année parmi les derniers et dénonce son rival Chaldkydri à l'Église pour lui prendre son portefeuille de blanchiment. Il a payé Magnier (5 000 €, costume, téléphone) pour la fausse dénonciation et les trois gardes du corps de Maillet."
+      },
+      {
+       "id": "ag2-j-aime-beaucoup-2026-bethor-pamela-latouffe-4",
+       "nom": "Bethor (Pamela Latouffe)",
+       "source": "Familier de Barakiel – « secrétaire »",
+       "type": "familier",
+       "qty": 1,
+       "car": {
+        "fo": 9,
+        "ag": 6,
+        "pe": 9,
+        "vo": 5,
+        "pr": 6,
+        "foi": 4
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 4,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Pistolet",
+         "att": 8,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        },
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        },
+        {
+         "n": "Crocs",
+         "att": 8,
+         "prec": -2,
+         "puis": -1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 2
+        },
+        {
+         "n": "Membre exotique : crocs",
+         "r": 0
+        }
+       ],
+       "talents": "Métier (secrétariat) 4, Défense 3, Corps à corps 4, Tir 3 (armes de poing 4), Enquête 3, Intimidation 3, Discussion 4, Baratin 4, Séduction 3, Kama-sutra 3, Aisance sociale 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "21 ans d'apparence, grande blonde « bombasse » qui joue l'idiote pour passer inaperçue. Nettoyeuse de Barakiel : elle tue Magnier dès qu'il risque de parler (vertèbres brisées, corps déposé sur les voies du métro à Montreuil, ou plus tard sous la dalle de La Défense) et jette chaque fois son téléphone."
+      },
+      {
+       "id": "ag2-j-aime-beaucoup-2026-gilles-magnier-4",
+       "nom": "Gilles Magnier",
+       "source": "Truand aux petits pieds, faux témoin",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 2,
+        "vo": 3,
+        "pr": 6,
+        "foi": 2
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Séduction 3, Baratin 2, Loto 3, PMU 3, Tenir le comptoir avec le coude droit 2, Défense 2, Kama-sutra 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "28 ans. Gigolo fainéant recherché pour escroquerie, plusieurs faux papiers. Squatte à Montreuil chez une employée de banque ; l'adresse donnée au curé (17 rue Joubert) est fausse. Croit à un canular entre bourgeois. A rencontré Barakiel à La Baraque (11e), ignore son nom ; a le numéro de Pamela."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag2-j-aime-beaucoup-2026-sc5",
+     "nom": "5. La Baraque",
+     "lieu": "Bar-resto-boîte branché, 11e",
+     "notes": "Un bar-resto-boîte branché du 11e. Le personnel connaît bien Laboutade (pourboires princiers) et sa secrétaire, ainsi que Maillet, son « ami » : deux financiers en compétition permanente (salaires, voitures, conquêtes). Ils ne connaissent que le nom de Laboutade (vu sur sa carte bancaire platine), pas ses coordonnées.\n\nLaboutade n'y remet plus les pieds : il sait que c'est une piste.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag2-j-aime-beaucoup-2026-barakiel-ludovic-laboutade-5",
+       "nom": "Barakiel (Ludovic Laboutade)",
+       "source": "Démon de Mammon, grade 1 – actuaire à la Scor",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 4,
+        "vo": 6,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 7,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Corruption",
+         "r": 6
+        },
+        {
+         "n": "Charme",
+         "r": 4
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (finance) 4, Discussion 4, Baratin 4, Intimidation 5, Défense 3, Séduction 4, Informatique 2, Aisance sociale 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "36 ans, brun. Le vrai manipulateur du scénario : meilleur commercial du Siège trois ans de suite, il se croit cette année parmi les derniers et dénonce son rival Chaldkydri à l'Église pour lui prendre son portefeuille de blanchiment. Il a payé Magnier (5 000 €, costume, téléphone) pour la fausse dénonciation et les trois gardes du corps de Maillet."
+      },
+      {
+       "id": "ag2-j-aime-beaucoup-2026-chaldkydri-sebastien-maillet-5",
+       "nom": "Chaldkydri (Sébastien Maillet)",
+       "source": "Démon de Mammon, grade 1 – courtier chez BNP Paribas",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 7,
+        "pe": 6,
+        "vo": 5,
+        "pr": 9,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 5,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 6,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        },
+        {
+         "n": "Flingue sans permis",
+         "att": 2,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Corruption",
+         "r": 4
+        },
+        {
+         "n": "Charme",
+         "r": 2
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        }
+       ],
+       "talents": "Métier (finance) 4, Intimidation 3, Discussion 3, Aérobic 2, Danse 3, Défense 3, Corps à corps 3, Conduite 2, Informatique 2, Kama-sutra 3, Aisance sociale 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "29 ans, blond décoloré. Le démon dénoncé : bien un démon, mais victime du coup monté de Barakiel. Trader immonde, arrogant et inculte ; seul compte pour lui son travail au Siège."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag2-j-aime-beaucoup-2026-sc6",
+     "nom": "6. La tanière du loup",
+     "lieu": "Duplex rue Lamartine (9e), face à Notre-Dame-de-Lorette ; bureau rue de Provence",
+     "notes": "Duplex rue Lamartine (9e), face à Notre-Dame-de-Lorette ; bureau rue de Provence.\n\nPrévenu « en ami » par Laboutade, Maillet est surveillé par trois démons payés par son rival. Leur mission : repérer les anges, leur faire peur et surtout les empêcher de prendre Maillet la première fois.\n• Galgalil, le chauffeur, guette dans la voiture au parking.\n• Gezuriah, la « coach personnelle », vit chez lui et le suit partout.\n• Mordad rôde autour sous diverses apparences pour repérer les anges. Tous les jours, en bigote, elle prend le thé avec la concierge, qui la prévient dès qu'on pose des questions.\n\nLe duplex : digicode, interphone, concierge, porte blindée. Rien d'infernal à l'intérieur : dossiers, coke, flingue, coffret Blu-ray du Gendarme. Les voisins le détestent. Les Bigler, les plus anciens, se souviennent qu'il a changé après son accident de Porsche, il y a six ans : plus épanoui, plus méchant.\n\nEmploi du temps :\n\n| Heure | Activité |\n|---|---|\n| 6 h | Lever et salle de sport |\n| 7 h 30 | Voiture |\n| 8 h | Bureau rue de Provence |\n| 9 h – 17 h 30 | Salle des marchés |\n| 18 h | Retour, ou réunion au « Siège » |\n| 22 h | Dîner branché |\n| Minuit | Retour |\n| Week-end | Blanchiment, Siège, golf |\n\nLa confrontation : les gardes évacuent Maillet vers le Siège, en lui prouvant que l'avertissement était fondé. Arrangez-vous, sans tricher, pour que Maillet s'enfuie avec au moins un démon et voie quelques beaux pouvoirs angéliques.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ag2-j-aime-beaucoup-2026-barakiel-ludovic-laboutade-6",
+       "nom": "Barakiel (Ludovic Laboutade)",
+       "source": "Démon de Mammon, grade 1 – actuaire à la Scor",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 4,
+        "vo": 6,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 7,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Corruption",
+         "r": 6
+        },
+        {
+         "n": "Charme",
+         "r": 4
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (finance) 4, Discussion 4, Baratin 4, Intimidation 5, Défense 3, Séduction 4, Informatique 2, Aisance sociale 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "36 ans, brun. Le vrai manipulateur du scénario : meilleur commercial du Siège trois ans de suite, il se croit cette année parmi les derniers et dénonce son rival Chaldkydri à l'Église pour lui prendre son portefeuille de blanchiment. Il a payé Magnier (5 000 €, costume, téléphone) pour la fausse dénonciation et les trois gardes du corps de Maillet."
+      },
+      {
+       "id": "ag2-j-aime-beaucoup-2026-chaldkydri-sebastien-maillet-6",
+       "nom": "Chaldkydri (Sébastien Maillet)",
+       "source": "Démon de Mammon, grade 1 – courtier chez BNP Paribas",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 7,
+        "pe": 6,
+        "vo": 5,
+        "pr": 9,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 5,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 6,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        },
+        {
+         "n": "Flingue sans permis",
+         "att": 2,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Corruption",
+         "r": 4
+        },
+        {
+         "n": "Charme",
+         "r": 2
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        }
+       ],
+       "talents": "Métier (finance) 4, Intimidation 3, Discussion 3, Aérobic 2, Danse 3, Défense 3, Corps à corps 3, Conduite 2, Informatique 2, Kama-sutra 3, Aisance sociale 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "29 ans, blond décoloré. Le démon dénoncé : bien un démon, mais victime du coup monté de Barakiel. Trader immonde, arrogant et inculte ; seul compte pour lui son travail au Siège."
+      },
+      {
+       "id": "ag2-j-aime-beaucoup-2026-galgalil-pierre-terminet-6",
+       "nom": "Galgalil (Pierre Terminet)",
+       "source": "Démon de Baal, grade 1 – chauffeur de Maillet",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 6,
+        "pe": 6,
+        "vo": 4,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 4,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Garrot",
+         "att": 9,
+         "prec": -1,
+         "puis": 0,
+         "melee": true
+        },
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        },
+        {
+         "n": "Fusil",
+         "att": 8,
+         "prec": -1,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Art de combat",
+         "r": 4
+        },
+        {
+         "n": "Forme de combat",
+         "r": 2
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        },
+        {
+         "n": "Membre blindé",
+         "r": 2
+        }
+       ],
+       "talents": "Combat 3 (garrot 4+), Corps à corps 4, Défense 4, Discrétion 3, Aisance sociale 4, Rester propre et classe 3, Avoir l'air de Lord Sinclair 3, Enquête 3, Tir 3 (armes d'épaule 4), Athlétisme 4, Intimidation 3, Savoir militaire (embuscade 3)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "42 ans, grand et émacié, très « classe » et ampoulé. Voit le meurtre comme un art ; aime le style et la mise en scène. Passe ses journées dans la voiture au parking à guetter les anges."
+      },
+      {
+       "id": "ag2-j-aime-beaucoup-2026-gezuriah-valerie-oukil-6",
+       "nom": "Gezuriah (Valérie Oukil)",
+       "source": "Démone de Valefor, grade 1 – « coach personnel » de Maillet",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 9,
+        "pe": 9,
+        "vo": 6,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 6,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 6,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Déguisement superficiel",
+         "r": 4
+        },
+        {
+         "n": "Ouverture",
+         "r": 2
+        },
+        {
+         "n": "Obscurité",
+         "r": 2
+        },
+        {
+         "n": "Charme",
+         "r": 4
+        }
+       ],
+       "talents": "Discussion 4, Baratin 2, Métier (secrétariat) 4, Défense 3, Corps à corps 3, Discrétion 3, Culture générale 3 (vie à Paris 4), Aisance sociale 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "27 ans, brune. Escort-girl de l'Enfer, cultivée : vit chez Maillet, l'accompagne partout, répond au téléphone. Adore surprendre. Le livre ne donne pas de ligne d'attaque : armes déduites des talents (Corps à corps, Combat, Tir)."
+      },
+      {
+       "id": "ag2-j-aime-beaucoup-2026-mordad-veronique-houilliere-le-clouerec-6",
+       "nom": "Mordad (Véronique Houillière le Clouerec)",
+       "source": "Démone de Baal, grade 2 – éclaireuse polymorphe",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 8,
+        "pe": 9,
+        "vo": 5,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 6,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Stylet",
+         "att": 8,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        },
+        {
+         "n": "Coup de poing",
+         "att": 6,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Art de combat",
+         "r": 4
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 2
+        }
+       ],
+       "talents": "Déguisement 4, Baratin 5, Discussion 2, Savoir militaire 2 (infiltration 4), Discrétion 3, Défense 4, Corps à corps 3, Combat 2 (stylet 4), Aisance sociale 3, Intimidation 2, Pickpocket 3, Enquête 2, Fouille 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La plus subtile des trois : tourne autour de Maillet sous diverses identités (bigote qui prend le thé avec la concierge, stagiaire à l'accueil de la BNP, petit vieux qui sort son chien) pour repérer les anges, pas pour le protéger. Langage ordurier quand elle sort du rôle."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag2-j-aime-beaucoup-2026-sc6-ch1",
+       "q": "Maillet échappe-t-il aux PJ lors de la première rencontre ?",
+       "opts": [
+        {
+         "t": "Oui, il fuit vers le Siège",
+         "suite": "Le plan de Laboutade marche. Hilaire oblige Maillet à lui confier son portefeuille et à se terrer au Comptoir de la Main d'Or."
+        },
+        {
+         "t": "Non, les PJ le capturent",
+         "suite": "Le plan échoue. Interrogé, Maillet peut livrer le Siège et accuser Laboutade (qu'il soupçonne vite)."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag2-j-aime-beaucoup-2026-sc7",
+     "nom": "7. Le « Siège »",
+     "lieu": "Locaux techniques sous les Galeries Lafayette (9e)",
+     "notes": "Locaux techniques sous les Galeries Lafayette (9e).\n\nLe bureau secret de la dizaine de démons de Mammon qui blanchissent l'argent sale de Paris (apporté par Nisroch). Une centaine de mètres carrés de locaux techniques sordides, rayés des cadastres, avec une quinzaine d'accès (magasins, métro, égouts, RER, arrière-cours). Tout est chiffré, presque sans papier : serveurs, portefeuilles de cryptoactifs, montages offshore. Le lieu est peu protégé, sa discrétion étant sa défense.\n\nHilaire y vit. Uwula, démon de combat, garde les lieux. Le bouton panique : des bonbonnes d'acide sur chaque serveur et une évacuation par des sorties différentes.\n\nAprès la fuite de Maillet : Laboutade vient expliquer que son « informateur chez les anges » avait raison, et propose de gérer les affaires de Maillet pendant qu'il se cache. Hilaire engueule Maillet et l'oblige à accepter. Si les PJ suivent Maillet jusqu'ici, ils peuvent démanteler le Siège.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ag2-j-aime-beaucoup-2026-barakiel-ludovic-laboutade-7",
+       "nom": "Barakiel (Ludovic Laboutade)",
+       "source": "Démon de Mammon, grade 1 – actuaire à la Scor",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 4,
+        "vo": 6,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 7,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Corruption",
+         "r": 6
+        },
+        {
+         "n": "Charme",
+         "r": 4
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (finance) 4, Discussion 4, Baratin 4, Intimidation 5, Défense 3, Séduction 4, Informatique 2, Aisance sociale 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "36 ans, brun. Le vrai manipulateur du scénario : meilleur commercial du Siège trois ans de suite, il se croit cette année parmi les derniers et dénonce son rival Chaldkydri à l'Église pour lui prendre son portefeuille de blanchiment. Il a payé Magnier (5 000 €, costume, téléphone) pour la fausse dénonciation et les trois gardes du corps de Maillet."
+      },
+      {
+       "id": "ag2-j-aime-beaucoup-2026-chaldkydri-sebastien-maillet-7",
+       "nom": "Chaldkydri (Sébastien Maillet)",
+       "source": "Démon de Mammon, grade 1 – courtier chez BNP Paribas",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 7,
+        "pe": 6,
+        "vo": 5,
+        "pr": 9,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 5,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 6,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        },
+        {
+         "n": "Flingue sans permis",
+         "att": 2,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Corruption",
+         "r": 4
+        },
+        {
+         "n": "Charme",
+         "r": 2
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        }
+       ],
+       "talents": "Métier (finance) 4, Intimidation 3, Discussion 3, Aérobic 2, Danse 3, Défense 3, Corps à corps 3, Conduite 2, Informatique 2, Kama-sutra 3, Aisance sociale 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "29 ans, blond décoloré. Le démon dénoncé : bien un démon, mais victime du coup monté de Barakiel. Trader immonde, arrogant et inculte ; seul compte pour lui son travail au Siège."
+      },
+      {
+       "id": "ag2-j-aime-beaucoup-2026-ergadi-laurent-hilaire-7",
+       "nom": "Ergadi (Laurent Hilaire)",
+       "source": "Démon de Mammon, grade 2 – chef des services « fiscaux » infernaux France-Benelux",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 9,
+        "vo": 10,
+        "pr": 10,
+        "foi": 8
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 17,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Corruption",
+         "r": 8
+        },
+        {
+         "n": "Champ de force",
+         "r": 4
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        },
+        {
+         "n": "Détection des ennemis",
+         "r": 4
+        },
+        {
+         "n": "Détection du danger",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (gestion) 6, Métier (management à la dure) 5, Torture 5, Discussion 3, Baratin 4, Intimidation 5, Savoir d'espion 5, Défense 4, Discrétion 5, Informatique 4, Langues (anglais) 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "53 ans. Patron hystérique du Siège, obsédé par les chiffres et le jargon de gestion. Vit et travaille au Siège, n'en sort que pour les paradis fiscaux. L'affaire Maillet lui fait perdre de l'argent : c'est pour cela qu'il oblige Maillet à confier son portefeuille à Barakiel."
+      },
+      {
+       "id": "ag2-j-aime-beaucoup-2026-uwula-7",
+       "nom": "Uwula",
+       "source": "Démon de combat de Baal, gardien du Siège",
+       "type": "combat",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 4,
+        "vo": 3,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 5,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Clé à molette de chantier (deux mains)",
+         "att": 10,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 6
+        },
+        {
+         "n": "Forme de combat",
+         "r": 8
+        },
+        {
+         "n": "Art de combat",
+         "r": 4
+        },
+        {
+         "n": "Apparence horrifique",
+         "r": 2
+        }
+       ],
+       "talents": "Métier (bricolage) 3, Combat 3 (armes à deux mains 5), Défense 5, Discrétion 1, Faire le café 2, Réparer l'imprimante 2, Répondre au téléphone 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "S'ennuie au Siège à faire le café et les photocopies ; la moindre alerte le met en transe. Ordre : couvrir la fuite des démons et ne rien laisser aux anges, au péril de sa vie."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag2-j-aime-beaucoup-2026-sc7-ch1",
+       "q": "Les PJ trouvent-ils le Siège ?",
+       "opts": [
+        {
+         "t": "Oui, et ils frappent vite",
+         "suite": "Démantèlement possible. Réussite magistrale."
+        },
+        {
+         "t": "Oui, mais Hilaire déclenche le bouton panique",
+         "suite": "Serveurs détruits, démons dispersés. Uwula couvre la fuite."
+        },
+        {
+         "t": "Non",
+         "suite": "Le Siège continue. Seuls Maillet et ses gardes sont exposés."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag2-j-aime-beaucoup-2026-sc8",
+     "nom": "8. Le deuxième tuyau",
+     "lieu": "Notre-Dame de Pentecôte, La Défense",
+     "notes": "Laboutade fait indiquer la nouvelle planque au curé.\n• Si Magnier vit, c'est lui qui s'en charge : il prétend avoir suivi le démon jusqu'à un magasin d'antiquités chinoises du 11e. Pamela le tue ensuite discrètement dans un local technique sous la dalle de La Défense.\n• Sinon, Pamela se présente comme une amie de Magnier : bouleversé par sa découverte, il se serait suicidé, non sans lui avoir donné l'adresse. Si Magnier est mort trop tôt, elle invente une autre histoire crédible.\n\nIndices pour des PJ attentifs : la même blonde, un témoin de nouveau éliminé, un tuyau trop commode.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag2-j-aime-beaucoup-2026-barakiel-ludovic-laboutade-8",
+       "nom": "Barakiel (Ludovic Laboutade)",
+       "source": "Démon de Mammon, grade 1 – actuaire à la Scor",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 4,
+        "vo": 6,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 7,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Corruption",
+         "r": 6
+        },
+        {
+         "n": "Charme",
+         "r": 4
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (finance) 4, Discussion 4, Baratin 4, Intimidation 5, Défense 3, Séduction 4, Informatique 2, Aisance sociale 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "36 ans, brun. Le vrai manipulateur du scénario : meilleur commercial du Siège trois ans de suite, il se croit cette année parmi les derniers et dénonce son rival Chaldkydri à l'Église pour lui prendre son portefeuille de blanchiment. Il a payé Magnier (5 000 €, costume, téléphone) pour la fausse dénonciation et les trois gardes du corps de Maillet."
+      },
+      {
+       "id": "ag2-j-aime-beaucoup-2026-bethor-pamela-latouffe-8",
+       "nom": "Bethor (Pamela Latouffe)",
+       "source": "Familier de Barakiel – « secrétaire »",
+       "type": "familier",
+       "qty": 1,
+       "car": {
+        "fo": 9,
+        "ag": 6,
+        "pe": 9,
+        "vo": 5,
+        "pr": 6,
+        "foi": 4
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 4,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Pistolet",
+         "att": 8,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        },
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        },
+        {
+         "n": "Crocs",
+         "att": 8,
+         "prec": -2,
+         "puis": -1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 2
+        },
+        {
+         "n": "Membre exotique : crocs",
+         "r": 0
+        }
+       ],
+       "talents": "Métier (secrétariat) 4, Défense 3, Corps à corps 4, Tir 3 (armes de poing 4), Enquête 3, Intimidation 3, Discussion 4, Baratin 4, Séduction 3, Kama-sutra 3, Aisance sociale 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "21 ans d'apparence, grande blonde « bombasse » qui joue l'idiote pour passer inaperçue. Nettoyeuse de Barakiel : elle tue Magnier dès qu'il risque de parler (vertèbres brisées, corps déposé sur les voies du métro à Montreuil, ou plus tard sous la dalle de La Défense) et jette chaque fois son téléphone."
+      },
+      {
+       "id": "ag2-j-aime-beaucoup-2026-gilles-magnier-8",
+       "nom": "Gilles Magnier",
+       "source": "Truand aux petits pieds, faux témoin",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 2,
+        "vo": 3,
+        "pr": 6,
+        "foi": 2
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Séduction 3, Baratin 2, Loto 3, PMU 3, Tenir le comptoir avec le coude droit 2, Défense 2, Kama-sutra 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "28 ans. Gigolo fainéant recherché pour escroquerie, plusieurs faux papiers. Squatte à Montreuil chez une employée de banque ; l'adresse donnée au curé (17 rue Joubert) est fausse. Croit à un canular entre bourgeois. A rencontré Barakiel à La Baraque (11e), ignore son nom ; a le numéro de Pamela."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag2-j-aime-beaucoup-2026-sc8-ch1",
+       "q": "Les PJ font-ils le lien avec Pamela ?",
+       "opts": [
+        {
+         "t": "Oui",
+         "suite": "Ils peuvent la suivre ou l'interroger, et remonter jusqu'à Laboutade."
+        },
+        {
+         "t": "Non",
+         "suite": "Ils filent droit au Comptoir, comme prévu par Laboutade."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag2-j-aime-beaucoup-2026-sc9",
+     "nom": "9. Le Comptoir de la Main d'Or",
+     "lieu": "Ancien atelier d'ameublement au fond d'une impasse, près de Bastille (11e)",
+     "notes": "Un ancien atelier d'ameublement au fond d'une impasse, près de Bastille (11e). Trois niveaux peu défendables mais discrets : magasin et showroom ouverts au public, et au dernier niveau un entrepôt prêté par Pascal Defer, qui fait passer de l'héroïne dans ses meubles pour Laboutade. Maillet et ses trois gardes y vivent entassés et à cran.\n\nL'affrontement est probable. Une fouille découvre l'héroïne, et peut mener à Laboutade, créancier de Defer.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ag2-j-aime-beaucoup-2026-barakiel-ludovic-laboutade-9",
+       "nom": "Barakiel (Ludovic Laboutade)",
+       "source": "Démon de Mammon, grade 1 – actuaire à la Scor",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 4,
+        "vo": 6,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 7,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Corruption",
+         "r": 6
+        },
+        {
+         "n": "Charme",
+         "r": 4
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (finance) 4, Discussion 4, Baratin 4, Intimidation 5, Défense 3, Séduction 4, Informatique 2, Aisance sociale 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "36 ans, brun. Le vrai manipulateur du scénario : meilleur commercial du Siège trois ans de suite, il se croit cette année parmi les derniers et dénonce son rival Chaldkydri à l'Église pour lui prendre son portefeuille de blanchiment. Il a payé Magnier (5 000 €, costume, téléphone) pour la fausse dénonciation et les trois gardes du corps de Maillet."
+      },
+      {
+       "id": "ag2-j-aime-beaucoup-2026-chaldkydri-sebastien-maillet-9",
+       "nom": "Chaldkydri (Sébastien Maillet)",
+       "source": "Démon de Mammon, grade 1 – courtier chez BNP Paribas",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 7,
+        "pe": 6,
+        "vo": 5,
+        "pr": 9,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 5,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 6,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        },
+        {
+         "n": "Flingue sans permis",
+         "att": 2,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Corruption",
+         "r": 4
+        },
+        {
+         "n": "Charme",
+         "r": 2
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        }
+       ],
+       "talents": "Métier (finance) 4, Intimidation 3, Discussion 3, Aérobic 2, Danse 3, Défense 3, Corps à corps 3, Conduite 2, Informatique 2, Kama-sutra 3, Aisance sociale 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "29 ans, blond décoloré. Le démon dénoncé : bien un démon, mais victime du coup monté de Barakiel. Trader immonde, arrogant et inculte ; seul compte pour lui son travail au Siège."
+      },
+      {
+       "id": "ag2-j-aime-beaucoup-2026-pascal-defer-9",
+       "nom": "Pascal Defer",
+       "source": "Propriétaire du Comptoir de la Main d'Or (antiquités chinoises)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 5,
+        "pr": 5,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Culture générale 2 (histoire de la Chine 3), Métier (antiquaire) 2, Discussion 2, Métier (trafic de drogue) 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "45 ans, homme de goût. Endetté auprès de Barakiel, il fait passer de l'héroïne dans ses meubles chinois ; il a prêté le dernier niveau (l'entrepôt) comme planque."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag2-j-aime-beaucoup-2026-sc10",
+     "nom": "10. Conclusion",
+     "lieu": "Rapport à la hiérarchie",
+     "notes": "Si les PJ suivent docilement le plan de Laboutade, ils ont « brillamment » réussi : quatre démons repérés et tués. S'ils ont vu clair, ils peuvent aussi appréhender Laboutade, voire démanteler le Siège : réussite magistrale et sérieux coup de pouce à leur carrière.\n\nLes fiches des PNJ sont dans le fichier « Angelots en gelée 2 – J'aime beaucoup ce que vous faites 2026 – PNJ ».",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag2-j-aime-beaucoup-2026-barakiel-ludovic-laboutade-10",
+       "nom": "Barakiel (Ludovic Laboutade)",
+       "source": "Démon de Mammon, grade 1 – actuaire à la Scor",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 4,
+        "vo": 6,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 7,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Corruption",
+         "r": 6
+        },
+        {
+         "n": "Charme",
+         "r": 4
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (finance) 4, Discussion 4, Baratin 4, Intimidation 5, Défense 3, Séduction 4, Informatique 2, Aisance sociale 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "36 ans, brun. Le vrai manipulateur du scénario : meilleur commercial du Siège trois ans de suite, il se croit cette année parmi les derniers et dénonce son rival Chaldkydri à l'Église pour lui prendre son portefeuille de blanchiment. Il a payé Magnier (5 000 €, costume, téléphone) pour la fausse dénonciation et les trois gardes du corps de Maillet."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag2-j-aime-beaucoup-2026-sc10-ch1",
+       "q": "Quelle issue pour les PJ ?",
+       "opts": [
+        {
+         "t": "Le plan de Laboutade est suivi",
+         "suite": "Réussite officielle. Maillet et ses gardes sont éliminés, Laboutade récupère le portefeuille et reste premier."
+        },
+        {
+         "t": "Laboutade est démasqué",
+         "suite": "Réussite supplémentaire. Le vrai manipulateur tombe."
+        },
+        {
+         "t": "Le Siège est démantelé",
+         "suite": "Réussite magistrale. Un coup dur pour les finances de l'Enfer à Paris."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag2-j-aime-beaucoup-2026-sc11",
+     "nom": "Autres PNJ du scénario",
+     "lieu": "",
+     "notes": "PNJ du fichier des personnages qui ne sont cités dans aucune scène en particulier (rencontres, renforts, figurants).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag2-j-aime-beaucoup-2026-francoise-bolot-11",
+       "nom": "Françoise Bolot",
+       "source": "Concierge de Maillet, rue Lamartine",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 3,
+        "pe": 7,
+        "vo": 3,
+        "pr": 3,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Métier (concierge) 2, Baratin 3, Discussion 1, Parler pour ne rien dire 2, Fouiller 2, Enquête 2, Faire courir des rumeurs 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "57 ans, harpie réactionnaire. Fait les courses et le ménage de Maillet, le déteste mais se tait (gros pourboires). A un double des clés, ne le donne qu'à la « police ». Mordad, déguisée en bigote, l'a convaincue de la prévenir dès qu'on pose des questions sur un habitant."
+      }
+     ],
+     "live": null,
+     "choix": []
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

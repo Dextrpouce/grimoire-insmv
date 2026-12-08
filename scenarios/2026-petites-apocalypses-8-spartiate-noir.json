@@ -1,0 +1,1182 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "pa8-spartiate-noir-2026",
+   "nom": "Petites Apocalypses 2026 – Le spartiate noir",
+   "resume": "Médée, aujourd'hui Clémentine Pinares, est une mangeuse d'hommes à travers toutes ses incarnations : humains, surnaturels, héros païens. Possessive, jalouse, mythomane, sujette aux hallucinations. Jadis, elle découpait ses victimes et les faisait bouillir. Ses ex la fuient (changement de numéro, déménagement, blocage sur toutes les applis). En panne de séduction depuis deux ans, elle craque.\n\nPar sa sorcellerie, elle asservit son dernier amant, Iphiclès, et l'envoie tuer ses ex un par un, d'abord discrètement. Iphiclès est le jumeau d'Hercule, presque identique à lui de visage : un mortel sans pouvoirs il y a près de deux mille ans, passé par le Purgatoire puis le Paradis, recruté par Didier comme simple ange. Il ignore son passé légendaire. C'est un brave type un peu naïf, qui a voulu rompre poliment avec Médée.\n\nCasimir Groulard, psionique d'envergure et dernier rescapé, est la prochaine cible.\n\nHercule n'y est pour rien. La bagarre doit laisser fuir le spartiate après que les PJ ont vu son visage. Le retour à la DTC joue ensuite sur le doute et la susceptibilité d'Hercule.\n\nRécompenses : le livre n'en donne pas. Suggestion : un contrat payé par Casimir via la DTC, et la gratitude (ou la rancune) d'Hercule selon la façon dont il a été traité.\n\nPour des anges ou des démons. Le livre ne propose rien. Suggestion : en MV, remplacez Hercule par le supérieur ou par un ange connu des PJ. Iphiclès étant un ange de Didier, l'affaire est naturelle pour des anges de Didier. En INS, des démons peuvent vouloir exploiter (ou faire durer) la confusion entre les jumeaux.",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « Petites Apocalypses – Le spartiate noir ».\n\nMini-scénario pour des agents de la troisième Force employés par la DTC d'Hercule, transposé en 2026. Un tueur en armure de spartiate noir s'attaque à des membres de la troisième Force. Démasqué, il a le visage d'Hercule. Les PJ doivent démêler l'affaire sans froisser leur patron, puis affronter la sorcière Médée.\n\nAmbiance. Un mini-scénario peu détaillé, comme le Kiti-Kon, à placer entre deux scénarios ou au milieu d'un autre. Tout repose sur un ressort : le coupable a les traits du patron.\n\nCE QUI SE PASSE VRAIMENT\nMédée, aujourd'hui Clémentine Pinares, est une mangeuse d'hommes à travers toutes ses incarnations : humains, surnaturels, héros païens. Possessive, jalouse, mythomane, sujette aux hallucinations. Jadis, elle découpait ses victimes et les faisait bouillir. Ses ex la fuient (changement de numéro, déménagement, blocage sur toutes les applis). En panne de séduction depuis deux ans, elle craque.\n\nPar sa sorcellerie, elle asservit son dernier amant, Iphiclès, et l'envoie tuer ses ex un par un, d'abord discrètement. Iphiclès est le jumeau d'Hercule, presque identique à lui de visage : un mortel sans pouvoirs il y a près de deux mille ans, passé par le Purgatoire puis le Paradis, recruté par Didier comme simple ange. Il ignore son passé légendaire. C'est un brave type un peu naïf, qui a voulu rompre poliment avec Médée.\n\nCasimir Groulard, psionique d'envergure et dernier rescapé, est la prochaine cible.\n\nHercule n'y est pour rien. La bagarre doit laisser fuir le spartiate après que les PJ ont vu son visage. Le retour à la DTC joue ensuite sur le doute et la susceptibilité d'Hercule.\n\nRécompenses : le livre n'en donne pas. Suggestion : un contrat payé par Casimir via la DTC, et la gratitude (ou la rancune) d'Hercule selon la façon dont il a été traité.\n\nPour des anges ou des démons. Le livre ne propose rien. Suggestion : en MV, remplacez Hercule par le supérieur ou par un ange connu des PJ. Iphiclès étant un ange de Didier, l'affaire est naturelle pour des anges de Didier. En INS, des démons peuvent vouloir exploiter (ou faire durer) la confusion entre les jumeaux.",
+   "scenes": [
+    {
+     "id": "pa8-spartiate-noir-2026-sc1",
+     "nom": "1. La rumeur et le client",
+     "lieu": "Milieu de la troisième Force, puis locaux de la DTC",
+     "notes": "En coulisses : le spartiate noir tue discrètement les ex de Médée. Un jour, un témoin assiste à une exécution. Son récit circule et grossit dans le milieu, et toute disparition d'un surnaturel est bientôt mise sur le compte du tueur en armure.\n\nLes PJ peuvent entendre la rumeur au détour d'un autre scénario (chez Régis, par exemple). Hercule en rit, jusqu'au jour où Casimir Groulard vient le voir : il a survécu de peu à une attaque et veut être protégé. Il paie. L'enquête devient officielle et revient aux PJ : identifier l'assassin et l'arrêter.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "pa8-spartiate-noir-2026-medee-clementine-pinares-1",
+       "nom": "Médée (Clémentine Pinares)",
+       "source": "Sorcière païenne, manipulatrice du spartiate noir",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 6,
+        "pe": 4,
+        "vo": 10,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 10,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 8
+        },
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Détection du danger",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Baratin 4, Corps à corps 2, Défense 4, Discrétion 3, Discussion 5, Séduction 5 ; Basse sorcellerie 8, Haute sorcellerie 6, Pentacle 4, Invocation 6, Demande 6, Contrôle 6, Lien 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Mangeuse d'hommes à travers toutes ses incarnations : humains, surnaturels, héros païens. Possessive, jalouse, mythomane, sujette aux hallucinations ; jadis, elle découpait ses victimes et les faisait bouillir. Ses ex la fuient (changement de numéro, déménagement)."
+      },
+      {
+       "id": "pa8-spartiate-noir-2026-hercule-heracles-merkios-1",
+       "nom": "Hercule (Héraclès Merkios)",
+       "source": "Héros romain, patron de la DTC",
+       "type": "paien",
+       "qty": 1,
+       "car": {
+        "fo": 14,
+        "ag": 10,
+        "pe": 10,
+        "vo": 10,
+        "pr": 10,
+        "foi": 12
+       },
+       "def": 14,
+       "prot": 0,
+       "pfFix": 12,
+       "pp": 55,
+       "seuilsFix": [
+        9,
+        19,
+        27,
+        36
+       ],
+       "armes": [
+        {
+         "n": "Massue magique ancienne",
+         "att": 20,
+         "prec": 0,
+         "puis": 16,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Aura de courage",
+         "r": 10
+        },
+        {
+         "n": "Champ de force",
+         "r": 10
+        },
+        {
+         "n": "Contrôle des animaux",
+         "r": 8
+        },
+        {
+         "n": "Immunité contre les maladies et les poisons",
+         "r": 0
+        },
+        {
+         "n": "Membre blindé",
+         "r": 10
+        },
+        {
+         "n": "Némésis",
+         "r": 10
+        },
+        {
+         "n": "Régénération",
+         "r": 10
+        },
+        {
+         "n": "Supériorité martiale",
+         "r": 14
+        },
+        {
+         "n": "Vitesse",
+         "r": 8
+        },
+        {
+         "n": "Vol",
+         "r": 8
+        }
+       ],
+       "talents": "Athlétisme 9, Combat 6 (armes contondantes 8), Corps à corps 7, Défense 7, Discrétion 4, Discussion 6, Métier : businessman 6, Savoir occulte 3 (marches intermédiaires 7), Technique 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Se moque d'abord de la rumeur, puis prend l'affaire au sérieux quand Casimir, qui peut payer, vient le voir. Soupçonné par les PJ : il n'a d'alibi ni pour l'agression de Casimir ni pour la bagarre. Clame son innocence, sur la défensive et très susceptible."
+      },
+      {
+       "id": "pa8-spartiate-noir-2026-casimir-groulard-1",
+       "nom": "Casimir Groulard",
+       "source": "Psionique d'envergure, client de la DTC, ex-amant de Médée",
+       "type": "psi",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nAgressé par le spartiate noir, il s'en sort de justesse grâce à ses pouvoirs, mais vit dans la peur. Il a de quoi payer : la rumeur devient une enquête officielle de la DTC.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "pa8-spartiate-noir-2026-sc2",
+     "nom": "2. Sur la piste du spartiate",
+     "lieu": "Paris : chez Casimir, archives, lieux des meurtres",
+     "notes": "Peu d'indices : laissez les joueurs proposer leurs idées. Deux voies sont prévues.\n• Le piège : Médée tient à finir Casimir avant de passer au suivant. S'en servir comme appât fait venir le spartiate.\n• Médée : Casimir, qu'il faut cuisiner car il est pudique, peut donner l'identité actuelle de son ex (Clémentine Pinares). Leur liaison est récente, et c'est à peu près sa seule ennemie connue. La liste partielle des victimes et une enquête de routine (registres, réseaux sociaux, vieilles photos taguées) confirment qu'elles ont toutes été ses amants.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "pa8-spartiate-noir-2026-medee-clementine-pinares-2",
+       "nom": "Médée (Clémentine Pinares)",
+       "source": "Sorcière païenne, manipulatrice du spartiate noir",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 6,
+        "pe": 4,
+        "vo": 10,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 10,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 8
+        },
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Détection du danger",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Baratin 4, Corps à corps 2, Défense 4, Discrétion 3, Discussion 5, Séduction 5 ; Basse sorcellerie 8, Haute sorcellerie 6, Pentacle 4, Invocation 6, Demande 6, Contrôle 6, Lien 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Mangeuse d'hommes à travers toutes ses incarnations : humains, surnaturels, héros païens. Possessive, jalouse, mythomane, sujette aux hallucinations ; jadis, elle découpait ses victimes et les faisait bouillir. Ses ex la fuient (changement de numéro, déménagement)."
+      },
+      {
+       "id": "pa8-spartiate-noir-2026-casimir-groulard-2",
+       "nom": "Casimir Groulard",
+       "source": "Psionique d'envergure, client de la DTC, ex-amant de Médée",
+       "type": "psi",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nAgressé par le spartiate noir, il s'en sort de justesse grâce à ses pouvoirs, mais vit dans la peur. Il a de quoi payer : la rumeur devient une enquête officielle de la DTC.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "pa8-spartiate-noir-2026-sc2-ch1",
+       "q": "Quelle voie les PJ choisissent-ils ?",
+       "opts": [
+        {
+         "t": "Tendre un piège avec Casimir",
+         "suite": "Le spartiate noir vient achever Casimir. Bagarre directe (scène 4)."
+        },
+        {
+         "t": "Aller voir Médée",
+         "suite": "Elle paraît saine d'esprit et innocente (scène 3), puis envoie son spartiate sur les PJ."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "pa8-spartiate-noir-2026-sc3",
+     "nom": "3. Visite chez Médée",
+     "lieu": "Domicile de Clémentine Pinares",
+     "notes": "Médée fait un effort et donne le change : charmante, raisonnable, étonnée. Elle tient tant que l'entretien ne dure pas trop. Un PJ attentif peut sentir que quelque chose cloche.\n\nDès que les PJ sont partis, elle fulmine et lâche le spartiate noir sur eux.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "pa8-spartiate-noir-2026-medee-clementine-pinares-3",
+       "nom": "Médée (Clémentine Pinares)",
+       "source": "Sorcière païenne, manipulatrice du spartiate noir",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 6,
+        "pe": 4,
+        "vo": 10,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 10,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 8
+        },
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Détection du danger",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Baratin 4, Corps à corps 2, Défense 4, Discrétion 3, Discussion 5, Séduction 5 ; Basse sorcellerie 8, Haute sorcellerie 6, Pentacle 4, Invocation 6, Demande 6, Contrôle 6, Lien 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Mangeuse d'hommes à travers toutes ses incarnations : humains, surnaturels, héros païens. Possessive, jalouse, mythomane, sujette aux hallucinations ; jadis, elle découpait ses victimes et les faisait bouillir. Ses ex la fuient (changement de numéro, déménagement)."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "pa8-spartiate-noir-2026-sc4",
+     "nom": "4. Bagarre avec le spartiate noir",
+     "lieu": "Selon la piste : chez Casimir, dans la rue après la visite chez Médée",
+     "notes": "Chez Casimir, ou dans la rue après la visite chez Médée. Combat contre Iphiclès en armure noire. Il ne doit pas poser trop de problèmes aux PJ, mais il doit s'enfuir (talisman de Téléportation, Vitesse, ou Médée cachée non loin qui l'aide).\n\nLe point clé : son casque tombe. Surpris et déstabilisé, il s'arrête un instant, puis fuit. Les PJ, eux, viennent de voir le visage d'Hercule, et peuvent interpréter ce temps d'arrêt comme la gêne d'un coupable reconnu.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "pa8-spartiate-noir-2026-medee-clementine-pinares-4",
+       "nom": "Médée (Clémentine Pinares)",
+       "source": "Sorcière païenne, manipulatrice du spartiate noir",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 6,
+        "pe": 4,
+        "vo": 10,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 10,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 8
+        },
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Détection du danger",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Baratin 4, Corps à corps 2, Défense 4, Discrétion 3, Discussion 5, Séduction 5 ; Basse sorcellerie 8, Haute sorcellerie 6, Pentacle 4, Invocation 6, Demande 6, Contrôle 6, Lien 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Mangeuse d'hommes à travers toutes ses incarnations : humains, surnaturels, héros païens. Possessive, jalouse, mythomane, sujette aux hallucinations ; jadis, elle découpait ses victimes et les faisait bouillir. Ses ex la fuient (changement de numéro, déménagement)."
+      },
+      {
+       "id": "pa8-spartiate-noir-2026-iphicles-le-spartiate-noir-geoffroy-jeup-4",
+       "nom": "Iphiclès, le spartiate noir (Geoffroy Jeupleur-Delanège)",
+       "source": "Ange de Didier, grade 2, jumeau d'Hercule, contrôlé par Médée",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 8,
+        "pe": 10,
+        "vo": 8,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 14,
+       "prot": 5,
+       "pfFix": 10,
+       "pp": 29,
+       "seuilsFix": [
+        9,
+        18,
+        27,
+        36
+       ],
+       "armes": [
+        {
+         "n": "Épée magique mineure",
+         "att": 18,
+         "prec": 0,
+         "puis": 10,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Caméléon",
+         "r": 8
+        },
+        {
+         "n": "Couche de glace",
+         "r": 8
+        },
+        {
+         "n": "Éclats de glace",
+         "r": 8
+        },
+        {
+         "n": "Immunité contre le froid",
+         "r": 0
+        },
+        {
+         "n": "Langage universel",
+         "r": 0
+        },
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Paralysie",
+         "r": 8
+        },
+        {
+         "n": "Parasite intellectuel",
+         "r": 8
+        },
+        {
+         "n": "Vitesse",
+         "r": 12
+        }
+       ],
+       "talents": "Combat 5 (épées 8), Défense 7, Discussion 6, Enquête 6, Fouille 6, Séduction 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Jumeau d'Hercule, presque identique à lui de visage. Mortel sans pouvoirs il y a près de deux mille ans, passé par le Purgatoire puis le Paradis, recruté par Didier comme simple ange ; il ignore son passé légendaire. Brave type un peu naïf : il a voulu rompre poliment avec Médée, qui l'a asservi."
+      },
+      {
+       "id": "pa8-spartiate-noir-2026-hercule-heracles-merkios-4",
+       "nom": "Hercule (Héraclès Merkios)",
+       "source": "Héros romain, patron de la DTC",
+       "type": "paien",
+       "qty": 1,
+       "car": {
+        "fo": 14,
+        "ag": 10,
+        "pe": 10,
+        "vo": 10,
+        "pr": 10,
+        "foi": 12
+       },
+       "def": 14,
+       "prot": 0,
+       "pfFix": 12,
+       "pp": 55,
+       "seuilsFix": [
+        9,
+        19,
+        27,
+        36
+       ],
+       "armes": [
+        {
+         "n": "Massue magique ancienne",
+         "att": 20,
+         "prec": 0,
+         "puis": 16,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Aura de courage",
+         "r": 10
+        },
+        {
+         "n": "Champ de force",
+         "r": 10
+        },
+        {
+         "n": "Contrôle des animaux",
+         "r": 8
+        },
+        {
+         "n": "Immunité contre les maladies et les poisons",
+         "r": 0
+        },
+        {
+         "n": "Membre blindé",
+         "r": 10
+        },
+        {
+         "n": "Némésis",
+         "r": 10
+        },
+        {
+         "n": "Régénération",
+         "r": 10
+        },
+        {
+         "n": "Supériorité martiale",
+         "r": 14
+        },
+        {
+         "n": "Vitesse",
+         "r": 8
+        },
+        {
+         "n": "Vol",
+         "r": 8
+        }
+       ],
+       "talents": "Athlétisme 9, Combat 6 (armes contondantes 8), Corps à corps 7, Défense 7, Discrétion 4, Discussion 6, Métier : businessman 6, Savoir occulte 3 (marches intermédiaires 7), Technique 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Se moque d'abord de la rumeur, puis prend l'affaire au sérieux quand Casimir, qui peut payer, vient le voir. Soupçonné par les PJ : il n'a d'alibi ni pour l'agression de Casimir ni pour la bagarre. Clame son innocence, sur la défensive et très susceptible."
+      },
+      {
+       "id": "pa8-spartiate-noir-2026-casimir-groulard-4",
+       "nom": "Casimir Groulard",
+       "source": "Psionique d'envergure, client de la DTC, ex-amant de Médée",
+       "type": "psi",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nAgressé par le spartiate noir, il s'en sort de justesse grâce à ses pouvoirs, mais vit dans la peur. Il a de quoi payer : la rumeur devient une enquête officielle de la DTC.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "pa8-spartiate-noir-2026-sc5",
+     "nom": "5. Retour à la DTC",
+     "lieu": "Locaux de la DTC",
+     "notes": "Les PJ préviennent ou cuisinent Hercule, selon la confiance qu'ils lui accordent. Problème : il n'a pas d'alibi, ni pour la bagarre ni pour l'agression de Casimir, et son téléphone était éteint aux deux moments. Il jure qu'il est innocent. C'est le patron : les PJ ont intérêt à le croire. Jouez un Hercule susceptible et sur la défensive.\n\nPistes de résolution :\n• penser au jumeau, Iphiclès. Il faut contacter Alain pour savoir où le trouver. Il n'est pas chez lui, mais des photos de sa liaison avec Médée traînent (et sur son téléphone oublié, une conversation de rupture très polie restée sans réponse) ;\n• retourner directement chez Médée si les PJ ne l'ont pas crue.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "pa8-spartiate-noir-2026-medee-clementine-pinares-5",
+       "nom": "Médée (Clémentine Pinares)",
+       "source": "Sorcière païenne, manipulatrice du spartiate noir",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 6,
+        "pe": 4,
+        "vo": 10,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 10,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 8
+        },
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Détection du danger",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Baratin 4, Corps à corps 2, Défense 4, Discrétion 3, Discussion 5, Séduction 5 ; Basse sorcellerie 8, Haute sorcellerie 6, Pentacle 4, Invocation 6, Demande 6, Contrôle 6, Lien 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Mangeuse d'hommes à travers toutes ses incarnations : humains, surnaturels, héros païens. Possessive, jalouse, mythomane, sujette aux hallucinations ; jadis, elle découpait ses victimes et les faisait bouillir. Ses ex la fuient (changement de numéro, déménagement)."
+      },
+      {
+       "id": "pa8-spartiate-noir-2026-iphicles-le-spartiate-noir-geoffroy-jeup-5",
+       "nom": "Iphiclès, le spartiate noir (Geoffroy Jeupleur-Delanège)",
+       "source": "Ange de Didier, grade 2, jumeau d'Hercule, contrôlé par Médée",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 8,
+        "pe": 10,
+        "vo": 8,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 14,
+       "prot": 5,
+       "pfFix": 10,
+       "pp": 29,
+       "seuilsFix": [
+        9,
+        18,
+        27,
+        36
+       ],
+       "armes": [
+        {
+         "n": "Épée magique mineure",
+         "att": 18,
+         "prec": 0,
+         "puis": 10,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Caméléon",
+         "r": 8
+        },
+        {
+         "n": "Couche de glace",
+         "r": 8
+        },
+        {
+         "n": "Éclats de glace",
+         "r": 8
+        },
+        {
+         "n": "Immunité contre le froid",
+         "r": 0
+        },
+        {
+         "n": "Langage universel",
+         "r": 0
+        },
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Paralysie",
+         "r": 8
+        },
+        {
+         "n": "Parasite intellectuel",
+         "r": 8
+        },
+        {
+         "n": "Vitesse",
+         "r": 12
+        }
+       ],
+       "talents": "Combat 5 (épées 8), Défense 7, Discussion 6, Enquête 6, Fouille 6, Séduction 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Jumeau d'Hercule, presque identique à lui de visage. Mortel sans pouvoirs il y a près de deux mille ans, passé par le Purgatoire puis le Paradis, recruté par Didier comme simple ange ; il ignore son passé légendaire. Brave type un peu naïf : il a voulu rompre poliment avec Médée, qui l'a asservi."
+      },
+      {
+       "id": "pa8-spartiate-noir-2026-hercule-heracles-merkios-5",
+       "nom": "Hercule (Héraclès Merkios)",
+       "source": "Héros romain, patron de la DTC",
+       "type": "paien",
+       "qty": 1,
+       "car": {
+        "fo": 14,
+        "ag": 10,
+        "pe": 10,
+        "vo": 10,
+        "pr": 10,
+        "foi": 12
+       },
+       "def": 14,
+       "prot": 0,
+       "pfFix": 12,
+       "pp": 55,
+       "seuilsFix": [
+        9,
+        19,
+        27,
+        36
+       ],
+       "armes": [
+        {
+         "n": "Massue magique ancienne",
+         "att": 20,
+         "prec": 0,
+         "puis": 16,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Aura de courage",
+         "r": 10
+        },
+        {
+         "n": "Champ de force",
+         "r": 10
+        },
+        {
+         "n": "Contrôle des animaux",
+         "r": 8
+        },
+        {
+         "n": "Immunité contre les maladies et les poisons",
+         "r": 0
+        },
+        {
+         "n": "Membre blindé",
+         "r": 10
+        },
+        {
+         "n": "Némésis",
+         "r": 10
+        },
+        {
+         "n": "Régénération",
+         "r": 10
+        },
+        {
+         "n": "Supériorité martiale",
+         "r": 14
+        },
+        {
+         "n": "Vitesse",
+         "r": 8
+        },
+        {
+         "n": "Vol",
+         "r": 8
+        }
+       ],
+       "talents": "Athlétisme 9, Combat 6 (armes contondantes 8), Corps à corps 7, Défense 7, Discrétion 4, Discussion 6, Métier : businessman 6, Savoir occulte 3 (marches intermédiaires 7), Technique 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Se moque d'abord de la rumeur, puis prend l'affaire au sérieux quand Casimir, qui peut payer, vient le voir. Soupçonné par les PJ : il n'a d'alibi ni pour l'agression de Casimir ni pour la bagarre. Clame son innocence, sur la défensive et très susceptible."
+      },
+      {
+       "id": "pa8-spartiate-noir-2026-casimir-groulard-5",
+       "nom": "Casimir Groulard",
+       "source": "Psionique d'envergure, client de la DTC, ex-amant de Médée",
+       "type": "psi",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nAgressé par le spartiate noir, il s'en sort de justesse grâce à ses pouvoirs, mais vit dans la peur. Il a de quoi payer : la rumeur devient une enquête officielle de la DTC.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "pa8-spartiate-noir-2026-sc5-ch1",
+       "q": "Comment les PJ traitent-ils Hercule ?",
+       "opts": [
+        {
+         "t": "Ils le croient",
+         "suite": "Hercule, rassuré, peut proposer de les accompagner pour laver son honneur."
+        },
+        {
+         "t": "Ils le soupçonnent",
+         "suite": "Ambiance tendue, Hercule vexé. Il faudra prouver l'existence du jumeau pour se racheter."
+        }
+       ],
+       "entry": null
+      },
+      {
+       "id": "pa8-spartiate-noir-2026-sc5-ch2",
+       "q": "Par où les PJ remontent-ils à Médée ?",
+       "opts": [
+        {
+         "t": "Par Iphiclès",
+         "suite": "Ils pensent au jumeau, le cherchent et trouvent chez lui les photos de sa liaison avec Médée."
+        },
+        {
+         "t": "Directement chez Médée",
+         "suite": "Ils ne l'ont pas crue la première fois et y retournent."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "pa8-spartiate-noir-2026-sc6",
+     "nom": "6. Résolution chez Médée",
+     "lieu": "Domicile de Médée",
+     "notes": "Médée est furieuse : son pantin s'est fait battre, on a vu son visage, il a même perdu son masque. Elle passe ses nerfs sur Iphiclès quand les PJ arrivent. Plus question de discuter : baston contre la sorcière et son spartiate.\n\nSi Hercule accompagne les PJ, la bataille n'en est que plus épique.\n\nAprès : le sort d'Iphiclès regarde Hercule (et donc vous). Libéré du contrôle, c'est un ange de Didier qui ne se souvient pas de ses actes. Médée, si elle survit, finit définitivement folle.\n\nLes fiches des PNJ sont dans le fichier « Petites Apocalypses 8 – Le spartiate noir 2026 – PNJ ».",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "pa8-spartiate-noir-2026-medee-clementine-pinares-6",
+       "nom": "Médée (Clémentine Pinares)",
+       "source": "Sorcière païenne, manipulatrice du spartiate noir",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 6,
+        "pe": 4,
+        "vo": 10,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 10,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 8
+        },
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Détection du danger",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Baratin 4, Corps à corps 2, Défense 4, Discrétion 3, Discussion 5, Séduction 5 ; Basse sorcellerie 8, Haute sorcellerie 6, Pentacle 4, Invocation 6, Demande 6, Contrôle 6, Lien 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Mangeuse d'hommes à travers toutes ses incarnations : humains, surnaturels, héros païens. Possessive, jalouse, mythomane, sujette aux hallucinations ; jadis, elle découpait ses victimes et les faisait bouillir. Ses ex la fuient (changement de numéro, déménagement)."
+      },
+      {
+       "id": "pa8-spartiate-noir-2026-iphicles-le-spartiate-noir-geoffroy-jeup-6",
+       "nom": "Iphiclès, le spartiate noir (Geoffroy Jeupleur-Delanège)",
+       "source": "Ange de Didier, grade 2, jumeau d'Hercule, contrôlé par Médée",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 8,
+        "pe": 10,
+        "vo": 8,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 14,
+       "prot": 5,
+       "pfFix": 10,
+       "pp": 29,
+       "seuilsFix": [
+        9,
+        18,
+        27,
+        36
+       ],
+       "armes": [
+        {
+         "n": "Épée magique mineure",
+         "att": 18,
+         "prec": 0,
+         "puis": 10,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Caméléon",
+         "r": 8
+        },
+        {
+         "n": "Couche de glace",
+         "r": 8
+        },
+        {
+         "n": "Éclats de glace",
+         "r": 8
+        },
+        {
+         "n": "Immunité contre le froid",
+         "r": 0
+        },
+        {
+         "n": "Langage universel",
+         "r": 0
+        },
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Paralysie",
+         "r": 8
+        },
+        {
+         "n": "Parasite intellectuel",
+         "r": 8
+        },
+        {
+         "n": "Vitesse",
+         "r": 12
+        }
+       ],
+       "talents": "Combat 5 (épées 8), Défense 7, Discussion 6, Enquête 6, Fouille 6, Séduction 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Jumeau d'Hercule, presque identique à lui de visage. Mortel sans pouvoirs il y a près de deux mille ans, passé par le Purgatoire puis le Paradis, recruté par Didier comme simple ange ; il ignore son passé légendaire. Brave type un peu naïf : il a voulu rompre poliment avec Médée, qui l'a asservi."
+      },
+      {
+       "id": "pa8-spartiate-noir-2026-hercule-heracles-merkios-6",
+       "nom": "Hercule (Héraclès Merkios)",
+       "source": "Héros romain, patron de la DTC",
+       "type": "paien",
+       "qty": 1,
+       "car": {
+        "fo": 14,
+        "ag": 10,
+        "pe": 10,
+        "vo": 10,
+        "pr": 10,
+        "foi": 12
+       },
+       "def": 14,
+       "prot": 0,
+       "pfFix": 12,
+       "pp": 55,
+       "seuilsFix": [
+        9,
+        19,
+        27,
+        36
+       ],
+       "armes": [
+        {
+         "n": "Massue magique ancienne",
+         "att": 20,
+         "prec": 0,
+         "puis": 16,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Aura de courage",
+         "r": 10
+        },
+        {
+         "n": "Champ de force",
+         "r": 10
+        },
+        {
+         "n": "Contrôle des animaux",
+         "r": 8
+        },
+        {
+         "n": "Immunité contre les maladies et les poisons",
+         "r": 0
+        },
+        {
+         "n": "Membre blindé",
+         "r": 10
+        },
+        {
+         "n": "Némésis",
+         "r": 10
+        },
+        {
+         "n": "Régénération",
+         "r": 10
+        },
+        {
+         "n": "Supériorité martiale",
+         "r": 14
+        },
+        {
+         "n": "Vitesse",
+         "r": 8
+        },
+        {
+         "n": "Vol",
+         "r": 8
+        }
+       ],
+       "talents": "Athlétisme 9, Combat 6 (armes contondantes 8), Corps à corps 7, Défense 7, Discrétion 4, Discussion 6, Métier : businessman 6, Savoir occulte 3 (marches intermédiaires 7), Technique 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Se moque d'abord de la rumeur, puis prend l'affaire au sérieux quand Casimir, qui peut payer, vient le voir. Soupçonné par les PJ : il n'a d'alibi ni pour l'agression de Casimir ni pour la bagarre. Clame son innocence, sur la défensive et très susceptible."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "pa8-spartiate-noir-2026-sc6-ch1",
+       "q": "Que devient Iphiclès ?",
+       "opts": [
+        {
+         "t": "Libéré et confié à Hercule",
+         "suite": "Des retrouvailles de jumeaux. Un ange de Didier qui découvre son passé légendaire, futur contact ou complication."
+        },
+        {
+         "t": "Tué dans la bataille",
+         "suite": "Hercule le prend très mal. Les anges de Didier voudront des explications."
+        }
+       ],
+       "entry": null
+      },
+      {
+       "id": "pa8-spartiate-noir-2026-sc6-ch2",
+       "q": "Que devient Médée ?",
+       "opts": [
+        {
+         "t": "Tuée ou neutralisée",
+         "suite": "Fin des meurtres. Casimir est sauvé et paie."
+        },
+        {
+         "t": "Elle survit, folle à lier",
+         "suite": "Une menace latente. Elle pourrait revenir hanter les PJ ou ses autres ex."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

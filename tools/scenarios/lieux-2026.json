@@ -1,0 +1,57 @@
+{
+ "_": "Lieux des scènes des scénarios 2026 (fichier → n° de scène → lieu), quand celui de la scène d'origine ne convient plus. Lu par gen-2026.mjs.",
+ "2026-suisse-1-geneve": {
+  "1": "Chez le supérieur des PJ, Genève (confession de Magnier : Rues-Basses, Vieille-Ville)",
+  "2": "Notre-Dame-de-Pentecôte, entre le stade de Genève et les tours de Lancy",
+  "3": "Rue de Berne (Pâquis), puis Annemasse, de l'autre côté de la frontière",
+  "4": "Au téléphone, puis chez Magnier à Annemasse",
+  "5": "La Baraque, bar-club des Eaux-Vives, Genève",
+  "6": "Attique rue des Granges (Vieille-Ville) ; banque Chatonnay & Cie, rue du Rhône",
+  "7": "Le « Siège » : abri antiatomique désaffecté sous la Corraterie, Genève",
+  "8": "Notre-Dame-de-Pentecôte et local technique du stade de Genève",
+  "9": "Le Comptoir de la Main d'Or, ancien atelier d'ébéniste du vieux Carouge",
+  "10": "Rapport au supérieur, Genève"
+ },
+ "2026-suisse-2-fribourg-benichon": {
+  "1": "Animalerie « La Maison du Lapin », Fribourg (rue de Lausanne ou Schoenberg)",
+  "2": "Villa d'Henri au Guintzet, Fribourg",
+  "3": "Parking de la Poterne, puis un champ de la Glâne",
+  "4": "Ferme isolée de la Glâne",
+  "5": "Appartement d'Élisabeth, vieille ville de Romont",
+  "6": "Hôtel de congrès près de la gare de Berne",
+  "7": "Restaurant gastronomique de Gruyères, rue du château",
+  "8": "Châtel-Saint-Denis : chez Brune, puis la boutique de fleurs du centre",
+  "9": "Palace Belle Époque de Montreux ; siège de Jerbé à La Tour-de-Peilz",
+  "10": "Siège et centre de recherche de Jerbé, La Tour-de-Peilz (entre le lac et Lavaux)",
+  "11": "La Maison du Lapin, Fribourg"
+ },
+ "2026-livret-ins-1-fun-in-the-sun": {
+  "1": "Chez les PJ, puis un fast-food de zone commerciale à Créteil",
+  "5": "Ruines de Babylone (Irak) et leurs abords"
+ },
+ "2026-ecran-ce-peuple-fier": { "1": "Contact habituel des PJ – fin août 2026" },
+ "2026-angelots-6-la-revolution": { "1": "Cafétéria de Roissy, puis vol pour La Paz" },
+ "2026-fire-and-ice-6-the-roof-is-on-fire": { "3": "Centre de Tri, Paris, puis une aciérie de la banlieue nord" },
+ "2026-fire-and-ice-13-strategie-du-pourtour": { "7": "Quimper (agence de location du van), agences immobilières, abords de la villa – lundi soir / mardi" },
+ "2026-jesus-reviens-4-salt-lake-city": {
+  "7": "Bureaux de l'Église ; chevet de Robert Harding ; maison de Neal Mortensen – J+5",
+  "8": "Gratte-ciel (25e étage) ; villa de Boyd Pickett au bord du lac – J+6"
+ },
+ "2026-jesus-reviens-5-moscou": { "5": "Petite épicerie de la perspective Mira, Moscou" },
+ "2026-jesus-reviens-6-tokyo": { "6": "Boutique Disney de Main Street, Space Mountain, arbre des Robinsons – J+2" },
+ "2026-livret-mv-2-notre-peuple-vaincra": { "1": "Hôtel Sheraton de Roissy – briefing à 6 h, avant le vol pour Tbilissi via Istanbul" },
+ "2026-on-ferme-1-bifrons-president": {
+  "1": "Sous-sols de la cathédrale de N'Djamena (QG du Bien au Tchad)",
+  "6": "N'Djamena sous le PCA (jour et nuit)"
+ },
+ "2026-on-ferme-2-kronenbourg": { "10": "Usine désaffectée près de l'aéroport de Fiumicino, Rome" },
+ "2026-on-ferme-3-contes-de-fees": {
+  "4": "Auberge Rouge (ou un grand hôtel du Champ-de-Mars, Paris) – dimanche matin",
+  "5": "Là où se trouvent les PJ – lundi",
+  "12": "De Saint-Ambroise-la-Bastide à Saint-Julien-les-Deux-Ânes – samedi",
+  "13": "De Saint-Julien aux collines de Rouenche – dimanche"
+ },
+ "2026-petites-apocalypses-6-clint-eastwood": { "10": "Sites visés par les gorilles (centrale, lieux sensibles)" },
+ "2026-livret-mv-1-quais-de-seine": { "9": "Partout dans le quartier (quais, port de l'Arsenal, écluses)" },
+ "2026-fire-and-ice-5-ice-ice-baby": { "5": "Commissariat (garde à vue), puis cabinet du juge d'instruction" }
+}

@@ -1,0 +1,1210 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "ag3-ca-complote-2026-suisse-2",
+   "nom": "Suisse romande (2026) – Fribourg : Ça complote à la Bénichon",
+   "resume": "Henri Potier, 42 ans, a inventé sa moutarde par accident : une moutarde de Bénichon ratée (trop de vin cuit, pas assez de sucre) renversée sur un plan de travail où il avait fait des expériences de chimie. Le résultat rend heureux, et gentil. Avec des copains du FC Marly, il a monté l'entreprise Poterne SA, mais il a fait breveter la recette à son seul nom. Volage, il couvre ses escapades avec l'alibi de son collègue Dutoit.\n\nCe week-end-là, à Gruyères avec sa maîtresse Élisabeth, il a rencontré par hasard sa fille cachée, Brune. Puis il est parti à Montreux vendre en secret son brevet à Ellèmol (ange de Marc) pour Jerbé, filiale d'une multinationale angélique installée sur la Riviera. Il a prêté sa voiture à Élisabeth, qui se l'est fait voler par Lou Zeur. L'accident de Lou fait croire à la mort d'Henri.\n\nLe fil de l'enquête :\n1. le domicile d'Henri à Fribourg et l'usine Poterne à Marly ;\n2. la voiture dans un champ de la Glâne ;\n3. la ferme des Zeur (Lou, le relevé de compte) ;\n4. Élisabeth à Romont ;\n5. Berne et Dutoit (facultatif) ;\n6. le restaurant de Gruyères (Augustin, Romain De Ségur) ;\n7. Brune, fleuriste à Châtel-Saint-Denis ;\n8. Montreux (le palace d'Henri), puis Jerbé à La Tour-de-Peilz.\n\nLa gestion du temps : vous décidez si les PJ arrivent avant ou après la vente, selon leur rapidité.\n\nRécompenses : pas de barème de PA dans le livre. Succès seulement si le secret est détruit ou rapporté avec preuves. Bonus pour les anges contrariés et les mauvaises actions commises en route.\n\nNote. Une page de la source manquait (la fin de la ferme et le début de la piste vers Élisabeth). La scène 5 est reconstituée.",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « Angelots en gelée – Ça complote dans la compote ».\n\nD'après « Ça complote dans la compote » (Angelots en gelée). Scénario INS parodique et linéaire, transposé dans le canton de Fribourg en 2026. La moutarde de Bénichon Poterne rend les gens heureux et gentils. Un lapin démoniaque d'animalerie charge les PJ d'éliminer Henri Potier, le dernier humain qui connaît l'ingrédient secret, et de détruire la recette. De fausse piste en fausse piste, de la Glâne à la Gruyère, ils remontent jusqu'à la Riviera, où Henri s'apprête à vendre son brevet à une multinationale tenue par des anges.\n\nAmbiance. Une enquête de vaudeville à la fribourgeoise : maîtresse, fille cachée, alibi de collègue, voiture volée, et une tournée des lieux que vos joueurs connaissent. Chaque témoin mène au suivant. La seule vraie tension est le temps : arriver avant ou après la vente change tout.\n\nLe décor. On est en septembre, à l'approche de la Bénichon. Partout, la cuchaule et la moutarde de Bénichon s'arrachent. Et cette année, tout le canton ne jure que par une marque : Poterne.\n\nCE QUI SE PASSE VRAIMENT\nHenri Potier, 42 ans, a inventé sa moutarde par accident : une moutarde de Bénichon ratée (trop de vin cuit, pas assez de sucre) renversée sur un plan de travail où il avait fait des expériences de chimie. Le résultat rend heureux, et gentil. Avec des copains du FC Marly, il a monté l'entreprise Poterne SA, mais il a fait breveter la recette à son seul nom. Volage, il couvre ses escapades avec l'alibi de son collègue Dutoit.\n\nCe week-end-là, à Gruyères avec sa maîtresse Élisabeth, il a rencontré par hasard sa fille cachée, Brune. Puis il est parti à Montreux vendre en secret son brevet à Ellèmol (ange de Marc) pour Jerbé, filiale d'une multinationale angélique installée sur la Riviera. Il a prêté sa voiture à Élisabeth, qui se l'est fait voler par Lou Zeur. L'accident de Lou fait croire à la mort d'Henri.\n\nLe fil de l'enquête :\n1. le domicile d'Henri à Fribourg et l'usine Poterne à Marly ;\n2. la voiture dans un champ de la Glâne ;\n3. la ferme des Zeur (Lou, le relevé de compte) ;\n4. Élisabeth à Romont ;\n5. Berne et Dutoit (facultatif) ;\n6. le restaurant de Gruyères (Augustin, Romain De Ségur) ;\n7. Brune, fleuriste à Châtel-Saint-Denis ;\n8. Montreux (le palace d'Henri), puis Jerbé à La Tour-de-Peilz.\n\nLa gestion du temps : vous décidez si les PJ arrivent avant ou après la vente, selon leur rapidité.\n\nRécompenses : pas de barème de PA dans le livre. Succès seulement si le secret est détruit ou rapporté avec preuves. Bonus pour les anges contrariés et les mauvaises actions commises en route.\n\nNote. Une page de la source manquait (la fin de la ferme et le début de la piste vers Élisabeth). La scène 5 est reconstituée.\n\nCOULEUR LOCALE\nLes correspondances avec l'original :\n\n| Original (France) | Version romande |\n|---|---|\n| Compote Poterne | Moutarde de Bénichon Poterne |\n| Usine Poterne | Zone industrielle de Marly |\n| Colloque de Strasbourg sur les pommes | Congrès de l'Interprofession des fruits et légumes, à Berne |\n| Champ et ferme en pleine campagne | La Glâne, entre Romont et Siviriez |\n| Rambouillet (Élisabeth) | Romont |\n| Restaurant de Honfleur | Restaurant gastronomique de Gruyères |\n| Pont-l'Évêque (Brune) | Châtel-Saint-Denis |\n| Brest et Jerbé | Montreux (palace) et La Tour-de-Peilz (Jerbé) |\n| France 3, presse locale | RTS, La Liberté, La Gruyère, 20 minutes |\n| Gendarmes | Police cantonale fribourgeoise |\n| Duel à la liqueur d'oignon | Duel au kirsch ou à la poire Williams |\n\nPour les PNJ : un « ça joue ? », un « adieu » en guise de bonjour, des « septante » et des « nonante », un « tout de bon » en partant, un « c'est pas faux » à la gruérienne. Le lapin, lui, parle comme un Parisien : c'est un démon, il n'est pas d'ici, et tout le monde le remarque.\n\nLes francs : comptez en CHF. Une bonne somme pour un faux témoin ou un pot-de-vin tourne autour de quelques milliers de francs. L'offre d'Ellèmol se compte en dizaines de millions.",
+   "scenes": [
+    {
+     "id": "ag3-ca-complote-2026-suisse-2-sc1",
+     "nom": "1. La Maison du Lapin",
+     "lieu": "Animalerie « La Maison du Lapin », Fribourg (rue de Lausanne ou Schoenberg)",
+     "notes": "Convocation par la poste : une enveloppe rose ornée d'un lapin, rendez-vous à l'animalerie « La Maison du Lapin », dans le quartier des PJ (à Fribourg, disons rue de Lausanne, ou au Schoenberg). Un magasin banal, une vendeuse humaine qui ne sait rien.\n\nEntre les cages, un petit lapin noir et blanc les interpelle et leur donne la mission : saboter la production de la moutarde de Bénichon Poterne, qui rend les gens heureux… et gentils les uns envers les autres. Depuis qu'elle est sortie, les automobilistes se laissent passer au giratoire de Belle-Croix, les supporters de Gottéron applaudissent l'équipe adverse, et un conseiller d'État a présenté des excuses sincères. C'est insupportable pour l'Enfer, sans parler de la pub et de son refrain en patois, que tout le monde fredonne et que les réseaux ont transformé en trend.\n\nTrois personnes connaissent l'ingrédient secret. Gérard Manvussat et Jean Évudotre seront éliminés par d'autres équipes. Les PJ doivent s'occuper de la troisième, Henri Potier (le tuer ou l'enlever), et détruire ou récupérer toute trace écrite de la recette, discrètement.\n\nLe lapin donne la description et l'adresse d'Henri, et prévient que la moutarde pourrait être une opération angélique, ou au moins protégée par des anges.\n\nCe que les PJ ignorent : Henri n'est pas en danger. Il est simplement parti vendre en douce sa recette à Jerbé.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-vigiles-de-jerbe-1",
+       "nom": "Vigiles de Jerbé",
+       "source": "Sécurité du siège de La Tour-de-Peilz (humains incorruptibles)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 4,
+        "pe": 5,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Matraque",
+         "att": 4,
+         "prec": 0,
+         "puis": 1,
+         "melee": true
+        },
+        {
+         "n": "Revolver",
+         "att": 4,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Athlétisme 2, Corps à corps 2, Défense 2, Tir 2, Vigilance 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Un vigile à chaque coin de couloir, maîtres-chiens la nuit ; aucun ne se laisse corrompre."
+      },
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-anges-de-jerbe-1",
+       "nom": "Anges de Jerbé",
+       "source": "Anges dirigeants de la filiale (profil estimé : ange de Marc, PNJ rapide de grade 0)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 10,
+        "pr": 10,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 10,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Arme de prédilection",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 2
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 2
+        }
+       ],
+       "talents": "Attaque 2, Défense 4, Physique 3, Mental 5, Social 6",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Les anges qui tiennent la direction et gardent le coffre du PDG, « dévoués corps et âme » à leur cause. Le livre ne les chiffre pas : profil « ange de Marc » des PNJ rapides (livret de l'écran), arme estimée ; nombre au choix du MJ."
+      },
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-le-lapin-de-la-maison-du-lapin-1",
+       "nom": "Le lapin de la Maison du Lapin",
+       "source": "Démon commanditaire (petit lapin noir et blanc d'une animalerie de Fribourg)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nDonne la mission aux PJ au milieu des cages ; la vendeuse n'est au courant de rien. Parle avec un accent parisien à couper au couteau. Les prévient que la moutarde pourrait être protégée par des anges. Pas de caractéristiques dans le livre : fiche minimale.\nPas de caractéristiques."
+      },
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-henri-potier-1",
+       "nom": "Henri Potier",
+       "source": "Inventeur de la moutarde de Bénichon Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie du Collège Saint-Michel, CFC de commerce. Une moutarde de Bénichon ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la moutarde qui rend heureux ; il a fait breveter la recette à son seul nom. Villa au Guintzet, marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth, à Romont. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son palace de Montreux, dont une falsifiée."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag3-ca-complote-2026-suisse-2-sc2",
+     "nom": "2. La scène du futur crime",
+     "lieu": "Villa d'Henri au Guintzet, Fribourg",
+     "notes": "Chez Henri, une villa au Guintzet, à Fribourg : personne. Sa femme, Anne-Sophie, est en tournée de réunions « Boîtes-en-plastique » dans la Broye. Un enfant est en camp de vacances aux Paccots, l'autre en Valais chez une copine. Quand les PJ la trouvent, elle croit Henri au congrès de Berne sur les droits de douane agricoles, à la place de son collègue Dutoit, empêché au dernier moment (Henri disait avoir une intervention importante à y faire).\n\nÀ l'usine Poterne, à Marly : une odeur sucrée de moutarde et de vin cuit, des palettes de pots marqués « Bénichon 2026 ». Personne ne s'inquiète : son absence était prévue. Dutoit ? Parti à Berne, injoignable en journée (téléphone éteint pendant les conférences), à la brasserie le soir.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-henri-potier-2",
+       "nom": "Henri Potier",
+       "source": "Inventeur de la moutarde de Bénichon Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie du Collège Saint-Michel, CFC de commerce. Une moutarde de Bénichon ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la moutarde qui rend heureux ; il a fait breveter la recette à son seul nom. Villa au Guintzet, marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth, à Romont. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son palace de Montreux, dont une falsifiée."
+      },
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-dutoit-2",
+       "nom": "Dutoit",
+       "source": "Collègue d'Henri chez Poterne, son alibi habituel",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nOfficiellement au congrès de Berne à la place d'Henri, où il présente la moutarde dans un allemand scolaire. Sait qu'Henri était en week-end avec sa maîtresse. Méfiant (il croit à des détectives de l'épouse) mais facile à impressionner. Peut révéler que le brevet est au nom d'Henri et que les grands groupes font des offres juteuses. Pas de caractéristiques dans le livre : fiche minimale.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag3-ca-complote-2026-suisse-2-sc3",
+     "nom": "3. La voiture dans le champ",
+     "lieu": "Parking de la Poterne, puis un champ de la Glâne",
+     "notes": "La piste passe par la voiture d'Henri. Sa place réservée au parking de Poterne (avec les plaques FR), un contact à la police cantonale, un entrefilet dans La Liberté ou sur le site de 20 minutes, un coup de chance ou la géolocalisation de la voiture mènent au véhicule abandonné dans un champ de la Glâne, entre Romont et Siviriez.\n\nElle est cabossée, inutilisable, avec du sang récent côté conducteur. Si les PJ concluent à la mort d'Henri et s'arrêtent là, leur hiérarchie leur tombera dessus.\n\nDes traces de passage et de sang, de plus en plus rares, mènent à la seule ferme des environs. Si la police est passée, elle n'a rien trouvé : l'analyse du sang est en cours, les fermiers n'ont rien vu.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-henri-potier-3",
+       "nom": "Henri Potier",
+       "source": "Inventeur de la moutarde de Bénichon Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie du Collège Saint-Michel, CFC de commerce. Une moutarde de Bénichon ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la moutarde qui rend heureux ; il a fait breveter la recette à son seul nom. Villa au Guintzet, marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth, à Romont. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son palace de Montreux, dont une falsifiée."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag3-ca-complote-2026-suisse-2-sc4",
+     "nom": "4. La ferme, sans célébrités dedans",
+     "lieu": "Ferme isolée de la Glâne",
+     "notes": "Une ferme isolée de la Glâne : un vieux cheval franches-montagnes, des vaches, des poules, des oies, un tas de fumier fumant. Un couple de paysans robustes et rougeauds, la cinquantaine, qui livre du lait à la fromagerie du village et tient un stand au marché de Romont. Interrogés ou non par la police, ils voient les PJ d'un mauvais œil, n'ont « rien vu, rien entendu » et pressent tout le monde de partir (un empressement suspect). Autour, d'autres traces de sang : le blessé s'est traîné, ou a été porté, jusqu'à la ferme.\n\nPour entrer : se faire inviter (un duel au kirsch maison sur la table de la cuisine, ou une main donnée pour rentrer les vaches) ou fureter discrètement.\n\nAu grenier, sur le foin : Lou Zeur, leur fils unique, presque trente ans, blessé et soigné à la maison. Ce n'est pas Henri. Il a volé la voiture à Romont, dans la Grand-Rue, et s'est planté près de chez ses parents, qui le protègent.\n\nIndice : la mère a vidé la voiture et tout brûlé dans le fourneau (papiers, courrier, un préservatif usagé), sauf un rouge à lèvres qu'elle a gardé. Un bout de relevé de compte a échappé aux flammes. Avec le lieu du vol, il mène à Élisabeth, chez qui la voiture était garée.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-henri-potier-4",
+       "nom": "Henri Potier",
+       "source": "Inventeur de la moutarde de Bénichon Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie du Collège Saint-Michel, CFC de commerce. Une moutarde de Bénichon ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la moutarde qui rend heureux ; il a fait breveter la recette à son seul nom. Villa au Guintzet, marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth, à Romont. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son palace de Montreux, dont une falsifiée."
+      },
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-elisabeth-4",
+       "nom": "Élisabeth",
+       "source": "Maîtresse d'Henri (mariée, phobie des trains)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nA passé le week-end à Gruyères avec Henri ; il lui a prêté sa voiture pour rentrer et elle l'a garée dans la Grand-Rue de Romont, où Lou Zeur l'a volée. Elle a remarqué la jolie blonde du restaurant. Selon l'attitude des PJ, elle peut se mettre à douter de son amant, voire péter les plombs. Pas de caractéristiques dans le livre : fiche minimale.\nPas de caractéristiques."
+      },
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-lou-zeur-4",
+       "nom": "Lou Zeur",
+       "source": "Voleur de la voiture, fils des paysans (près de trente ans)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nA volé la voiture d'Henri dans la Grand-Rue de Romont et s'est planté près de la ferme de ses parents, dans la Glâne. Blessé, caché au grenier sur le foin, il a peur et s'ennuie. Pas de caractéristiques dans le livre : fiche minimale.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag3-ca-complote-2026-suisse-2-sc5",
+     "nom": "5. Élisabeth",
+     "lieu": "Appartement d'Élisabeth, vieille ville de Romont",
+     "notes": "Romont, chez Élisabeth (scène reconstituée).\n\nUn appartement de la vieille ville, avec vue sur les Préalpes. Élisabeth a passé le week-end avec Henri à Gruyères. Au restaurant, une jolie jeune femme, à la table voisine, regardait Henri. Il s'est absenté en même temps qu'elle. Ensuite, Henri a écourté le week-end en prétextant une urgence liée à la moutarde. Comme elle a la phobie des trains (même du petit train des TPF entre Bulle et Gruyères), il lui a prêté sa voiture (garée dans sa rue, d'où le vol), a refusé qu'elle reste seule à l'hôtel, puis devait prendre le train pour Fribourg et Berne.\n\nElle peut se mettre à douter de son amant selon ce que disent les PJ (surtout s'ils ont déjà semé la zizanie chez Anne-Sophie), ou péter les plombs et compliquer l'enquête. Elle n'en sait pas plus, mais peut donner le nom du restaurant.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-henri-potier-5",
+       "nom": "Henri Potier",
+       "source": "Inventeur de la moutarde de Bénichon Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie du Collège Saint-Michel, CFC de commerce. Une moutarde de Bénichon ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la moutarde qui rend heureux ; il a fait breveter la recette à son seul nom. Villa au Guintzet, marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth, à Romont. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son palace de Montreux, dont une falsifiée."
+      },
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-elisabeth-5",
+       "nom": "Élisabeth",
+       "source": "Maîtresse d'Henri (mariée, phobie des trains)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nA passé le week-end à Gruyères avec Henri ; il lui a prêté sa voiture pour rentrer et elle l'a garée dans la Grand-Rue de Romont, où Lou Zeur l'a volée. Elle a remarqué la jolie blonde du restaurant. Selon l'attitude des PJ, elle peut se mettre à douter de son amant, voire péter les plombs. Pas de caractéristiques dans le livre : fiche minimale.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-sc5-ch1",
+       "q": "Comment Élisabeth réagit-elle aux questions des PJ ?",
+       "opts": [
+        {
+         "t": "Elle doute de son amant",
+         "suite": "Elle confie l'épisode de la jolie blonde du restaurant de Gruyères."
+        },
+        {
+         "t": "Elle pète les plombs",
+         "suite": "Scandale, crise de nerfs. Les PJ devront retrouver le restaurant par eux-mêmes (le paiement sur son relevé bancaire, par exemple)."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag3-ca-complote-2026-suisse-2-sc6",
+     "nom": "6. Le congrès de Berne (facultatif)",
+     "lieu": "Hôtel de congrès près de la gare de Berne",
+     "notes": "Le congrès « Fruits et légumes suisses face au libre-échange », dans un hôtel de congrès près de la gare de Berne : producteurs, transformateurs, fonctionnaires de l'Office fédéral de l'agriculture, des présentations en allemand et des pauses-café interminables. Les PJ peuvent y aller dès qu'ils en entendent parler. Dutoit, seul Romand de sa table, s'apprête à présenter la moutarde Poterne dans un allemand scolaire.\n\nDutoit n'a pas de nouvelles d'Henri. Au téléphone, Henri lui a dit partir en week-end avec sa maîtresse et l'a pris pour alibi, comme d'habitude (ils se rendent ce service). Méfiant au début (des détectives privés de l'épouse ?), il cède vite si on le menace.\n\nIl peut décrire Henri et laisser entendre que le vrai patron, c'est lui (le brevet est à son nom), que les grands groupes bavent d'envie et qu'Henri refuse régulièrement des offres juteuses. Distillez ces infos sans que les PJ devinent trop vite qu'Henri est parti vendre sa recette.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-henri-potier-6",
+       "nom": "Henri Potier",
+       "source": "Inventeur de la moutarde de Bénichon Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie du Collège Saint-Michel, CFC de commerce. Une moutarde de Bénichon ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la moutarde qui rend heureux ; il a fait breveter la recette à son seul nom. Villa au Guintzet, marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth, à Romont. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son palace de Montreux, dont une falsifiée."
+      },
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-dutoit-6",
+       "nom": "Dutoit",
+       "source": "Collègue d'Henri chez Poterne, son alibi habituel",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nOfficiellement au congrès de Berne à la place d'Henri, où il présente la moutarde dans un allemand scolaire. Sait qu'Henri était en week-end avec sa maîtresse. Méfiant (il croit à des détectives de l'épouse) mais facile à impressionner. Peut révéler que le brevet est au nom d'Henri et que les grands groupes font des offres juteuses. Pas de caractéristiques dans le livre : fiche minimale.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag3-ca-complote-2026-suisse-2-sc7",
+     "nom": "7. Gruyères la romantique",
+     "lieu": "Restaurant gastronomique de Gruyères, rue du château",
+     "notes": "Passage obligé au restaurant gastronomique de Gruyères, dans la rue pavée qui monte au château, entre deux boutiques à touristes : la jeune femme mènera les PJ jusqu'à Henri.\n\nAugustin, le maître d'hôtel (grand, mince, vieux, digne, quarante ans de maison), ne parle pas des clients aux inconnus. Mais le logiciel de réservation (nom et numéro de table) et les paiements par carte ou par Twint permettent de retrouver les clients. Il se souvient qu'une jeune fille de la table derrière Henri lui a demandé, contre un bon pourboire, de faire appeler Henri au téléphone du restaurant. Elle est revenue ravie. Il ne parle que s'il y trouve un intérêt moral ou financier, ou par instinct de survie.\n\nLes trois tables voisines :\n• Alain Delamotte, professeur à l'université de Fribourg, déjeunait avec sa vieille mère : fausse piste vite écartée.\n• Kenji Morimoto, touriste japonais en voyage organisé, venu pour le château, la fondue et le musée H.R. Giger : fausse piste, mais il a mitraillé la salle avec son téléphone, et une de ses photos montre Henri et la jeune fille.\n• Romain De Ségur, peintre de La Roche, avait invité ses amis pour fêter sa première expo dans une galerie de Bulle (affiches partout, et des stories en pagaille sur son compte). Sympathique et lunaire, il répond volontiers : un bobard crédible suffit pour avoir les adresses. Avec lui : Antoine Bergeaux, Lucille Fère (laide, ce n'est pas elle), Brune Lampion (jolie blonde) et Sylvain Martine. Il a une photo du groupe, sait que Brune travaille chez un fleuriste à Châtel-Saint-Denis, et a son numéro et son compte Instagram.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-henri-potier-7",
+       "nom": "Henri Potier",
+       "source": "Inventeur de la moutarde de Bénichon Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie du Collège Saint-Michel, CFC de commerce. Une moutarde de Bénichon ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la moutarde qui rend heureux ; il a fait breveter la recette à son seul nom. Villa au Guintzet, marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth, à Romont. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son palace de Montreux, dont une falsifiée."
+      },
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-brune-lampion-7",
+       "nom": "Brune Lampion",
+       "source": "Fleuriste à Châtel-Saint-Denis, 21 ans, fille cachée d'Henri",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nPetite blonde timide, élevée par une mère instable morte il y a deux ans. Au restaurant de Gruyères, elle a reconnu son père (Henri) et l'a fait demander au téléphone ; ils ont passé la journée suivante ensemble. Elle a son numéro et sait qu'il est parti à Montreux pour un rendez-vous « décisif ». Coopère plus ou moins selon la manière des PJ. Levier possible (menace) contre Henri. Pas de caractéristiques dans le livre : fiche minimale.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag3-ca-complote-2026-suisse-2-sc8",
+     "nom": "8. Châtel-Saint-Denis",
+     "lieu": "Châtel-Saint-Denis : chez Brune, puis la boutique de fleurs du centre",
+     "notes": "Brune se trouve facilement en ligne. Elle n'est pas chez elle, dans un petit immeuble près de la gare (elle travaille), et les voisins indiquent la boutique de fleurs du centre. Elle compose un bouquet pour une Bénichon et vient accueillir les PJ.\n\nCe qu'elle sait : née d'une mère instable et d'un homme de passage, elle avait vu des photos de son père sans connaître son nom. Au restaurant, l'homme qui s'est retourné pour leur demander moins de bruit, c'était lui. Elle l'a fait appeler au téléphone et s'est présentée. Il s'est souvenu de sa mère et a accepté de la revoir. Le lendemain, journée idyllique : meringues à la double crème au lac de Gruyère, cadeaux, « je peux t'appeler papa ? ». Henri écoutait plus qu'il ne parlait.\n\nLe soir, il est parti pour un rendez-vous d'affaires très important à Montreux, « un tournant dans sa carrière ». Ils ont échangé leurs numéros, et il l'a appelée la veille au soir depuis Montreux.\n\nSa coopération dépend de la façon dont les PJ présentent les choses. C'est aussi un levier possible (une menace) contre Henri.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-henri-potier-8",
+       "nom": "Henri Potier",
+       "source": "Inventeur de la moutarde de Bénichon Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie du Collège Saint-Michel, CFC de commerce. Une moutarde de Bénichon ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la moutarde qui rend heureux ; il a fait breveter la recette à son seul nom. Villa au Guintzet, marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth, à Romont. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son palace de Montreux, dont une falsifiée."
+      },
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-brune-lampion-8",
+       "nom": "Brune Lampion",
+       "source": "Fleuriste à Châtel-Saint-Denis, 21 ans, fille cachée d'Henri",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nPetite blonde timide, élevée par une mère instable morte il y a deux ans. Au restaurant de Gruyères, elle a reconnu son père (Henri) et l'a fait demander au téléphone ; ils ont passé la journée suivante ensemble. Elle a son numéro et sait qu'il est parti à Montreux pour un rendez-vous « décisif ». Coopère plus ou moins selon la manière des PJ. Levier possible (menace) contre Henri. Pas de caractéristiques dans le livre : fiche minimale.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag3-ca-complote-2026-suisse-2-sc9",
+     "nom": "9. Montreux la douce",
+     "lieu": "Palace Belle Époque de Montreux ; siège de Jerbé à La Tour-de-Peilz",
+     "notes": "Henri loge dans un palace Belle Époque de Montreux, face au lac et aux Dents-du-Midi. Un peu plus loin, à La Tour-de-Peilz, un siège de verre et d'acier affiche le slogan « Manger bon rend meilleur » : Jerbé, filiale d'une multinationale (agroalimentaire, textile, services) dirigée par des anges pour rendre la vie des gens plus douce et les rendre meilleurs. La moutarde Poterne est leur rêve : imaginez-la dans tous les supermarchés du monde.\n\nEllèmol, ange de Marc, a proposé à Henri une somme astronomique et une rente pour son brevet. Henri hésite encore, mais a accepté de le rencontrer. Ses associés ne savent rien (le brevet est à son seul nom, alors que l'entreprise appartient à plusieurs). Ellèmol le fait surveiller et protéger.\n\nAvant la vente : l'enveloppe est dans le coffre de la chambre du palace, que seul Henri peut ouvrir. Il y en a deux, dont une falsifiée. Moyens de pression : menacer Henri ou sa fille, le faire chanter avec sa double vie… Henri ruse au maximum, ou exige une compensation au moins égale à l'offre d'Ellèmol. S'en prendre physiquement à lui, c'est attirer les anges, qui ont peut-être déjà repéré les PJ et peuvent tenter de les capturer et de les garder au siège. Victime de chantage, Henri peut prévenir Ellèmol.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-ellemol-9",
+       "nom": "Ellèmol",
+       "source": "Ange de Marc, grade 2 (Jerbé, multinationale angélique de la Riviera)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 8,
+        "vo": 10,
+        "pr": 10,
+        "foi": 8
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 25,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Détection des ennemis",
+         "r": 6
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 6
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 6
+        }
+       ],
+       "talents": "Baratin 7, Défense 4, Discussion 6",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Chargé par la multinationale angélique de racheter le secret de la moutarde de Bénichon : il a proposé à Henri une somme astronomique et une rente pour son brevet, et fait surveiller (et protéger) Henri jusqu'à la vente, au palace de Montreux. Négociateur redoutable, pas un combattant. Aucune arme ni Corps à corps dans le livre : coup de poing niveau 1 estimé."
+      },
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-vigiles-de-jerbe-9",
+       "nom": "Vigiles de Jerbé",
+       "source": "Sécurité du siège de La Tour-de-Peilz (humains incorruptibles)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 4,
+        "pe": 5,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Matraque",
+         "att": 4,
+         "prec": 0,
+         "puis": 1,
+         "melee": true
+        },
+        {
+         "n": "Revolver",
+         "att": 4,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Athlétisme 2, Corps à corps 2, Défense 2, Tir 2, Vigilance 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Un vigile à chaque coin de couloir, maîtres-chiens la nuit ; aucun ne se laisse corrompre."
+      },
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-anges-de-jerbe-9",
+       "nom": "Anges de Jerbé",
+       "source": "Anges dirigeants de la filiale (profil estimé : ange de Marc, PNJ rapide de grade 0)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 10,
+        "pr": 10,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 10,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Arme de prédilection",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 2
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 2
+        }
+       ],
+       "talents": "Attaque 2, Défense 4, Physique 3, Mental 5, Social 6",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Les anges qui tiennent la direction et gardent le coffre du PDG, « dévoués corps et âme » à leur cause. Le livre ne les chiffre pas : profil « ange de Marc » des PNJ rapides (livret de l'écran), arme estimée ; nombre au choix du MJ."
+      },
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-henri-potier-9",
+       "nom": "Henri Potier",
+       "source": "Inventeur de la moutarde de Bénichon Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie du Collège Saint-Michel, CFC de commerce. Une moutarde de Bénichon ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la moutarde qui rend heureux ; il a fait breveter la recette à son seul nom. Villa au Guintzet, marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth, à Romont. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son palace de Montreux, dont une falsifiée."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-sc9-ch1",
+       "q": "Les PJ arrivent-ils avant que Henri ait vendu son secret ?",
+       "opts": [
+        {
+         "t": "Oui, avant la vente",
+         "suite": "Il faut obtenir la vraie enveloppe du coffre du palace par la ruse, la menace ou le chantage."
+        },
+        {
+         "t": "Non, trop tard",
+         "suite": "La recette est chez Jerbé. Infiltration du siège et baston avec les anges (scène 10)."
+        }
+       ],
+       "entry": null
+      },
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-sc9-ch2",
+       "q": "Que deviennent Henri et son secret ?",
+       "opts": [
+        {
+         "t": "Les PJ récupèrent la vraie enveloppe",
+         "suite": "Recette détruite ou rapportée. Mission réussie."
+        },
+        {
+         "t": "Ils récupèrent l'enveloppe falsifiée",
+         "suite": "Les PJ se font avoir. Le secret court toujours."
+        },
+        {
+         "t": "Henri prévient Ellèmol",
+         "suite": "Les anges protègent Henri et traquent les PJ."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag3-ca-complote-2026-suisse-2-sc10",
+     "nom": "10. La forteresse de la bouffe",
+     "lieu": "Siège et centre de recherche de Jerbé, La Tour-de-Peilz (entre le lac et Lavaux)",
+     "notes": "Le siège et le centre de recherche de Jerbé, à La Tour-de-Peilz, entre la route du lac et les vignes de Lavaux. Un site immense, grillagé, avec des chiens et des maîtres-chiens la nuit, une barrière gardée (il faut être attendu), un accueil où des hôtesses polyglottes gardent une pièce d'identité « pour vérification », des badges partout. Un vigile à chaque coin de couloir, incorruptible. Faites confiance aux idées des joueurs pour entrer (par le lac en pédalo, par exemple).\n\nQuatre pôles :\n• l'entrée (accueil, commercial, commandes, service client, réclamations) ;\n• la recherche et le développement (les grosses têtes, en blouse blanche, qui goûtent des yogourts toute la journée) ;\n• l'administration et les chefs, au dernier étage, vue sur le lac ;\n• la cuisine-pilote, le plus gros bâtiment, où l'on prépare déjà les premiers essais de « Moutarde Jerbé ».\n\nLe secret est dans le coffre du bureau du CEO, côté administration, là où se trouvent les anges, décidés à le garder. Mais rien ne garantit qu'il y soit : un des anges dirigeants, voire Ellèmol, peut l'avoir gardé sur lui ou mis à l'abri dans une banque genevoise.\n\nLes PJ peuvent chercher l'enveloppe ou tout faire sauter.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-ellemol-10",
+       "nom": "Ellèmol",
+       "source": "Ange de Marc, grade 2 (Jerbé, multinationale angélique de la Riviera)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 8,
+        "vo": 10,
+        "pr": 10,
+        "foi": 8
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 25,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Détection des ennemis",
+         "r": 6
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 6
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 6
+        }
+       ],
+       "talents": "Baratin 7, Défense 4, Discussion 6",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Chargé par la multinationale angélique de racheter le secret de la moutarde de Bénichon : il a proposé à Henri une somme astronomique et une rente pour son brevet, et fait surveiller (et protéger) Henri jusqu'à la vente, au palace de Montreux. Négociateur redoutable, pas un combattant. Aucune arme ni Corps à corps dans le livre : coup de poing niveau 1 estimé."
+      },
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-vigiles-de-jerbe-10",
+       "nom": "Vigiles de Jerbé",
+       "source": "Sécurité du siège de La Tour-de-Peilz (humains incorruptibles)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 4,
+        "pe": 5,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Matraque",
+         "att": 4,
+         "prec": 0,
+         "puis": 1,
+         "melee": true
+        },
+        {
+         "n": "Revolver",
+         "att": 4,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Athlétisme 2, Corps à corps 2, Défense 2, Tir 2, Vigilance 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Un vigile à chaque coin de couloir, maîtres-chiens la nuit ; aucun ne se laisse corrompre."
+      },
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-anges-de-jerbe-10",
+       "nom": "Anges de Jerbé",
+       "source": "Anges dirigeants de la filiale (profil estimé : ange de Marc, PNJ rapide de grade 0)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 10,
+        "pr": 10,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 10,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Arme de prédilection",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 2
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 2
+        }
+       ],
+       "talents": "Attaque 2, Défense 4, Physique 3, Mental 5, Social 6",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Les anges qui tiennent la direction et gardent le coffre du PDG, « dévoués corps et âme » à leur cause. Le livre ne les chiffre pas : profil « ange de Marc » des PNJ rapides (livret de l'écran), arme estimée ; nombre au choix du MJ."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-sc10-ch1",
+       "q": "Comment se termine l'infiltration ?",
+       "opts": [
+        {
+         "t": "Ils récupèrent le secret",
+         "suite": "Mission accomplie. Les anges savent désormais qui les a doublés."
+        },
+        {
+         "t": "Ils font tout sauter",
+         "suite": "Le secret est sans doute détruit, mais impossible d'en être sûr. À prouver à la hiérarchie. Et l'explosion fait la une de la RTS."
+        },
+        {
+         "t": "Ils sont capturés",
+         "suite": "Les anges les gardent au sous-sol pour les interroger et décider de leur sort."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag3-ca-complote-2026-suisse-2-sc11",
+     "nom": "11. La fin",
+     "lieu": "La Maison du Lapin, Fribourg",
+     "notes": "Retour chez le lapin. Le succès n'est reconnu que si le secret est rapporté ou détruit, preuves à l'appui. Le sort d'Henri importe peu, tant que les Fribourgeois cessent de se tartiner de la moutarde de Bénichon sur la cuchaule avec cet air béat, et que les gens recommencent à se klaxonner au giratoire.\n\nBonus appréciés : avoir contrecarré les plans des anges et leur avoir cassé la figure, toutes les mauvaises actions commises en route, et si la Bénichon de cette année tourne à la bagarre générale.\n\nÉchec : la hiérarchie n'est pas contente. Les PJ doivent se racheter vite, ou se faire oublier.\n\nLes fiches des PNJ sont dans le fichier « Ça complote à la Bénichon (Fribourg) – PNJ ».",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-henri-potier-11",
+       "nom": "Henri Potier",
+       "source": "Inventeur de la moutarde de Bénichon Poterne, 42 ans",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3 (estimé), Chimie amateur 2 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fils d'un prof de chimie du Collège Saint-Michel, CFC de commerce. Une moutarde de Bénichon ratée renversée sur un plan de travail souillé par ses expériences de chimie est devenue la moutarde qui rend heureux ; il a fait breveter la recette à son seul nom. Villa au Guintzet, marié à Anne-Sophie, deux enfants, volage ; maîtresse régulière : Élisabeth, à Romont. Rusé, il protège son secret ou exige une compensation équivalente à l'offre d'Ellèmol. Il a deux enveloppes dans le coffre de son palace de Montreux, dont une falsifiée."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag3-ca-complote-2026-suisse-2-sc11-ch1",
+       "q": "Bilan de la mission ?",
+       "opts": [
+        {
+         "t": "Secret détruit ou rapporté, preuves à l'appui",
+         "suite": "Succès. Bonus si les anges ont été humiliés."
+        },
+        {
+         "t": "Échec",
+         "suite": "Colère des patrons. Se racheter, ou se faire tout petit."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

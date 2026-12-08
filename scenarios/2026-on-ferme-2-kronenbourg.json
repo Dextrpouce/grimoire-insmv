@@ -1,0 +1,1881 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "of2-kronenbourg-2026",
+   "nom": "On Ferme 2026 – Kronenbourg à La Poste, Chronopost à la bourre",
+   "resume": "L'histoire secrète :\n\n| Date | Événement |\n|---|---|\n| 1245 | Ricardo Montoni, viticulteur toscan ruiné, signe un pacte avec Usigor (démon de Malphas) : les faveurs de l'Enfer pendant 66 ans et 6 mois, ou jusqu'à la fin de l'incarnation du démon. |\n| 1278 | Grâce à un sort du Daemonis Libris In Extenso (DLIE), Ricardo pétrifie Usigor, l'emmure dans sa cave et fait relier le pacte dans le DLIE : il est immortel tant que la statue tient. |\n| 1527-1545 | La villa est brûlée par des fanatiques. Ricardo s'en sort grâce à une bague de métamorphose, mais perd la statue et le DLIE. |\n| 1603 | Incarnation de Fabiel (Didier) à Rome. |\n| 1629 | Le DLIE rejoint l'Enfer de la bibliothèque vaticane (une saisie de l'Inquisition). |\n| 1937 | Fabiel devient directeur de la poste vaticane et passe grade 2. |\n| 1971 | Fabiel prend l'identité de Guido Fozzi. |\n| 1994-1999 | Dégoûté par des siècles d'hypocrisie, Fabiel fouille l'Enfer de la bibliothèque. Il trouve le pacte (1994), puis la statue (1999), qu'il fait dé-pétrifier par Jean-Paul Berthier, ange de Daniel benêt. |\n| 1999-2005 | Usigor est libéré, et Fabiel devient son agent double. Usigor passe chez Scox (grade 2, 2005). Il veut le pacte pour expédier Ricardo au pire des Enfers. Fabiel refuse de voler le livre lui-même. |\n| 2025-2026 | Opération « Petit Suisse à la confiture ». Sous l'apparence du colonel en retraite Bartave, Usigor crée l'Ordre Étanche de Saint Hercule (OESH) avec six gardes de l'escouade de Jean-Paul (réunions dans le temple de Mithra sous Saint-Clément) et leur fait préparer le vol du DLIE. |\n| Mai-juin 2026 | Les repérages maladroits de l'OESH sont remarqués par Bakana M'Bala, taupe des Magister Impedimentae (MI), la secte de Ricardo. Ricardo s'installe à l'Hôtel de Russie, reconnaît Usigor, enlève et torture Jean-Claude Gachet (24 juin). Le MI Benito Lavazzi prend sa place (25 juin) : il empoisonne Werner Schmurz, poignarde Alphonse Viger et meurt sous l'extincteur de Jean-Paul. Arrivée des PJ. |\n\nTrois factions :\n• Usigor et ses zombies veulent récupérer le DLIE, via l'OESH et Fabiel.\n• Ricardo et les MI veulent empêcher que le DLIE quitte le Vatican ou soit détruit.\n• Fabiel veut passer à l'Enfer avec le DLIE.\n\nLes gardes suisses humains font obstacle à l'ingérence angélique.\n\nOù sont les PNJ :\n• Fabiel est au Vatican (jusqu'à sa fuite).\n• Usigor circule en scooter entre terrasses et hôtels bon marché. Ses zombies attendent dans une camionnette de pizzeria près du scooter.\n• Les gardes suisses sont au Vatican.\n• Ricardo occupe la suite royale de l'Hôtel de Russie, avec au moins trois MI.\n• Les autres MI sont à l'Hôtel de Russie, devant l'entrée de service des gardes, et à l'usine désaffectée près de l'aéroport.\n\nRécompenses : voir la scène 12.\n\nNote. Le livre appelle le faux colonel Bartave (retraité, à Lucerne) et le colonel en poste Bailly. La chronologie cite un « Hervé Tardieux » parmi l'OESH, absent du reste du texte. L'OESH compte six membres, mais seuls trois survivants sont nommés.",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « On Ferme – Kronenbourg à La Poste, Chronopost à la bourre ».\n\nScénario MV, transposé en 2026. Juin 2026 : deux membres d'une société secrète de gardes suisses sont assassinés au Vatican par un sorcier déguisé, lui-même tué. Envoyés par Dominique avec les pleins pouvoirs dans un Vatican hostile, les PJ démêlent trois intrigues croisées autour d'un grimoire caché dans l'Enfer de la bibliothèque vaticane.\n\nAmbiance. Une enquête sous pression façon 24 heures chrono, dans un environnement complexe et hostile où chaque mouvement entraîne une réaction. Faites sentir le chrono (Maurice appelle toutes les heures), tout en laissant l'enquête possible.\n\nCE QUI SE PASSE VRAIMENT\nL'histoire secrète :\n\n| Date | Événement |\n|---|---|\n| 1245 | Ricardo Montoni, viticulteur toscan ruiné, signe un pacte avec Usigor (démon de Malphas) : les faveurs de l'Enfer pendant 66 ans et 6 mois, ou jusqu'à la fin de l'incarnation du démon. |\n| 1278 | Grâce à un sort du Daemonis Libris In Extenso (DLIE), Ricardo pétrifie Usigor, l'emmure dans sa cave et fait relier le pacte dans le DLIE : il est immortel tant que la statue tient. |\n| 1527-1545 | La villa est brûlée par des fanatiques. Ricardo s'en sort grâce à une bague de métamorphose, mais perd la statue et le DLIE. |\n| 1603 | Incarnation de Fabiel (Didier) à Rome. |\n| 1629 | Le DLIE rejoint l'Enfer de la bibliothèque vaticane (une saisie de l'Inquisition). |\n| 1937 | Fabiel devient directeur de la poste vaticane et passe grade 2. |\n| 1971 | Fabiel prend l'identité de Guido Fozzi. |\n| 1994-1999 | Dégoûté par des siècles d'hypocrisie, Fabiel fouille l'Enfer de la bibliothèque. Il trouve le pacte (1994), puis la statue (1999), qu'il fait dé-pétrifier par Jean-Paul Berthier, ange de Daniel benêt. |\n| 1999-2005 | Usigor est libéré, et Fabiel devient son agent double. Usigor passe chez Scox (grade 2, 2005). Il veut le pacte pour expédier Ricardo au pire des Enfers. Fabiel refuse de voler le livre lui-même. |\n| 2025-2026 | Opération « Petit Suisse à la confiture ». Sous l'apparence du colonel en retraite Bartave, Usigor crée l'Ordre Étanche de Saint Hercule (OESH) avec six gardes de l'escouade de Jean-Paul (réunions dans le temple de Mithra sous Saint-Clément) et leur fait préparer le vol du DLIE. |\n| Mai-juin 2026 | Les repérages maladroits de l'OESH sont remarqués par Bakana M'Bala, taupe des Magister Impedimentae (MI), la secte de Ricardo. Ricardo s'installe à l'Hôtel de Russie, reconnaît Usigor, enlève et torture Jean-Claude Gachet (24 juin). Le MI Benito Lavazzi prend sa place (25 juin) : il empoisonne Werner Schmurz, poignarde Alphonse Viger et meurt sous l'extincteur de Jean-Paul. Arrivée des PJ. |\n\nTrois factions :\n• Usigor et ses zombies veulent récupérer le DLIE, via l'OESH et Fabiel.\n• Ricardo et les MI veulent empêcher que le DLIE quitte le Vatican ou soit détruit.\n• Fabiel veut passer à l'Enfer avec le DLIE.\n\nLes gardes suisses humains font obstacle à l'ingérence angélique.\n\nOù sont les PNJ :\n• Fabiel est au Vatican (jusqu'à sa fuite).\n• Usigor circule en scooter entre terrasses et hôtels bon marché. Ses zombies attendent dans une camionnette de pizzeria près du scooter.\n• Les gardes suisses sont au Vatican.\n• Ricardo occupe la suite royale de l'Hôtel de Russie, avec au moins trois MI.\n• Les autres MI sont à l'Hôtel de Russie, devant l'entrée de service des gardes, et à l'usine désaffectée près de l'aéroport.\n\nRécompenses : voir la scène 12.\n\nNote. Le livre appelle le faux colonel Bartave (retraité, à Lucerne) et le colonel en poste Bailly. La chronologie cite un « Hervé Tardieux » parmi l'OESH, absent du reste du texte. L'OESH compte six membres, mais seuls trois survivants sont nommés.",
+   "scenes": [
+    {
+     "id": "of2-kronenbourg-2026-sc1",
+     "nom": "1. Crime éclair au Vatican",
+     "lieu": "Salon officiel de l'aéroport (Roissy de préférence), puis vol pour Rome",
+     "notes": "Salon officiel de l'aéroport (Roissy de préférence), puis vol pour Rome.\n\nConvocation urgente. Maurice Berthillon, ange de Dominique très tatillon, remet des passeports diplomatiques du Vatican et des billets pour Rome-Fiumicino.\n\nLa mission : une infiltration grave a eu lieu chez les gardes suisses, avec un ange de Daniel impliqué. Le Vatican est d'ordinaire hors de la juridiction angélique, mais Dominique a obtenu l'envoi d'anges dotés des pleins pouvoirs. Maurice ne donne pas d'autres détails, et laisse voir son mépris pour un groupe hétéroclite.\n\nVol en classe affaires, apéro, arrivée le jour même du double assassinat.\n\nLe Vatican. Depuis les accords du Latran, les anges n'y ont que les pouvoirs que la hiérarchie catholique leur concède (Fabiel n'est que postier, Jean-Paul simple caporal). Humains comme anges locaux opposeront une forte résistance : il faudra de la diplomatie, des menaces et des coups de fil haut placés.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "of2-kronenbourg-2026-fabiel-guido-fozzi-1",
+       "nom": "Fabiel (Guido Fozzi)",
+       "source": "Ange de Didier, grade 2 — directeur du bureau central de la poste vaticane",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 8,
+        "pr": 6,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 17,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 6
+        },
+        {
+         "n": "Langage universel",
+         "r": 6
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Protection de l'esprit",
+         "r": 6
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        }
+       ],
+       "talents": "Aisance sociale 3, Baratin 2, Défense 1, Savoir occulte 3, Enquête 3, Métier (postier) 5, Informatique 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La cinquantaine grisonnante, dégarni, 1 m 75. Fonctionnaire terne et méthodique que personne ne remarque. Incarné depuis 1603, déprimé par des siècles d'hypocrisie vaticane : il veut passer à l'Enfer, idéalement avec le DLIE. Agent double de Usigor depuis 1999."
+      },
+      {
+       "id": "of2-kronenbourg-2026-eirnilus-jean-paul-berthier-1",
+       "nom": "Eirnilus (Jean-Paul Berthier)",
+       "source": "Ange de Daniel, grade 2 — caporal des gardes suisses, meneur de l'OESH",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 6,
+        "pe": 4,
+        "vo": 2,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 12,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Extincteur",
+         "att": 8,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Hallebarde",
+         "att": 6,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Pistolet de service",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Pétrification",
+         "r": 8
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Vitesse",
+         "r": 6
+        },
+        {
+         "n": "Aura de courage",
+         "r": 2
+        }
+       ],
+       "talents": "Combat (contondantes) 4, Corps à corps 3, Défense 4, Tir (arme de poing) 2, Combat (hallebarde) 3, Athlétisme 3, Savoir militaire (garde suisse) 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "28 ans, 1 m 86, 102 kg, blond. Ange particulièrement obtus, muté chez les gardes suisses pour une insulte un soir de match. C'est lui qui a dé-pétrifié Usigor (sans rien comprendre) et qui a achevé Benito à l'extincteur."
+      },
+      {
+       "id": "of2-kronenbourg-2026-maurice-berthillon-1",
+       "nom": "Maurice Berthillon",
+       "source": "Ange de Dominique, contact et donneur d'ordres des PJ",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 10,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Aisance sociale 3, Discussion 3, Savoir occulte 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Tatillon, désapprouve la composition hétéroclite du groupe (surtout les serviteurs de Novalis, Blandine, Ange, Janus…). Remet passeports diplomatiques du Vatican et billets pour Rome."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "of2-kronenbourg-2026-sc2",
+     "nom": "2. Les lieux du crime",
+     "lieu": "Caserne des gardes suisses, derrière Saint-Pierre – 2e étage (cellules de l'OESH)",
+     "notes": "Caserne des gardes suisses, derrière Saint-Pierre, 2e étage (les cellules de l'OESH).\n\nDominique a fait geler les lieux, mais les gardes ont « un peu » bousculé les indices, parfois exprès. Des caméras partout.\n\n• La cellule d'Alphonse Viger : poignardé huit fois, en pyjama, pistolet à la main (une seule balle, tirée sur Benito à bout portant). Enquête : une fouille précise mais peu discrète (Jean-Paul et l'OESH ont retiré les crucifix mithriaques et le vin de messe drogué).\n• La cellule de Werner Schmurz : assis comme s'il buvait avec quelqu'un (le second verre a été jeté par la fenêtre et s'est brisé dans la cour). Un pentacle et « In Gloria Lucifer » au marqueur : avec Enquête, on voit que l'auteur a imité une main tremblante. Overdose de barbituriques ; l'autopsie montre qu'il a été drogué aux opiacés. Un pistolet caché dans le micro-ondes. L'indice clé : sur son grand tableau blanc, au milieu des listes de courses, la mention « Daemonis Libris In Extenso ».\n• La cellule de Jean-Claude Gachet : trop rangée, fouillée deux fois. Le corps de « Jean-Claude » y a été traîné. Dans le placard, un sac de sport négligé par l'OESH : maquillage de théâtre, batteries de l'émetteur des MI, trois couteaux gothiques, et un plan de la caserne avec le chemin vers la cellule. Au dos, les noms des six membres de l'OESH, avec des traces de sang : le fruit de l'interrogatoire.\n• Le corps de Benito Lavazzi : visage détruit par l'extincteur, une balle dans le ventre. Traces de maquillage. Perception : le menton ne colle pas avec la photo de Gachet. Une oreillette Bluetooth (le boîtier a été prélevé par l'OESH), une bague de métamorphose au pentacle à l'aura malsaine (à l'auriculaire droit), le couteau du meurtre de Werner en main, le médaillon satanique des Magister Impedimentae.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "of2-kronenbourg-2026-eirnilus-jean-paul-berthier-2",
+       "nom": "Eirnilus (Jean-Paul Berthier)",
+       "source": "Ange de Daniel, grade 2 — caporal des gardes suisses, meneur de l'OESH",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 6,
+        "pe": 4,
+        "vo": 2,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 12,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Extincteur",
+         "att": 8,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Hallebarde",
+         "att": 6,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Pistolet de service",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Pétrification",
+         "r": 8
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Vitesse",
+         "r": 6
+        },
+        {
+         "n": "Aura de courage",
+         "r": 2
+        }
+       ],
+       "talents": "Combat (contondantes) 4, Corps à corps 3, Défense 4, Tir (arme de poing) 2, Combat (hallebarde) 3, Athlétisme 3, Savoir militaire (garde suisse) 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "28 ans, 1 m 86, 102 kg, blond. Ange particulièrement obtus, muté chez les gardes suisses pour une insulte un soir de match. C'est lui qui a dé-pétrifié Usigor (sans rien comprendre) et qui a achevé Benito à l'extincteur."
+      },
+      {
+       "id": "of2-kronenbourg-2026-magister-impedimentae-2",
+       "nom": "Magister Impedimentae",
+       "source": "Secte de sorciers de Ricardo, 30 à 50 ans, « francs-maçons glauques »",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Couteau gothique",
+         "att": 7,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        },
+        {
+         "n": "Pistolet",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Savoir occulte 4, Basse sorcellerie 3, Haute sorcellerie 3, Savoir criminel 3, Combat (couteau) 3+, Tir (arme de poing) 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Sous la coupe de Ricardo, qu'ils prennent pour l'antéchrist qui leur donnera l'immortalité (et des places pour la finale de la Coupe du monde). Logent à l'Hôtel de Russie ; en planque devant l'entrée de service des gardes suisses ; tiennent l'usine désaffectée près de l'aéroport. Adorent les talkies-walkies."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "of2-kronenbourg-2026-sc3",
+     "nom": "3. Vidéosurveillance, témoignages et fouilles",
+     "lieu": "Caserne des gardes suisses",
+     "notes": "Caserne des gardes suisses.\n\nLes enregistrements vidéo : un droit théorique, une résistance pratique (hypocrisie et mesquinerie). Les six de l'OESH sortent vers 21 h « dîner » à la pizzeria Romana, à côté de Saint-Clément (le patron a été payé pour l'alibi). Cinq rentrent vers minuit. « Jean-Claude » rentre vers 2 h, hésitant, avec un gros sac de sport, la main à l'oreille dans le couloir. Puis il va avec du schnaps vers la chambre de Werner (2 h), rend visite à Alphonse, ressort blessé un couteau en main, et se fait abattre par un objet rouge (l'extincteur de Jean-Paul). Vers 5 h, le colonel Bailly arrive, et le corps est emmené. Le matin, Jean-Paul et au moins un membre de l'OESH entrent dans chaque cellule de victime avec un sac, et ressortent plus chargés.\n\nLes témoignages : réveil vers 4 h 45 (détonation, porte, cris, choc). Jean-Paul, voisin de Werner, a frappé l'imposteur armé d'un couteau. Gachet a été croisé vers 2 h, nerveux. L'OESH reconnaît les faits si on les lui présente, mais se retranche derrière le « secret défense ». Jean-Paul ne lâche rien, sauf sous la torture. Les soldats de Dieu craquent si on joue sur l'autorité angélique, et réclament le colonel Bartave. Le vrai Bartave, retraité à Lucerne (consultant en sécurité bancaire), se joint facilement : il n'a jamais entendu parler de l'OESH, et n'a pas remis les pieds en Italie depuis un an.\n\nLes autres cellules : les fouilles sont très mal vues. On y trouve de tout (revues nazies, porno, Das Kapital…) sans rapport avec l'affaire. Celles des survivants de l'OESH sont « clean ». Tout est chez Jean-Paul, dans le micro-ondes : du schnaps à la morphine, les crucifix de l'OESH, et l'émetteur des MI, de très haut niveau. Avec du matériel adéquat, des heures et un jet de Savoir d'espion extrêmement difficile, on localise l'émetteur dans la suite de Ricardo à l'Hôtel de Russie. Jean-Paul défend sa cellule : il faut ruser ou attendre qu'il s'absente.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "of2-kronenbourg-2026-eirnilus-jean-paul-berthier-3",
+       "nom": "Eirnilus (Jean-Paul Berthier)",
+       "source": "Ange de Daniel, grade 2 — caporal des gardes suisses, meneur de l'OESH",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 6,
+        "pe": 4,
+        "vo": 2,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 12,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Extincteur",
+         "att": 8,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Hallebarde",
+         "att": 6,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Pistolet de service",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Pétrification",
+         "r": 8
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Vitesse",
+         "r": 6
+        },
+        {
+         "n": "Aura de courage",
+         "r": 2
+        }
+       ],
+       "talents": "Combat (contondantes) 4, Corps à corps 3, Défense 4, Tir (arme de poing) 2, Combat (hallebarde) 3, Athlétisme 3, Savoir militaire (garde suisse) 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "28 ans, 1 m 86, 102 kg, blond. Ange particulièrement obtus, muté chez les gardes suisses pour une insulte un soir de match. C'est lui qui a dé-pétrifié Usigor (sans rien comprendre) et qui a achevé Benito à l'extincteur."
+      },
+      {
+       "id": "of2-kronenbourg-2026-jean-yves-bailly-3",
+       "nom": "Jean-Yves Bailly",
+       "source": "Soldat de Dieu, colonel des gardes suisses",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 4,
+        "vo": 2,
+        "pr": 2,
+        "foi": 7
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 8,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Hallebarde",
+         "att": 6,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Pistolet de service",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ magnétique",
+         "r": 2
+        }
+       ],
+       "talents": "Athlétisme 2, Savoir militaire (garde suisse) 4, Défense 2, Combat (hallebarde) 3, Tir (arme de poing) 2, Corps à corps 3, Hobby (montres suisses) 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "38 ans, 1 m 72, blond aux yeux verts. Colonel depuis un an. Calme, méthodique, maniaque de l'ordre et des montres anciennes (intarissable). Aucun sens de l'initiative. Méprise les anges : à celui qui le critique, il demande où il était lors du sac de Rome de 1527."
+      },
+      {
+       "id": "of2-kronenbourg-2026-ricardo-de-montoya-3",
+       "nom": "Ricardo « de Montoya »",
+       "source": "Sorcier immortel (ex-Montoni), rentier",
+       "type": "heroique",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 7,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Couteau",
+         "att": 6,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Défense 4, Savoir occulte 5, Discussion 4, Baratin 4, Charme 5, Intimidation 4, Aisance sociale 5, Langues (italien 3, français 3, allemand 2, anglais 2, latin 3, vieil italien 3, espagnol 3, sumérien 3, babylonien 2, suomi 3, magyar 2, baloutchi 2), Savoir criminel (sectes) 4, Basse sorcellerie 5, Haute sorcellerie 4+, Torture 4+, Combat (couteau) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La quarantaine classe, 1 m 58, brun. Paysan toscan qui a pactisé en 1245 avec Usigor (66 ans et 6 mois de faveurs ou jusqu'à la fin de l'incarnation du démon), puis l'a pétrifié en 1278 grâce au sort du DLIE : tant que le démon reste incarné, il est immortel. Escroc absolu, lâche, ne vise que son bien-être."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "of2-kronenbourg-2026-sc3-ch1",
+       "q": "Comment les PJ accèdent-ils à la cellule de Jean-Paul ?",
+       "opts": [
+        {
+         "t": "Par la ruse, ou pendant son absence",
+         "suite": "Ils trouvent le schnaps drogué, les crucifix et l'émetteur des MI (la piste de l'Hôtel de Russie)."
+        },
+        {
+         "t": "De force",
+         "suite": "Jean-Paul se bat, les gardes s'en mêlent. Un incident grave, que Dominique et la hiérarchie humaine leur reprocheront."
+        },
+        {
+         "t": "Ils laissent tomber",
+         "suite": "Pas d'émetteur. La piste de Ricardo passera par les MI ou par les archives."
+        }
+       ],
+       "entry": null
+      },
+      {
+       "id": "of2-kronenbourg-2026-sc3-ch2",
+       "q": "Les PJ font-ils parler les survivants de l'OESH ?",
+       "opts": [
+        {
+         "t": "Oui, séparément et avec autorité",
+         "suite": "Ils racontent l'Ordre, Saint-Clément et le colonel Bartave. Le vrai Bartave, à Lucerne, dément tout."
+        },
+        {
+         "t": "Non",
+         "suite": "Le faux colonel garde la main sur eux."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "of2-kronenbourg-2026-sc4",
+     "nom": "4. La bibliothèque et l'Enfer du Vatican",
+     "lieu": "Bibliothèque vaticane et son « Enfer » (fonds interdit)",
+     "notes": "Bibliothèque vaticane et son « Enfer » (le fonds interdit).\n\nLes registres sont informatisés, à badges, pour la bibliothèque (jet d'Informatique une fois les autorisations obtenues), et manuscrits pour l'Enfer.\n\n• La bibliothèque : très peu de gardes y viennent. Une requête sur Guido Fozzi fait ressortir toute son enquête sur Ricardo, y compris des demandes de prêt aux archives romaines et florentines.\n• L'Enfer : Werner, Jean-Claude et Jean-Paul y sont venus récemment, dix minutes à chaque fois, en repérage du DLIE. En épluchant le registre, on voit que Guido Fozzi a beaucoup consulté le DLIE : 85 visites notées, dont 68 consultations, alors que trois des quatre préposés sont dans sa poche et ne notent qu'un quart de ses venues.\n• Le DLIE : un gros vélin relié, abîmé, consultable sur place seulement, avec des gants et en caisson isobare. C'est un recueil médiéval de démons, écrit au XIe siècle par un moine fou, exemplaire unique, saisi en 1629. Il contient le pacte (caché dans la couverture) et une demi-douzaine de sortilèges, dont la pétrification (plus de 8 heures d'invocation, une conjonction astrologique annuelle, un duel de Volonté). Le sortir de l'Enfer est quasi impossible, et l'Enfer est surveillé par des gardes suisses hostiles aux PJ.\n\nUn indice humain : Bakana M'Bala, homme de ménage togolais, est la taupe des MI.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "of2-kronenbourg-2026-fabiel-guido-fozzi-4",
+       "nom": "Fabiel (Guido Fozzi)",
+       "source": "Ange de Didier, grade 2 — directeur du bureau central de la poste vaticane",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 8,
+        "pr": 6,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 17,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 6
+        },
+        {
+         "n": "Langage universel",
+         "r": 6
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Protection de l'esprit",
+         "r": 6
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        }
+       ],
+       "talents": "Aisance sociale 3, Baratin 2, Défense 1, Savoir occulte 3, Enquête 3, Métier (postier) 5, Informatique 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La cinquantaine grisonnante, dégarni, 1 m 75. Fonctionnaire terne et méthodique que personne ne remarque. Incarné depuis 1603, déprimé par des siècles d'hypocrisie vaticane : il veut passer à l'Enfer, idéalement avec le DLIE. Agent double de Usigor depuis 1999."
+      },
+      {
+       "id": "of2-kronenbourg-2026-eirnilus-jean-paul-berthier-4",
+       "nom": "Eirnilus (Jean-Paul Berthier)",
+       "source": "Ange de Daniel, grade 2 — caporal des gardes suisses, meneur de l'OESH",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 6,
+        "pe": 4,
+        "vo": 2,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 12,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Extincteur",
+         "att": 8,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Hallebarde",
+         "att": 6,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Pistolet de service",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Pétrification",
+         "r": 8
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Vitesse",
+         "r": 6
+        },
+        {
+         "n": "Aura de courage",
+         "r": 2
+        }
+       ],
+       "talents": "Combat (contondantes) 4, Corps à corps 3, Défense 4, Tir (arme de poing) 2, Combat (hallebarde) 3, Athlétisme 3, Savoir militaire (garde suisse) 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "28 ans, 1 m 86, 102 kg, blond. Ange particulièrement obtus, muté chez les gardes suisses pour une insulte un soir de match. C'est lui qui a dé-pétrifié Usigor (sans rien comprendre) et qui a achevé Benito à l'extincteur."
+      },
+      {
+       "id": "of2-kronenbourg-2026-ricardo-de-montoya-4",
+       "nom": "Ricardo « de Montoya »",
+       "source": "Sorcier immortel (ex-Montoni), rentier",
+       "type": "heroique",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 7,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Couteau",
+         "att": 6,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Défense 4, Savoir occulte 5, Discussion 4, Baratin 4, Charme 5, Intimidation 4, Aisance sociale 5, Langues (italien 3, français 3, allemand 2, anglais 2, latin 3, vieil italien 3, espagnol 3, sumérien 3, babylonien 2, suomi 3, magyar 2, baloutchi 2), Savoir criminel (sectes) 4, Basse sorcellerie 5, Haute sorcellerie 4+, Torture 4+, Combat (couteau) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La quarantaine classe, 1 m 58, brun. Paysan toscan qui a pactisé en 1245 avec Usigor (66 ans et 6 mois de faveurs ou jusqu'à la fin de l'incarnation du démon), puis l'a pétrifié en 1278 grâce au sort du DLIE : tant que le démon reste incarné, il est immortel. Escroc absolu, lâche, ne vise que son bien-être."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "of2-kronenbourg-2026-sc4-ch1",
+       "q": "Les PJ confrontent-ils Fabiel aux registres ?",
+       "opts": [
+        {
+         "t": "Oui, avec les preuves",
+         "suite": "Il joue l'idiot, puis avoue une simple « chasse au sorcier ». Il tente ensuite de fuir avec le DLIE et appelle Usigor, qui le tue."
+        },
+        {
+         "t": "Oui, sans preuves",
+         "suite": "Il nie tranquillement. Rien ne le relie aux meurtres."
+        },
+        {
+         "t": "Pas encore",
+         "suite": "S'il prend peur, il peut voler et brûler le registre de l'Enfer."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "of2-kronenbourg-2026-sc5",
+     "nom": "5. Sur la piste des Magister Impedimentae",
+     "lieu": "Archives du Vatican, prison près de Pise",
+     "notes": "Archives du Vatican, prison près de Pise.\n\nLes archives vaticanes signalent le nom de la secte (Vera Cruz au XVIIe siècle, Boston au XVIIIe, Paris au XIXe) et surtout Florence, depuis la fin du XIXe siècle : meurtres, enlèvements, sacrifices, jamais prouvés. Une seule prise : Silvio Bernano, arrêté à Bangkok avec un attirail sataniste, condamné à 7 ans avec semi-liberté, détenu près de Pise.\n\nAu parloir, il ne dit rien, et renseigne Ricardo par téléphone. Avec un mandat ou des contacts, on peut mettre sa ligne sur écoute : ses appels vont vers l'Hôtel de Russie, à Rome. Les plus extrêmes l'enlèvent quand il sort : il parle vite (la secte, la villa moderne de Ricardo près de Florence, un livre qui contient l'âme du maître). La secte étant une arnaque de Ricardo, ses infos restent limitées.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "of2-kronenbourg-2026-ricardo-de-montoya-5",
+       "nom": "Ricardo « de Montoya »",
+       "source": "Sorcier immortel (ex-Montoni), rentier",
+       "type": "heroique",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 7,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Couteau",
+         "att": 6,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Défense 4, Savoir occulte 5, Discussion 4, Baratin 4, Charme 5, Intimidation 4, Aisance sociale 5, Langues (italien 3, français 3, allemand 2, anglais 2, latin 3, vieil italien 3, espagnol 3, sumérien 3, babylonien 2, suomi 3, magyar 2, baloutchi 2), Savoir criminel (sectes) 4, Basse sorcellerie 5, Haute sorcellerie 4+, Torture 4+, Combat (couteau) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La quarantaine classe, 1 m 58, brun. Paysan toscan qui a pactisé en 1245 avec Usigor (66 ans et 6 mois de faveurs ou jusqu'à la fin de l'incarnation du démon), puis l'a pétrifié en 1278 grâce au sort du DLIE : tant que le démon reste incarné, il est immortel. Escroc absolu, lâche, ne vise que son bien-être."
+      },
+      {
+       "id": "of2-kronenbourg-2026-silvio-bernano-5",
+       "nom": "Silvio Bernano",
+       "source": "Magister Impedimentae emprisonné",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Savoir occulte 4, Basse sorcellerie 3, Savoir criminel 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Arrêté à Bangkok en 2002, condamné à 7 ans (semi-liberté) dans une prison modèle près de Pise. Nie appartenir aux MI. Intouchable en prison ; au parloir, il cherche à soutirer des infos qu'il transmet par téléphone à Ricardo (écoute ou relevé d'appels : l'Hôtel de Russie). Enlevé hors de la prison, il résiste mal à la vraie douleur et parle : la secte, la villa moderne de Ricardo près de Florence, le livre « qui contient son âme »."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "of2-kronenbourg-2026-sc6",
+     "nom": "6. Archives romaines et florentines, villa Montoni",
+     "lieu": "Rome, Florence, ruines de la villa Montoni dans le Chianti",
+     "notes": "Rome, Florence, ruines de la villa Montoni dans le Chianti.\n\nLes archives : l'accès est souple, mais l'administration italienne est d'une grande inertie (patience, psychologie, italien parfait ; des amis haut placés accélèrent les choses). En suivant les traces de Guido, on voit que tout est déjà classé : la famille Montoni traverse les siècles avec des patriarches étrangement semblables, jusqu'au pillage d'une « maison de sorciers » par des moines exaltés (1527). Les cadastres de Florence localisent les ruines.\n\nLa villa Montoni (à ne pas confondre avec la villa moderne de Ricardo) : accès en 4×4, traces de terrassement récent (une pelleteuse louée par Fabiel jusqu'à la cave). Avec du matériel de spéléo et de débroussaillage, on trouve dans la cave un mur de brique éventré qui masquait une alcôve, avec un poteau de bois pourri et des restes de corde : c'est là qu'Usigor était emmuré.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "of2-kronenbourg-2026-fabiel-guido-fozzi-6",
+       "nom": "Fabiel (Guido Fozzi)",
+       "source": "Ange de Didier, grade 2 — directeur du bureau central de la poste vaticane",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 8,
+        "pr": 6,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 17,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 6
+        },
+        {
+         "n": "Langage universel",
+         "r": 6
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Protection de l'esprit",
+         "r": 6
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        }
+       ],
+       "talents": "Aisance sociale 3, Baratin 2, Défense 1, Savoir occulte 3, Enquête 3, Métier (postier) 5, Informatique 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La cinquantaine grisonnante, dégarni, 1 m 75. Fonctionnaire terne et méthodique que personne ne remarque. Incarné depuis 1603, déprimé par des siècles d'hypocrisie vaticane : il veut passer à l'Enfer, idéalement avec le DLIE. Agent double de Usigor depuis 1999."
+      },
+      {
+       "id": "of2-kronenbourg-2026-usigor-morizio-guidoni-6",
+       "nom": "Usigor (Morizio Guidoni)",
+       "source": "Démon de Scox, grade 2 (ancien de Malphas)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 8,
+        "pe": 8,
+        "vo": 6,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 19,
+       "seuilsFix": [
+        7,
+        14,
+        24,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 6,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Possession",
+         "r": 6
+        },
+        {
+         "n": "Protection de l'âme",
+         "r": 4
+        },
+        {
+         "n": "Onde de choc",
+         "r": 2
+        },
+        {
+         "n": "Charme",
+         "r": 6
+        }
+       ],
+       "talents": "Baratin 4, Corps à corps 3, Défense 3, Séduction 4+, Aisance sociale 5, Savoir occulte 5, Savoir criminel 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La trentaine athlétique, 1 m 63, brun. Faux calme, expert du double jeu, de l'endoctrinement et de la guerre psychologique. Méprise Fabiel. Pétrifié 700 ans par Ricardo, il veut le DLIE (qui contient le pacte) pour envoyer Ricardo au 7e cercle : question de principe."
+      },
+      {
+       "id": "of2-kronenbourg-2026-ricardo-de-montoya-6",
+       "nom": "Ricardo « de Montoya »",
+       "source": "Sorcier immortel (ex-Montoni), rentier",
+       "type": "heroique",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 7,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Couteau",
+         "att": 6,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Défense 4, Savoir occulte 5, Discussion 4, Baratin 4, Charme 5, Intimidation 4, Aisance sociale 5, Langues (italien 3, français 3, allemand 2, anglais 2, latin 3, vieil italien 3, espagnol 3, sumérien 3, babylonien 2, suomi 3, magyar 2, baloutchi 2), Savoir criminel (sectes) 4, Basse sorcellerie 5, Haute sorcellerie 4+, Torture 4+, Combat (couteau) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La quarantaine classe, 1 m 58, brun. Paysan toscan qui a pactisé en 1245 avec Usigor (66 ans et 6 mois de faveurs ou jusqu'à la fin de l'incarnation du démon), puis l'a pétrifié en 1278 grâce au sort du DLIE : tant que le démon reste incarné, il est immortel. Escroc absolu, lâche, ne vise que son bien-être."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "of2-kronenbourg-2026-sc7",
+     "nom": "7. Événements : le cadavre de Gachet et les registres en flammes",
+     "lieu": "Quais du Tibre devant le château Saint-Ange ; caserne",
+     "notes": "Quais du Tibre devant le château Saint-Ange ; caserne.\n\nDistillez ces événements selon les actions des PJ, pour qu'ils sentent le chrono.\n\n• La découverte du cadavre de Jean-Claude Gachet : déposé par les MI sur les quais, devant le château Saint-Ange, méconnaissable, avec un pentacle tracé à la tronçonneuse sur le torse. La paranoïa de l'OESH augmente, la colère de tous les gardes aussi : les relations sont encore plus tendues avec les PJ.\n• La disparition des registres de l'Enfer : si Fabiel a peur, il endort le préposé, vole le registre, se téléporte dans sa cellule et le brûle dans l'évier (alerte incendie ; il embobine les gardes pompiers, non sans mal).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "of2-kronenbourg-2026-fabiel-guido-fozzi-7",
+       "nom": "Fabiel (Guido Fozzi)",
+       "source": "Ange de Didier, grade 2 — directeur du bureau central de la poste vaticane",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 8,
+        "pr": 6,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 17,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 6
+        },
+        {
+         "n": "Langage universel",
+         "r": 6
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Protection de l'esprit",
+         "r": 6
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        }
+       ],
+       "talents": "Aisance sociale 3, Baratin 2, Défense 1, Savoir occulte 3, Enquête 3, Métier (postier) 5, Informatique 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La cinquantaine grisonnante, dégarni, 1 m 75. Fonctionnaire terne et méthodique que personne ne remarque. Incarné depuis 1603, déprimé par des siècles d'hypocrisie vaticane : il veut passer à l'Enfer, idéalement avec le DLIE. Agent double de Usigor depuis 1999."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "of2-kronenbourg-2026-sc8",
+     "nom": "8. Un MI sous les traits du colonel Bailly",
+     "lieu": "Vatican, caserne des gardes suisses",
+     "notes": "Vatican, caserne des gardes suisses.\n\nLes MI voient sortir le vrai colonel. L'un d'eux prend son apparence et entre au bluff, en civil, avec un signe discret aux gardes. Il rassure l'OESH, approuve les ordres de « l'ancien colonel », désigne les PJ comme des envoyés des « autres » à éliminer d'urgence, puis repart avant le retour du vrai.\n\nS'il croise un PJ, il pousse le bluff jusqu'à l'engueuler et à le provoquer devant des gardes normaux, qui défendront leur chef. Un MJ retors fait entrer le vrai colonel en plein combat.",
+     "combat": false,
+     "npcs": [],
+     "live": null,
+     "choix": [
+      {
+       "id": "of2-kronenbourg-2026-sc8-ch1",
+       "q": "Les PJ démasquent-ils le faux colonel ?",
+       "opts": [
+        {
+         "t": "Oui",
+         "suite": "La bague de métamorphose s'épuise (1 PP par heure). Un MI capturé mène à l'Hôtel de Russie."
+        },
+        {
+         "t": "Non, bagarre avec les gardes",
+         "suite": "Des gardes suisses blessés ou tués. Réprimande sévère de Dominique et de la hiérarchie humaine."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "of2-kronenbourg-2026-sc9",
+     "nom": "9. Vous l'avez en Bibliothèque rose ? L'attaque de l'Enfer",
+     "lieu": "Entrée de service au creux des murailles du Vatican",
+     "notes": "L'entrée de service, au creux des murailles du Vatican.\n\nQuand Usigor croit le DLIE sur le point d'être confisqué ou volé, il lance les survivants de l'OESH (et Jean-Paul) sur l'Enfer de la bibliothèque. Le vol réussit (le préposé meurt discrètement), mais la taupe M'Bala prévient Ricardo. Un MI grimé en garde dénonce les voleurs « d'une relique ». Les gardes interpellent l'OESH et veulent ouvrir l'attaché-case. Jean-Paul, persuadé d'une embuscade des « autres », charge. Les MI s'en mêlent, puis Usigor et ses zombies. Le tout devant quelques touristes ébahis, qui filment.\n\nSans les PJ, Usigor devrait l'emporter : il prend l'attaché-case et fuit.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "of2-kronenbourg-2026-eirnilus-jean-paul-berthier-9",
+       "nom": "Eirnilus (Jean-Paul Berthier)",
+       "source": "Ange de Daniel, grade 2 — caporal des gardes suisses, meneur de l'OESH",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 6,
+        "pe": 4,
+        "vo": 2,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 12,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Extincteur",
+         "att": 8,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Hallebarde",
+         "att": 6,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Pistolet de service",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Pétrification",
+         "r": 8
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Vitesse",
+         "r": 6
+        },
+        {
+         "n": "Aura de courage",
+         "r": 2
+        }
+       ],
+       "talents": "Combat (contondantes) 4, Corps à corps 3, Défense 4, Tir (arme de poing) 2, Combat (hallebarde) 3, Athlétisme 3, Savoir militaire (garde suisse) 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "28 ans, 1 m 86, 102 kg, blond. Ange particulièrement obtus, muté chez les gardes suisses pour une insulte un soir de match. C'est lui qui a dé-pétrifié Usigor (sans rien comprendre) et qui a achevé Benito à l'extincteur."
+      },
+      {
+       "id": "of2-kronenbourg-2026-usigor-morizio-guidoni-9",
+       "nom": "Usigor (Morizio Guidoni)",
+       "source": "Démon de Scox, grade 2 (ancien de Malphas)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 8,
+        "pe": 8,
+        "vo": 6,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 19,
+       "seuilsFix": [
+        7,
+        14,
+        24,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 6,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Possession",
+         "r": 6
+        },
+        {
+         "n": "Protection de l'âme",
+         "r": 4
+        },
+        {
+         "n": "Onde de choc",
+         "r": 2
+        },
+        {
+         "n": "Charme",
+         "r": 6
+        }
+       ],
+       "talents": "Baratin 4, Corps à corps 3, Défense 3, Séduction 4+, Aisance sociale 5, Savoir occulte 5, Savoir criminel 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La trentaine athlétique, 1 m 63, brun. Faux calme, expert du double jeu, de l'endoctrinement et de la guerre psychologique. Méprise Fabiel. Pétrifié 700 ans par Ricardo, il veut le DLIE (qui contient le pacte) pour envoyer Ricardo au 7e cercle : question de principe."
+      },
+      {
+       "id": "of2-kronenbourg-2026-ricardo-de-montoya-9",
+       "nom": "Ricardo « de Montoya »",
+       "source": "Sorcier immortel (ex-Montoni), rentier",
+       "type": "heroique",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 7,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Couteau",
+         "att": 6,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Défense 4, Savoir occulte 5, Discussion 4, Baratin 4, Charme 5, Intimidation 4, Aisance sociale 5, Langues (italien 3, français 3, allemand 2, anglais 2, latin 3, vieil italien 3, espagnol 3, sumérien 3, babylonien 2, suomi 3, magyar 2, baloutchi 2), Savoir criminel (sectes) 4, Basse sorcellerie 5, Haute sorcellerie 4+, Torture 4+, Combat (couteau) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La quarantaine classe, 1 m 58, brun. Paysan toscan qui a pactisé en 1245 avec Usigor (66 ans et 6 mois de faveurs ou jusqu'à la fin de l'incarnation du démon), puis l'a pétrifié en 1278 grâce au sort du DLIE : tant que le démon reste incarné, il est immortel. Escroc absolu, lâche, ne vise que son bien-être."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "of2-kronenbourg-2026-sc9-ch1",
+       "q": "Qui repart avec le DLIE ?",
+       "opts": [
+        {
+         "t": "Les PJ",
+         "suite": "Le livre est en sécurité. Ricardo peut être mis en sa présence (il part aussitôt en Enfer)."
+        },
+        {
+         "t": "Usigor",
+         "suite": "Il récupère le pacte. Ricardo est condamné, et l'Enfer marque un point."
+        },
+        {
+         "t": "Les gardes suisses",
+         "suite": "Le livre retourne à l'Enfer de la bibliothèque, sous haute surveillance."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "of2-kronenbourg-2026-sc10",
+     "nom": "10. Échange à la viennoise",
+     "lieu": "Usine désaffectée près de l'aéroport de Fiumicino, Rome",
+     "notes": "Une usine désaffectée près de l'aéroport de Fiumicino.\n\nSi Ricardo apprend l'implication de Fabiel (indiscrétion des PJ, destruction des registres), il lui propose par téléphone le DLIE contre la vie éternelle. Fabiel, déjà immortel, accepte un faux échange : il sort de l'Enfer avec un sac contenant un vieux dictionnaire latin, et prévient Usigor.\n\nÀ l'usine : les MI en force (Ricardo reste à l'abri et parle au talkie-walkie), et les survivants crédules de l'OESH, amenés par le faux colonel. Fabiel fait traîner jusqu'à l'intervention de l'OESH, puis se téléporte à la gare de l'aéroport et rentre au Vatican. Interrogé, il nie maladroitement, puis prétend avoir servi d'appât pour l'OESH (aider des soldats de Dieu à coincer des sorciers, c'est légal…).",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "of2-kronenbourg-2026-fabiel-guido-fozzi-10",
+       "nom": "Fabiel (Guido Fozzi)",
+       "source": "Ange de Didier, grade 2 — directeur du bureau central de la poste vaticane",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 8,
+        "pr": 6,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 17,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 6
+        },
+        {
+         "n": "Langage universel",
+         "r": 6
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Protection de l'esprit",
+         "r": 6
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        }
+       ],
+       "talents": "Aisance sociale 3, Baratin 2, Défense 1, Savoir occulte 3, Enquête 3, Métier (postier) 5, Informatique 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La cinquantaine grisonnante, dégarni, 1 m 75. Fonctionnaire terne et méthodique que personne ne remarque. Incarné depuis 1603, déprimé par des siècles d'hypocrisie vaticane : il veut passer à l'Enfer, idéalement avec le DLIE. Agent double de Usigor depuis 1999."
+      },
+      {
+       "id": "of2-kronenbourg-2026-usigor-morizio-guidoni-10",
+       "nom": "Usigor (Morizio Guidoni)",
+       "source": "Démon de Scox, grade 2 (ancien de Malphas)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 8,
+        "pe": 8,
+        "vo": 6,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 19,
+       "seuilsFix": [
+        7,
+        14,
+        24,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 6,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Possession",
+         "r": 6
+        },
+        {
+         "n": "Protection de l'âme",
+         "r": 4
+        },
+        {
+         "n": "Onde de choc",
+         "r": 2
+        },
+        {
+         "n": "Charme",
+         "r": 6
+        }
+       ],
+       "talents": "Baratin 4, Corps à corps 3, Défense 3, Séduction 4+, Aisance sociale 5, Savoir occulte 5, Savoir criminel 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La trentaine athlétique, 1 m 63, brun. Faux calme, expert du double jeu, de l'endoctrinement et de la guerre psychologique. Méprise Fabiel. Pétrifié 700 ans par Ricardo, il veut le DLIE (qui contient le pacte) pour envoyer Ricardo au 7e cercle : question de principe."
+      },
+      {
+       "id": "of2-kronenbourg-2026-ricardo-de-montoya-10",
+       "nom": "Ricardo « de Montoya »",
+       "source": "Sorcier immortel (ex-Montoni), rentier",
+       "type": "heroique",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 7,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Couteau",
+         "att": 6,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Défense 4, Savoir occulte 5, Discussion 4, Baratin 4, Charme 5, Intimidation 4, Aisance sociale 5, Langues (italien 3, français 3, allemand 2, anglais 2, latin 3, vieil italien 3, espagnol 3, sumérien 3, babylonien 2, suomi 3, magyar 2, baloutchi 2), Savoir criminel (sectes) 4, Basse sorcellerie 5, Haute sorcellerie 4+, Torture 4+, Combat (couteau) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La quarantaine classe, 1 m 58, brun. Paysan toscan qui a pactisé en 1245 avec Usigor (66 ans et 6 mois de faveurs ou jusqu'à la fin de l'incarnation du démon), puis l'a pétrifié en 1278 grâce au sort du DLIE : tant que le démon reste incarné, il est immortel. Escroc absolu, lâche, ne vise que son bien-être."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "of2-kronenbourg-2026-sc11",
+     "nom": "11. L'Hôtel de Russie",
+     "lieu": "Suite royale de l'Hôtel de Russie, Rome",
+     "notes": "La suite royale de l'Hôtel de Russie, Rome.\n\nC'est le repaire de Ricardo, toujours entouré d'au moins trois MI. Les autres MI y logent et viennent y « travailler ». On y arrive par l'émetteur de Benito, les appels de Silvio Bernano ou un MI capturé.\n\nRicardo est lâche. Il marchande tout (ses MI, sa fortune, sa collection Gucci) pour rester en vie, et n'a qu'une crainte : que l'Enfer obtienne le DLIE. Mis en présence du livre, il est immédiatement envoyé en Enfer, au carré VIP.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "of2-kronenbourg-2026-ricardo-de-montoya-11",
+       "nom": "Ricardo « de Montoya »",
+       "source": "Sorcier immortel (ex-Montoni), rentier",
+       "type": "heroique",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 7,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Couteau",
+         "att": 6,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Défense 4, Savoir occulte 5, Discussion 4, Baratin 4, Charme 5, Intimidation 4, Aisance sociale 5, Langues (italien 3, français 3, allemand 2, anglais 2, latin 3, vieil italien 3, espagnol 3, sumérien 3, babylonien 2, suomi 3, magyar 2, baloutchi 2), Savoir criminel (sectes) 4, Basse sorcellerie 5, Haute sorcellerie 4+, Torture 4+, Combat (couteau) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La quarantaine classe, 1 m 58, brun. Paysan toscan qui a pactisé en 1245 avec Usigor (66 ans et 6 mois de faveurs ou jusqu'à la fin de l'incarnation du démon), puis l'a pétrifié en 1278 grâce au sort du DLIE : tant que le démon reste incarné, il est immortel. Escroc absolu, lâche, ne vise que son bien-être."
+      },
+      {
+       "id": "of2-kronenbourg-2026-silvio-bernano-11",
+       "nom": "Silvio Bernano",
+       "source": "Magister Impedimentae emprisonné",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Savoir occulte 4, Basse sorcellerie 3, Savoir criminel 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Arrêté à Bangkok en 2002, condamné à 7 ans (semi-liberté) dans une prison modèle près de Pise. Nie appartenir aux MI. Intouchable en prison ; au parloir, il cherche à soutirer des infos qu'il transmet par téléphone à Ricardo (écoute ou relevé d'appels : l'Hôtel de Russie). Enlevé hors de la prison, il résiste mal à la vraie douleur et parle : la secte, la villa moderne de Ricardo près de Florence, le livre « qui contient son âme »."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "of2-kronenbourg-2026-sc11-ch1",
+       "q": "Que font les PJ de Ricardo ?",
+       "opts": [
+        {
+         "t": "Ils le mettent en présence du DLIE",
+         "suite": "Il est envoyé aussitôt en Enfer. Super bonus pour Dominique (l'Enfer, prison des injustes)."
+        },
+        {
+         "t": "Ils le livrent à la hiérarchie",
+         "suite": "Le coupable est identifié. Ricardo tente de marchander."
+        },
+        {
+         "t": "Il s'échappe",
+         "suite": "Il reste une menace pour le DLIE et pour les PJ."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "of2-kronenbourg-2026-sc12",
+     "nom": "12. Fins ?",
+     "lieu": "Après l'enquête",
+     "notes": "Le but des anges : identifier les coupables, Ricardo, Usigor et idéalement Fabiel. Ricardo envoyé en Enfer via le DLIE : gros bonus pour Dominique.\n\nÀ l'inverse, toute action d'envergure au Vatican, toute mort de garde suisse innocent, et à plus forte raison de touristes, est sévèrement réprimandée par Dominique comme par la hiérarchie humaine. Il faut régler l'affaire avec doigté (et autour d'une bière).\n\nSi Fabiel a appelé Usigor pour lui annoncer sa défection, il est tué et part en Enfer.\n\nLes fiches des PNJ sont dans le fichier « On Ferme 2 – Kronenbourg à La Poste, Chronopost à la bourre 2026 – PNJ ».",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "of2-kronenbourg-2026-fabiel-guido-fozzi-12",
+       "nom": "Fabiel (Guido Fozzi)",
+       "source": "Ange de Didier, grade 2 — directeur du bureau central de la poste vaticane",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 8,
+        "pr": 6,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 17,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 6
+        },
+        {
+         "n": "Langage universel",
+         "r": 6
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Protection de l'esprit",
+         "r": 6
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        }
+       ],
+       "talents": "Aisance sociale 3, Baratin 2, Défense 1, Savoir occulte 3, Enquête 3, Métier (postier) 5, Informatique 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La cinquantaine grisonnante, dégarni, 1 m 75. Fonctionnaire terne et méthodique que personne ne remarque. Incarné depuis 1603, déprimé par des siècles d'hypocrisie vaticane : il veut passer à l'Enfer, idéalement avec le DLIE. Agent double de Usigor depuis 1999."
+      },
+      {
+       "id": "of2-kronenbourg-2026-usigor-morizio-guidoni-12",
+       "nom": "Usigor (Morizio Guidoni)",
+       "source": "Démon de Scox, grade 2 (ancien de Malphas)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 8,
+        "pe": 8,
+        "vo": 6,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 19,
+       "seuilsFix": [
+        7,
+        14,
+        24,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 6,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Possession",
+         "r": 6
+        },
+        {
+         "n": "Protection de l'âme",
+         "r": 4
+        },
+        {
+         "n": "Onde de choc",
+         "r": 2
+        },
+        {
+         "n": "Charme",
+         "r": 6
+        }
+       ],
+       "talents": "Baratin 4, Corps à corps 3, Défense 3, Séduction 4+, Aisance sociale 5, Savoir occulte 5, Savoir criminel 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La trentaine athlétique, 1 m 63, brun. Faux calme, expert du double jeu, de l'endoctrinement et de la guerre psychologique. Méprise Fabiel. Pétrifié 700 ans par Ricardo, il veut le DLIE (qui contient le pacte) pour envoyer Ricardo au 7e cercle : question de principe."
+      },
+      {
+       "id": "of2-kronenbourg-2026-ricardo-de-montoya-12",
+       "nom": "Ricardo « de Montoya »",
+       "source": "Sorcier immortel (ex-Montoni), rentier",
+       "type": "heroique",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 7,
+        "pr": 7,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Couteau",
+         "att": 6,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Défense 4, Savoir occulte 5, Discussion 4, Baratin 4, Charme 5, Intimidation 4, Aisance sociale 5, Langues (italien 3, français 3, allemand 2, anglais 2, latin 3, vieil italien 3, espagnol 3, sumérien 3, babylonien 2, suomi 3, magyar 2, baloutchi 2), Savoir criminel (sectes) 4, Basse sorcellerie 5, Haute sorcellerie 4+, Torture 4+, Combat (couteau) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La quarantaine classe, 1 m 58, brun. Paysan toscan qui a pactisé en 1245 avec Usigor (66 ans et 6 mois de faveurs ou jusqu'à la fin de l'incarnation du démon), puis l'a pétrifié en 1278 grâce au sort du DLIE : tant que le démon reste incarné, il est immortel. Escroc absolu, lâche, ne vise que son bien-être."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "of2-kronenbourg-2026-sc12-ch1",
+       "q": "Quels coupables les PJ ont-ils identifiés ?",
+       "opts": [
+        {
+         "t": "Ricardo, Usigor et Fabiel",
+         "suite": "Réussite complète."
+        },
+        {
+         "t": "Ricardo et Usigor",
+         "suite": "Réussite. Le traître Fabiel reste en place."
+        },
+        {
+         "t": "Aucun, ou presque",
+         "suite": "Échec. Dominique est furieux."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "of2-kronenbourg-2026-sc13",
+     "nom": "Autres PNJ du scénario",
+     "lieu": "",
+     "notes": "PNJ du fichier des personnages qui ne sont cités dans aucune scène en particulier (rencontres, renforts, figurants).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "of2-kronenbourg-2026-zombies-pretes-13",
+       "nom": "Zombies prêtés",
+       "source": "Escouade de 12 morts-vivants prêtée par un collègue romain d'Usigor",
+       "type": "mortvivant",
+       "qty": 1,
+       "car": {
+        "fo": 9,
+        "ag": 4,
+        "pe": 2,
+        "vo": 2,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 6,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Ongles d'acier",
+         "att": 8,
+         "prec": 2,
+         "puis": 2,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Douleur",
+         "r": 2
+        },
+        {
+         "n": "Membre exotique : ongles d'acier",
+         "r": 0
+        }
+       ],
+       "talents": "Corps à corps 4, Défense 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Obéissent à Usigor en attendant de retrouver leur maître. Planqués dans une camionnette de pizzeria non loin du scooter d'Usigor."
+      },
+      {
+       "id": "of2-kronenbourg-2026-membres-survivants-de-l-oesh-13",
+       "nom": "Membres survivants de l'OESH",
+       "source": "Soldats de Dieu, gardes suisses (Aldo Ballazo, Florent Delporte, Laurent Sage)",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 4,
+        "vo": 2,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 8,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Hallebarde",
+         "att": 6,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Pistolet de service",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ magnétique",
+         "r": 2
+        }
+       ],
+       "talents": "Athlétisme 2, Savoir militaire (garde suisse) 2, Défense 2, Combat (hallebarde) 3, Tir (arme de poing) 2, Corps à corps 3, Savoir occulte (OESH) 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La vingtaine sportive. Ordre Étanche de Saint Hercule : société secrète montée par Usigor (faux colonel Bartave), réunions sous Saint-Clément, vin de messe aux euphorisants, sacrifices de poulets, « épreuves » qui ressemblent à des délits."
+      },
+      {
+       "id": "of2-kronenbourg-2026-gardes-suisses-13",
+       "nom": "Gardes suisses",
+       "source": "Soldats de Dieu, la vingtaine athlétique",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 4,
+        "vo": 2,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 8,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Hallebarde",
+         "att": 6,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Pistolet de service",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ magnétique",
+         "r": 2
+        }
+       ],
+       "talents": "Athlétisme 2, Savoir militaire (garde suisse) 2, Défense 2, Combat (hallebarde) 3, Tir (arme de poing) 2, Corps à corps 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Servent le Vatican et le pape, pas les anges : se voient comme l'élite de la chrétienté. Hostiles à toute ingérence angélique (fouille des cellules, surveillance de la bibliothèque) ; n'hésitent pas à défendre leur colonel. 110 en tout, 52 à l'étage des cellules."
+      }
+     ],
+     "live": null,
+     "choix": []
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

@@ -1,0 +1,1751 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "fire-and-ice-4-sierra-de-sergio-2026",
+   "nom": "Fire and Ice 2026 (scénario 4) – La sierra de Sergio",
+   "resume": "Il y a presque cinq ans, en 2021, Andrealphus a conçu son enfant avec Baal, dans l'est du pays, dans une zone de non-droit minière. Des mercenaires d'une société militaire privée étrangère ont pris un hôpital humanitaire. Leur chef, un colosse en treillis avec une cravate Mickey, était Baal. Une infirmière était Andrealphus. On ne saura jamais lequel des deux a séduit l'autre.\n\nLa grossesse s'éternisant, il y a six mois, le prince est revenu sous l'identité de Yolande, avec Drina, un démon de grade 3 fidèle et fraîchement réincarné, pour effacer toute trace : hôpital rasé, témoins et familles tués. Puis il a tenté d'éliminer Drina avec Orgasme mortel. Prévenu par Lire les pensées, Drina s'est téléporté. Il se cache depuis dans la montagne.\n\nDans sa précédente incarnation, Drina était la mère de l'archange Ange. Sans nouvelles depuis une carte postale, Ange a envoyé un de ses anges, Ignace Blanchoux, enquêter.\n\nLe pays en 2026 : un gouvernement élu à Freetown, une force régionale ouest-africaine déployée dans l'est, et une rébellion armée qui tient les zones minières. Langues : anglais, mendé, temné, krio. La capitale est ravagée par l'épidémie de kush, une drogue de synthèse bon marché.\n\nDéroulement : briefing → Freetown (hôtel Panafrican, Ignace) → route et barrages → dernier barrage → Kenema → Koinadugu → montagne et Drina → nuit avec Ange → fuite → retour au Centre de Tri.",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « Fire and Ice (scénario 4) – La sierra de Sergio ».\n\nFire and Ice, campagne « Nihil ex nihilo », fin du premier acte, pour In Nomine Satanis, transposé en 2026. Les démons du Centre de Tri partent en Sierra Leone sur les traces d'Andrealphus.\n\nAmbiance. Road movie africain sous tension, de la capitale aux montagnes de l'est, avec un ange menteur pour compagnon de route et une guerre qui reprend au pire moment. Pensez Blood Diamond et Sorcerer.\n\nNote. La guerre civile de Sierra Leone est finie depuis 2002. Pour garder le chaos de l'original, cette version imagine une rébellion née des mines illégales d'or et de diamants de l'est, qui tient une partie des districts frontaliers depuis 2025.\n\nCE QUI SE PASSE VRAIMENT\nIl y a presque cinq ans, en 2021, Andrealphus a conçu son enfant avec Baal, dans l'est du pays, dans une zone de non-droit minière. Des mercenaires d'une société militaire privée étrangère ont pris un hôpital humanitaire. Leur chef, un colosse en treillis avec une cravate Mickey, était Baal. Une infirmière était Andrealphus. On ne saura jamais lequel des deux a séduit l'autre.\n\nLa grossesse s'éternisant, il y a six mois, le prince est revenu sous l'identité de Yolande, avec Drina, un démon de grade 3 fidèle et fraîchement réincarné, pour effacer toute trace : hôpital rasé, témoins et familles tués. Puis il a tenté d'éliminer Drina avec Orgasme mortel. Prévenu par Lire les pensées, Drina s'est téléporté. Il se cache depuis dans la montagne.\n\nDans sa précédente incarnation, Drina était la mère de l'archange Ange. Sans nouvelles depuis une carte postale, Ange a envoyé un de ses anges, Ignace Blanchoux, enquêter.\n\nLe pays en 2026 : un gouvernement élu à Freetown, une force régionale ouest-africaine déployée dans l'est, et une rébellion armée qui tient les zones minières. Langues : anglais, mendé, temné, krio. La capitale est ravagée par l'épidémie de kush, une drogue de synthèse bon marché.\n\nDéroulement : briefing → Freetown (hôtel Panafrican, Ignace) → route et barrages → dernier barrage → Kenema → Koinadugu → montagne et Drina → nuit avec Ange → fuite → retour au Centre de Tri.",
+   "scenes": [
+    {
+     "id": "fire-and-ice-4-sierra-de-sergio-2026-sc1",
+     "nom": "1. Briefing de nuit au Centre de Tri",
+     "lieu": "Centre de Tri, Paris – deux jours après la fouille de l'hôtel Bellevue, en pleine nuit",
+     "notes": "Deux jours après la fouille de l'hôtel Bellevue, en pleine nuit, Aurélie réveille les PJ : il faut venir au Centre au plus vite, avec armes et bagages. Monsieur Fabien, Gilbert et Aurélie les attendent, nerveux, dans la salle de pause.\n\nLa mission. Monsieur Fabien a obtenu des crédits pour une enquête en Sierra Leone. Personne d'autre n'est au courant des soupçons sur Andrealphus. Il faut rapporter des preuves, pour ou contre, d'une action occulte du prince du Sexe en Afrique, et comprendre ce qui se passe. Rappelez au besoin l'étrangeté d'une grossesse princière.\n\nLogistique :\n• Vol Roissy–Bruxelles à 5 h, puis vol direct vers Freetown.\n• Un dossier géopolitique compilé par Gilbert, à lire pendant le voyage, imprimé (Gilbert ne fait toujours pas confiance aux tablettes). La liste des banques et des points de retrait où Yolande a pris de l'argent, avec dates et heures.\n• Un conteneur sécurisé pour le matériel illicite (armes) : à remplir à Roissy, à récupérer à l'aéroport de Freetown 24 h après l'arrivée.\n• Visas, voyage et taxes payés. Vaccins : « J'espère que vous n'allez pas trop sucer d'amibes. »\n• Aucun contact démoniaque local : ils seront seuls, même si ça tourne mal.\n\nAurélie les conduit à Roissy dans une vieille camionnette de La Poste.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-faune-de-freetown-youssouf-mbenga-mohez--1",
+       "nom": "Faune de Freetown (Youssouf Mbenga, Mohez Ngolop, Christian Holomissa, Shakir Essy…)",
+       "source": "Harceleurs et débrouillards",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 2,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Couteau",
+         "att": 6,
+         "prec": -1,
+         "puis": -1,
+         "melee": true
+        },
+        {
+         "n": "Pistolet",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Survie 1 (savane 3), Baratin 3, Corps à corps 3, Défense 2, Tir 1 (armes de poing 2), Spot the pigeon 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Survivants endurcis de la misère urbaine, qui voient les étrangers comme des distributeurs à billets : racket au couteau dans une ruelle, ou adolescent qui propose kush, filles, armes. La plupart lâchent l'affaire si les PJ se montrent violents. Ceux qui restent sont les pires. Sert aussi pour les adolescents armés de Koinadugu."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-4-sierra-de-sergio-2026-sc2",
+     "nom": "2. Freetown : sur la piste de Yolande",
+     "lieu": "Freetown – centre-ville, banques, hôtel Panafrican",
+     "notes": "Chaleur écrasante, embouteillages monstres, motos-taxis partout, coupures de courant, générateurs qui grondent. Les rares Blancs sont des expatriés de compagnies minières, des humanitaires ou des « touristes » à plumer. Les sollicitations tombent toutes les demi-heures : racket au couteau, adolescent qui propose de la kush, des filles ou des armes, chauffeur de taxi changeur, groom qui vend sa sœur. Mieux vaut rester dans les quartiers riches.\n\nIndices :\n• Les relevés. Deux banques à Freetown, une à Kenema, 300 km à l'est. Des retraits importants : une jeep, une dizaine de kilos d'explosifs, deux lance-grenades, des fusils d'assaut, des munitions, des vivres pour deux.\n• L'hôtel Panafrican, le seul hôtel de luxe, près des banques. Avec des bakchichs et une photo, le réceptionniste se souvient d'une femme enceinte et de son « mari » sympathique, il y a six mois : fiches au nom de Yolande Jolimont et Martin Bucer, quatre jours sur place, beaucoup de temps au bar en terrasse, au 16e étage. Les caméras de l'hôtel n'ont gardé que trente jours d'images.\n• Le personnel et les piliers de bar. Le couple posait des questions, achetait du matériel et négociait des laissez-passer pour l'est. Un serveur les a mis en contact avec un trafiquant d'armes (il fera de même pour les PJ s'il les juge bons pigeons). Ils sont partis sans escorte, surarmés, vers les montagnes.\n\nIgnace Blanchoux, ange de grade 3, repère les PJ dès leur arrivée, comprend qu'ils sont des démons et vient les trouver, à leur hôtel par exemple. Il se présente comme un donateur belge d'une ONG médicale, inquiet pour son filleul, Mangoulé, de Kenema, et trop peureux pour voyager seul. Il arrive « comme par magie » avec une liasse de laissez-passer tamponnés et une jeep de location.\n\nComplication : au-delà d'une centaine de kilomètres, les routes sont bloquées par des barrages. Il faut des laissez-passer, à obtenir auprès d'une administration kafkaïenne. Partir seuls sans papiers, c'est se faire refouler par les soldats.\n\nIncidents optionnels si l'enquête traîne : une fusillade depuis une moto, un attentat rebelle contre une ambassade, une rencontre avec des trafiquants qui finit à la machette, une rixe avec un soldat de la force régionale ivre (un ange de Laurent).",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-ignace-blanchoux-2",
+       "nom": "Ignace Blanchoux",
+       "source": "Ange (Laurent, puis Ange, archange des convertis), grade 3",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 10,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 24,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Colt Python",
+         "att": 10,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Kalachnikov (démontée dans son sac)",
+         "att": 4,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Arts martiaux (mains nues)",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Assaut spirituel",
+         "r": 8
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 6
+        },
+        {
+         "n": "Détection du mal",
+         "r": 4
+        },
+        {
+         "n": "Aura de pacification",
+         "r": 4
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 2
+        },
+        {
+         "n": "Déplacement temporel",
+         "r": 2
+        },
+        {
+         "n": "Régénération",
+         "r": 2
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Immunité contre le froid",
+         "r": 0
+        },
+        {
+         "n": "Non-détection",
+         "r": 8
+        }
+       ],
+       "talents": "Discrétion 8, Défense 6, Langues (nombreuses, dont le temné), Tir 2 (armes de poing 5), Conduite 5, Pilotage 4, Boire des vodkas martinis 3, Rester cool 3, Magie vaudou 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Trentenaire maigre aux cheveux blonds filasse qui se dégarnissent. Chemise écrue, pantalon kaki, casque colonial, rangers. Dans son sac de para : un Colt Python, une kalachnikov démontée, une boîte à outils de combat (pied-de-biche, un peu d'explosif) et un téléphone satellite. Homme d'affaires louche dans le civil, habitué du Chez Régis. Vétéran : il a servi Laurent jusqu'aux années 1990, puis l'archange des convertis. Il travaille seul et ment comme il respire, toujours pour la bonne cause.\n\nPouvoirs vaudous : Malédiction, Poudre de mort, Prison cauchemar, Mambo chevauchant"
+      },
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-martin-bucer-drina-2",
+       "nom": "Martin Bucer / Drina",
+       "source": "Démon d'Andrealphus, grade 3, le « fantôme de la montagne noâre »",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 8,
+        "pe": 6,
+        "vo": 8,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 25,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Machette",
+         "att": 6,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Griffes (Membre exotique)",
+         "att": 6,
+         "prec": 0,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Lance-grenades",
+         "att": 4,
+         "prec": -1,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Polymorphie",
+         "r": 8
+        },
+        {
+         "n": "Orgasme mortel",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 6
+        },
+        {
+         "n": "Membre exotique : griffes",
+         "r": 0
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Absorption d'énergie sexuelle",
+         "r": 4
+        },
+        {
+         "n": "Contrôle des animaux",
+         "r": 4
+        },
+        {
+         "n": "Détection du bien",
+         "r": 2
+        },
+        {
+         "n": "Immunité contre les maladies et les poisons",
+         "r": 0
+        }
+       ],
+       "talents": "Séduction 4, Aisance sociale 4, Conduite 3, Athlétisme 2, Combat 3, Grimper dans les arbres 3, Construire des pièges 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Vraie apparence : petit chauve quinquagénaire bedonnant aux lèvres bleutées. En Sierra Leone, grand brun athlétique en slip, quand il n'est pas invisible. Mère d'Ange dans sa précédente incarnation. Il a voyagé avec Yolande sous le nom de Martin Bucer. Avertissement sans frais : paranoïaque. Survivant de l'Orgasme mortel d'Andrealphus, il tue tout humain qui l'aperçoit."
+      },
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-faune-de-freetown-youssouf-mbenga-mohez--2",
+       "nom": "Faune de Freetown (Youssouf Mbenga, Mohez Ngolop, Christian Holomissa, Shakir Essy…)",
+       "source": "Harceleurs et débrouillards",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 2,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Couteau",
+         "att": 6,
+         "prec": -1,
+         "puis": -1,
+         "melee": true
+        },
+        {
+         "n": "Pistolet",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Survie 1 (savane 3), Baratin 3, Corps à corps 3, Défense 2, Tir 1 (armes de poing 2), Spot the pigeon 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Survivants endurcis de la misère urbaine, qui voient les étrangers comme des distributeurs à billets : racket au couteau dans une ruelle, ou adolescent qui propose kush, filles, armes. La plupart lâchent l'affaire si les PJ se montrent violents. Ceux qui restent sont les pires. Sert aussi pour les adolescents armés de Koinadugu."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-sc2-ch1",
+       "q": "Comment les PJ accueillent-ils Ignace ?",
+       "opts": [
+        {
+         "t": "Ils acceptent de faire la route avec lui",
+         "suite": "Laissez-passer et jeep fournis. Départ quelques jours plus tard, à travers les bidonvilles puis les marécages."
+        },
+        {
+         "t": "Ils s'en méfient et partent seuls",
+         "suite": "Démarches kafkaïennes pour les laissez-passer. Ignace les suit discrètement et réapparaîtra plus loin."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-4-sierra-de-sergio-2026-sc3",
+     "nom": "3. Check-point Charlot : la route de Kenema",
+     "lieu": "Pistes de l'ouest vers l'est – environ trente heures de route",
+     "notes": "Une trentaine d'heures de route. Pistes ravinées par la saison des pluies, villages pauvres, paysages sauvages. Il faut changer souvent de conducteur, et le GPS perd le signal dès qu'on quitte les axes : une carte papier et un copilote sont indispensables.\n\nIncidents au choix :\n• un serpent couché sur la route, qui ne bouge pas tant qu'on ne lui roule pas dessus ;\n• un camion humanitaire renversé dans un fossé (deux anges d'Alain parmi les occupants) ;\n• une erreur de carrefour qui mène chez des mercenaires reconvertis dans le racket (se laisser dépouiller, ou petite fusillade) ;\n• la route qui disparaît, et du hors-piste dans la mangrove (des silhouettes dans les arbres) ;\n• un drone d'observation de la force régionale qui suit la jeep pendant une heure.\n\nUne vingtaine de contrôles en deux jours : deux soldats débraillés, papiers, tampon, photo du passeport au téléphone, une demi-heure. Parfois des soupçons, des papiers supplémentaires ou des « frais de dossier », payables par Orange Money. La patience paie. À un barrage, Ignace négocie avec le responsable : il parle très bien le temné et se montre persuasif.\n\nLa nuit (le soleil tombe en dix minutes) : un poste médical humanitaire (attention aux anges en maraude), une case dans un village, ou un bivouac prudent (feu toute la nuit, affaires dans les arbres).",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-ignace-blanchoux-3",
+       "nom": "Ignace Blanchoux",
+       "source": "Ange (Laurent, puis Ange, archange des convertis), grade 3",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 10,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 24,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Colt Python",
+         "att": 10,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Kalachnikov (démontée dans son sac)",
+         "att": 4,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Arts martiaux (mains nues)",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Assaut spirituel",
+         "r": 8
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 6
+        },
+        {
+         "n": "Détection du mal",
+         "r": 4
+        },
+        {
+         "n": "Aura de pacification",
+         "r": 4
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 2
+        },
+        {
+         "n": "Déplacement temporel",
+         "r": 2
+        },
+        {
+         "n": "Régénération",
+         "r": 2
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Immunité contre le froid",
+         "r": 0
+        },
+        {
+         "n": "Non-détection",
+         "r": 8
+        }
+       ],
+       "talents": "Discrétion 8, Défense 6, Langues (nombreuses, dont le temné), Tir 2 (armes de poing 5), Conduite 5, Pilotage 4, Boire des vodkas martinis 3, Rester cool 3, Magie vaudou 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Trentenaire maigre aux cheveux blonds filasse qui se dégarnissent. Chemise écrue, pantalon kaki, casque colonial, rangers. Dans son sac de para : un Colt Python, une kalachnikov démontée, une boîte à outils de combat (pied-de-biche, un peu d'explosif) et un téléphone satellite. Homme d'affaires louche dans le civil, habitué du Chez Régis. Vétéran : il a servi Laurent jusqu'aux années 1990, puis l'archange des convertis. Il travaille seul et ment comme il respire, toujours pour la bonne cause.\n\nPouvoirs vaudous : Malédiction, Poudre de mort, Prison cauchemar, Mambo chevauchant"
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-sc3-ch1",
+       "q": "Face aux mercenaires racketteurs ?",
+       "opts": [
+        {
+         "t": "Les PJ se laissent dépouiller",
+         "suite": "Ils perdent leurs objets de valeur, mais repartent sans casse."
+        },
+        {
+         "t": "Ils se défendent",
+         "suite": "Petite fusillade. Attention à la discrétion."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-4-sierra-de-sergio-2026-sc4",
+     "nom": "4. Le dernier barrage",
+     "lieu": "Barrière en bois près des contreforts diamantifères, à l'est – trois bâtiments dont un bunker",
+     "notes": "Les marécages laissent place à une brousse aride et aux collines. Une barrière en bois près des contreforts miniers, trois bâtiments dont un bunker, une demi-douzaine de jeeps, deux patrouilles de soldats réguliers et une section de la force régionale. Rien n'y fait, ni papiers ni billets : il manque une « accréditation » à aller chercher à Freetown. Même Ignace est mécontent, mais résolu à passer.\n\nOptions :\n• Forcer le barrage : suicidaire. Une trentaine de militaires armés aux trousses, plus les renforts et les drones.\n• Contourner par la campagne : terrain très accidenté, peu de chemins carrossables, surveillés de loin. De nuit, en poussant la jeep moteur coupé, c'est jouable, au prix d'un ou deux échanges de coups de feu.\n• Attendre : Ignace s'éclipse quelques heures. La nuit même, une trentaine de villageois visiblement ivres tentent de franchir le barrage en chantant. La confusion permet de passer. C'est l'œuvre d'Ignace, qui s'est fait reconnaître des miliciens animistes.\n\nQuelques heures après, des sirènes au loin : l'alerte est donnée, et leur signalement circule sur les groupes WhatsApp des militaires. Mais ils ont quitté la zone gouvernementale. Bienvenue chez les rebelles.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-ignace-blanchoux-4",
+       "nom": "Ignace Blanchoux",
+       "source": "Ange (Laurent, puis Ange, archange des convertis), grade 3",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 10,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 24,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Colt Python",
+         "att": 10,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Kalachnikov (démontée dans son sac)",
+         "att": 4,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Arts martiaux (mains nues)",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Assaut spirituel",
+         "r": 8
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 6
+        },
+        {
+         "n": "Détection du mal",
+         "r": 4
+        },
+        {
+         "n": "Aura de pacification",
+         "r": 4
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 2
+        },
+        {
+         "n": "Déplacement temporel",
+         "r": 2
+        },
+        {
+         "n": "Régénération",
+         "r": 2
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Immunité contre le froid",
+         "r": 0
+        },
+        {
+         "n": "Non-détection",
+         "r": 8
+        }
+       ],
+       "talents": "Discrétion 8, Défense 6, Langues (nombreuses, dont le temné), Tir 2 (armes de poing 5), Conduite 5, Pilotage 4, Boire des vodkas martinis 3, Rester cool 3, Magie vaudou 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Trentenaire maigre aux cheveux blonds filasse qui se dégarnissent. Chemise écrue, pantalon kaki, casque colonial, rangers. Dans son sac de para : un Colt Python, une kalachnikov démontée, une boîte à outils de combat (pied-de-biche, un peu d'explosif) et un téléphone satellite. Homme d'affaires louche dans le civil, habitué du Chez Régis. Vétéran : il a servi Laurent jusqu'aux années 1990, puis l'archange des convertis. Il travaille seul et ment comme il respire, toujours pour la bonne cause.\n\nPouvoirs vaudous : Malédiction, Poudre de mort, Prison cauchemar, Mambo chevauchant"
+      },
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-faune-de-freetown-youssouf-mbenga-mohez--4",
+       "nom": "Faune de Freetown (Youssouf Mbenga, Mohez Ngolop, Christian Holomissa, Shakir Essy…)",
+       "source": "Harceleurs et débrouillards",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 2,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Couteau",
+         "att": 6,
+         "prec": -1,
+         "puis": -1,
+         "melee": true
+        },
+        {
+         "n": "Pistolet",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Survie 1 (savane 3), Baratin 3, Corps à corps 3, Défense 2, Tir 1 (armes de poing 2), Spot the pigeon 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Survivants endurcis de la misère urbaine, qui voient les étrangers comme des distributeurs à billets : racket au couteau dans une ruelle, ou adolescent qui propose kush, filles, armes. La plupart lâchent l'affaire si les PJ se montrent violents. Ceux qui restent sont les pires. Sert aussi pour les adolescents armés de Koinadugu."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-4-sierra-de-sergio-2026-sc5",
+     "nom": "5. Kenema : la pension de Célestin",
+     "lieu": "Kenema, gros bourg poussiéreux perché sur une colline",
+     "notes": "Un gros bourg poussiéreux perché sur une colline. Peu de militaires, sauf autour du quartier des négociants en diamants et en or : une trentaine de comptoirs dans des baraques en béton et tôle, des balances électroniques et des antennes satellites. Presque personne ne parle anglais. Le seul Blanc est un vieux missionnaire, avec sa petite chapelle.\n\nLa pension la moins sordide de la ville, près de la seule banque, est à la fois bar, hôtel, épicerie et station-service. Elle est tenue par Célestin, gros patron à favoris. Il raconte volontiers le couple : des questions sur la géographie, un départ 24 h après leur arrivée par la route du nord, vers les montagnes, et ils ne sont jamais revenus. Il parle de la mauvaise saison des pluies et de la peur d'une offensive de l'armée contre les rebelles, aggravée par le passage en fraude d'« espions » il y a quelques heures (les PJ).\n\nIgnace s'éclipse « pour ses affaires » et descend au même hôtel.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-ignace-blanchoux-5",
+       "nom": "Ignace Blanchoux",
+       "source": "Ange (Laurent, puis Ange, archange des convertis), grade 3",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 10,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 24,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Colt Python",
+         "att": 10,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Kalachnikov (démontée dans son sac)",
+         "att": 4,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Arts martiaux (mains nues)",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Assaut spirituel",
+         "r": 8
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 6
+        },
+        {
+         "n": "Détection du mal",
+         "r": 4
+        },
+        {
+         "n": "Aura de pacification",
+         "r": 4
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 2
+        },
+        {
+         "n": "Déplacement temporel",
+         "r": 2
+        },
+        {
+         "n": "Régénération",
+         "r": 2
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Immunité contre le froid",
+         "r": 0
+        },
+        {
+         "n": "Non-détection",
+         "r": 8
+        }
+       ],
+       "talents": "Discrétion 8, Défense 6, Langues (nombreuses, dont le temné), Tir 2 (armes de poing 5), Conduite 5, Pilotage 4, Boire des vodkas martinis 3, Rester cool 3, Magie vaudou 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Trentenaire maigre aux cheveux blonds filasse qui se dégarnissent. Chemise écrue, pantalon kaki, casque colonial, rangers. Dans son sac de para : un Colt Python, une kalachnikov démontée, une boîte à outils de combat (pied-de-biche, un peu d'explosif) et un téléphone satellite. Homme d'affaires louche dans le civil, habitué du Chez Régis. Vétéran : il a servi Laurent jusqu'aux années 1990, puis l'archange des convertis. Il travaille seul et ment comme il respire, toujours pour la bonne cause.\n\nPouvoirs vaudous : Malédiction, Poudre de mort, Prison cauchemar, Mambo chevauchant"
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-sc5-ch1",
+       "q": "Les PJ gardent-ils Ignace avec eux ?",
+       "opts": [
+        {
+         "t": "Oui, ils avalent son nouveau baratin",
+         "suite": "Il prétend devoir aller lui aussi vers le nord et continue avec eux."
+        },
+        {
+         "t": "Non, ils sont méfiants",
+         "suite": "Il leur donne rendez-vous à Kenema dans six jours pour rentrer, puis loue un véhicule et les suit à quelques heures avec des guides locaux."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-4-sierra-de-sergio-2026-sc6",
+     "nom": "6. Koinadugu Roukoukou",
+     "lieu": "Route du nord, puis le bourg de Koinadugu sur un haut plateau aride",
+     "notes": "Une route en corniche, entre falaise et à-pic. Des pierres tombent : des soldats en treillis cavalent sur les hauteurs. Une demi-heure plus tard, trois hélicoptères passent à cinq minutes d'intervalle : des troupes bougent. Incidents possibles : un rocher, des singes voleurs, une balle perdue.\n\nKoinadugu : une trentaine de cases et de maigres plantations sur un haut plateau aride, dominées au nord par un long promontoire rocheux. À l'approche, les habitants se barricadent. Une demi-douzaine d'adolescents armés font le guet. Sans Ignace, il faut baragouiner longtemps : un vieillard prête quelques mots d'anglais.\n\nLe chef reçoit les PJ dans une grande case de torchis, où brûlent des herbes aromatiques pour couvrir l'odeur des cadavres (rites de purification) : trois villageois sont morts la nuit dernière sur la montagne hantée.\n\nLe récit, avec patience et roleplay : il y a cinq ans, une association humanitaire a transformé un ancien fortin en hôpital, sur le flanc nord. Le gros du personnel est reparti il y a un an et demi. Depuis six mois, la montagne est hantée : trois jours et trois nuits d'explosions, l'hôpital disparu, des cadavres. Puis des enfants chevriers attaqués par des monstres invisibles, des expéditions punitives qui échouent, un « fantôme » de plus en plus proche du village.\n\nL'indice : certains villageois ont vu passer Yolande et Martin il y a quelques mois. Les explosions ont commencé ce soir-là.\n\nSi les PJ veulent monter, ce sont des fous ou des serviteurs des démons. Personne ne les accompagne. Au mieux, les adolescents les escortent jusqu'au sentier. Un grand oiseau de proie tournoie au-dessus d'eux.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-ignace-blanchoux-6",
+       "nom": "Ignace Blanchoux",
+       "source": "Ange (Laurent, puis Ange, archange des convertis), grade 3",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 10,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 24,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Colt Python",
+         "att": 10,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Kalachnikov (démontée dans son sac)",
+         "att": 4,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Arts martiaux (mains nues)",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Assaut spirituel",
+         "r": 8
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 6
+        },
+        {
+         "n": "Détection du mal",
+         "r": 4
+        },
+        {
+         "n": "Aura de pacification",
+         "r": 4
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 2
+        },
+        {
+         "n": "Déplacement temporel",
+         "r": 2
+        },
+        {
+         "n": "Régénération",
+         "r": 2
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Immunité contre le froid",
+         "r": 0
+        },
+        {
+         "n": "Non-détection",
+         "r": 8
+        }
+       ],
+       "talents": "Discrétion 8, Défense 6, Langues (nombreuses, dont le temné), Tir 2 (armes de poing 5), Conduite 5, Pilotage 4, Boire des vodkas martinis 3, Rester cool 3, Magie vaudou 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Trentenaire maigre aux cheveux blonds filasse qui se dégarnissent. Chemise écrue, pantalon kaki, casque colonial, rangers. Dans son sac de para : un Colt Python, une kalachnikov démontée, une boîte à outils de combat (pied-de-biche, un peu d'explosif) et un téléphone satellite. Homme d'affaires louche dans le civil, habitué du Chez Régis. Vétéran : il a servi Laurent jusqu'aux années 1990, puis l'archange des convertis. Il travaille seul et ment comme il respire, toujours pour la bonne cause.\n\nPouvoirs vaudous : Malédiction, Poudre de mort, Prison cauchemar, Mambo chevauchant"
+      },
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-martin-bucer-drina-6",
+       "nom": "Martin Bucer / Drina",
+       "source": "Démon d'Andrealphus, grade 3, le « fantôme de la montagne noâre »",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 8,
+        "pe": 6,
+        "vo": 8,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 25,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Machette",
+         "att": 6,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Griffes (Membre exotique)",
+         "att": 6,
+         "prec": 0,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Lance-grenades",
+         "att": 4,
+         "prec": -1,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Polymorphie",
+         "r": 8
+        },
+        {
+         "n": "Orgasme mortel",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 6
+        },
+        {
+         "n": "Membre exotique : griffes",
+         "r": 0
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Absorption d'énergie sexuelle",
+         "r": 4
+        },
+        {
+         "n": "Contrôle des animaux",
+         "r": 4
+        },
+        {
+         "n": "Détection du bien",
+         "r": 2
+        },
+        {
+         "n": "Immunité contre les maladies et les poisons",
+         "r": 0
+        }
+       ],
+       "talents": "Séduction 4, Aisance sociale 4, Conduite 3, Athlétisme 2, Combat 3, Grimper dans les arbres 3, Construire des pièges 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Vraie apparence : petit chauve quinquagénaire bedonnant aux lèvres bleutées. En Sierra Leone, grand brun athlétique en slip, quand il n'est pas invisible. Mère d'Ange dans sa précédente incarnation. Il a voyagé avec Yolande sous le nom de Martin Bucer. Avertissement sans frais : paranoïaque. Survivant de l'Orgasme mortel d'Andrealphus, il tue tout humain qui l'aperçoit."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-4-sierra-de-sergio-2026-sc7",
+     "nom": "7. Le fantôme de la montagne noâre",
+     "lieu": "Montagne au nord de Koinadugu – sentier, ruines de l'hôpital, cabane au sommet",
+     "notes": "Drina tue par nécessité, pas par cruauté. Paranoïaque depuis que son prince a tenté de l'abattre, il élimine tout humain qui l'aperçoit, ces derniers temps des gamins venus voler des fruits et de la gnôle. Il vit dans une cabane près du sommet, à dix minutes des ruines, et patrouille sous Invisibilité.\n\nPièges :\n• Éboulis : des blocs d'une ou deux tonnes, prêts à dévaler sur les passages praticables.\n• La balançoire de la mort : un tronc suspendu à la verticale par des lianes. Drina coupe les cordes depuis la cime des arbres. Un seul exemplaire.\n• La trappe : la falaise est sapée sous le sentier. À deux sur la même portion, ça glisse, et on tombe.\n\nDrina harcèle : il saute d'arbre en arbre, Invisibilité, lance-grenades, fuit et revient avec une nouvelle ruse. Si les PJ révèlent leur nature infernale, il se bat à fond, persuadé qu'Andrealphus les envoie.\n\nLes ruines : un terrain calciné, quelques moellons noircis, et la route de la vallée détruite elle aussi. Le travail a été fait avec des quantités massives d'explosifs. Aucun autre indice. Si les PJ avaient lâché Ignace, il réapparaît ici, casque colonial sur la tête et Colt .45 en main.\n\nS'allier à Ignace simplifie tout : il veut épuiser les PP de Drina. Acculé, le démon finit à leur merci. Ignace ordonne : « Ne le touchez pas ! » et invoque l'archange des convertis. Pouf : une petite fille en robe rose apparaît.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-ignace-blanchoux-7",
+       "nom": "Ignace Blanchoux",
+       "source": "Ange (Laurent, puis Ange, archange des convertis), grade 3",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 10,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 24,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Colt Python",
+         "att": 10,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Kalachnikov (démontée dans son sac)",
+         "att": 4,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Arts martiaux (mains nues)",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Assaut spirituel",
+         "r": 8
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 6
+        },
+        {
+         "n": "Détection du mal",
+         "r": 4
+        },
+        {
+         "n": "Aura de pacification",
+         "r": 4
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 2
+        },
+        {
+         "n": "Déplacement temporel",
+         "r": 2
+        },
+        {
+         "n": "Régénération",
+         "r": 2
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Immunité contre le froid",
+         "r": 0
+        },
+        {
+         "n": "Non-détection",
+         "r": 8
+        }
+       ],
+       "talents": "Discrétion 8, Défense 6, Langues (nombreuses, dont le temné), Tir 2 (armes de poing 5), Conduite 5, Pilotage 4, Boire des vodkas martinis 3, Rester cool 3, Magie vaudou 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Trentenaire maigre aux cheveux blonds filasse qui se dégarnissent. Chemise écrue, pantalon kaki, casque colonial, rangers. Dans son sac de para : un Colt Python, une kalachnikov démontée, une boîte à outils de combat (pied-de-biche, un peu d'explosif) et un téléphone satellite. Homme d'affaires louche dans le civil, habitué du Chez Régis. Vétéran : il a servi Laurent jusqu'aux années 1990, puis l'archange des convertis. Il travaille seul et ment comme il respire, toujours pour la bonne cause.\n\nPouvoirs vaudous : Malédiction, Poudre de mort, Prison cauchemar, Mambo chevauchant"
+      },
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-martin-bucer-drina-7",
+       "nom": "Martin Bucer / Drina",
+       "source": "Démon d'Andrealphus, grade 3, le « fantôme de la montagne noâre »",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 8,
+        "pe": 6,
+        "vo": 8,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 25,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Machette",
+         "att": 6,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Griffes (Membre exotique)",
+         "att": 6,
+         "prec": 0,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Lance-grenades",
+         "att": 4,
+         "prec": -1,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Polymorphie",
+         "r": 8
+        },
+        {
+         "n": "Orgasme mortel",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 6
+        },
+        {
+         "n": "Membre exotique : griffes",
+         "r": 0
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Absorption d'énergie sexuelle",
+         "r": 4
+        },
+        {
+         "n": "Contrôle des animaux",
+         "r": 4
+        },
+        {
+         "n": "Détection du bien",
+         "r": 2
+        },
+        {
+         "n": "Immunité contre les maladies et les poisons",
+         "r": 0
+        }
+       ],
+       "talents": "Séduction 4, Aisance sociale 4, Conduite 3, Athlétisme 2, Combat 3, Grimper dans les arbres 3, Construire des pièges 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Vraie apparence : petit chauve quinquagénaire bedonnant aux lèvres bleutées. En Sierra Leone, grand brun athlétique en slip, quand il n'est pas invisible. Mère d'Ange dans sa précédente incarnation. Il a voyagé avec Yolande sous le nom de Martin Bucer. Avertissement sans frais : paranoïaque. Survivant de l'Orgasme mortel d'Andrealphus, il tue tout humain qui l'aperçoit."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-sc7-ch1",
+       "q": "Que font les PJ face à Drina ?",
+       "opts": [
+        {
+         "t": "Ils s'allient à Ignace",
+         "suite": "Drina, épuisé, est maîtrisé. Ignace invoque Ange avant qu'on l'achève."
+        },
+        {
+         "t": "Ils l'affrontent seuls",
+         "suite": "Un combat long et retors sur son terrain. Ignace intervient au moment où ils veulent l'achever."
+        },
+        {
+         "t": "Ils veulent l'achever malgré Ignace",
+         "suite": "Ignace s'interpose et invoque Ange. L'archange arrive de toute façon."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-4-sierra-de-sergio-2026-sc8",
+     "nom": "8. Chill out : la nuit avec Ange",
+     "lieu": "Sommet de la montagne, autour d'un feu – la nuit",
+     "notes": "Drina se jette en pleurant dans les bras d'Ange. Ignace range son arme, tout sourire. Au loin, des fusillades : prétextant le passage en force des PJ, l'armée a rompu le cessez-le-feu pour reprendre des mines aux rebelles. Certains chefs apprendront où sont les « espions » et attaqueront la montagne au matin.\n\nLa nuit tombe, d'un calme surnaturel. Si les PJ veulent filer, Ange les envoie chercher du bois d'un ton sans réplique. Méchoui de bouc. Tant qu'elle est là, ils n'ont rien à craindre.\n\nLe débriefing, après un entretien privé avec Drina (dire la vérité est préférable) :\n• Ignace raconte son enquête et ce que les PJ ont manqué.\n• Drina raconte : Andrealphus est venu le chercher à Paris et l'a emmené en Afrique. Ils ont emprisonné, torturé et assassiné les médecins, rasé l'hôpital, puis le prince a tenté de l'éliminer. Si on insiste : sous la torture, les médecins ont avoué la prise de l'hôpital, il y a cinq ans, par des mercenaires étrangers, et l'agression d'une infirmière par leur chef, un colosse en treillis avec une cravate Mickey. Ange, à mi-voix : « Le prince Baal… »\n• Les PJ racontent ce qu'ils savent. Ange parle de sa propre naissance miraculeuse et s'inquiète du bébé du prince, déjà plus puissant qu'elle ne l'était pendant sa gestation.\n\nLes détonations se rapprochent, des brasiers s'allument sur le plateau. « Tant que notre feu brûle et que la nuit est là, nous ne risquons rien. » Au petit matin, le feu meurt. Ange conseille aux PJ de rentrer en France porter ces informations à leur hiérarchie (l'avenir du Grand Jeu en dépend), puis disparaît avec Drina. Les combats reprennent.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-ignace-blanchoux-8",
+       "nom": "Ignace Blanchoux",
+       "source": "Ange (Laurent, puis Ange, archange des convertis), grade 3",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 10,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 24,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Colt Python",
+         "att": 10,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Kalachnikov (démontée dans son sac)",
+         "att": 4,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Arts martiaux (mains nues)",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Assaut spirituel",
+         "r": 8
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 6
+        },
+        {
+         "n": "Détection du mal",
+         "r": 4
+        },
+        {
+         "n": "Aura de pacification",
+         "r": 4
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 2
+        },
+        {
+         "n": "Déplacement temporel",
+         "r": 2
+        },
+        {
+         "n": "Régénération",
+         "r": 2
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Immunité contre le froid",
+         "r": 0
+        },
+        {
+         "n": "Non-détection",
+         "r": 8
+        }
+       ],
+       "talents": "Discrétion 8, Défense 6, Langues (nombreuses, dont le temné), Tir 2 (armes de poing 5), Conduite 5, Pilotage 4, Boire des vodkas martinis 3, Rester cool 3, Magie vaudou 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Trentenaire maigre aux cheveux blonds filasse qui se dégarnissent. Chemise écrue, pantalon kaki, casque colonial, rangers. Dans son sac de para : un Colt Python, une kalachnikov démontée, une boîte à outils de combat (pied-de-biche, un peu d'explosif) et un téléphone satellite. Homme d'affaires louche dans le civil, habitué du Chez Régis. Vétéran : il a servi Laurent jusqu'aux années 1990, puis l'archange des convertis. Il travaille seul et ment comme il respire, toujours pour la bonne cause.\n\nPouvoirs vaudous : Malédiction, Poudre de mort, Prison cauchemar, Mambo chevauchant"
+      },
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-martin-bucer-drina-8",
+       "nom": "Martin Bucer / Drina",
+       "source": "Démon d'Andrealphus, grade 3, le « fantôme de la montagne noâre »",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 8,
+        "pe": 6,
+        "vo": 8,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 25,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Machette",
+         "att": 6,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Griffes (Membre exotique)",
+         "att": 6,
+         "prec": 0,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Lance-grenades",
+         "att": 4,
+         "prec": -1,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Polymorphie",
+         "r": 8
+        },
+        {
+         "n": "Orgasme mortel",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 6
+        },
+        {
+         "n": "Membre exotique : griffes",
+         "r": 0
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Absorption d'énergie sexuelle",
+         "r": 4
+        },
+        {
+         "n": "Contrôle des animaux",
+         "r": 4
+        },
+        {
+         "n": "Détection du bien",
+         "r": 2
+        },
+        {
+         "n": "Immunité contre les maladies et les poisons",
+         "r": 0
+        }
+       ],
+       "talents": "Séduction 4, Aisance sociale 4, Conduite 3, Athlétisme 2, Combat 3, Grimper dans les arbres 3, Construire des pièges 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Vraie apparence : petit chauve quinquagénaire bedonnant aux lèvres bleutées. En Sierra Leone, grand brun athlétique en slip, quand il n'est pas invisible. Mère d'Ange dans sa précédente incarnation. Il a voyagé avec Yolande sous le nom de Martin Bucer. Avertissement sans frais : paranoïaque. Survivant de l'Orgasme mortel d'Andrealphus, il tue tout humain qui l'aperçoit."
+      },
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-ange-8",
+       "nom": "Ange",
+       "source": "Archange des convertis (caractéristiques non fournies)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nElle apparaît en petite fille de six ou sept ans, robe rose, longues couettes blondes, bouche barbouillée de chocolat. Fille d'un ange de Michel et de Drina : une exception célèbre aux édits de stérilité. Archange : ne la combattez pas. Tant qu'elle est présente et que le feu brûle, les PJ ne risquent rien.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-4-sierra-de-sergio-2026-sc9",
+     "nom": "9. Courage, fuyons !",
+     "lieu": "Montagne et haut plateau de Koinadugu, puis Kenema ou la frontière",
+     "notes": "La vraie guerre. Une trentaine de militaires réguliers et une équipe de mercenaires montent par l'ouest, une vingtaine de rebelles et quelques villageois par l'est, avec des drones de part et d'autre. Les PJ sont au milieu : dissuadez toute résistance frontale. Ignace veut décamper au plus vite (encore faut-il que les PJ acceptent de collaborer avec un ange).\n\nLa descente : courir, se cacher, tirer. Des échos trompeurs, une ou deux rencontres avec des groupes qui tirent sur tout ce qui bouge. Sur le plateau, éviter les arrières (blessés rebelles, médecin-charcutier).\n\nSorties possibles :\n• La jeep et le retour à Kenema : poursuite par deux ou trois pick-up à mitrailleuses sur des routes à ravins. En ville, l'opposition est décuplée. Il faut détourner un avion du petit aérodrome militaire, ou se constituer prisonniers et réclamer le consulat de France (une dizaine de jours de prison).\n• L'hélicoptère (l'option conseillée par Ignace) : éliminer les deux gardes (un borgne et un manchot), décoller en vitesse, essuyer quelques roquettes depuis le sol. Pas assez de carburant au-delà de Kenema. Le plus malin est de passer au Liberia et de se livrer aux autorités : ambassade sous 24 h, rapatriement en France.\n• Les idées foireuses : se cacher des semaines dans les montagnes, demander asile à la mine voisine (gérants étrangers et vigiles armés), invoquer leurs supérieurs.\n\nAdieux avec Ignace à l'arrivée en France, ou juste avant. Si les PJ ne lui ont pas fait de coup tordu, il leur laisse son numéro, « au cas où ». On le recroise au Chez Régis.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-ignace-blanchoux-9",
+       "nom": "Ignace Blanchoux",
+       "source": "Ange (Laurent, puis Ange, archange des convertis), grade 3",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 10,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 24,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Colt Python",
+         "att": 10,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Kalachnikov (démontée dans son sac)",
+         "att": 4,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Arts martiaux (mains nues)",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Assaut spirituel",
+         "r": 8
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 6
+        },
+        {
+         "n": "Détection du mal",
+         "r": 4
+        },
+        {
+         "n": "Aura de pacification",
+         "r": 4
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 2
+        },
+        {
+         "n": "Déplacement temporel",
+         "r": 2
+        },
+        {
+         "n": "Régénération",
+         "r": 2
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Immunité contre le froid",
+         "r": 0
+        },
+        {
+         "n": "Non-détection",
+         "r": 8
+        }
+       ],
+       "talents": "Discrétion 8, Défense 6, Langues (nombreuses, dont le temné), Tir 2 (armes de poing 5), Conduite 5, Pilotage 4, Boire des vodkas martinis 3, Rester cool 3, Magie vaudou 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Trentenaire maigre aux cheveux blonds filasse qui se dégarnissent. Chemise écrue, pantalon kaki, casque colonial, rangers. Dans son sac de para : un Colt Python, une kalachnikov démontée, une boîte à outils de combat (pied-de-biche, un peu d'explosif) et un téléphone satellite. Homme d'affaires louche dans le civil, habitué du Chez Régis. Vétéran : il a servi Laurent jusqu'aux années 1990, puis l'archange des convertis. Il travaille seul et ment comme il respire, toujours pour la bonne cause.\n\nPouvoirs vaudous : Malédiction, Poudre de mort, Prison cauchemar, Mambo chevauchant"
+      },
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-o-militaires-reguliers-9",
+       "nom": "Militaires réguliers",
+       "source": "Soldats réguliers, du RUF ou du MINUSIL",
+       "type": "humain",
+       "qty": 8,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 4,
+        "vo": 2,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Fusil d'assaut",
+         "att": 6,
+         "prec": -1,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Machette",
+         "att": 6,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Tir 2 (armes d'épaule 3), Combat 3, Savoir militaire 1 (explosifs 2), Conduite 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Souvent des enfants-soldats, parfois drogués (amphétamines, coke). Sensibles à la corruption et à la flatterie : certains affrontements s'évitent en s'humiliant devant eux.\nValeurs reprises du bestiaire (p. 82) ; défense non donnée : 2. Sert aussi pour les mercenaires.\nSource : Fire and Ice, « La sierra de Sergio », p. 69-83."
+      },
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-o-mercenaires-9",
+       "nom": "Mercenaires",
+       "source": "Soldats réguliers, du RUF ou du MINUSIL",
+       "type": "humain",
+       "qty": 4,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 4,
+        "vo": 2,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Fusil d'assaut",
+         "att": 6,
+         "prec": -1,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Machette",
+         "att": 6,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Tir 2 (armes d'épaule 3), Combat 3, Savoir militaire 1 (explosifs 2), Conduite 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Souvent des enfants-soldats, parfois drogués (amphétamines, coke). Sensibles à la corruption et à la flatterie : certains affrontements s'évitent en s'humiliant devant eux.\nValeurs reprises du bestiaire (p. 82) ; défense non donnée : 2. Sert aussi pour les mercenaires.\nSource : Fire and Ice, « La sierra de Sergio », p. 69-83."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-4-sierra-de-sergio-2026-sc10",
+     "nom": "10. Retour au Centre de Tri : gloire et conséquences",
+     "lieu": "Centre de Tri, Paris",
+     "notes": "Monsieur Fabien convoque les PJ dès leur retour et les interroge des heures durant. S'ils cachent des pans de l'aventure (alliance avec un ange, intervention d'un archange), il se montre bougon, insiste sur les détails qui clochent et les prie de dire la vérité. Puis il prévient la hiérarchie et les renvoie prendre une douche.\n\nLa suite. Beleth transmet les informations. Scandale à la Cour : Andrealphus est enceinte de Baal ! Baal le prend avec philosophie. Andromalius fulmine : ses services somment tous les démons d'Andrealphus de révéler où se cache leur supérieur. Beleth, qui a déjà rencontré Damien, voit ses soupçons confirmés : pour que le fœtus naisse et joue le rôle qu'il lui destine, il doit provoquer une vraie crise en Enfer, voire une guerre (entre deux frères…).\n\nRécompenses : deux semaines de congés payés et 6 PA.\n\nLes fiches des PNJ sont dans le fichier « Fire and Ice 04 – La sierra de Sergio 2026 – PNJ ».",
+     "combat": false,
+     "npcs": [],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-sc10-ch1",
+       "q": "Les PJ disent-ils tout à Fabien ?",
+       "opts": [
+        {
+         "t": "Toute la vérité",
+         "suite": "Débriefing complet. Fabien prévient la hiérarchie et les laisse rentrer."
+        },
+        {
+         "t": "Ils cachent l'ange et l'archange",
+         "suite": "Fabien, bougon, relève les incohérences et insiste pour avoir la vérité."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-4-sierra-de-sergio-2026-sc11",
+     "nom": "Autres PNJ du scénario",
+     "lieu": "",
+     "notes": "PNJ du fichier des personnages qui ne sont cités dans aucune scène en particulier (rencontres, renforts, figurants).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-militaires-11",
+       "nom": "Militaires",
+       "source": "Soldats réguliers, rebelles ou force régionale",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 4,
+        "vo": 2,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Fusil d'assaut",
+         "att": 6,
+         "prec": -1,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Machette",
+         "att": 6,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Tir 2 (armes d'épaule 3), Combat 3, Savoir militaire 1 (explosifs 2), Conduite 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Souvent très jeunes, parfois drogués (kush, amphétamines). Sensibles à la corruption et à la flatterie : certains affrontements s'évitent en s'humiliant devant eux. Sert aussi pour les mercenaires."
+      },
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-anges-de-michel-de-la-force-regionale-ch-11",
+       "nom": "Anges de Michel de la force régionale (Chuck Robertson, Karl Raabe, Jean-François Huster)",
+       "source": "Anges de Michel, grade 1, conseillers militaires étrangers",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 8,
+        "pe": 6,
+        "vo": 6,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 11,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Fusil d'assaut",
+         "att": 14,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Maîtrise martiale",
+         "r": 4
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 2
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 2
+        }
+       ],
+       "talents": "Tir 3 (armes d'épaule 7), Défense 3, Conduite 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Anges guerriers en pénitence, réaffectés comme « conseillers » auprès de la force régionale. Ils n'ont pas croisé de démons depuis des mois : surpris par une opposition surnaturelle, ils n'hésitent pas à utiliser leurs pouvoirs si ça tourne mal, quitte à éliminer les témoins ensuite. À ajouter si les humains sont trop fragiles face aux PJ."
+      },
+      {
+       "id": "fire-and-ice-4-sierra-de-sergio-2026-miliciens-animistes-run-with-the-wind-qu-11",
+       "nom": "Miliciens animistes (Run with the Wind, Quicksand, Night Panther, April Shower)",
+       "source": "Sorciers de village",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 2,
+        "pe": 4,
+        "vo": 4,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Dire la bonne aventure 3, Cuisine ésotérique 3, Météo divine 2, Raconter des légendes 2, Magie vaudou 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Chapeaux à plumes, pagnes, peaux de bête. Une petite communauté magique qui soulage surtout ses ouailles. Ils rendent ponctuellement service à Ignace pour passer le barrage, rien de plus.\n\nPouvoirs vaudous : Forme animale, Mambo chevauchant"
+      }
+     ],
+     "live": null,
+     "choix": []
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

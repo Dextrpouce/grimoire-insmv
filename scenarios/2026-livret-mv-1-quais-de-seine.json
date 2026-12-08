@@ -1,0 +1,1200 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "mv1-quais-de-seine-2026",
+   "nom": "Livret MV 2026 – Les quais de Seine ne sont plus ce qu'ils étaient !",
+   "resume": "Beleth, prince des Cauchemars, est un grand admirateur de H. P. Lovecraft. En 1937, juste avant la mort de l'écrivain, il a volé son âme et l'a enfermée dans une petite Marche onirique bâtie à l'image de son œuvre : un musée-souvenir où le fantôme de Lovecraft erre entre son bureau et quelques rues de la Nouvelle-Angleterre des années 1920, entouré des créatures nées de son imagination.\n\nBeleth avait un peu oublié ce caprice. La Marche, elle, s'est mise à dériver. Pendant quatre jours, elle se « coule » sans heurt dans le 4e arrondissement de Paris, autour du port de l'Arsenal. Ses habitants n'apparaissent que la nuit, au bord de l'eau ou dans les lieux sinistres. Mais là, ils deviennent réels, et ils ont faim.\n\nBeleth a senti la dérive. Il est venu en personne, déguisé en clochard, pour limiter les dégâts avant qu'Andromalius ne s'en mêle. L'Enfer, de son côté, a envoyé une enquêtrice, un démon de Kronos qui ne sait rien de l'implication du prince.",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « Livret MV – Les quais de Seine ne sont plus ce qu'ils étaient ! ».\n\nScénario court pour Magna Veritas, transposé en 2026 à partir de « Les quais de Seine ne sont plus ce qu'ils étaient ! » (livret MV du livre de base). Pour trois à cinq anges débutants. Paris, en automne. Les anges typiques du livret font de très bons prétirés.\n\nAmbiance. Horreur lovecraftienne en plein Paris connecté. Des lumières à détecteur de présence qui s'éteignent toutes seules, des caméras de babyphone qui ne filment que de la neige, un TikTokeur de faits divers qui colle aux basques. Les Grands Anciens restent suggérés : des indices, des rêves, jamais une incarnation.\n\nJoker du MJ débutant. Si la partie s'enlise dans une impasse, déclarez que les dernières minutes n'étaient qu'un cauchemar et faites se réveiller les PJ un peu plus tôt dans l'aventure. À utiliser avec parcimonie.\n\nCE QUI SE PASSE VRAIMENT\nBeleth, prince des Cauchemars, est un grand admirateur de H. P. Lovecraft. En 1937, juste avant la mort de l'écrivain, il a volé son âme et l'a enfermée dans une petite Marche onirique bâtie à l'image de son œuvre : un musée-souvenir où le fantôme de Lovecraft erre entre son bureau et quelques rues de la Nouvelle-Angleterre des années 1920, entouré des créatures nées de son imagination.\n\nBeleth avait un peu oublié ce caprice. La Marche, elle, s'est mise à dériver. Pendant quatre jours, elle se « coule » sans heurt dans le 4e arrondissement de Paris, autour du port de l'Arsenal. Ses habitants n'apparaissent que la nuit, au bord de l'eau ou dans les lieux sinistres. Mais là, ils deviennent réels, et ils ont faim.\n\nBeleth a senti la dérive. Il est venu en personne, déguisé en clochard, pour limiter les dégâts avant qu'Andromalius ne s'en mêle. L'Enfer, de son côté, a envoyé une enquêtrice, un démon de Kronos qui ne sait rien de l'implication du prince.\n\nCHRONOLOGIE\n| Jour | Événements |\n|---|---|\n| J-1 | Les Grangier échappent de peu à un chien de Tindalos : la lumière du palier se rallume quand ils bougent. La nuit, Josiane Franchon est emportée et dévorée. Lila De Montrouge est attaquée et sauvée en allumant la lumière. |\n| J matin | Beleth arrive sous l'apparence de Tom-Tom, le clochard en gilet fluo. |\n| J après-midi | Arrivée des PJ, et de Mamy Tromblon. |\n| J+1 | Le corps de Léon Buvert est repêché au niveau de Notre-Dame. Les Profonds l'ont tué. |\n| J+2 matin | Le corps de Valtin disparaît de l'Institut médico-légal, remplacé par un livre arabe. La nuit, l'IML devient « de Miskatonic ». |\n| J+2 soir | Beleth élimine Mamy Tromblon et ses zombies. |\n| J+3 | Cauchemars collectifs. Un cadavre de SDF dans le local technique. En fin de journée, Tom-Tom vient parlementer. |\n| J+4 | La Marche a fini de dériver. Tout rentre dans l'ordre. |\n\nRENCONTRE : UN CHIEN DE TINDALOS\nRencontre libre, à placer où vous voulez : une pièce, une cage d'escalier plongée dans le noir, un parking souterrain.\n\nLa meute ne devrait pas revenir avant quelques jours, mais rien ne vous empêche de l'utiliser quand vous en avez besoin (ou pour punir Maurice). Des grognements effroyables précèdent la bête de quelques minutes. Elle surgit d'un angle droit, un coin de mur ou de plafond. Elle ne peut exister que dans l'obscurité : allumer la lumière la fait disparaître aussitôt. Une lampe de téléphone suffit, à condition de la braquer sur elle. Elle cherche à saisir une proie et à l'emporter.\n\nEn 2026, c'est encore plus effrayant : les lumières automatiques s'éteignent quand on reste immobile, et la batterie d'un téléphone se vide très vite quand la lampe reste allumée.",
+   "scenes": [
+    {
+     "id": "mv1-quais-de-seine-2026-sc1",
+     "nom": "1. Brunch chez Jimmy Apple-Pie",
+     "lieu": "Le « Palais des tartes », près des Champs-Élysées – jour J, 11 h",
+     "notes": "La veille au soir, chaque ange trouve au pied de son lit un ordre de mission cacheté, à la cire, comme au bon vieux temps. Dès qu'on marche dessus, l'enceinte connectée la plus proche joue l'Ave Maria à l'orgue, à plein volume, et refuse de s'arrêter. L'ordre donne rendez-vous pour un brunch avec le nouveau contact parisien des anges.\n\nJimmy Apple-Pie tient le « Palais des tartes », près des Champs-Élysées : une adresse instagrammable où l'on ne sert que des tartes expérimentales (quiche potiron-matcha, tatin au kimchi) et où la file d'attente est filmée en permanence. Beau gosse gominé, sourire magnifique et parfaitement hypocrite, Jimmy reçoit les PJ dans l'arrière-salle.\n\nParis est en plein automne : grand vent, feuilles mortes, ciel bas.\n\nCe que Jimmy leur apprend :\n\n• Lila De Montrouge, 10 ans, 10 boulevard Morland, a été attaquée la nuit dernière dans sa chambre par un « méchant loup » : morsures, une vingtaine de points de suture, aucune trace d'animal ni d'intrus. La caméra du babyphone n'a enregistré que de la neige. La plainte a été classée.\n• Ce matin, deux voisins du 14 boulevard Morland, Hubert Grangier, médecin, et Vincent Milton, étudiant, ont signalé sur l'appli de la mairie une « détention d'animal dangereux » : un gros molosse grognait chez leur voisine du dessus, Josiane Franchon, inspectrice des impôts. Elle a disparu. Aucune trace d'animal chez elle.\n\nLa mission : aller sur place, tirer l'affaire au clair et rendre compte à Jimmy.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv1-quais-de-seine-2026-jimmy-apple-pie-1",
+       "nom": "Jimmy Apple-Pie",
+       "source": "Contact parisien des anges, gérant du « Palais des tartes »",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nBeau gosse gominé d'une trentaine d'années, sourire magnifique et hypocrite. Il tient une adresse instagrammable près des Champs-Élysées qui ne sert que des tartes expérimentales. C'est à lui que les PJ font leurs rapports et qu'ils peuvent demander des renforts (anges de Blandine).\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv1-quais-de-seine-2026-sc2",
+     "nom": "2. Le quartier de l'Arsenal",
+     "lieu": "4e arrondissement : port de plaisance, écluses, quais, boulevard Morland",
+     "notes": "La zone touchée est un rectangle d'un kilomètre sur deux, là où le port de plaisance de l'Arsenal rejoint la Seine. Un quartier haussmannien, bourgeois et ennuyeux, que les JO de 2024 ont laissé avec des pistes cyclables neuves et des panneaux sur la baignade en Seine.\n\nLieux importants :\n\n• Le port de plaisance. Un bassin creusé à cinq mètres sous la chaussée, une promenade, des jardins dégarnis par l'automne, une capitainerie défraîchie et une vingtaine de bateaux, dont quelques péniches transformées en Airbnb. D'un côté, il s'enfonce sous terre vers le canal Saint-Martin. De l'autre, il débouche sur les écluses.\n• Les écluses. Un terre-plein sous la ligne de métro aérienne, avec un air de caverne. Des tentes de camping alignées sous le pont métallique : c'est là que dorment les sans-abri du quartier.\n• Le métro aérien. La station Quai de la Rapée, entre le port et l'Institut médico-légal.\n• Les quais. Une promenade pavée et triste, quelques péniches de chantier près des écluses. Le matin, des nageurs en combinaison du club d'eau libre y font leurs longueurs. Ils ne viennent plus après J+1.\n• Le local de maintenance. Une grille verrouillée dans le mur du quai, puis un grand hangar de béton obscur où la Ville range son matériel de jardinage.\n• L'Institut médico-légal. Un grand bâtiment carré de brique rouge au bord de l'eau, où l'on autopsie les morts suspectes.\n\nGlissez dans vos descriptions, dès le début, un clochard en gilet jaune fluo aperçu de loin (Tom-Tom) et un trio de vieilles dames (Mamy Tromblon et ses copines).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv1-quais-de-seine-2026-mamy-tromblon-2",
+       "nom": "Mamy Tromblon",
+       "source": "Démon de Kronos, grade 2",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 7,
+        "ag": 5,
+        "pe": 9,
+        "vo": 10,
+        "pr": 4,
+        "foi": 9
+       },
+       "def": 7,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 28,
+       "seuilsFix": [
+        5,
+        11,
+        16,
+        22
+       ],
+       "armes": [
+        {
+         "n": "Thompson maudite (attaque multiple)",
+         "att": 9,
+         "prec": 2,
+         "puis": 9,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 4
+        },
+        {
+         "n": "Champ de force",
+         "r": 6
+        },
+        {
+         "n": "Déplacement temporel",
+         "r": 7
+        },
+        {
+         "n": "Perturbation de pouvoir",
+         "r": 5
+        },
+        {
+         "n": "Projection temporelle",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 7
+        }
+       ],
+       "talents": "Corps à corps 3+, Défense 3+, Discrétion 3+, Discussion 6+, Enquête 4, Fouille 4+, Médecine 2+, Sixième sens 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarnée dans une vieille dame bourgeoise : cheveux blancs, manteau de grande maison, caddie de courses à roulettes. Fine limière, discrète et professionnelle, envoyée par l'Enfer enquêter en concurrence avec les PJ. Elle repère vite les anges. Acculée, ou face à un ange isolé la nuit, elle sort du caddie sa mitraillette Thompson à chargeur camembert et arrose en jurant comme un charretier."
+      },
+      {
+       "id": "mv1-quais-de-seine-2026-tom-tom-beleth-2",
+       "nom": "Tom-Tom (Beleth)",
+       "source": "Prince-démon des Cauchemars, incarné en clochard",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nVieux clochard dépenaillé, coupe afro, gilet jaune fluo et pantalon rose bonbon, sale et malodorant. Il pousse un caddie plein d'objets inutiles et sillonne le quartier jour et nuit. Les autres sans-abri l'appellent « Tom le fou ». Vocabulaire de normalien, discours incohérent. Il efface les témoins à travers leurs rêves et corrompt les vidéos gênantes. Hors combat : c'est un prince-démon.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv1-quais-de-seine-2026-sc3",
+     "nom": "3. Les témoins du boulevard Morland",
+     "lieu": "10 et 14 boulevard Morland – jour J",
+     "notes": "Les De Montrouge. Quadragénaires BCBG, une fille unique, un immense appartement. Madame méprise la police et a déjà fait défiler une naturopathe, un magnétiseur et un « coach énergétique ». Lila raconte un gros loup noir et poilu sorti du coin au-dessus de son armoire. Elle a allumé la lumière et s'est évanouie. Le médecin de l'Hôtel-Dieu confirme des morsures répétées, aux côtes et au bras droit. La caméra du babyphone a enregistré trois minutes de neige, puis plus rien. Le fichier pèse pourtant 4 Go.\n\nHubert Grangier. Médecin quinquagénaire, pull poussiéreux. En rentrant de soirée avec sa femme, à J-1, il a vu dans la pénombre un énorme « chien-loup » filer vers l'étage de Mme Franchon. Ils ont été sauvés par la lumière du palier, qui s'est rallumée quand ils ont bougé. Ils ne le savent pas. L'immeuble vient de passer aux lumières LED à détecteur de présence : elles s'éteignent au bout de trente secondes d'immobilité. Laissez les joueurs le comprendre.\n\nVincent Milton. Étudiant en histoire à la Sorbonne, chambre de bonne. Il n'a rien vu, mais il a entendu grogner et gratter dans les murs ce soir-là, puis plus rien. Il a enregistré un vocal pour sa copine : on y entend le grognement. À l'envers, on croit entendre des mots.\n\nJosiane Franchon. Vieille fille acariâtre, détestée de tout l'immeuble, inspectrice des impôts. Volatilisée depuis J-1. Son appartement est sens dessus dessous, avec des traces de lutte. Le chien de Tindalos l'a emportée et dévorée dans sa propre dimension.\n\nLes PJ croiseront peut-être une mamie dans l'immeuble de Josiane : Mamy Tromblon fait la même enquête qu'eux.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv1-quais-de-seine-2026-chien-de-tindalos-3",
+       "nom": "Chien de Tindalos",
+       "source": "Molosse du cauchemar de Beleth",
+       "type": "monstre",
+       "qty": 1,
+       "car": {
+        "fo": 7,
+        "ag": 9,
+        "pe": 12,
+        "vo": 6,
+        "pr": 1,
+        "foi": 5
+       },
+       "def": 11,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 0,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Langue munie d'un dard",
+         "att": 9,
+         "prec": 0,
+         "puis": 6,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Immunité contre les maladies et les poisons",
+         "r": 0
+        },
+        {
+         "n": "Jeûne",
+         "r": 0
+        }
+       ],
+       "talents": "Corps à corps 4+, Défense 5+, Discrétion 4+, Fouille 4+, Narcolepsie 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Énorme molosse noir aux contours flous, deux yeux rouges. Ses grognements le précèdent de quelques minutes. Il entre et sort par les angles droits (coins de pièce, plafond) et n'existe que dans l'obscurité : la lumière le fait disparaître, y compris une lampe de téléphone braquée sur lui. Les lumières à détecteur de présence qui s'éteignent toutes seules sont ses meilleures alliées. Il emporte sa proie dans sa dimension pour la dévorer."
+      },
+      {
+       "id": "mv1-quais-de-seine-2026-mamy-tromblon-3",
+       "nom": "Mamy Tromblon",
+       "source": "Démon de Kronos, grade 2",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 7,
+        "ag": 5,
+        "pe": 9,
+        "vo": 10,
+        "pr": 4,
+        "foi": 9
+       },
+       "def": 7,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 28,
+       "seuilsFix": [
+        5,
+        11,
+        16,
+        22
+       ],
+       "armes": [
+        {
+         "n": "Thompson maudite (attaque multiple)",
+         "att": 9,
+         "prec": 2,
+         "puis": 9,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 4
+        },
+        {
+         "n": "Champ de force",
+         "r": 6
+        },
+        {
+         "n": "Déplacement temporel",
+         "r": 7
+        },
+        {
+         "n": "Perturbation de pouvoir",
+         "r": 5
+        },
+        {
+         "n": "Projection temporelle",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 7
+        }
+       ],
+       "talents": "Corps à corps 3+, Défense 3+, Discrétion 3+, Discussion 6+, Enquête 4, Fouille 4+, Médecine 2+, Sixième sens 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarnée dans une vieille dame bourgeoise : cheveux blancs, manteau de grande maison, caddie de courses à roulettes. Fine limière, discrète et professionnelle, envoyée par l'Enfer enquêter en concurrence avec les PJ. Elle repère vite les anges. Acculée, ou face à un ange isolé la nuit, elle sort du caddie sa mitraillette Thompson à chargeur camembert et arrose en jurant comme un charretier."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv1-quais-de-seine-2026-sc4",
+     "nom": "4. Le noyé de Notre-Dame",
+     "lieu": "Domicile des Buvert, morgue, écluses – J+1",
+     "notes": "À J+1, le corps déchiqueté de Léon Buvert, petit fonctionnaire du quartier, est repêché dans la Seine au niveau de Notre-Dame, sous l'œil des touristes qui filment. Sa veuve, hystérique, dit seulement qu'il n'est pas rentré de sa promenade nocturne autour du port avec leur teckel, Napoléon. Il portait son costume et son chapeau bordeaux. Sa montre connectée a enregistré un pic cardiaque à 23 h 12, puis plus rien. Sa dernière position GPS : les écluses.\n\nÀ l'IML. L'autopsie n'est pas encore faite, mais elle est instructive si les PJ y assistent : morsures, succions, griffures, peau arrachée… et, sur les membres, des traces de mains à demi effacées, comme si on l'avait empoigné.\n\nLa vérité. Une bande de Profonds a tué l'homme et son chien près des écluses, les a dévorés et a jeté les restes à l'eau.\n\nAux écluses, après cette date : le chapeau bordeaux dans les affaires d'un sans-abri, qui l'a ramassé par terre, et le squelette de Napoléon qui flotte dans un bac.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv1-quais-de-seine-2026-profonds-4",
+       "nom": "Profonds",
+       "source": "Hommes-poissons amphibies",
+       "type": "monstre",
+       "qty": 1,
+       "car": {
+        "fo": 7,
+        "ag": 5,
+        "pe": 5,
+        "vo": 3,
+        "pr": 1,
+        "foi": 3
+       },
+       "def": 5,
+       "prot": 2,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        5,
+        11,
+        16,
+        22
+       ],
+       "armes": [
+        {
+         "n": "Griffes",
+         "att": 7,
+         "prec": 2,
+         "puis": 5,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Apparence horrifique",
+         "r": 5
+        },
+        {
+         "n": "Immunité contre les maladies et les poisons",
+         "r": 0
+        }
+       ],
+       "talents": "Athlétisme 4, Corps à corps 3+, Défense 2+, Discrétion 2+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Tête de poisson aux yeux globuleux, mâchoire de piranha, peau verdâtre sur un squelette rachitique. Une dizaine en tout, dans la Seine et le bassin du port. Ils sortent la nuit par groupes de 1d6 pour attaquer les promeneurs isolés (joggeurs, livreurs, nageurs attardés) et les dévorer dans leur tanière, aux écluses ou dans le local technique."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv1-quais-de-seine-2026-sc5",
+     "nom": "5. Nuit sur les quais",
+     "lieu": "Quais de Seine, écluses, bassin du port – de nuit",
+     "notes": "Si les PJ se promènent seuls sur les quais ou font le guet toute la nuit, ils ont de bonnes chances de voir 1d6 Profonds sortir de l'eau pour attaquer un promeneur isolé : un joggeur avec sa frontale, un livreur qui coupe par les quais, ou l'un d'eux.\n\nLes Profonds traînent leurs victimes dans leur tanière (les écluses ou le local technique) pour les dévorer en paix.\n\nRappel. Les éléments de la Marche ne se manifestent que là où l'ambiance s'y prête : la nuit, au bord de l'eau, dans les lieux sinistres. Une piste cyclable éclairée au néon n'est pas sinistre. Un quai pavé sous la pluie, si.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "mv1-quais-de-seine-2026-profonds-5",
+       "nom": "Profonds",
+       "source": "Hommes-poissons amphibies",
+       "type": "monstre",
+       "qty": 1,
+       "car": {
+        "fo": 7,
+        "ag": 5,
+        "pe": 5,
+        "vo": 3,
+        "pr": 1,
+        "foi": 3
+       },
+       "def": 5,
+       "prot": 2,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        5,
+        11,
+        16,
+        22
+       ],
+       "armes": [
+        {
+         "n": "Griffes",
+         "att": 7,
+         "prec": 2,
+         "puis": 5,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Apparence horrifique",
+         "r": 5
+        },
+        {
+         "n": "Immunité contre les maladies et les poisons",
+         "r": 0
+        }
+       ],
+       "talents": "Athlétisme 4, Corps à corps 3+, Défense 2+, Discrétion 2+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Tête de poisson aux yeux globuleux, mâchoire de piranha, peau verdâtre sur un squelette rachitique. Une dizaine en tout, dans la Seine et le bassin du port. Ils sortent la nuit par groupes de 1d6 pour attaquer les promeneurs isolés (joggeurs, livreurs, nageurs attardés) et les dévorer dans leur tanière, aux écluses ou dans le local technique."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv1-quais-de-seine-2026-sc6",
+     "nom": "6. L'IML de Miskatonic",
+     "lieu": "Morgue de Paris – J+2",
+     "notes": "À J+2, lors des premières autopsies, le corps de Jean-Pierre Valtin, garagiste alcoolique au frigo depuis deux jours, a disparu. Dans le tiroir, il y a un très vieux livre manuscrit en arabe archaïque, à moitié décomposé. Le directeur croit à une mauvaise blague et prend l'affaire très au sérieux. Le livre part chez un linguiste réputé… et disparaît aussi vite qu'il est apparu. Les photos qu'on en a prises montrent une couverture de cuir vierge.\n\nLes PJ ne l'apprennent qu'en allant sur place, ou par un policier allié.\n\nDès lors, chaque fois qu'un PJ vient à l'IML de nuit, faites-lui faire un test de Perception très difficile : l'enseigne indique « Miskatonic County Morgue ». Le personnel part une demi-heure avant la tombée de la nuit et n'a rien vu. Le badge des PJ ne fonctionne plus : les portes sont à clé, de vieilles clés en laiton. De nuit, jouez l'ambiance à fond : grattements, chuchotements, bruits dans les tiroirs réfrigérés.",
+     "combat": false,
+     "npcs": [],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv1-quais-de-seine-2026-sc7",
+     "nom": "7. Ceux du troisième âge",
+     "lieu": "Partout dans le quartier – de J après-midi à J+2",
+     "notes": "Arrivée le même après-midi que les PJ, Mamy Tromblon, démon de Kronos de grade 2, enquête avec deux mémés zombies voilées de noir. Le trio passe inaperçu : pigeons au square, thé au troquet comme trois vieilles Anglaises. Mais elles traînent à des heures indues, crachent par terre, giflent les gamins à trottinette et posent des questions avec insistance.\n\nLes PJ retombent sans cesse sur leurs traces : un témoin raconte sa conversation avec une vieille dame, une mamie sort de l'immeuble de Josiane, une autre a laissé un avis sur le restaurant d'en face.\n\nMamy Tromblon repère vite les anges. Elle ne se trahit pas, mais si on l'accule, ou si elle surprend un ange isolé la nuit dans un lieu désert, elle sort de son caddie de courses à roulettes sa mitraillette Thompson à chargeur camembert.\n\nAu soir de J+2, Beleth fait disparaître le trio discrètement. Si des démons viennent enquêter plus tard, cette disparition peut se retourner contre lui.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "mv1-quais-de-seine-2026-mamy-tromblon-7",
+       "nom": "Mamy Tromblon",
+       "source": "Démon de Kronos, grade 2",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 7,
+        "ag": 5,
+        "pe": 9,
+        "vo": 10,
+        "pr": 4,
+        "foi": 9
+       },
+       "def": 7,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 28,
+       "seuilsFix": [
+        5,
+        11,
+        16,
+        22
+       ],
+       "armes": [
+        {
+         "n": "Thompson maudite (attaque multiple)",
+         "att": 9,
+         "prec": 2,
+         "puis": 9,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 4
+        },
+        {
+         "n": "Champ de force",
+         "r": 6
+        },
+        {
+         "n": "Déplacement temporel",
+         "r": 7
+        },
+        {
+         "n": "Perturbation de pouvoir",
+         "r": 5
+        },
+        {
+         "n": "Projection temporelle",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 7
+        }
+       ],
+       "talents": "Corps à corps 3+, Défense 3+, Discrétion 3+, Discussion 6+, Enquête 4, Fouille 4+, Médecine 2+, Sixième sens 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarnée dans une vieille dame bourgeoise : cheveux blancs, manteau de grande maison, caddie de courses à roulettes. Fine limière, discrète et professionnelle, envoyée par l'Enfer enquêter en concurrence avec les PJ. Elle repère vite les anges. Acculée, ou face à un ange isolé la nuit, elle sort du caddie sa mitraillette Thompson à chargeur camembert et arrose en jurant comme un charretier."
+      },
+      {
+       "id": "mv1-quais-de-seine-2026-tom-tom-beleth-7",
+       "nom": "Tom-Tom (Beleth)",
+       "source": "Prince-démon des Cauchemars, incarné en clochard",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nVieux clochard dépenaillé, coupe afro, gilet jaune fluo et pantalon rose bonbon, sale et malodorant. Il pousse un caddie plein d'objets inutiles et sillonne le quartier jour et nuit. Les autres sans-abri l'appellent « Tom le fou ». Vocabulaire de normalien, discours incohérent. Il efface les témoins à travers leurs rêves et corrompt les vidéos gênantes. Hors combat : c'est un prince-démon.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "mv1-quais-de-seine-2026-sc7-ch1",
+       "q": "Comment les PJ gèrent-ils Mamy Tromblon ?",
+       "opts": [
+        {
+         "t": "Ils l'affrontent avant J+2",
+         "suite": "Un combat contre un démon de grade 2 armé d'une Thompson. C'est dangereux. Si elle survit et s'échappe, son rapport risque d'alerter l'Enfer."
+        },
+        {
+         "t": "Ils l'évitent ou la surveillent",
+         "suite": "Elle disparaît au soir de J+2, éliminée par Beleth. Les PJ peuvent le remarquer et s'en inquiéter."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "mv1-quais-de-seine-2026-sc8",
+     "nom": "8. Cauchemars et rencontres errantes",
+     "lieu": "Quartier de l'Arsenal – J+3 (et rencontres libres)",
+     "notes": "À J+3, les habitants (le restaurant, la pharmacie, la gardienne…) se plaignent de cauchemars la nuit précédente. Les thèmes sont toujours les mêmes : des rats difformes, une vieille sorcière, des fenêtres à pignons qui poussent sur les façades, l'impression de flotter dans l'espace et d'une présence qui approche. Le groupe Facebook « Tu sais que tu habites le 4e quand… » déborde de témoignages. Quelqu'un poste un dessin. Tout le monde a vu la même chose.\n\nÀ J+3 midi, on trouve le cadavre dépecé d'un sans-abri dans le local technique, au milieu d'une mare de sang. Non identifié, mais les PJ reconnaissent un des sans-abri des écluses. Encore les Profonds.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv1-quais-de-seine-2026-profonds-8",
+       "nom": "Profonds",
+       "source": "Hommes-poissons amphibies",
+       "type": "monstre",
+       "qty": 1,
+       "car": {
+        "fo": 7,
+        "ag": 5,
+        "pe": 5,
+        "vo": 3,
+        "pr": 1,
+        "foi": 3
+       },
+       "def": 5,
+       "prot": 2,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        5,
+        11,
+        16,
+        22
+       ],
+       "armes": [
+        {
+         "n": "Griffes",
+         "att": 7,
+         "prec": 2,
+         "puis": 5,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Apparence horrifique",
+         "r": 5
+        },
+        {
+         "n": "Immunité contre les maladies et les poisons",
+         "r": 0
+        }
+       ],
+       "talents": "Athlétisme 4, Corps à corps 3+, Défense 2+, Discrétion 2+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Tête de poisson aux yeux globuleux, mâchoire de piranha, peau verdâtre sur un squelette rachitique. Une dizaine en tout, dans la Seine et le bassin du port. Ils sortent la nuit par groupes de 1d6 pour attaquer les promeneurs isolés (joggeurs, livreurs, nageurs attardés) et les dévorer dans leur tanière, aux écluses ou dans le local technique."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv1-quais-de-seine-2026-sc9",
+     "nom": "Rencontres sans place fixe",
+     "lieu": "Partout dans le quartier (quais, port de l'Arsenal, écluses)",
+     "notes": "À utiliser pour relancer si l'enquête s'enlise.\n\n• Maurice Benmoussa, TikTokeur de faits divers (« L'affaire du loup-garou du 4e, partie 3 »), fouineur et collant. Il filme tout au stabilisateur.\n• Les indicibles cauchemars. Les PJ aussi peuvent rêver de symboles lovecraftiens (un docteur qui ranime des animaux, un pentacle jaune tracé à la main…), avec les effets physiques du pouvoir Cauchemar.\n• Tom-Tom, le clochard en gilet fluo. Une silhouette récurrente, jamais vraiment rencontrée. Si on le coince, il parle comme un normalien, mais délire.\n• La cité cyclopéenne. Un PJ rêve qu'il se réveille au sommet d'une tour démesurée, dans une cité en ruine de pierre verte comme du jade, baignée d'un liquide jaunâtre. Au balcon d'une tour voisine, il aperçoit Mme Despintos, la boulangère du boulevard Morland. Le lendemain, elle se souvient avoir fait le même rêve, et l'y avoir vu.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv1-quais-de-seine-2026-tom-tom-beleth-9",
+       "nom": "Tom-Tom (Beleth)",
+       "source": "Prince-démon des Cauchemars, incarné en clochard",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nVieux clochard dépenaillé, coupe afro, gilet jaune fluo et pantalon rose bonbon, sale et malodorant. Il pousse un caddie plein d'objets inutiles et sillonne le quartier jour et nuit. Les autres sans-abri l'appellent « Tom le fou ». Vocabulaire de normalien, discours incohérent. Il efface les témoins à travers leurs rêves et corrompt les vidéos gênantes. Hors combat : c'est un prince-démon.\nPas de caractéristiques."
+      },
+      {
+       "id": "mv1-quais-de-seine-2026-maurice-benmoussa-9",
+       "nom": "Maurice Benmoussa",
+       "source": "TikTokeur de faits divers (« L'affaire du loup-garou du 4e »)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 6,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Enquête 3, Filature 1 (ridicule), Photographie 3, Baratin 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Doudoune sans manches, smartphone sur stabilisateur, micro-cravate, collier de barbe. Sûr de lui et pugnace, 300 000 abonnés. Il colle aux PJ dès qu'il les remarque (comportement bizarre, faux « officiels »). Il peut devenir un allié lourd mais utile, rapporter une vidéo floue de Profond, ou finir dévoré par un chien de Tindalos en direct."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv1-quais-de-seine-2026-sc10",
+     "nom": "9. Le rôdeur des quais",
+     "lieu": "Quais de Seine – tard dans la nuit",
+     "notes": "Tard dans la nuit, un homme mince en costume d'une autre époque contemple l'eau noire : c'est le fantôme de H. P. Lovecraft, prisonnier depuis sa mort de la Marche que Beleth s'est construite comme un musée-souvenir. Sa promenade dure toute la nuit, et il s'évanouit à l'aube. Il n'apparaît sur aucune photo. Les téléphones qu'on braque sur lui affichent l'heure de 1937.\n\nIl vit dans son monde, son bureau et quelques rues, ne voit pas ses propres créatures et nie que le décor ne soit pas celui des années 1920. Discours ampoulé, débit lent, fort accent anglais. Si on lui montre un smartphone, il y voit un « miroir noir » et en tire des conclusions effroyables.\n\nPour que son âme monte au Purgatoire, les PJ doivent l'éliminer. Il se défend avec ses pouvoirs : Absorption de volonté, Malédiction (folie), Déphasage…",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "mv1-quais-de-seine-2026-fantome-de-h-p-lovecraft-10",
+       "nom": "Fantôme de H. P. Lovecraft",
+       "source": "Âme de l'écrivain, prisonnière de la Marche de Beleth",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 7,
+        "pe": 8,
+        "vo": 9,
+        "pr": 3,
+        "foi": 10
+       },
+       "def": 9,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 25,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Absorption de volonté",
+         "r": 9
+        },
+        {
+         "n": "Boomerang",
+         "r": 5
+        },
+        {
+         "n": "Malédiction : folie",
+         "r": 8
+        },
+        {
+         "n": "Esprit chaotique",
+         "r": 0
+        },
+        {
+         "n": "Déphasage",
+         "r": 7
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Art 0+ (écriture 2), Défense 4+, Discrétion 5, Discussion 3+, Savoir occulte 1+ (mythe de Cthulhu 3+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Homme d'une trentaine d'années, visage fin et allongé, costume des années 1920, air absent et mélancolique. Il erre toute la nuit sur les quais en regardant l'eau et disparaît à l'aube. N'apparaît sur aucune photo. Vocabulaire ampoulé, débit lent, fort accent anglais. Il refuse de voir que le décor a changé et ne perçoit pas les créatures nées de son esprit. Le détruire libère son âme vers le Purgatoire."
+      },
+      {
+       "id": "mv1-quais-de-seine-2026-tom-tom-beleth-10",
+       "nom": "Tom-Tom (Beleth)",
+       "source": "Prince-démon des Cauchemars, incarné en clochard",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nVieux clochard dépenaillé, coupe afro, gilet jaune fluo et pantalon rose bonbon, sale et malodorant. Il pousse un caddie plein d'objets inutiles et sillonne le quartier jour et nuit. Les autres sans-abri l'appellent « Tom le fou ». Vocabulaire de normalien, discours incohérent. Il efface les témoins à travers leurs rêves et corrompt les vidéos gênantes. Hors combat : c'est un prince-démon.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "mv1-quais-de-seine-2026-sc10-ch1",
+       "q": "Que font les PJ du fantôme ?",
+       "opts": [
+        {
+         "t": "Ils le détruisent",
+         "suite": "Son âme est libérée vers le Purgatoire. Le pire est évité (au minimum −1 à −3 PA, plutôt que −4 à −6). Beleth ne leur en tient pas rigueur."
+        },
+        {
+         "t": "Ils le laissent errer",
+         "suite": "Son âme reste prisonnière de la Marche quand celle-ci repart, à J+4."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "mv1-quais-de-seine-2026-sc11",
+     "nom": "10. Excusez-nous, on ne faisait que passer…",
+     "lieu": "Quartier de l'Arsenal – J+3, fin de journée (ou plus tôt)",
+     "notes": "Tom-Tom n'est pas un sans-abri. C'est Beleth, arrivé le matin du jour J. Il veut limiter les dégâts sans que l'affaire remonte à Andromalius : il efface la mémoire des témoins à travers leurs rêves, fait disparaître les vidéos gênantes (les fichiers se corrompent), éloigne les curieux. Il repère vite les PJ et Mamy Tromblon.\n\nIl n'intervient physiquement que si les anges préviennent leurs supérieurs ou font venir un ange de Blandine. Il parlemente, ou envoie un ou deux PJ à l'hôpital pour décourager les autres. À la fin du troisième jour, il sait que la Marche se détache et vient parler aux anges. Ses explications restent vagues, mais il leur fait comprendre qu'il pourrait les vaporiser d'un claquement de doigts. Il préfère les acheter qu'avoir à expliquer leur disparition.\n\nSi les PJ ne se laissent pas intimider, il les plonge dans un sommeil profond et leur montre sa puissance dans le monde des cauchemars (la cité cyclopéenne, par exemple). S'ils s'entêtent encore, c'est le carnage.\n\nS'ils coopèrent, ils gagnent un « ami ». Impossible à invoquer, mais Beleth leur rendra de petits services de temps en temps… au risque de se faire prendre par la hiérarchie angélique.\n\nSelon les supérieurs. Un ange de Dominique aura du mal à accepter le moindre arrangement. Un ange de Blandine comprend vite qu'une Marche onirique est en cause, mais attire plus tôt l'attention de Beleth, qui cherchera activement à neutraliser le groupe.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv1-quais-de-seine-2026-mamy-tromblon-11",
+       "nom": "Mamy Tromblon",
+       "source": "Démon de Kronos, grade 2",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 7,
+        "ag": 5,
+        "pe": 9,
+        "vo": 10,
+        "pr": 4,
+        "foi": 9
+       },
+       "def": 7,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 28,
+       "seuilsFix": [
+        5,
+        11,
+        16,
+        22
+       ],
+       "armes": [
+        {
+         "n": "Thompson maudite (attaque multiple)",
+         "att": 9,
+         "prec": 2,
+         "puis": 9,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 4
+        },
+        {
+         "n": "Champ de force",
+         "r": 6
+        },
+        {
+         "n": "Déplacement temporel",
+         "r": 7
+        },
+        {
+         "n": "Perturbation de pouvoir",
+         "r": 5
+        },
+        {
+         "n": "Projection temporelle",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 7
+        }
+       ],
+       "talents": "Corps à corps 3+, Défense 3+, Discrétion 3+, Discussion 6+, Enquête 4, Fouille 4+, Médecine 2+, Sixième sens 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarnée dans une vieille dame bourgeoise : cheveux blancs, manteau de grande maison, caddie de courses à roulettes. Fine limière, discrète et professionnelle, envoyée par l'Enfer enquêter en concurrence avec les PJ. Elle repère vite les anges. Acculée, ou face à un ange isolé la nuit, elle sort du caddie sa mitraillette Thompson à chargeur camembert et arrose en jurant comme un charretier."
+      },
+      {
+       "id": "mv1-quais-de-seine-2026-tom-tom-beleth-11",
+       "nom": "Tom-Tom (Beleth)",
+       "source": "Prince-démon des Cauchemars, incarné en clochard",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nVieux clochard dépenaillé, coupe afro, gilet jaune fluo et pantalon rose bonbon, sale et malodorant. Il pousse un caddie plein d'objets inutiles et sillonne le quartier jour et nuit. Les autres sans-abri l'appellent « Tom le fou ». Vocabulaire de normalien, discours incohérent. Il efface les témoins à travers leurs rêves et corrompt les vidéos gênantes. Hors combat : c'est un prince-démon.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "mv1-quais-de-seine-2026-sc11-ch1",
+       "q": "Quelle attitude face à Beleth ?",
+       "opts": [
+        {
+         "t": "Ils dealent avec lui",
+         "suite": "Ils mentent à leur hiérarchie et perdent un paquet de PA, mais survivent et gagnent un allié contre nature."
+        },
+        {
+         "t": "Ils lui résistent",
+         "suite": "Sommeil et démonstration de puissance dans les cauchemars. S'ils persistent, c'est le carnage. De toute façon, tout rentre dans l'ordre à J+4."
+        },
+        {
+         "t": "Ils appellent Jimmy Apple-Pie",
+         "suite": "Un ou deux anges de Blandine viennent contenir la Marche. Les PJ doivent encore trouver Lovecraft. Beleth file avec une dent contre eux."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "mv1-quais-de-seine-2026-sc12",
+     "nom": "11. J+4 : conclusions diverses et variées",
+     "lieu": "Notre-Dame / rapport à Jimmy Apple-Pie",
+     "notes": "La Marche finit de traverser notre réalité. Les événements surnaturels cessent et tout rentre dans l'ordre, que les PJ aient agi ou non. Le TikTokeur supprime ses vidéos sans savoir pourquoi. Les nageurs reviennent.\n\nLes anges avaient quatre jours pour comprendre l'essentiel, trouver le fantôme et décider du sort de son âme. À défaut, ils peuvent toujours rédiger un rapport bidon, ou revenir la queue entre les jambes une semaine plus tard.\n\n| Fin | PA |\n|---|---|\n| Ils n'ont rien compris. | −4 à −6 |\n| À côté de la plaque, mais Lovecraft est détruit : une âme sauvée. Corvée de secrétariat pour Gériatrie Magazine. | −1 à −3 |\n| Ils ont compris l'essentiel et appelé des renforts : des anges de Blandine en soutien, Lovecraft détruit par les PJ. Beleth file en gardant une dent contre eux. | +4 à +6 |\n| Ils ont fait trop de bruit : l'Enfer envoie des démons, la disparition de Mamy Tromblon remonte jusqu'à Andromalius et Beleth se fait taper sur les doigts. Les PJ se font un ennemi juré du prince des Cauchemars. | +1 à +3 |\n| Ils ont dealé avec Beleth : mensonge à la hiérarchie et grosse perte de PA (au choix du MJ), mais ils ont survécu et gagné un allié contre nature. | au choix |\n\nLes fiches des PNJ sont dans le fichier « Les quais de Seine 2026 – PNJ ».",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv1-quais-de-seine-2026-fantome-de-h-p-lovecraft-12",
+       "nom": "Fantôme de H. P. Lovecraft",
+       "source": "Âme de l'écrivain, prisonnière de la Marche de Beleth",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 3,
+        "ag": 7,
+        "pe": 8,
+        "vo": 9,
+        "pr": 3,
+        "foi": 10
+       },
+       "def": 9,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 25,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Absorption de volonté",
+         "r": 9
+        },
+        {
+         "n": "Boomerang",
+         "r": 5
+        },
+        {
+         "n": "Malédiction : folie",
+         "r": 8
+        },
+        {
+         "n": "Esprit chaotique",
+         "r": 0
+        },
+        {
+         "n": "Déphasage",
+         "r": 7
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Art 0+ (écriture 2), Défense 4+, Discrétion 5, Discussion 3+, Savoir occulte 1+ (mythe de Cthulhu 3+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Homme d'une trentaine d'années, visage fin et allongé, costume des années 1920, air absent et mélancolique. Il erre toute la nuit sur les quais en regardant l'eau et disparaît à l'aube. N'apparaît sur aucune photo. Vocabulaire ampoulé, débit lent, fort accent anglais. Il refuse de voir que le décor a changé et ne perçoit pas les créatures nées de son esprit. Le détruire libère son âme vers le Purgatoire."
+      },
+      {
+       "id": "mv1-quais-de-seine-2026-mamy-tromblon-12",
+       "nom": "Mamy Tromblon",
+       "source": "Démon de Kronos, grade 2",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 7,
+        "ag": 5,
+        "pe": 9,
+        "vo": 10,
+        "pr": 4,
+        "foi": 9
+       },
+       "def": 7,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 28,
+       "seuilsFix": [
+        5,
+        11,
+        16,
+        22
+       ],
+       "armes": [
+        {
+         "n": "Thompson maudite (attaque multiple)",
+         "att": 9,
+         "prec": 2,
+         "puis": 9,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 4
+        },
+        {
+         "n": "Champ de force",
+         "r": 6
+        },
+        {
+         "n": "Déplacement temporel",
+         "r": 7
+        },
+        {
+         "n": "Perturbation de pouvoir",
+         "r": 5
+        },
+        {
+         "n": "Projection temporelle",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 7
+        }
+       ],
+       "talents": "Corps à corps 3+, Défense 3+, Discrétion 3+, Discussion 6+, Enquête 4, Fouille 4+, Médecine 2+, Sixième sens 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarnée dans une vieille dame bourgeoise : cheveux blancs, manteau de grande maison, caddie de courses à roulettes. Fine limière, discrète et professionnelle, envoyée par l'Enfer enquêter en concurrence avec les PJ. Elle repère vite les anges. Acculée, ou face à un ange isolé la nuit, elle sort du caddie sa mitraillette Thompson à chargeur camembert et arrose en jurant comme un charretier."
+      },
+      {
+       "id": "mv1-quais-de-seine-2026-tom-tom-beleth-12",
+       "nom": "Tom-Tom (Beleth)",
+       "source": "Prince-démon des Cauchemars, incarné en clochard",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nVieux clochard dépenaillé, coupe afro, gilet jaune fluo et pantalon rose bonbon, sale et malodorant. Il pousse un caddie plein d'objets inutiles et sillonne le quartier jour et nuit. Les autres sans-abri l'appellent « Tom le fou ». Vocabulaire de normalien, discours incohérent. Il efface les témoins à travers leurs rêves et corrompt les vidéos gênantes. Hors combat : c'est un prince-démon.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv1-quais-de-seine-2026-sc13",
+     "nom": "Autres PNJ du scénario",
+     "lieu": "",
+     "notes": "PNJ du fichier des personnages qui ne sont cités dans aucune scène en particulier (rencontres, renforts, figurants).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv1-quais-de-seine-2026-memes-zombies-13",
+       "nom": "Mémés zombies",
+       "source": "Familiers de Mamy Tromblon (mortes-vivantes)",
+       "type": "mortvivant",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 5,
+        "pe": 4,
+        "vo": 3,
+        "pr": 6,
+        "foi": 5
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 8,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 6,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Apparence horrifique",
+         "r": 6
+        },
+        {
+         "n": "Jeûne",
+         "r": 0
+        },
+        {
+         "n": "Immunité contre les maladies et les poisons",
+         "r": 0
+        },
+        {
+         "n": "Maladie",
+         "r": 4
+        }
+       ],
+       "talents": "Athlétisme 2, Corps à corps 3, Intimidation 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Deux mamies en grand deuil, visage fardé sous un voile noir de veuve, teint gris et odeur douteuse. Elles crachent, distribuent des taloches aux gamins à trottinette et fouinent partout. Valeurs estimées : mort-vivant typique avec Maladie 2."
+      }
+     ],
+     "live": null,
+     "choix": []
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

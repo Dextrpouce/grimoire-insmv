@@ -1,0 +1,1872 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "fire-and-ice-6-the-roof-is-on-fire-2026",
+   "nom": "Fire and Ice 2026 (scénario 6) – The roof is on fire !",
+   "resume": "Le « contact » qui va envoyer les PJ en mission sert Belial, et Julie aussi. Belial veut faire croire que Julie a éliminé des démons intègres, prêts à dénoncer Crocell et ses Flocons de sang, et qu'elle exécute les ordres d'un Crocell allié aux anges fascistes de la Terre Creuse. C'est le prétexte de sa guerre contre son frère.\n\nLe rapport des PJ sur Raymond (scénario précédent) a fuité vers un démon de Belial. Belial sous-estime le réseau de Crocell. Les PJ sont observés en permanence.\n\nUn PJ de Crocell devrait sentir le piège : voir la fin du scénario sur la loyauté.\n\nDéroulement : Chez Régis (Gilbert absent, Frozen) → Centre de Tri puis fonderie (mission) → villa piégée en Provence → enquête sur Julie, le père François-Xavier, la Terre Creuse et Associates 88 → gagner la confiance de Julie → soirée-massacre filmée → retour à Paris et désillusion.",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « Fire and Ice (scénario 6) – The roof is on fire ! ».\n\nFire and Ice, acte « De bello civili », scénario 2, pour In Nomine Satanis, transposé en 2026. Une mission trop belle pour être vraie, en Provence, qui fait des PJ les instruments de Belial.\n\nAmbiance. Les forces du Mal sont un nid de crabes. Ambiance oppressante, personne n'est digne de confiance, et la villa de rêve est truffée de caméras. En 2026, ajoutez la domotique qui écoute tout, les fausses pistes laissées dans un cloud et une vidéo qui pourrait déclencher une guerre.\n\nAvertissement. La ville où se passe l'action est fictive, comme ses élus et ses associations. L'extrême droite y est représentée sans fard, comme dans l'original : les PJ sont des démons, pas des héros.\n\nCE QUI SE PASSE VRAIMENT\nLe « contact » qui va envoyer les PJ en mission sert Belial, et Julie aussi. Belial veut faire croire que Julie a éliminé des démons intègres, prêts à dénoncer Crocell et ses Flocons de sang, et qu'elle exécute les ordres d'un Crocell allié aux anges fascistes de la Terre Creuse. C'est le prétexte de sa guerre contre son frère.\n\nLe rapport des PJ sur Raymond (scénario précédent) a fuité vers un démon de Belial. Belial sous-estime le réseau de Crocell. Les PJ sont observés en permanence.\n\nUn PJ de Crocell devrait sentir le piège : voir la fin du scénario sur la loyauté.\n\nDéroulement : Chez Régis (Gilbert absent, Frozen) → Centre de Tri puis fonderie (mission) → villa piégée en Provence → enquête sur Julie, le père François-Xavier, la Terre Creuse et Associates 88 → gagner la confiance de Julie → soirée-massacre filmée → retour à Paris et désillusion.",
+   "scenes": [
+    {
+     "id": "fire-and-ice-6-the-roof-is-on-fire-2026-sc1",
+     "nom": "Prologue : la fin des vacances",
+     "lieu": "Station de ski en Savoie – une semaine plus tôt (texte d'ambiance)",
+     "notes": "Texte d'ambiance, à lire ou à résumer. Les PJ n'en savent rien.\n\nDepuis des siècles, quatre démons de Crocell se retrouvent chaque hiver dans un chalet de Savoie : Frimas (grade 3 et supérieur direct des trois autres), Sérac, Kalt et Inlandsis. Cette année, Frimas amène une jeune femme rencontrée en mission, dont il est amoureux. Inlandsis s'en méfie et la provoque. La jeune femme la frappe avec une force surhumaine, carbonise les trois démons d'un geste, puis achève Inlandsis d'une balle en lui annonçant : « C'est la guerre. »\n\nC'est Julie Delahaye. Servez-vous-en pour la mise en scène et la paranoïa.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-julie-delahaye-1",
+       "nom": "Julie Delahaye",
+       "source": "Démon de Belial, grade 2, infiltrée chez Crocell",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 8,
+        "pr": 8,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 23,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Revolver petit calibre",
+         "att": 2,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 6
+        },
+        {
+         "n": "Incendie",
+         "r": 6
+        },
+        {
+         "n": "Éclats de glace",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Non-détection",
+         "r": 4
+        },
+        {
+         "n": "Protection de l'âme",
+         "r": 0
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 6
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        }
+       ],
+       "talents": "Baratin 5, Séduction 5, Défense 3, James Bond girl 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Grande, mince, très jolie. Cheveux châtains à la garçonne, yeux bleus qui virent au vert. Look de jeune catholique sage, maquillage un peu trop appuyé. Officiellement « capitaine du blizzard », agent de terrain de Crocell sans équipe, et conseillère de l'adjoint à la culture. Infiltrée chez Crocell depuis cinq ans pour Belial. Très intelligente, manipulatrice et franchement psychopathe."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-6-the-roof-is-on-fire-2026-sc2",
+     "nom": "1. Mon ami Monsieur Fabien : Chez Régis",
+     "lieu": "Chez Régis, le bar de Jésus – le soir",
+     "notes": "Un soir, Gilbert, paniqué, appelle un PJ. Pas sur son portable, depuis une cabine (il en a trouvé une, Dieu sait où). Rendez-vous dans une heure Chez Régis pour parler de Monsieur Fabien, qu'il trouve « différent ». Il insiste, mais refuse d'en dire plus au téléphone.\n\nRappel. Chez Régis est le bar tenu par Jésus, qui apparaît n'importe où quand on réclame une bière fraîche. On ne peut pas s'y battre.\n\nUne douzaine d'anges et de démons. Une soirée slam organisée par un démon de Morax désespéré par le manque de candidats (poussez les PJ sur scène). Gilbert ne vient pas et ne répond plus. Un grand blond ténébreux (un ange) déclame un texte mystique.\n\nFrozen, un voisin de table, se fait chahuter par trois démons de Belial qui menacent Crocell et ses démons. Jésus menace de les jeter dehors. Frozen vient boire avec les PJ, parle de Belial qui prépare une croisade contre le prince du Froid, puis embraye lourdement sur l'affaire « Raymond gèle les fourgons », les humains à pouvoirs, les secrets de Crocell.\n\nLa vérité : Frozen est un infiltré de Belial, et toute l'altercation est une mise en scène pour le rendre crédible. Faites-le paraître louche. Il prétexte un rendez-vous urgent et s'éclipse. Atmosphère morbide.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-frozen-2",
+       "nom": "« Frozen »",
+       "source": "Infiltré de Belial se prétendant démon de Crocell",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nMaigrichon aux cheveux longs, tee-shirt d'anime. Il se fait chahuter par trois démons de Belial (mise en scène), puis vient boire avec les PJ et les sonde maladroitement sur l'affaire Raymond, les humains à pouvoirs et les manigances de Crocell. Louche à souhait.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-demons-de-belial-gros-bras-de-chez-regis-2",
+       "nom": "Démons de Belial (gros bras de chez Régis)",
+       "source": "Complices de Frozen",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nTrois types sortis d'un mauvais film de mafieux. Pas de bagarre possible Chez Régis.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-gilbert-2",
+       "nom": "Gilbert",
+       "source": "Démon de Morax, grade 1 (Centre de Tri)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 8,
+        "vo": 8,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 18,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Œuvre d'art",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 8
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 4
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 2
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        }
+       ],
+       "talents": "Tartiner de la poésie 7, Trier du courrier 3, Conduite 4, Pilotage 3, Tir 2+ ; avertissement sans frais : gentil",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Paniqué, il appelle les PJ pour leur parler de Monsieur Fabien, qu'il trouve « différent », puis leur pose un lapin. Le lendemain, il prétend avoir fait une fausse alerte et refuse d'en dire plus. Délégué syndical, gardien des lettres non distribuées, poète médiocre, habitué de Chez Régis, bavard une fois éméché."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-monsieur-fabien-2",
+       "nom": "Monsieur Fabien",
+       "source": "Démon de Baalberith, grade 2, chef du Centre de Tri (en réalité Beleth)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 10,
+        "vo": 8,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 24,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 10
+        },
+        {
+         "n": "Boomerang",
+         "r": 6
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Onde de choc",
+         "r": 4
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (administration) 7, Discussion 6, Baratin 4 ; avantage matériel : le Centre de Tri",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Il ignore tout de l'opération et tente de joindre les PJ à plusieurs reprises. S'ils lui répondent, il enquête de son côté. Après coup, il peut confirmer qu'aucune mission officielle ne leur a été adressée."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-sc2-ch1",
+       "q": "Que lâchent les PJ à Frozen ?",
+       "opts": [
+        {
+         "t": "Ils parlent de Raymond et des humains à pouvoirs",
+         "suite": "Belial dispose de leurs confidences. L'existence des Flocons de sang lui est confirmée."
+        },
+        {
+         "t": "Ils restent muets ou le démasquent",
+         "suite": "Frozen file au plus vite. Les PJ ont un premier indice que quelqu'un s'intéresse à eux."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-6-the-roof-is-on-fire-2026-sc3",
+     "nom": "2. Retour au Centre de Tri",
+     "lieu": "Centre de Tri, Paris, puis une aciérie de la banlieue nord",
+     "notes": "Le lendemain, au Centre (de leur propre chef, ou convoqués par Aurélie à 10 h), Gilbert invoque une panne de réveil et affirme que c'était une fausse alerte : il croyait les anges décidés à éliminer Monsieur Fabien après l'affaire précédente. Son histoire ne tient pas debout et il refuse d'en parler. Aurélie l'interrompt : les PJ sont convoqués d'urgence par « les services d'Andromalius », à midi, dans une aciérie de la banlieue nord. Demander Raoul de la part de Dédé.\n\nLa fonderie, dickensienne, l'une des dernières de la région. Raoul, le contremaître, les mène entre les cuves de métal en fusion jusqu'à un local technique miteux. Une demi-heure d'attente, puis arrive le « contact » : costume noir, cravate rouge. Il fait flasher son aura, pose les questions et n'en accepte aucune.\n\nLa mission. Une enveloppe kraft avec la photo de Julie Delahaye, « capitaine du blizzard » chez Crocell. Elle est soupçonnée d'avoir tué son supérieur, Frimas, et trois autres démons pendant leurs vacances, sans autre preuve que sa survie.\n• Phase 1 : enquêter discrètement sur ses activités et sa déviance éventuelle.\n• Phase 2 : gagner sa confiance en se faisant passer pour des alliés, lui faire avouer ses meurtres et ses projets subversifs, avec une preuve matérielle. Une vidéo serait idéale.\n• Sécurité absolue : aucun contact avec leurs relations habituelles ni avec les forces du Mal locales. Ils reçoivent des téléphones neufs ; les leurs restent à Paris.\n• Billets d'avion pour Avignon, un numéro de téléphone (rapport quotidien à 19 h), l'adresse et les clés d'une villa.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-julie-delahaye-3",
+       "nom": "Julie Delahaye",
+       "source": "Démon de Belial, grade 2, infiltrée chez Crocell",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 8,
+        "pr": 8,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 23,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Revolver petit calibre",
+         "att": 2,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 6
+        },
+        {
+         "n": "Incendie",
+         "r": 6
+        },
+        {
+         "n": "Éclats de glace",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Non-détection",
+         "r": 4
+        },
+        {
+         "n": "Protection de l'âme",
+         "r": 0
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 6
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        }
+       ],
+       "talents": "Baratin 5, Séduction 5, Défense 3, James Bond girl 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Grande, mince, très jolie. Cheveux châtains à la garçonne, yeux bleus qui virent au vert. Look de jeune catholique sage, maquillage un peu trop appuyé. Officiellement « capitaine du blizzard », agent de terrain de Crocell sans équipe, et conseillère de l'adjoint à la culture. Infiltrée chez Crocell depuis cinq ans pour Belial. Très intelligente, manipulatrice et franchement psychopathe."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-le-contact-pete-sec-de-la-fonderie-3",
+       "nom": "Le « contact » (pète-sec de la fonderie)",
+       "source": "Démon de Belial se faisant passer pour un agent d'Andromalius",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nTrentenaire en costume et chemise noirs, cravate rouge, petites lunettes cerclées de fer. Antipathique et spartiate. Il joue au chat et à la souris, pose les questions, ne répond à rien. Rapport quotidien exigé à 19 h. Il monte toute l'opération pour Belial, fait surveiller les PJ, puis disparaît.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-gilbert-3",
+       "nom": "Gilbert",
+       "source": "Démon de Morax, grade 1 (Centre de Tri)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 8,
+        "vo": 8,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 18,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Œuvre d'art",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 8
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 4
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 2
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        }
+       ],
+       "talents": "Tartiner de la poésie 7, Trier du courrier 3, Conduite 4, Pilotage 3, Tir 2+ ; avertissement sans frais : gentil",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Paniqué, il appelle les PJ pour leur parler de Monsieur Fabien, qu'il trouve « différent », puis leur pose un lapin. Le lendemain, il prétend avoir fait une fausse alerte et refuse d'en dire plus. Délégué syndical, gardien des lettres non distribuées, poète médiocre, habitué de Chez Régis, bavard une fois éméché."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-aurelie-3",
+       "nom": "Aurélie",
+       "source": "Démon de Baalberith, grade 0 (secrétaire du Centre de Tri)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 10,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 10,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 7,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Charme",
+         "r": 5
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 2
+        },
+        {
+         "n": "Polymorphie",
+         "r": 2
+        }
+       ],
+       "talents": "Corps à corps 3+, Baratin 4+, Hobby (vélo) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Elle coupe court aux explications de Gilbert et transmet la convocation « des services d'Andromalius ». Elle sait qu'il s'agit d'un ami du Daemonis Maleficum, serviteur de Belial, et se taira. Secrétaire bavarde et épuisante, elle fait chaque matin à vélo électrique la tournée des boîtes aux lettres secrètes."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-monsieur-fabien-3",
+       "nom": "Monsieur Fabien",
+       "source": "Démon de Baalberith, grade 2, chef du Centre de Tri (en réalité Beleth)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 10,
+        "vo": 8,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 24,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 10
+        },
+        {
+         "n": "Boomerang",
+         "r": 6
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Onde de choc",
+         "r": 4
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (administration) 7, Discussion 6, Baratin 4 ; avantage matériel : le Centre de Tri",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Il ignore tout de l'opération et tente de joindre les PJ à plusieurs reprises. S'ils lui répondent, il enquête de son côté. Après coup, il peut confirmer qu'aucune mission officielle ne leur a été adressée."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-sc3-ch1",
+       "q": "Monsieur Fabien appelle, que font les PJ ?",
+       "opts": [
+        {
+         "t": "Ils respectent la consigne et ne répondent pas",
+         "suite": "Personne ne vérifie la mission. Le piège se referme normalement."
+        },
+        {
+         "t": "Ils répondent malgré l'interdiction",
+         "suite": "Si les PJ ont encore sa confiance, Monsieur Fabien enquête de son côté et découvre qu'aucune mission officielle n'existe. Le contact, qui les surveille, peut remarquer cette désobéissance."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-6-the-roof-is-on-fire-2026-sc4",
+     "nom": "3. Stalag-en-Provence : la villa",
+     "lieu": "Ville provençale à municipalité d'extrême droite (près d'Avignon) – villa des forces du Mal",
+     "notes": "La ville, près d'Avignon, est fictive : une cité fondée par une légion romaine, avec son théâtre antique, son arc de triomphe et un festival de théâtre en déclin depuis que la municipalité d'extrême droite, réélue au premier tour, l'a « recentré sur les racines ». Pas de troisième force à craindre ici.\n\nLa villa, à quelques kilomètres : piscine à débordement, alarme connectée (code 666), maison intelligente pilotée à la voix, tout le confort. Sur le miroir du salon, une enveloppe : une clé et des indications pour une porte dérobée sous l'escalier, qui mène à un réduit derrière la glace sans tain (de la place pour une caméra sur trépied et un micro). Les PJ devraient se croire bien servis.\n\nLe piège : toute la villa est truffée de caméras et de micros intégrés à la construction, en plus de l'assistant vocal qui écoute tout. Pour les détecter, il faut les chercher explicitement et réussir un test de Perception incroyable (une seule tentative par personnage).\n\nSur la table du salon : quelques milliers d'euros en petites coupures et un dossier sur Julie (adresse, poste à la mairie, affectation officielle d'agent de terrain sans équipe, adresse de son supérieur).\n\nLa maison de Frimas (Jacob Stern dans le civil) : grande bâtisse impersonnelle mais de bon goût. Il faut couper l'alarme, sinon des vigiles nerveux de la gâchette débarquent. Aucun document de travail. Personne n'a remarqué sa disparition : Crocell est occupé à rattraper ses Flocons de sang.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-julie-delahaye-4",
+       "nom": "Julie Delahaye",
+       "source": "Démon de Belial, grade 2, infiltrée chez Crocell",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 8,
+        "pr": 8,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 23,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Revolver petit calibre",
+         "att": 2,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 6
+        },
+        {
+         "n": "Incendie",
+         "r": 6
+        },
+        {
+         "n": "Éclats de glace",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Non-détection",
+         "r": 4
+        },
+        {
+         "n": "Protection de l'âme",
+         "r": 0
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 6
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        }
+       ],
+       "talents": "Baratin 5, Séduction 5, Défense 3, James Bond girl 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Grande, mince, très jolie. Cheveux châtains à la garçonne, yeux bleus qui virent au vert. Look de jeune catholique sage, maquillage un peu trop appuyé. Officiellement « capitaine du blizzard », agent de terrain de Crocell sans équipe, et conseillère de l'adjoint à la culture. Infiltrée chez Crocell depuis cinq ans pour Belial. Très intelligente, manipulatrice et franchement psychopathe."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-sc4-ch1",
+       "q": "L'alarme de la maison de Frimas ?",
+       "opts": [
+        {
+         "t": "Ils la neutralisent",
+         "suite": "Visite tranquille. Rien d'exploitable."
+        },
+        {
+         "t": "Ils la déclenchent",
+         "suite": "Une équipe de vigiles armés et nerveux arrive. Fuite ou affrontement discret."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-6-the-roof-is-on-fire-2026-sc5",
+     "nom": "4. La jeune fille et l'Abwehr : l'enquête",
+     "lieu": "Mairie, presbytère de FX, siège d'A88 à Marseille, villa de « Marcel Dumont » – quelques jours",
+     "notes": "Julie. Conseillère de l'adjoint à la culture, jugée efficace et charmante. Elle prépare un festival sur « l'identité romaine et chrétienne » de la ville, placé sous le patronage d'un cardinal pour plaire à l'électorat catholique. Elle poste des photos de messe en latin sur Instagram.\n\nLe père François-Xavier de Mollebranche. Julie le fréquente. Curé intégriste de vieille noblesse, il est en réalité un ange de Joseph lié à la Terre Creuse. Facile à renseigner : prosélyte, défenseur de « l'ordre moral et de la civilisation », il finance des associations et la mairie, et anime une chaîne YouTube de sermons. Il est très paranoïaque si on le file.\n• Lundi soir : messe angélique chez lui pour un ange de Laurent, deux de Daniel et un de Walther. Danger si les PJ se font repérer.\n• Mercredi soir : réunion locale de la Terre Creuse : Julie, Helmut le sorcier et ses deux chiens renégats, deux employés de mairie, un commissaire de police, un cousin du maire.\n\nLes humains, interrogés, avouent vite : une société secrète qui veut unir l'extrême droite mondiale. FX garde dans un coffre des rapports, des comptes rendus (agressions, collectes de fonds, lobbying contre une mosquée) et des factures d'Associates 88.\n\nAssociates 88 (A88). Une officine de « conseil en sécurité » très à droite. Siège fictif dans un centre de domiciliation à Marseille, site web générique, un commercial mercenaire qui fait signer les contrats. Le PDG, « Marcel Dumont », n'existe pas. A88 paie le loyer d'un studio voisin de la villa des PJ. Un cambriolage, physique ou informatique, révèle que A88 appartient à Hyperborea Financing, la structure financière de la Terre Creuse, et relie ses devis aux factures de FX (audit d'une usine pétrochimique appartenant au neveu d'un élu, audit de la ville payé par FX, enquêtes privées).\n\nC'est Julie qui gère A88 pour Belial. On peut la voir y venir. Elle a semé des pistes dans la corbeille de son espace cloud, mal vidée exprès : des dossiers sur les quatre démons de Crocell tués, une liste d'humains de la région dotés de pouvoirs de froid (dont Gaspard Tullier, en ville), et un vieux message où elle annonce vouloir éliminer les « nuisibles » fidèles à un combat stupide avant de lancer la grande offensive contre « B. ». Belial a réellement fourni ces pouvoirs à ces humains, lors d'une visite où Julie s'est présentée comme servante du prince du Froid.\n\nGaspard Tullier, petit proxénète local menacé, se met à table et dénonce Julie.\n\nFin de phase : l'enquête a été trop facile. Le contact félicite les PJ, promet de grandes récompenses et ordonne la phase 2.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-julie-delahaye-5",
+       "nom": "Julie Delahaye",
+       "source": "Démon de Belial, grade 2, infiltrée chez Crocell",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 8,
+        "pr": 8,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 23,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Revolver petit calibre",
+         "att": 2,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 6
+        },
+        {
+         "n": "Incendie",
+         "r": 6
+        },
+        {
+         "n": "Éclats de glace",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Non-détection",
+         "r": 4
+        },
+        {
+         "n": "Protection de l'âme",
+         "r": 0
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 6
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        }
+       ],
+       "talents": "Baratin 5, Séduction 5, Défense 3, James Bond girl 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Grande, mince, très jolie. Cheveux châtains à la garçonne, yeux bleus qui virent au vert. Look de jeune catholique sage, maquillage un peu trop appuyé. Officiellement « capitaine du blizzard », agent de terrain de Crocell sans équipe, et conseillère de l'adjoint à la culture. Infiltrée chez Crocell depuis cinq ans pour Belial. Très intelligente, manipulatrice et franchement psychopathe."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-pere-francois-xavier-de-mollebranche-5",
+       "nom": "Père François-Xavier de Mollebranche",
+       "source": "Ange de Joseph, grade 1 (Terre Creuse)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 10,
+        "vo": 8,
+        "pr": 4,
+        "foi": 7
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 15,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Torture",
+         "r": 6
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 4
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        }
+       ],
+       "talents": "Combat 4, Aisance sociale 3, Conspuer le complot judéo-bolchévico-maçonnique 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Curé quinquagénaire sec et austère, toujours en noir, issu d'une vieille lignée noble très influente dans la région. Intégriste assumé, il finance l'extrême droite locale et anime une chaîne YouTube de sermons. Membre de la Terre Creuse sans être officiellement renégat. Très paranoïaque, peu intelligent mais extrêmement opiniâtre : il se bat jusqu'à la mort."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-helmut-5",
+       "nom": "Helmut",
+       "source": "Sorcier (Terre Creuse)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 4,
+        "vo": 8,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Langue (français), Discussion 3, Médecine 4, Dressage 4, Ésotérisme de pacotille 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Gros bonhomme chauve, petites lunettes cerclées de fer, transpire beaucoup, accent bavarois pénible. Passions : chiens de combat, sorcellerie et avènement du IVe Reich, sur des forums cryptés. En combat, il lâche ses chiens, tente un sort de protection, puis fuit le plus loin possible.\n\nSorcellerie : Haute sorcellerie 3, Pentacle pour ange 4, Pentacle pour démon 4, Invocation d'un ange 5, Invocation d'un démon 5, Demande à un ange 3, Demande à un démon 4, Contrôle d'un ange 3, Contrôle d'un démon 4, Basse sorcellerie 3. Sorts annexes : Vrai nom, Protection."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-le-contact-pete-sec-de-la-fonderie-5",
+       "nom": "Le « contact » (pète-sec de la fonderie)",
+       "source": "Démon de Belial se faisant passer pour un agent d'Andromalius",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nTrentenaire en costume et chemise noirs, cravate rouge, petites lunettes cerclées de fer. Antipathique et spartiate. Il joue au chat et à la souris, pose les questions, ne répond à rien. Rapport quotidien exigé à 19 h. Il monte toute l'opération pour Belial, fait surveiller les PJ, puis disparaît.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-demons-de-belial-gros-bras-de-chez-regis-5",
+       "nom": "Démons de Belial (gros bras de chez Régis)",
+       "source": "Complices de Frozen",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nTrois types sortis d'un mauvais film de mafieux. Pas de bagarre possible Chez Régis.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-gaspard-tullier-5",
+       "nom": "Gaspard Tullier",
+       "source": "Petit proxénète local (fausse piste)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nFigure sur la liste d'humains à pouvoirs de froid laissée par Julie. Petit maquereau minable : menacé, il se met à table aussitôt et dénonce Julie.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-membres-humains-de-la-terre-creuse-5",
+       "nom": "Membres humains de la Terre Creuse",
+       "source": "Employés de mairie, commissaire, cousin du maire",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nIls ignorent tout des anges et des démons et croient appartenir à une société secrète qui unit l'extrême droite mondiale. Ils parlent facilement sous la pression.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-sc5-ch1",
+       "q": "Quelle piste en priorité ?",
+       "opts": [
+        {
+         "t": "Filer FX et ses réunions",
+         "suite": "Découverte de la Terre Creuse. Risque de se faire repérer par FX ou par les anges du lundi."
+        },
+        {
+         "t": "Cambrioler A88",
+         "suite": "Le lien avec Hyperborea Financing et les pistes « plantées » par Julie."
+        },
+        {
+         "t": "Faire parler Gaspard ou un humain de la Terre Creuse",
+         "suite": "Aveux rapides. Gaspard dénonce Julie, les humains décrivent la société secrète et le coffre de FX."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-6-the-roof-is-on-fire-2026-sc6",
+     "nom": "5. Frankreich über alles : gagner la confiance de Julie",
+     "lieu": "Ville et villa des PJ",
+     "notes": "Partie très ouverte : improvisez selon les initiatives des joueurs. Julie se montre méfiante, puis teste les PJ en les faisant parler de Crocell, de Belial et des forces du Mal.\n\nQuand elle semble prête à céder, le contact « aide ». Il prévient anonymement Prôkk, un vrai démon d'Andromalius fraîchement incarné, censé n'être qu'un familier. Julie vient se réfugier chez les PJ et avoue avoir des choses graves à se reprocher, qui menacent Crocell. Elle s'est laissé filer exprès. Prôkk déboule dans le salon en accusant tout le monde de trahison : les PJ doivent le faire disparaître pour gagner la confiance de Julie. Il ne tient guère plus d'un tour.\n\nLes aveux de Julie, devant les caméras de la villa : Crocell veut renverser Belial. Il a levé une armée mondiale d'humains à pouvoirs et attend son heure. Julie s'est alliée aux anges d'une organisation secrète fasciste interdite par le Bien, que Crocell noyaute pour asseoir sa suprématie en Enfer. Elle propose de présenter ses amis aux PJ le soir même, vers 20 h.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-julie-delahaye-6",
+       "nom": "Julie Delahaye",
+       "source": "Démon de Belial, grade 2, infiltrée chez Crocell",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 8,
+        "pr": 8,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 23,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Revolver petit calibre",
+         "att": 2,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 6
+        },
+        {
+         "n": "Incendie",
+         "r": 6
+        },
+        {
+         "n": "Éclats de glace",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Non-détection",
+         "r": 4
+        },
+        {
+         "n": "Protection de l'âme",
+         "r": 0
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 6
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        }
+       ],
+       "talents": "Baratin 5, Séduction 5, Défense 3, James Bond girl 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Grande, mince, très jolie. Cheveux châtains à la garçonne, yeux bleus qui virent au vert. Look de jeune catholique sage, maquillage un peu trop appuyé. Officiellement « capitaine du blizzard », agent de terrain de Crocell sans équipe, et conseillère de l'adjoint à la culture. Infiltrée chez Crocell depuis cinq ans pour Belial. Très intelligente, manipulatrice et franchement psychopathe."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-prokk-6",
+       "nom": "Prôkk",
+       "source": "Démon d'Andromalius, grade 0",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 4,
+        "pe": 10,
+        "vo": 10,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 9,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Humanité",
+         "r": 4
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 2
+        },
+        {
+         "n": "Télékinésie",
+         "r": 2
+        },
+        {
+         "n": "Télépathie",
+         "r": 2
+        }
+       ],
+       "talents": "Culture générale 3 (droit 5), Discussion 5, Baratin 4, Voir le Bien partout 6",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Allure d'étudiant en droit modèle (veste de chasse, mocassins cirés, pantalon à pli), crâne rasé sous un chapeau pour cacher la repousse de ses cheveux bleu cobalt (avertissement sans frais). Fraîchement incarné, vrai serviteur d'Andromalius, prévenu anonymement par le faux contact. Il ne devrait pas tenir plus d'un tour face aux PJ."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-le-contact-pete-sec-de-la-fonderie-6",
+       "nom": "Le « contact » (pète-sec de la fonderie)",
+       "source": "Démon de Belial se faisant passer pour un agent d'Andromalius",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nTrentenaire en costume et chemise noirs, cravate rouge, petites lunettes cerclées de fer. Antipathique et spartiate. Il joue au chat et à la souris, pose les questions, ne répond à rien. Rapport quotidien exigé à 19 h. Il monte toute l'opération pour Belial, fait surveiller les PJ, puis disparaît.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-demons-de-belial-gros-bras-de-chez-regis-6",
+       "nom": "Démons de Belial (gros bras de chez Régis)",
+       "source": "Complices de Frozen",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nTrois types sortis d'un mauvais film de mafieux. Pas de bagarre possible Chez Régis.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-sc6-ch1",
+       "q": "Que font les PJ de Prôkk ?",
+       "opts": [
+        {
+         "t": "Ils l'éliminent",
+         "suite": "Julie leur fait confiance et passe aux aveux. Un vrai serviteur d'Andromalius a disparu, avec des conséquences possibles plus tard."
+        },
+        {
+         "t": "Ils l'épargnent ou le protègent",
+         "suite": "Julie se méfie, la phase 2 se complique. Prôkk peut témoigner plus tard auprès d'Andromalius."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-6-the-roof-is-on-fire-2026-sc7",
+     "nom": "6. La soirée chez les PJ",
+     "lieu": "Villa des PJ – vers 20 h",
+     "notes": "L'ordre du contact : faire parler les invités au maximum devant les caméras, puis éliminer tout le monde, de manière à devoir utiliser leurs pouvoirs à l'image.\n\nLes invités : FX, Helmut et ses deux chiens (Sieg hurle à la mort, Heil souille les tapis). FX se bat jusqu'à la mort. Helmut lâche les chiens, lance un sort de protection et fuit.\n\nQuand le combat s'engage, Julie simule sa mort grâce à Téléportation et s'éclipse. Elle est très dangereuse : elle peut prendre trop de plaisir à tuer, et aller confier à FX l'existence des PJ. Acculée, elle encaisse un ou deux coups, puis se téléporte.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-julie-delahaye-7",
+       "nom": "Julie Delahaye",
+       "source": "Démon de Belial, grade 2, infiltrée chez Crocell",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 8,
+        "pr": 8,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 23,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Revolver petit calibre",
+         "att": 2,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 6
+        },
+        {
+         "n": "Incendie",
+         "r": 6
+        },
+        {
+         "n": "Éclats de glace",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Non-détection",
+         "r": 4
+        },
+        {
+         "n": "Protection de l'âme",
+         "r": 0
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 6
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        }
+       ],
+       "talents": "Baratin 5, Séduction 5, Défense 3, James Bond girl 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Grande, mince, très jolie. Cheveux châtains à la garçonne, yeux bleus qui virent au vert. Look de jeune catholique sage, maquillage un peu trop appuyé. Officiellement « capitaine du blizzard », agent de terrain de Crocell sans équipe, et conseillère de l'adjoint à la culture. Infiltrée chez Crocell depuis cinq ans pour Belial. Très intelligente, manipulatrice et franchement psychopathe."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-helmut-7",
+       "nom": "Helmut",
+       "source": "Sorcier (Terre Creuse)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 4,
+        "vo": 8,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Langue (français), Discussion 3, Médecine 4, Dressage 4, Ésotérisme de pacotille 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Gros bonhomme chauve, petites lunettes cerclées de fer, transpire beaucoup, accent bavarois pénible. Passions : chiens de combat, sorcellerie et avènement du IVe Reich, sur des forums cryptés. En combat, il lâche ses chiens, tente un sort de protection, puis fuit le plus loin possible.\n\nSorcellerie : Haute sorcellerie 3, Pentacle pour ange 4, Pentacle pour démon 4, Invocation d'un ange 5, Invocation d'un démon 5, Demande à un ange 3, Demande à un démon 4, Contrôle d'un ange 3, Contrôle d'un démon 4, Basse sorcellerie 3. Sorts annexes : Vrai nom, Protection."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-sieg-7",
+       "nom": "Sieg",
+       "source": "Clébard renégat de Daniel, grade 0",
+       "type": "renegat_a",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 10,
+        "pe": 8,
+        "vo": 4,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 9,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Morsure",
+         "att": 12,
+         "prec": -1,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Décharge électrique",
+         "r": 2
+        },
+        {
+         "n": "Peur",
+         "r": 4
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 2
+        }
+       ],
+       "talents": "Corps à corps 6, Athlétisme 5, Défense 5, Aboyer comme un cinglé 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Ancien ange de Daniel passé à la Terre Creuse. Invoqué par Helmut pour échapper à la dissection de Joseph, il n'a pu s'incarner que dans un de ses deux rottweilers. Énorme molosse noir. Avertissement sans frais : yeux blancs. Hurle à la mort."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-heil-7",
+       "nom": "Heil",
+       "source": "Clébard renégat de Daniel, grade 0",
+       "type": "renegat_a",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 10,
+        "pe": 8,
+        "vo": 4,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 9,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Morsure",
+         "att": 12,
+         "prec": -1,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Détection du danger",
+         "r": 2
+        },
+        {
+         "n": "Déphasage",
+         "r": 4
+        },
+        {
+         "n": "Jet d'eau bénite",
+         "r": 4
+        }
+       ],
+       "talents": "Corps à corps 6, Athlétisme 5, Défense 5, Chier dans la maison 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Même histoire que Sieg, dans l'autre rottweiler. Avertissement sans frais : colérique. Souille les tapis."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-le-contact-pete-sec-de-la-fonderie-7",
+       "nom": "Le « contact » (pète-sec de la fonderie)",
+       "source": "Démon de Belial se faisant passer pour un agent d'Andromalius",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nTrentenaire en costume et chemise noirs, cravate rouge, petites lunettes cerclées de fer. Antipathique et spartiate. Il joue au chat et à la souris, pose les questions, ne répond à rien. Rapport quotidien exigé à 19 h. Il monte toute l'opération pour Belial, fait surveiller les PJ, puis disparaît.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-sc7-ch1",
+       "q": "Comment tourne la soirée ?",
+       "opts": [
+        {
+         "t": "Les PJ exécutent les ordres et tuent les invités",
+         "suite": "Vidéo complète, avec pouvoirs démoniaques, ange et renégats tués à l'écran. Julie « meurt » (téléportée)."
+        },
+        {
+         "t": "Les PJ refusent ou flairent le piège",
+         "suite": "Pas de vidéo exploitable. Le contact menace, et Julie disparaît quand même. Monsieur Fabien peut devenir un allié."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-6-the-roof-is-on-fire-2026-sc8",
+     "nom": "7. Épilogue : retour à Paris",
+     "lieu": "Aéroport d'Avignon, puis Paris",
+     "notes": "Les PJ déposent la clé USB dans une consigne automatique de l'aéroport d'Avignon, avec un code reçu par SMS. Le contact les félicite au téléphone et promet des récompenses qui ne viendront jamais : la mission n'était pas officielle.\n\nLe contact est ensuite introuvable. Il n'est jamais revenu à la fonderie, personne ne le connaît, et son numéro n'est plus attribué. Monsieur Fabien, sollicité, vérifie : aucune mission d'Andromalius ne leur a été adressée. Aurélie ne dira rien : elle sait qu'il s'agit d'un serviteur de Belial, ami du Daemonis Maleficum.\n\nLes PJ doivent se sentir floués… à raison. Ils viennent de fournir à Belial ses preuves contre Crocell.\n\nPJ fidèles à Belial ou à Crocell. Un PJ de Belial peut être discrètement félicité par sa hiérarchie, et invité à se taire. Un PJ de Crocell qui a compris le piège peut prévenir son prince, au risque d'être considéré comme un traître par le reste de l'équipe. Dans tous les cas, ne récompensez pas la mission : il n'y a aucun PA, puisque personne ne l'a commandée.\n\nLes fiches des PNJ sont dans le fichier « Fire and Ice 06 – The roof is on fire 2026 – PNJ ».",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-le-contact-pete-sec-de-la-fonderie-8",
+       "nom": "Le « contact » (pète-sec de la fonderie)",
+       "source": "Démon de Belial se faisant passer pour un agent d'Andromalius",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nTrentenaire en costume et chemise noirs, cravate rouge, petites lunettes cerclées de fer. Antipathique et spartiate. Il joue au chat et à la souris, pose les questions, ne répond à rien. Rapport quotidien exigé à 19 h. Il monte toute l'opération pour Belial, fait surveiller les PJ, puis disparaît.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-demons-de-belial-gros-bras-de-chez-regis-8",
+       "nom": "Démons de Belial (gros bras de chez Régis)",
+       "source": "Complices de Frozen",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nTrois types sortis d'un mauvais film de mafieux. Pas de bagarre possible Chez Régis.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-aurelie-8",
+       "nom": "Aurélie",
+       "source": "Démon de Baalberith, grade 0 (secrétaire du Centre de Tri)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 10,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 10,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 7,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Charme",
+         "r": 5
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 2
+        },
+        {
+         "n": "Polymorphie",
+         "r": 2
+        }
+       ],
+       "talents": "Corps à corps 3+, Baratin 4+, Hobby (vélo) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Elle coupe court aux explications de Gilbert et transmet la convocation « des services d'Andromalius ». Elle sait qu'il s'agit d'un ami du Daemonis Maleficum, serviteur de Belial, et se taira. Secrétaire bavarde et épuisante, elle fait chaque matin à vélo électrique la tournée des boîtes aux lettres secrètes."
+      },
+      {
+       "id": "fire-and-ice-6-the-roof-is-on-fire-2026-monsieur-fabien-8",
+       "nom": "Monsieur Fabien",
+       "source": "Démon de Baalberith, grade 2, chef du Centre de Tri (en réalité Beleth)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 10,
+        "vo": 8,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 24,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 10
+        },
+        {
+         "n": "Boomerang",
+         "r": 6
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Onde de choc",
+         "r": 4
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (administration) 7, Discussion 6, Baratin 4 ; avantage matériel : le Centre de Tri",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Il ignore tout de l'opération et tente de joindre les PJ à plusieurs reprises. S'ils lui répondent, il enquête de son côté. Après coup, il peut confirmer qu'aucune mission officielle ne leur a été adressée."
+      }
+     ],
+     "live": null,
+     "choix": []
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

@@ -1,0 +1,3476 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "fire-and-ice-12-run-like-hell-2026",
+   "nom": "Fire and Ice 2026 (scénario 12) – Run like Hell",
+   "resume": "Ce que trame Baalberith. Depuis la destitution partielle d'Andromalius, il contrôle ses outils de surveillance (le Labyrinthe, la CRD) et a retrouvé Andrealphus en recoupant les dossiers des agents d'Andromalius. Double manœuvre : occuper Baal hors de l'Enfer en lui signalant le prince, et faire écraser les PJ, devenus gênants, entre les forces en présence, grâce à un Message officiel qui est une bombe à retardement.\n\nBaal a confié l'affaire à son lieutenant Thomas Hobbes, avec Knut Freihart et Lisa Lockerby : ramener Andrealphus, de gré ou de force. Une équipe de la Garde carmine de Belial, avertie par une fuite, arrive peu après.\n\nCe qu'a fait Andrealphus. Après le CHU Louis-Pasteur, il a fui en Macédoine du Nord (Polymorphie, Invisibilité, Téléportation) : quelques semaines de plaisirs, puis un besoin impérieux de rentrer en France. Dans une station-service slovaque, il a dévoré les parties intimes d'une demi-douzaine de clients et s'est fait repérer par Geneviève Lehmann, une ex-Andromalius passée chez Baalberith, qui l'a suivi jusqu'à Bâle.\n\nConsignes. Andrealphus ne doit pas mourir : trichez pour qu'il s'échappe. Thomas Hobbes non plus. La fin de l'action en Suisse doit être frustrante : compensez par de petits cadeaux.\n\nPP d'Andrealphus : 5 avant l'opéra, 0 après la poursuite, 3 à Grindelwald, 9 après avoir dévoré Hans Helmut.",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « Fire and Ice (scénario 12) – Run like Hell ».\n\nFire and Ice 2, acte « Et Nox Facta Est », scénario 3, pour In Nomine Satanis, transposé en 2026. Suite directe de « La Bibliothèque du Marchand de Sable ». Bâle, l'opéra, une poursuite en voiture, un chalet à Grindelwald et une descente à ski, puis la traque d'une taupe au Centre de Tri.\n\nAmbiance. Espionnage à la James Bond, diplomatie tendue et grosses bagarres. Si les joueurs ne comprennent pas tout, ils se concentreront vite sur des problèmes pratiques : survivre, et savoir qui veut les tuer. L'explication (pourquoi Belial veut Yolande et son fœtus) viendra plus tard dans la campagne.\n\nCE QUI SE PASSE VRAIMENT\nCe que trame Baalberith. Depuis la destitution partielle d'Andromalius, il contrôle ses outils de surveillance (le Labyrinthe, la CRD) et a retrouvé Andrealphus en recoupant les dossiers des agents d'Andromalius. Double manœuvre : occuper Baal hors de l'Enfer en lui signalant le prince, et faire écraser les PJ, devenus gênants, entre les forces en présence, grâce à un Message officiel qui est une bombe à retardement.\n\nBaal a confié l'affaire à son lieutenant Thomas Hobbes, avec Knut Freihart et Lisa Lockerby : ramener Andrealphus, de gré ou de force. Une équipe de la Garde carmine de Belial, avertie par une fuite, arrive peu après.\n\nCe qu'a fait Andrealphus. Après le CHU Louis-Pasteur, il a fui en Macédoine du Nord (Polymorphie, Invisibilité, Téléportation) : quelques semaines de plaisirs, puis un besoin impérieux de rentrer en France. Dans une station-service slovaque, il a dévoré les parties intimes d'une demi-douzaine de clients et s'est fait repérer par Geneviève Lehmann, une ex-Andromalius passée chez Baalberith, qui l'a suivi jusqu'à Bâle.\n\nConsignes. Andrealphus ne doit pas mourir : trichez pour qu'il s'échappe. Thomas Hobbes non plus. La fin de l'action en Suisse doit être frustrante : compensez par de petits cadeaux.\n\nPP d'Andrealphus : 5 avant l'opéra, 0 après la poursuite, 3 à Grindelwald, 9 après avoir dévoré Hans Helmut.\n\nCHRONOLOGIE\n| Jour | Événements |\n|---|---|\n| J-5 | Geneviève Lehmann retrouve la trace d'Andrealphus et prévient sa hiérarchie. |\n| J-3 | Baalberith rend visite à Baal et lui apprend la nouvelle. Un serviteur indiscret de Baal informe Belial, qui envoie une équipe à Bâle. |\n| J-1 | Baalberith fabrique le faux ordre de mission des PJ et rédige le Message officiel, qu'il envoie à Aurélie. |\n| J1 | Briefing au Centre de Tri, départ pour Bâle. |\n| J2 | Rendez-vous sur le Rhin avec Geneviève, enquête bâloise, soirée à l'opéra, poursuite et bagarre. |\n| J3 | Grindelwald, approche du chalet, poursuite et grosse bagarre à la station. |\n| J4-6 | Retour à Paris, enquête sur Aurélie, Alonzo, démantèlement de cette branche du Daemonis Maleficum. |",
+   "scenes": [
+    {
+     "id": "fire-and-ice-12-run-like-hell-2026-sc1",
+     "nom": "1. Briefing urgentissime",
+     "lieu": "Centre de Tri, bureau de Monsieur Fabien – J1",
+     "notes": "Les PJ sortent à peine de la MRC, épuisés, quand Monsieur Fabien les attire dans son bureau : fumée de pipe au plafond, percolateur en fin de cycle, Gilbert et Aurélie déjà installés.\n\nLa version officielle. Yolande Jolimont a été repérée à Bâle, en Suisse alémanique, par une ex-Andromalius lancée à ses trousses. La hiérarchie a choisi les PJ : ce sont les seuls démons en service à avoir vu le prince du Sexe dans son corps d'emprunt et à avoir survécu. Mission : aller à Bâle, contacter Geneviève Lehmann, convenir d'un plan et convaincre Andrealphus de rentrer aux Enfers.\n\nSi les joueurs trouvent le plan bien mince, Fabien précise : filer en Suisse, ne pas perdre Yolande de vue et attendre les ordres. Billets de TGV en première, une grosse liasse de francs suisses, le numéro du contact. Départ dans deux heures : valises, fromages et armes lourdes.\n\nEn coulisses. L'ordre de mission est un faux fabriqué par Baalberith.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-monsieur-fabien-1",
+       "nom": "Monsieur Fabien",
+       "source": "Démon de Baalberith, grade 2, chef du Centre de Tri (en réalité Beleth)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 10,
+        "vo": 8,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 24,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 10
+        },
+        {
+         "n": "Boomerang",
+         "r": 6
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Onde de choc",
+         "r": 4
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (administration) 7, Discussion 6, Baratin 4 ; avantage matériel : le Centre de Tri",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Il briefe les PJ sur la « mission » à Bâle sans savoir que l'ordre est un faux. Interrogé sur l'enveloppe, il dit faire confiance à Aurélie, mais Beleth vérifie de son côté et grille sa couverture."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-gilbert-1",
+       "nom": "Gilbert",
+       "source": "Démon de Morax, grade 1 (Centre de Tri)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 8,
+        "vo": 8,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 18,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Œuvre d'art",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 8
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 4
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 2
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        }
+       ],
+       "talents": "Tartiner de la poésie 7, Trier du courrier 3, Conduite 4, Pilotage 3, Tir 2+ ; avertissement sans frais : gentil",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Présent au briefing, soutien logistique au retour."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-aurelie-1",
+       "nom": "Aurélie",
+       "source": "Démon de Baalberith, grade 0, secrétaire du Centre de Tri, taupe du Daemonis Maleficum",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 10,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 10,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 7,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Charme",
+         "r": 5
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 2
+        },
+        {
+         "n": "Polymorphie",
+         "r": 2
+        }
+       ],
+       "talents": "Corps à corps 3+, Baratin 4+, Hobby (vélo) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Elle remet aux PJ le faux Message officiel sur le quai de la gare et insiste au téléphone pour qu'il soit remis. Démasquée, elle change du tout au tout : elle crache, injurie, grimace, ne dit rien et tente de tuer ses geôliers ou de les monter les uns contre les autres."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-genevieve-lehmann-1",
+       "nom": "Geneviève Lehmann",
+       "source": "Démon de Baalberith, grade 0 (ex-Andromalius, grade 2), le contact à Bâle",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 22,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Fleuret maudit mineur",
+         "att": 8,
+         "prec": 3,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Humanité",
+         "r": 8
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Détection du bien",
+         "r": 6
+        },
+        {
+         "n": "Télékinésie",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 4
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 2
+        },
+        {
+         "n": "Invisibilité",
+         "r": 2
+        }
+       ],
+       "talents": "Séduction 5, Conduite 4, Défense 4, Combat 4, Porter des bas résille 4, Découper des aloyaux de chippendales 3 ; avertissement sans frais : besoin de jeunesse",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petite sexagénaire menue et pimpante, sourire de grand-mère, cheveux bleutés trop teints. En privé, un démon taré qui torture des strip-teaseurs. Constante et méticuleuse, mais peu discrète et sans initiative. Elle a repéré Andrealphus en Slovaquie et l'a suivie jusqu'à Bâle."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-josiane-darmentiere-yolande-jolimont-and-1",
+       "nom": "Josiane Darmentière / Yolande Jolimont (Andrealphus)",
+       "source": "Prince-démon du Sexe, enceint de Damien",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 10,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 5,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 0
+        },
+        {
+         "n": "Orgasme mortel",
+         "r": 0
+        },
+        {
+         "n": "Polymorphie",
+         "r": 0
+        },
+        {
+         "n": "Invisibilité",
+         "r": 0
+        },
+        {
+         "n": "Téléportation",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        }
+       ],
+       "talents": "Séduction, Kama sutra",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fiche minimale. PP : 5 avant l'opéra, 0 après la poursuite, 3 à Grindelwald, 9 après avoir dévoré Hans Helmut. Jolie brune aux cheveux courts, vêtements amples griffés, bijoux offerts par Hans Helmut, faux accent anglais."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-12-run-like-hell-2026-sc2",
+     "nom": "2. Une enveloppe sur le quai",
+     "lieu": "Gare de l'Est, Paris – J1",
+     "notes": "Pendant que les PJ font leurs bagages, Aurélie récupère pour le Daemonis Maleficum un « vrai faux » Message officiel rédigé par Baalberith. Elle attend les PJ sur le quai de la gare de Lyon et leur remet une enveloppe fermée, anonyme et visiblement officielle, censée venir d'arriver de la hiérarchie : à remettre en main propre à Andrealphus, « ça pourrait vous faciliter la tâche ». Elle prétend en ignorer le contenu et les presse de monter.\n\n• S'ils appellent Monsieur Fabien : il ne sait rien de cette enveloppe, mais fait confiance à Aurélie, plus proche des services de Baalberith. En réalité, Beleth vérifie et grille la couverture d'Aurélie, ce qui l'aidera à la démasquer en fin de scénario.\n• S'ils ouvrent l'enveloppe : un Message officiel ouvert perd sa nature magique (rappelez-le aux joueurs). Contenu : une feuille A4 signée « votre ami B. », qui explique à Andrealphus que son enfant est une aberration, que sa grossesse l'a rendu incontrôlable, et que les porteurs sont des experts en avortement venus mettre fin à la situation.\n• S'ils la remettent telle quelle : la première réaction du prince sera de vouloir réduire les PJ en purée. C'est le but de Baalberith.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-monsieur-fabien-2",
+       "nom": "Monsieur Fabien",
+       "source": "Démon de Baalberith, grade 2, chef du Centre de Tri (en réalité Beleth)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 10,
+        "vo": 8,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 24,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 10
+        },
+        {
+         "n": "Boomerang",
+         "r": 6
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Onde de choc",
+         "r": 4
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (administration) 7, Discussion 6, Baratin 4 ; avantage matériel : le Centre de Tri",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Il briefe les PJ sur la « mission » à Bâle sans savoir que l'ordre est un faux. Interrogé sur l'enveloppe, il dit faire confiance à Aurélie, mais Beleth vérifie de son côté et grille sa couverture."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-aurelie-2",
+       "nom": "Aurélie",
+       "source": "Démon de Baalberith, grade 0, secrétaire du Centre de Tri, taupe du Daemonis Maleficum",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 10,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 10,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 7,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Charme",
+         "r": 5
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 2
+        },
+        {
+         "n": "Polymorphie",
+         "r": 2
+        }
+       ],
+       "talents": "Corps à corps 3+, Baratin 4+, Hobby (vélo) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Elle remet aux PJ le faux Message officiel sur le quai de la gare et insiste au téléphone pour qu'il soit remis. Démasquée, elle change du tout au tout : elle crache, injurie, grimace, ne dit rien et tente de tuer ses geôliers ou de les monter les uns contre les autres."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-josiane-darmentiere-yolande-jolimont-and-2",
+       "nom": "Josiane Darmentière / Yolande Jolimont (Andrealphus)",
+       "source": "Prince-démon du Sexe, enceint de Damien",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 10,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 5,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 0
+        },
+        {
+         "n": "Orgasme mortel",
+         "r": 0
+        },
+        {
+         "n": "Polymorphie",
+         "r": 0
+        },
+        {
+         "n": "Invisibilité",
+         "r": 0
+        },
+        {
+         "n": "Téléportation",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        }
+       ],
+       "talents": "Séduction, Kama sutra",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fiche minimale. PP : 5 avant l'opéra, 0 après la poursuite, 3 à Grindelwald, 9 après avoir dévoré Hans Helmut. Jolie brune aux cheveux courts, vêtements amples griffés, bijoux offerts par Hans Helmut, faux accent anglais."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-sc2-ch1",
+       "q": "Que font les PJ de l'enveloppe ?",
+       "opts": [
+        {
+         "t": "Ils la gardent fermée pour la remettre",
+         "suite": "Colère du prince, griffes et vivisection, irruption des Belial. Au retour, les PJ réclament des comptes à Aurélie ou à Fabien."
+        },
+        {
+         "t": "Ils l'ouvrent",
+         "suite": "Le Message perd sa valeur officielle. Les PJ savent qu'on veut les faire tuer et peuvent soupçonner Aurélie dès le retour."
+        },
+        {
+         "t": "Ils ne la remettent jamais et la rapportent fermée",
+         "suite": "Fin sèche au retour. Débriefing, une semaine de repos sans récompense. Aurélie récupère l'enveloppe et reste une taupe pour la suite de la campagne."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-12-run-like-hell-2026-sc3",
+     "nom": "3. Bâle, première soirée",
+     "lieu": "Bâle (Suisse) – soir du J1",
+     "notes": "Arrivée en début de soirée, après trois heures de TGV. Bâle : une ville rhénane propre et opulente, vieille ville à colombages et ruelles tortueuses, ponts et bacs à fond plat sur le Rhin, banques, industrie pharmaceutique, chocolats, grands musées. Tout est cher.\n\nGeneviève, appelée, raccroche aussitôt, puis rappelle quelques minutes plus tard par une messagerie chiffrée, depuis un numéro inconnu. Très tendue : la situation est plus compliquée que prévu, d'autres cherchent à mettre la main sur Andrealphus. Elle refuse d'être vue avec les PJ et fixe un rendez-vous le lendemain matin sur un des bacs du Rhin. Après une description du groupe, elle donne le mot de passe : elle dira « C'est incroyable comme nous avançons vite », réponse « Et encore, vous devriez voir quand il y a du vent ». Elle interdit de la rappeler, sauf extrême urgence.\n\nReste à trouver un hôtel, boire une bière dans le vieux quartier et flâner.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-genevieve-lehmann-3",
+       "nom": "Geneviève Lehmann",
+       "source": "Démon de Baalberith, grade 0 (ex-Andromalius, grade 2), le contact à Bâle",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 22,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Fleuret maudit mineur",
+         "att": 8,
+         "prec": 3,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Humanité",
+         "r": 8
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Détection du bien",
+         "r": 6
+        },
+        {
+         "n": "Télékinésie",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 4
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 2
+        },
+        {
+         "n": "Invisibilité",
+         "r": 2
+        }
+       ],
+       "talents": "Séduction 5, Conduite 4, Défense 4, Combat 4, Porter des bas résille 4, Découper des aloyaux de chippendales 3 ; avertissement sans frais : besoin de jeunesse",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petite sexagénaire menue et pimpante, sourire de grand-mère, cheveux bleutés trop teints. En privé, un démon taré qui torture des strip-teaseurs. Constante et méticuleuse, mais peu discrète et sans initiative. Elle a repéré Andrealphus en Slovaquie et l'a suivie jusqu'à Bâle."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-josiane-darmentiere-yolande-jolimont-and-3",
+       "nom": "Josiane Darmentière / Yolande Jolimont (Andrealphus)",
+       "source": "Prince-démon du Sexe, enceint de Damien",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 10,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 5,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 0
+        },
+        {
+         "n": "Orgasme mortel",
+         "r": 0
+        },
+        {
+         "n": "Polymorphie",
+         "r": 0
+        },
+        {
+         "n": "Invisibilité",
+         "r": 0
+        },
+        {
+         "n": "Téléportation",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        }
+       ],
+       "talents": "Séduction, Kama sutra",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fiche minimale. PP : 5 avant l'opéra, 0 après la poursuite, 3 à Grindelwald, 9 après avoir dévoré Hans Helmut. Jolie brune aux cheveux courts, vêtements amples griffés, bijoux offerts par Hans Helmut, faux accent anglais."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-12-run-like-hell-2026-sc4",
+     "nom": "4. Rendez-vous sur le Rhin",
+     "lieu": "Bac sur le Rhin, Bâle – matin du J2",
+     "notes": "Échange de mots de passe, puis huit minutes exactement de briefing à voix basse. Geneviève surveille sans cesse ses arrières.\n\n• Andrealphus est à Bâle depuis cinq jours, à l'hôtel quatre étoiles Vater Rhein, sous le nom de Josiane Darmentière. Un groom complice a renseigné Geneviève : la plaque de sa voiture de location, l'argent changé, des billets de spectacle.\n• Elle passe ses journées dans les lieux publics (musées, piscines, bibliothèques, grands restaurants) et ses soirées dans les spectacles chers. Ce soir : la première d'un opéra de Philip Glass sur Toutankhamon, au Theater Basel.\n• Une équipe patibulaire rôde autour du Vater Rhein depuis 48 heures. Geneviève a pris des photos des trois individus et les envoie aux PJ par messagerie éphémère : elles s'effacent au bout d'une minute.\n\nConsignes : ne pas approcher l'hôtel, ne pas se montrer avec elle ni avec Andrealphus, rester discrets. L'opéra servira à identifier formellement le prince. Nouveau rendez-vous le soir même au salon Haydn, à l'entracte. Puis elle disparaît dans une ruelle.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-genevieve-lehmann-4",
+       "nom": "Geneviève Lehmann",
+       "source": "Démon de Baalberith, grade 0 (ex-Andromalius, grade 2), le contact à Bâle",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 22,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Fleuret maudit mineur",
+         "att": 8,
+         "prec": 3,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Humanité",
+         "r": 8
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Détection du bien",
+         "r": 6
+        },
+        {
+         "n": "Télékinésie",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 4
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 2
+        },
+        {
+         "n": "Invisibilité",
+         "r": 2
+        }
+       ],
+       "talents": "Séduction 5, Conduite 4, Défense 4, Combat 4, Porter des bas résille 4, Découper des aloyaux de chippendales 3 ; avertissement sans frais : besoin de jeunesse",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petite sexagénaire menue et pimpante, sourire de grand-mère, cheveux bleutés trop teints. En privé, un démon taré qui torture des strip-teaseurs. Constante et méticuleuse, mais peu discrète et sans initiative. Elle a repéré Andrealphus en Slovaquie et l'a suivie jusqu'à Bâle."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-josiane-darmentiere-yolande-jolimont-and-4",
+       "nom": "Josiane Darmentière / Yolande Jolimont (Andrealphus)",
+       "source": "Prince-démon du Sexe, enceint de Damien",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 10,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 5,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 0
+        },
+        {
+         "n": "Orgasme mortel",
+         "r": 0
+        },
+        {
+         "n": "Polymorphie",
+         "r": 0
+        },
+        {
+         "n": "Invisibilité",
+         "r": 0
+        },
+        {
+         "n": "Téléportation",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        }
+       ],
+       "talents": "Séduction, Kama sutra",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fiche minimale. PP : 5 avant l'opéra, 0 après la poursuite, 3 à Grindelwald, 9 après avoir dévoré Hans Helmut. Jolie brune aux cheveux courts, vêtements amples griffés, bijoux offerts par Hans Helmut, faux accent anglais."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-12-run-like-hell-2026-sc5",
+     "nom": "5. Journée d'enquête bâloise",
+     "lieu": "Bâle : cybercafé, Theater Basel, hôtel Vater Rhein – J2",
+     "notes": "• Les photos (si les PJ ont eu le temps de faire des captures) : l'équipe de Baal. Thomas Hobbes (grade 3 de Baal, colosse noir au crâne rasé, polo vert sapin), Knut Freihart (grade 2 de Furfur, costume Gucci, piercing, lunettes noires) et Lisa Lockerby (grade 2 de Caym, vison, diamants, crinière blonde). Ils roulent en BMW bleu nuit et ont tout d'agents secrets en tournée. Une recherche d'image inversée ne donne rien : leurs visages n'existent nulle part en ligne.\n• Les places pour l'opéra : la première est complète depuis des jours. Avec de l'acharnement ou de gros billets (et un site de revente), et selon les jets : places hors de prix au balcon, au fond de l'orchestre ou au poulailler.\n• Le Theater Basel : un bâtiment monumental en pleine effervescence (techniciens, tapis rouge, champagne), facile à visiter. Le salon Haydn : une grande pièce bleue en demi-cercle, trois portes vers la salle et deux sorties de secours sur des escaliers extérieurs. La grande salle compte environ 500 places sous un lustre d'une tonne et demie.\n• L'hôtel Vater Rhein (si les PJ passent outre) : une tour de béton au luxe ennuyeux, où l'on circule avec une tenue correcte. Sans investigation poussée, ils ne croisent ni Andrealphus ni l'équipe de Hobbes. Le réceptionniste confirme la présence de Josiane Darmentière, contre un prétexte crédible.\n• Chercher au hasard dans la ville la BMW, l'équipe de Baal, Andrealphus ou même Geneviève : rien.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-genevieve-lehmann-5",
+       "nom": "Geneviève Lehmann",
+       "source": "Démon de Baalberith, grade 0 (ex-Andromalius, grade 2), le contact à Bâle",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 22,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Fleuret maudit mineur",
+         "att": 8,
+         "prec": 3,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Humanité",
+         "r": 8
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Détection du bien",
+         "r": 6
+        },
+        {
+         "n": "Télékinésie",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 4
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 2
+        },
+        {
+         "n": "Invisibilité",
+         "r": 2
+        }
+       ],
+       "talents": "Séduction 5, Conduite 4, Défense 4, Combat 4, Porter des bas résille 4, Découper des aloyaux de chippendales 3 ; avertissement sans frais : besoin de jeunesse",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petite sexagénaire menue et pimpante, sourire de grand-mère, cheveux bleutés trop teints. En privé, un démon taré qui torture des strip-teaseurs. Constante et méticuleuse, mais peu discrète et sans initiative. Elle a repéré Andrealphus en Slovaquie et l'a suivie jusqu'à Bâle."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-thomas-hobbes-5",
+       "nom": "Thomas Hobbes",
+       "source": "Démon de Baal, grade 3, chef de l'équipe de Baal",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 4,
+        "pe": 10,
+        "vo": 4,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 38,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Épée à deux mains maudite mineure",
+         "att": 14,
+         "prec": 1,
+         "puis": 5,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Art de combat",
+         "r": 10
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Peur",
+         "r": 8
+        },
+        {
+         "n": "Jet d'acide",
+         "r": 6
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 4
+        },
+        {
+         "n": "Poison",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 2
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Corps liquide",
+         "r": 0
+        }
+       ],
+       "talents": "Corps à corps 5, Défense 5, Combat 4 (épées 7), Savoir militaire 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Énorme, noir, crâne rasé, polo vert sapin. Un des meilleurs tacticiens de Baal et son baron le plus proche, sans aucun échec depuis une dizaine d'années. Fin négociateur, il passe du langage châtié au registre ordurier, avec une voix d'infrabasses quand il s'énerve. Mission : ramener Andrealphus aux Enfers."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-knut-freihart-5",
+       "nom": "Knut Freihart",
+       "source": "Démon de Furfur, grade 2, équipe de Baal",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 10,
+        "vo": 10,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 25,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Canon scié maudit mineur (portée très courte)",
+         "att": 11,
+         "prec": -1,
+         "puis": 8,
+         "melee": true
+        },
+        {
+         "n": "Bistouri",
+         "att": 6,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Suicide",
+         "r": 8
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 6
+        },
+        {
+         "n": "Vitesse",
+         "r": 6
+        },
+        {
+         "n": "Rebond",
+         "r": 4
+        },
+        {
+         "n": "Absorption de violence",
+         "r": 4
+        },
+        {
+         "n": "Boomerang",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 2
+        }
+       ],
+       "talents": "Tir 3 (armes d'épaule 5+), Corps à corps 3, Défense 3, Bistouri 3, Athlétisme 3, « Gomment talez fou dré chèr » 3, « Raus ! » 2 ; avertissement sans frais : tueur psychopathe",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Presque aussi grand que Hobbes, mais taillé comme une lame : brosse peroxydée, piercing à la lèvre, barbe de trois jours, costume Gucci trop grand, lunettes noires. Voix très douce, léger accent allemand. Livré à lui-même, ses pulsions meurtrières deviennent incontrôlables. C'est lui qui a conditionné Geneviève par Suicide."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-lisa-lockerby-5",
+       "nom": "Lisa Lockerby",
+       "source": "Démone de Caym, grade 2, équipe de Baal (conductrice de la BMW)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 10,
+        "vo": 10,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 21,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Arbalète maudite mineure (portée longue)",
+         "att": 14,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Transformation",
+         "r": 6
+        },
+        {
+         "n": "Poison",
+         "r": 6
+        },
+        {
+         "n": "Contrôle des animaux",
+         "r": 4
+        },
+        {
+         "n": "Vol",
+         "r": 4
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        },
+        {
+         "n": "Augmentation de Perception",
+         "r": 4
+        }
+       ],
+       "talents": "Tir 2 (armes de trait 7), Séduction 5, Savoir militaire 2 (explosifs 4), Conduite 3, Cocktails et mondanités 2, Brushing bétonné 2 ; avertissement sans frais : asexuée",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Créature fatale, entre Bardot jeune et Marilyn : crinière blonde léonine, manteau de vison, diamants aux oreilles. Les conversations s'arrêtent sur son passage. Excellente conductrice, démolisseuse et tireuse à l'arbalète, toujours impeccable, même en bobsleigh à 60 km/h."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-josiane-darmentiere-yolande-jolimont-and-5",
+       "nom": "Josiane Darmentière / Yolande Jolimont (Andrealphus)",
+       "source": "Prince-démon du Sexe, enceint de Damien",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 10,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 5,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 0
+        },
+        {
+         "n": "Orgasme mortel",
+         "r": 0
+        },
+        {
+         "n": "Polymorphie",
+         "r": 0
+        },
+        {
+         "n": "Invisibilité",
+         "r": 0
+        },
+        {
+         "n": "Téléportation",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        }
+       ],
+       "talents": "Séduction, Kama sutra",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fiche minimale. PP : 5 avant l'opéra, 0 après la poursuite, 3 à Grindelwald, 9 après avoir dévoré Hans Helmut. Jolie brune aux cheveux courts, vêtements amples griffés, bijoux offerts par Hans Helmut, faux accent anglais."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-12-run-like-hell-2026-sc6",
+     "nom": "6. A night at the opera",
+     "lieu": "Theater Basel – soir du J2",
+     "notes": "Vers 19 h, un PJ tiré au hasard entend la voix de Geneviève dans sa tête : « Ne venez pas ce soir, c'est un piège. » Puis plus rien, ni Télépathie ni téléphone : elle vient d'être coincée par l'équipe de Hobbes dans son propre hôtel.\n\nPas de fouille à l'entrée : on peut venir lourdement armé. Test de Perception dans la file : une demi-douzaine de sapeurs-pompiers français en tenue ignifuge rouge et noir montent la garde près des extincteurs et dévisagent les spectateurs. C'est la Garde carmine de Belial.\n\nDans la salle : Yolande au balcon, côté cour, avec un moustachu couvert de bagues. Hobbes et ses deux acolytes en bout de rangée. Geneviève tout en haut. Les espions s'observent à la jumelle. Seule Andrealphus, souriante, semble à son aise. Le cavalier, d'après le Gotha (ou une recherche rapide sur un compte people) : Hans Helmut von Oxenstein, baronnet de Spa et vicomte de Volkenburg. Gardez un profil bas et subissez la première partie : arias de contre-ténor, musique minimaliste, costumes mi-antiques mi-Gaultier.\n\nL'entracte. Geneviève fonce vers les PJ, les embrasse bruyamment et fait sauter la ceinture d'explosifs cachée sous son manteau de fourrure (pouvoir Suicide de Knut). Test de Perception très difficile pour remarquer des reliefs à sa ceinture et limiter les dégâts. L'explosion : 1d6 de dommages dans un rayon de 2 m, la moitié jusqu'à 5 m. Cris, table soufflée, champagne et éclats de cristal, ruée vers les sorties. Il faut retrouver Yolande et l'équipe de Baal dans la cohue.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-genevieve-lehmann-6",
+       "nom": "Geneviève Lehmann",
+       "source": "Démon de Baalberith, grade 0 (ex-Andromalius, grade 2), le contact à Bâle",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 22,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Fleuret maudit mineur",
+         "att": 8,
+         "prec": 3,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Humanité",
+         "r": 8
+        },
+        {
+         "n": "Polymorphie",
+         "r": 6
+        },
+        {
+         "n": "Détection du bien",
+         "r": 6
+        },
+        {
+         "n": "Télékinésie",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 4
+        },
+        {
+         "n": "Détection du mensonge",
+         "r": 2
+        },
+        {
+         "n": "Invisibilité",
+         "r": 2
+        }
+       ],
+       "talents": "Séduction 5, Conduite 4, Défense 4, Combat 4, Porter des bas résille 4, Découper des aloyaux de chippendales 3 ; avertissement sans frais : besoin de jeunesse",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petite sexagénaire menue et pimpante, sourire de grand-mère, cheveux bleutés trop teints. En privé, un démon taré qui torture des strip-teaseurs. Constante et méticuleuse, mais peu discrète et sans initiative. Elle a repéré Andrealphus en Slovaquie et l'a suivie jusqu'à Bâle."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-thomas-hobbes-6",
+       "nom": "Thomas Hobbes",
+       "source": "Démon de Baal, grade 3, chef de l'équipe de Baal",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 4,
+        "pe": 10,
+        "vo": 4,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 38,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Épée à deux mains maudite mineure",
+         "att": 14,
+         "prec": 1,
+         "puis": 5,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Art de combat",
+         "r": 10
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Peur",
+         "r": 8
+        },
+        {
+         "n": "Jet d'acide",
+         "r": 6
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 4
+        },
+        {
+         "n": "Poison",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 2
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Corps liquide",
+         "r": 0
+        }
+       ],
+       "talents": "Corps à corps 5, Défense 5, Combat 4 (épées 7), Savoir militaire 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Énorme, noir, crâne rasé, polo vert sapin. Un des meilleurs tacticiens de Baal et son baron le plus proche, sans aucun échec depuis une dizaine d'années. Fin négociateur, il passe du langage châtié au registre ordurier, avec une voix d'infrabasses quand il s'énerve. Mission : ramener Andrealphus aux Enfers."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-knut-freihart-6",
+       "nom": "Knut Freihart",
+       "source": "Démon de Furfur, grade 2, équipe de Baal",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 10,
+        "vo": 10,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 25,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Canon scié maudit mineur (portée très courte)",
+         "att": 11,
+         "prec": -1,
+         "puis": 8,
+         "melee": true
+        },
+        {
+         "n": "Bistouri",
+         "att": 6,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Suicide",
+         "r": 8
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 6
+        },
+        {
+         "n": "Vitesse",
+         "r": 6
+        },
+        {
+         "n": "Rebond",
+         "r": 4
+        },
+        {
+         "n": "Absorption de violence",
+         "r": 4
+        },
+        {
+         "n": "Boomerang",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 2
+        }
+       ],
+       "talents": "Tir 3 (armes d'épaule 5+), Corps à corps 3, Défense 3, Bistouri 3, Athlétisme 3, « Gomment talez fou dré chèr » 3, « Raus ! » 2 ; avertissement sans frais : tueur psychopathe",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Presque aussi grand que Hobbes, mais taillé comme une lame : brosse peroxydée, piercing à la lèvre, barbe de trois jours, costume Gucci trop grand, lunettes noires. Voix très douce, léger accent allemand. Livré à lui-même, ses pulsions meurtrières deviennent incontrôlables. C'est lui qui a conditionné Geneviève par Suicide."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-josiane-darmentiere-yolande-jolimont-and-6",
+       "nom": "Josiane Darmentière / Yolande Jolimont (Andrealphus)",
+       "source": "Prince-démon du Sexe, enceint de Damien",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 10,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 5,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 0
+        },
+        {
+         "n": "Orgasme mortel",
+         "r": 0
+        },
+        {
+         "n": "Polymorphie",
+         "r": 0
+        },
+        {
+         "n": "Invisibilité",
+         "r": 0
+        },
+        {
+         "n": "Téléportation",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        }
+       ],
+       "talents": "Séduction, Kama sutra",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fiche minimale. PP : 5 avant l'opéra, 0 après la poursuite, 3 à Grindelwald, 9 après avoir dévoré Hans Helmut. Jolie brune aux cheveux courts, vêtements amples griffés, bijoux offerts par Hans Helmut, faux accent anglais."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-hans-helmut-von-oxenstein-6",
+       "nom": "Hans Helmut von Oxenstein",
+       "source": "Baronnet de Spa et vicomte de Volkenburg",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 6,
+        "pe": 4,
+        "vo": 4,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Petite arme de poing",
+         "att": 2,
+         "prec": -2,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Gotha 4, Ski de descente 3, Polo 3, Couiner comme une hermine qu'on écorche 3+, Bijoux de famille 2+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Trentenaire ramolli, voix couinante, mains moites, visage bouffi et méprisant, fine moustache, épingles de cravate en diamant et chevalières énormes. Il pilote une Porsche noire hors collection. Cavalier d'Andrealphus, puis son garde-manger."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-12-run-like-hell-2026-sc7",
+     "nom": "7. Poursuite dans Bâle",
+     "lieu": "Rues de Bâle, autoroute, zone industrielle – nuit du J2",
+     "notes": "Andrealphus réagit la première et file par une sortie de secours avec Hans Helmut. Ils sautent dans la Porsche noire. L'équipe de Hobbes suit, plus pressée d'attraper le prince que de vérifier la mort des PJ. Les PJ doivent trouver une voiture et se lancer à leur tour. Ambulances et police convergent vers l'opéra, mais les rues sont larges (tests de Conduite).\n\nLes clichés de cinéma sont bienvenus : Andrealphus coupe par les zones piétonnes, dévale des escaliers, roule sur les trottoirs, défonce des échafaudages, grille les feux et fait flasher tous les radars de la ville. Depuis la BMW, on tire sur les PJ (rafales de pistolet-mitrailleur, Jets d'acide) tout en évitant de perdre la Porsche. Extras : la police, l'autoroute, la zone industrielle (un canal à sauter, des entrepôts, des barils d'essence, des voitures à l'eau), un poids lourd égaré, des motards allemands, un tram.\n\nPour finir, un camion de pompiers sirènes hurlantes se joint à la course et nettoie les poursuivants au lance-flammes et aux pouvoirs de feu. Faites lâcher prise aux PJ quand la bagarre dégénère entre les pompiers et la BMW, vu leur état et celui de leur véhicule.\n\nAndrealphus disparaît. Les PJ ont intérêt à se mettre à couvert pour se soigner et récupérer des PP.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-thomas-hobbes-7",
+       "nom": "Thomas Hobbes",
+       "source": "Démon de Baal, grade 3, chef de l'équipe de Baal",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 4,
+        "pe": 10,
+        "vo": 4,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 38,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Épée à deux mains maudite mineure",
+         "att": 14,
+         "prec": 1,
+         "puis": 5,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Art de combat",
+         "r": 10
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Peur",
+         "r": 8
+        },
+        {
+         "n": "Jet d'acide",
+         "r": 6
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 4
+        },
+        {
+         "n": "Poison",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 2
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Corps liquide",
+         "r": 0
+        }
+       ],
+       "talents": "Corps à corps 5, Défense 5, Combat 4 (épées 7), Savoir militaire 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Énorme, noir, crâne rasé, polo vert sapin. Un des meilleurs tacticiens de Baal et son baron le plus proche, sans aucun échec depuis une dizaine d'années. Fin négociateur, il passe du langage châtié au registre ordurier, avec une voix d'infrabasses quand il s'énerve. Mission : ramener Andrealphus aux Enfers."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-josiane-darmentiere-yolande-jolimont-and-7",
+       "nom": "Josiane Darmentière / Yolande Jolimont (Andrealphus)",
+       "source": "Prince-démon du Sexe, enceint de Damien",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 10,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 5,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 0
+        },
+        {
+         "n": "Orgasme mortel",
+         "r": 0
+        },
+        {
+         "n": "Polymorphie",
+         "r": 0
+        },
+        {
+         "n": "Invisibilité",
+         "r": 0
+        },
+        {
+         "n": "Téléportation",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        }
+       ],
+       "talents": "Séduction, Kama sutra",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fiche minimale. PP : 5 avant l'opéra, 0 après la poursuite, 3 à Grindelwald, 9 après avoir dévoré Hans Helmut. Jolie brune aux cheveux courts, vêtements amples griffés, bijoux offerts par Hans Helmut, faux accent anglais."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-hans-helmut-von-oxenstein-7",
+       "nom": "Hans Helmut von Oxenstein",
+       "source": "Baronnet de Spa et vicomte de Volkenburg",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 6,
+        "pe": 4,
+        "vo": 4,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Petite arme de poing",
+         "att": 2,
+         "prec": -2,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Gotha 4, Ski de descente 3, Polo 3, Couiner comme une hermine qu'on écorche 3+, Bijoux de famille 2+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Trentenaire ramolli, voix couinante, mains moites, visage bouffi et méprisant, fine moustache, épingles de cravate en diamant et chevalières énormes. Il pilote une Porsche noire hors collection. Cavalier d'Andrealphus, puis son garde-manger."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-12-run-like-hell-2026-sc8",
+     "nom": "8. Courir dans l'alpage",
+     "lieu": "Bâle – J3",
+     "notes": "Au Centre de Tri, c'est Aurélie qui décroche. Compatissante, elle rappelle avec insistance qu'il faut remettre le Message officiel à Andrealphus, et propose de chercher où le prince a pu filer.\n\nLa bonne piste. Épuisée par la poursuite, Andrealphus a eu besoin de se nourrir. Elle a gardé Hans Helmut en vie et l'a suivi vers sa résidence privée de l'Oberland bernois.\n\nLes sites d'info titrent sur « l'attentat du Theater Basel », vidéos de spectateurs à l'appui. Un article people suggère que le baronnet de Spa et sa compagne figurent parmi les victimes, faute d'être sur la liste des survivants. Son auteur, Tobbias Vanschlumpfen, spécialiste local des têtes couronnées, est facile à trouver et ravi de parler de son noble préféré : il possède un chalet près de Grindelwald, à une heure et demie de route.\n\nSinon, ou si les PJ n'ont pas suivi la piste de Hans Helmut, l'équipe de Baal les contacte pour une alliance temporaire. Hobbes ne s'attendait pas à tant de résistance et doit maintenant compter avec les Belial. Sa mission n'étant que d'éclaircir ce qu'Andrealphus porte, il peut jouer la carte douce et les invite à Grindelwald pour échanger des informations. C'est une option utile pour des PJ peu sûrs d'eux, ou qui manquent de puissance de feu.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-aurelie-8",
+       "nom": "Aurélie",
+       "source": "Démon de Baalberith, grade 0, secrétaire du Centre de Tri, taupe du Daemonis Maleficum",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 10,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 10,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 7,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Charme",
+         "r": 5
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 2
+        },
+        {
+         "n": "Polymorphie",
+         "r": 2
+        }
+       ],
+       "talents": "Corps à corps 3+, Baratin 4+, Hobby (vélo) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Elle remet aux PJ le faux Message officiel sur le quai de la gare et insiste au téléphone pour qu'il soit remis. Démasquée, elle change du tout au tout : elle crache, injurie, grimace, ne dit rien et tente de tuer ses geôliers ou de les monter les uns contre les autres."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-thomas-hobbes-8",
+       "nom": "Thomas Hobbes",
+       "source": "Démon de Baal, grade 3, chef de l'équipe de Baal",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 4,
+        "pe": 10,
+        "vo": 4,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 38,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Épée à deux mains maudite mineure",
+         "att": 14,
+         "prec": 1,
+         "puis": 5,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Art de combat",
+         "r": 10
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Peur",
+         "r": 8
+        },
+        {
+         "n": "Jet d'acide",
+         "r": 6
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 4
+        },
+        {
+         "n": "Poison",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 2
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Corps liquide",
+         "r": 0
+        }
+       ],
+       "talents": "Corps à corps 5, Défense 5, Combat 4 (épées 7), Savoir militaire 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Énorme, noir, crâne rasé, polo vert sapin. Un des meilleurs tacticiens de Baal et son baron le plus proche, sans aucun échec depuis une dizaine d'années. Fin négociateur, il passe du langage châtié au registre ordurier, avec une voix d'infrabasses quand il s'énerve. Mission : ramener Andrealphus aux Enfers."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-josiane-darmentiere-yolande-jolimont-and-8",
+       "nom": "Josiane Darmentière / Yolande Jolimont (Andrealphus)",
+       "source": "Prince-démon du Sexe, enceint de Damien",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 10,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 5,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 0
+        },
+        {
+         "n": "Orgasme mortel",
+         "r": 0
+        },
+        {
+         "n": "Polymorphie",
+         "r": 0
+        },
+        {
+         "n": "Invisibilité",
+         "r": 0
+        },
+        {
+         "n": "Téléportation",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        }
+       ],
+       "talents": "Séduction, Kama sutra",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fiche minimale. PP : 5 avant l'opéra, 0 après la poursuite, 3 à Grindelwald, 9 après avoir dévoré Hans Helmut. Jolie brune aux cheveux courts, vêtements amples griffés, bijoux offerts par Hans Helmut, faux accent anglais."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-hans-helmut-von-oxenstein-8",
+       "nom": "Hans Helmut von Oxenstein",
+       "source": "Baronnet de Spa et vicomte de Volkenburg",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 6,
+        "pe": 4,
+        "vo": 4,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Petite arme de poing",
+         "att": 2,
+         "prec": -2,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Gotha 4, Ski de descente 3, Polo 3, Couiner comme une hermine qu'on écorche 3+, Bijoux de famille 2+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Trentenaire ramolli, voix couinante, mains moites, visage bouffi et méprisant, fine moustache, épingles de cravate en diamant et chevalières énormes. Il pilote une Porsche noire hors collection. Cavalier d'Andrealphus, puis son garde-manger."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-tobbias-vanschlumpfen-8",
+       "nom": "Tobbias Vanschlumpfen",
+       "source": "Journaliste bâlois, spécialiste des têtes couronnées",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nTrès lisse, ravi de faire un exposé sur son noble préféré. Il apprend aux PJ l'existence du chalet de Grindelwald.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-sc8-ch1",
+       "q": "Les PJ acceptent-ils l'offre de Hobbes ?",
+       "opts": [
+        {
+         "t": "Oui, alliance temporaire",
+         "suite": "Rendez-vous derrière la crête au-dessus de la station. Échange de renseignements, puis élimination commune des Belial."
+        },
+        {
+         "t": "Non, ils montent seuls",
+         "suite": "Trois groupes rivaux autour du chalet. Les Belial guettent tous ceux qui montent par la route."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-12-run-like-hell-2026-sc9",
+     "nom": "9. C'est le bonheur un peu sauvage",
+     "lieu": "Grindelwald : station de ski et chalet de Hans Helmut – J3",
+     "notes": "Le chalet : une immense bâtisse de bois sombre sur structure de béton, 200 m au-dessus de la station. Depuis ses terrasses panoramiques, on voit venir les visiteurs à 5 ou 10 km. Pentes raides, neige, verglas, vaches violettes (une pub de chocolat qui tourne aussi dans le coin).\n\nLa station est envahie par une quarantaine d'Indiens en doudoune multicolore qui tournent les scènes « exotiques » d'une comédie musicale de Bollywood : caméras, drones de tournage, figurantes en sari dans la neige, faux tigre, jeune premier capricieux. Les autorités locales les voient d'un mauvais œil.\n\n• La Garde carmine se fond dans la foule qui encadre le tournage. Le plateau étant sur la route du chalet, elle guette les PJ et l'équipe de Hobbes à la redescente.\n• L'équipe de Baal a caché sa voiture dans une grange à mi-pente et s'est postée derrière une crête rocheuse, d'où elle surveille le chalet, à la recherche d'une approche discrète et d'une sortie de secours pour éviter les Belial.\n• Au chalet, Andrealphus a récupéré une poignée de PP. Damien se manifeste de nouveau.\n\nRègles du jeu. Les PJ ne doivent pas pouvoir tuer Andrealphus (trichez discrètement), évitez que Hobbes y passe, et laissez la bagarre tourner au film d'action à gros budget.\n\n• Frapper à la porte : accueil en peignoir, Hans Helmut braque une petite arme de poing. Si les PJ remettent le Message, le prince vire au rouge, envoie Hans chercher des martinis, puis sort les griffes pour une vivisection. La porte explose, et les Belial déboulent au lance-flammes.\n• S'allier à Hobbes : interrogatoire poussé, confiance mutuelle, arrangement. Descente à la station pour éliminer les Belial ensemble : grosse bagarre au milieu d'une trentaine de civils indiens, qui déborde sur le tournage. Au plus chaud, la voiture de Hans Helmut et d'Andrealphus descend la route du chalet.\n• S'allier aux Belial : les convaincre d'écarter ensemble l'équipe de Hobbes. On peut même investir le chalet avant le départ de ses occupants. Puis les Belial retournent leur veste et tentent de griller les PJ : leur prince leur a donné des ordres.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-thomas-hobbes-9",
+       "nom": "Thomas Hobbes",
+       "source": "Démon de Baal, grade 3, chef de l'équipe de Baal",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 4,
+        "pe": 10,
+        "vo": 4,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 38,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Épée à deux mains maudite mineure",
+         "att": 14,
+         "prec": 1,
+         "puis": 5,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Art de combat",
+         "r": 10
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Peur",
+         "r": 8
+        },
+        {
+         "n": "Jet d'acide",
+         "r": 6
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 4
+        },
+        {
+         "n": "Poison",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 2
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Corps liquide",
+         "r": 0
+        }
+       ],
+       "talents": "Corps à corps 5, Défense 5, Combat 4 (épées 7), Savoir militaire 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Énorme, noir, crâne rasé, polo vert sapin. Un des meilleurs tacticiens de Baal et son baron le plus proche, sans aucun échec depuis une dizaine d'années. Fin négociateur, il passe du langage châtié au registre ordurier, avec une voix d'infrabasses quand il s'énerve. Mission : ramener Andrealphus aux Enfers."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-josiane-darmentiere-yolande-jolimont-and-9",
+       "nom": "Josiane Darmentière / Yolande Jolimont (Andrealphus)",
+       "source": "Prince-démon du Sexe, enceint de Damien",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 10,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 5,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 0
+        },
+        {
+         "n": "Orgasme mortel",
+         "r": 0
+        },
+        {
+         "n": "Polymorphie",
+         "r": 0
+        },
+        {
+         "n": "Invisibilité",
+         "r": 0
+        },
+        {
+         "n": "Téléportation",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        }
+       ],
+       "talents": "Séduction, Kama sutra",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fiche minimale. PP : 5 avant l'opéra, 0 après la poursuite, 3 à Grindelwald, 9 après avoir dévoré Hans Helmut. Jolie brune aux cheveux courts, vêtements amples griffés, bijoux offerts par Hans Helmut, faux accent anglais."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-hans-helmut-von-oxenstein-9",
+       "nom": "Hans Helmut von Oxenstein",
+       "source": "Baronnet de Spa et vicomte de Volkenburg",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 6,
+        "pe": 4,
+        "vo": 4,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Petite arme de poing",
+         "att": 2,
+         "prec": -2,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Gotha 4, Ski de descente 3, Polo 3, Couiner comme une hermine qu'on écorche 3+, Bijoux de famille 2+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Trentenaire ramolli, voix couinante, mains moites, visage bouffi et méprisant, fine moustache, épingles de cravate en diamant et chevalières énormes. Il pilote une Porsche noire hors collection. Cavalier d'Andrealphus, puis son garde-manger."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-12-run-like-hell-2026-sc10",
+     "nom": "10. Poursuite à ski",
+     "lieu": "Pistes et forêts de Grindelwald – J3",
+     "notes": "Une fois la bagarre générale lancée, enchaînez sur une course-poursuite improbable : se débarrasser vite des voitures et passer aux classiques de James Bond, skis, snowboards, motoneiges, voire luges. Le matériel est facile à trouver à la station. Bosses, forêt clairsemée, skieurs bronzés, dameuse en goguette, à-pic invisible, avalanche. Fusillades, balles perdues, Jets de flammes et d'acide. Les drones du tournage filment tout.\n\nLes groupes lancés après Andrealphus et Hans Helmut se canardent, mais évitent soigneusement de blesser le prince. L'humain a de bonnes chances de survivre : il est sa porte de sortie. Au premier répit, elle le tue et le dévore, nourrit Damien et se téléporte de nouveau. Si Hans Helmut meurt en route, elle doit descendre dans la vallée trouver une autre victime dans la foule.\n\nAndrealphus hors d'atteinte, Belial et Baal décrochent en évitant de rester à portée de tir les uns des autres. Les PJ peuvent les poursuivre, et éventuellement les faire parler pour comprendre leurs motivations. La fin doit être frustrante : aucune chance de rattraper le prince. Compensez par de petits cadeaux (éliminer les Belial, un membre de l'équipe de Hobbes, etc.).\n\nAu calme dans la vallée, il ne reste qu'à rentrer à Paris et à s'interroger sur ce Message officiel.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-thomas-hobbes-10",
+       "nom": "Thomas Hobbes",
+       "source": "Démon de Baal, grade 3, chef de l'équipe de Baal",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 4,
+        "pe": 10,
+        "vo": 4,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 38,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Épée à deux mains maudite mineure",
+         "att": 14,
+         "prec": 1,
+         "puis": 5,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Art de combat",
+         "r": 10
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Peur",
+         "r": 8
+        },
+        {
+         "n": "Jet d'acide",
+         "r": 6
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 4
+        },
+        {
+         "n": "Poison",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 2
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Corps liquide",
+         "r": 0
+        }
+       ],
+       "talents": "Corps à corps 5, Défense 5, Combat 4 (épées 7), Savoir militaire 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Énorme, noir, crâne rasé, polo vert sapin. Un des meilleurs tacticiens de Baal et son baron le plus proche, sans aucun échec depuis une dizaine d'années. Fin négociateur, il passe du langage châtié au registre ordurier, avec une voix d'infrabasses quand il s'énerve. Mission : ramener Andrealphus aux Enfers."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-josiane-darmentiere-yolande-jolimont-and-10",
+       "nom": "Josiane Darmentière / Yolande Jolimont (Andrealphus)",
+       "source": "Prince-démon du Sexe, enceint de Damien",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 10,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 5,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 0
+        },
+        {
+         "n": "Orgasme mortel",
+         "r": 0
+        },
+        {
+         "n": "Polymorphie",
+         "r": 0
+        },
+        {
+         "n": "Invisibilité",
+         "r": 0
+        },
+        {
+         "n": "Téléportation",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        }
+       ],
+       "talents": "Séduction, Kama sutra",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fiche minimale. PP : 5 avant l'opéra, 0 après la poursuite, 3 à Grindelwald, 9 après avoir dévoré Hans Helmut. Jolie brune aux cheveux courts, vêtements amples griffés, bijoux offerts par Hans Helmut, faux accent anglais."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-hans-helmut-von-oxenstein-10",
+       "nom": "Hans Helmut von Oxenstein",
+       "source": "Baronnet de Spa et vicomte de Volkenburg",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 6,
+        "pe": 4,
+        "vo": 4,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Petite arme de poing",
+         "att": 2,
+         "prec": -2,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Gotha 4, Ski de descente 3, Polo 3, Couiner comme une hermine qu'on écorche 3+, Bijoux de famille 2+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Trentenaire ramolli, voix couinante, mains moites, visage bouffi et méprisant, fine moustache, épingles de cravate en diamant et chevalières énormes. Il pilote une Porsche noire hors collection. Cavalier d'Andrealphus, puis son garde-manger."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-12-run-like-hell-2026-sc11",
+     "nom": "11. Péril en la demeure II, le retour",
+     "lieu": "Centre de Tri, Paris – J4",
+     "notes": "• Message non remis, enveloppe fermée et rapportée : fin du scénario. Rapide débriefing, une semaine de repos sans récompense. Aurélie récupère l'enveloppe avant Gilbert ou Fabien et reste en poste comme taupe, pour mettre des bâtons dans les roues des PJ jusqu'à la fin de la campagne.\n• Contenu du Message connu (lu par Andrealphus ou ouvert par les PJ) : les PJ veulent des explications d'Aurélie, ou des responsables du Centre.\n• S'ils agissent seuls : Aurélie nie, joue l'idiote (elle est douée), puis prévient son contact du Daemonis Maleficum, Alonzo Balmasquez. L'information remonte à Baalberith, qui lui ordonne de faire profil bas.\n• S'ils parlent de leurs soupçons à Monsieur Fabien : Beleth leur conseille de faire comme si de rien n'était et de surveiller Aurélie deux ou trois jours, discrètement. Il raconte qu'elle est arrivée au Centre huit jours après la mort violente de Vanessa, la secrétaire précédente.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-monsieur-fabien-11",
+       "nom": "Monsieur Fabien",
+       "source": "Démon de Baalberith, grade 2, chef du Centre de Tri (en réalité Beleth)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 10,
+        "vo": 8,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 24,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 10
+        },
+        {
+         "n": "Boomerang",
+         "r": 6
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Onde de choc",
+         "r": 4
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (administration) 7, Discussion 6, Baratin 4 ; avantage matériel : le Centre de Tri",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Il briefe les PJ sur la « mission » à Bâle sans savoir que l'ordre est un faux. Interrogé sur l'enveloppe, il dit faire confiance à Aurélie, mais Beleth vérifie de son côté et grille sa couverture."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-gilbert-11",
+       "nom": "Gilbert",
+       "source": "Démon de Morax, grade 1 (Centre de Tri)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 8,
+        "vo": 8,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 18,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Œuvre d'art",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 8
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 4
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 2
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        }
+       ],
+       "talents": "Tartiner de la poésie 7, Trier du courrier 3, Conduite 4, Pilotage 3, Tir 2+ ; avertissement sans frais : gentil",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Présent au briefing, soutien logistique au retour."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-aurelie-11",
+       "nom": "Aurélie",
+       "source": "Démon de Baalberith, grade 0, secrétaire du Centre de Tri, taupe du Daemonis Maleficum",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 10,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 10,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 7,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Charme",
+         "r": 5
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 2
+        },
+        {
+         "n": "Polymorphie",
+         "r": 2
+        }
+       ],
+       "talents": "Corps à corps 3+, Baratin 4+, Hobby (vélo) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Elle remet aux PJ le faux Message officiel sur le quai de la gare et insiste au téléphone pour qu'il soit remis. Démasquée, elle change du tout au tout : elle crache, injurie, grimace, ne dit rien et tente de tuer ses geôliers ou de les monter les uns contre les autres."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-josiane-darmentiere-yolande-jolimont-and-11",
+       "nom": "Josiane Darmentière / Yolande Jolimont (Andrealphus)",
+       "source": "Prince-démon du Sexe, enceint de Damien",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 10,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 5,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 0
+        },
+        {
+         "n": "Orgasme mortel",
+         "r": 0
+        },
+        {
+         "n": "Polymorphie",
+         "r": 0
+        },
+        {
+         "n": "Invisibilité",
+         "r": 0
+        },
+        {
+         "n": "Téléportation",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        }
+       ],
+       "talents": "Séduction, Kama sutra",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fiche minimale. PP : 5 avant l'opéra, 0 après la poursuite, 3 à Grindelwald, 9 après avoir dévoré Hans Helmut. Jolie brune aux cheveux courts, vêtements amples griffés, bijoux offerts par Hans Helmut, faux accent anglais."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-alonzo-balmasquez-11",
+       "nom": "Alonzo Balmasquez",
+       "source": "Démon de Baalberith, grade 1, agent de liaison du Daemonis Maleficum",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 10,
+        "vo": 10,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 17,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "9 mm",
+         "att": 9,
+         "prec": -2,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 9
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 4
+        },
+        {
+         "n": "Esprits multiples",
+         "r": 2
+        },
+        {
+         "n": "Cauchemar",
+         "r": 2
+        }
+       ],
+       "talents": "Tir 4+, Discrétion 3, Défense 4, « Pomme d'amourtche pour les chamoureutch ? » 2, « Pomme d'amourtche pour les petits vieutch ? » 2 ; pouvoirs de grade secrets : Administration 3, Messages 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petit Latino râblé, salopette verte et rouflaquettes, vendeur de pommes d'amour au pied de la grande roue de la Concorde. Incarné illégalement par Baalberith. Maître d'œuvre sur Terre de l'opération « Jurassic Park ». Toujours armé d'un 9 mm, dent creuse au cyanure."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-sc11-ch1",
+       "q": "L'affaire Aurélie ?",
+       "opts": [
+        {
+         "t": "Ils en parlent à Fabien",
+         "suite": "Filature discrète de deux ou trois jours, avec la bénédiction de Beleth."
+        },
+        {
+         "t": "Ils la confrontent eux-mêmes",
+         "suite": "Aurélie joue l'idiote et prévient Alonzo. Les PJ peuvent encore enquêter."
+        },
+        {
+         "t": "Ils laissent tomber",
+         "suite": "Aurélie reste une taupe."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-12-run-like-hell-2026-sc12",
+     "nom": "12. Le passé trouble d'Aurélie",
+     "lieu": "Appartement d'Aurélie, près de la porte de Clignancourt – J4 à J6",
+     "notes": "Un petit appartement dans un bel immeuble ancien, près de la porte de Clignancourt. Porte blindée, trois serrures de sécurité, une serrure connectée en plus. Le voisin de palier, chômeur de longue durée et amant d'Aurélie, remonté par elle contre les cambrioleurs, surveille l'immeuble. Il chasse les rôdeurs, puis appelle directement le cabinet du ministre de l'Intérieur en cas de récidive (il a écrit au ministère quarante fois).\n\nL'intérieur : un studio étonnamment bien rangé, sans le kitsch attendu. Seule la garde-robe (fuchsia, paillettes, angora) trahit sa personnalité.\n\nLe coffre-fort, caché derrière une bibliothèque de Blu-ray de grands classiques, est difficile à ouvrir et piégé : un mauvais code ou des secousses, et une cartouche d'acide dissout son contenu. Si les PJ déjouent le piège : un gros classeur beige de dossiers sur chacun d'eux (remarques désobligeantes, détails de vie privée, captures de leurs réseaux sociaux), un chapitre « opération Jurassic Park » qui détaille la manipulation ayant servi à destituer Andromalius, et des copies de courriers à un prince-démon commençant par « Monseigneur… ». Si le contenu est détruit, une Psychométrie sur le coffre en récupère une partie.\n\nCapturer Aurélie et la passer à tabac est décevant. Elle crache, injurie, grimace, ne révèle rien de son employeur et reste hermétique aux menaces. À la première occasion, elle tente de tuer ses geôliers ou de les monter les uns contre les autres en révélant leurs secrets honteux. Livrée à Monsieur Fabien, elle est enfermée une nuit au sous-sol. Il lui arrache dans son sommeil ce qui lui manque, et ordonne aux PJ de l'exécuter le lendemain.\n\nSi le coffre a été raté mais la filature discrète, la piste mène à Alonzo.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-monsieur-fabien-12",
+       "nom": "Monsieur Fabien",
+       "source": "Démon de Baalberith, grade 2, chef du Centre de Tri (en réalité Beleth)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 10,
+        "vo": 8,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 24,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 10
+        },
+        {
+         "n": "Boomerang",
+         "r": 6
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Onde de choc",
+         "r": 4
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (administration) 7, Discussion 6, Baratin 4 ; avantage matériel : le Centre de Tri",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Il briefe les PJ sur la « mission » à Bâle sans savoir que l'ordre est un faux. Interrogé sur l'enveloppe, il dit faire confiance à Aurélie, mais Beleth vérifie de son côté et grille sa couverture."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-aurelie-12",
+       "nom": "Aurélie",
+       "source": "Démon de Baalberith, grade 0, secrétaire du Centre de Tri, taupe du Daemonis Maleficum",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 10,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 10,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 7,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Charme",
+         "r": 5
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 2
+        },
+        {
+         "n": "Polymorphie",
+         "r": 2
+        }
+       ],
+       "talents": "Corps à corps 3+, Baratin 4+, Hobby (vélo) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Elle remet aux PJ le faux Message officiel sur le quai de la gare et insiste au téléphone pour qu'il soit remis. Démasquée, elle change du tout au tout : elle crache, injurie, grimace, ne dit rien et tente de tuer ses geôliers ou de les monter les uns contre les autres."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-alonzo-balmasquez-12",
+       "nom": "Alonzo Balmasquez",
+       "source": "Démon de Baalberith, grade 1, agent de liaison du Daemonis Maleficum",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 10,
+        "vo": 10,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 17,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "9 mm",
+         "att": 9,
+         "prec": -2,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 9
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 4
+        },
+        {
+         "n": "Esprits multiples",
+         "r": 2
+        },
+        {
+         "n": "Cauchemar",
+         "r": 2
+        }
+       ],
+       "talents": "Tir 4+, Discrétion 3, Défense 4, « Pomme d'amourtche pour les chamoureutch ? » 2, « Pomme d'amourtche pour les petits vieutch ? » 2 ; pouvoirs de grade secrets : Administration 3, Messages 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petit Latino râblé, salopette verte et rouflaquettes, vendeur de pommes d'amour au pied de la grande roue de la Concorde. Incarné illégalement par Baalberith. Maître d'œuvre sur Terre de l'opération « Jurassic Park ». Toujours armé d'un 9 mm, dent creuse au cyanure."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-sc12-ch1",
+       "q": "Comment percer le secret d'Aurélie ?",
+       "opts": [
+        {
+         "t": "Coffre-fort ouvert",
+         "suite": "La manipulation est prouvée."
+        },
+        {
+         "t": "Capture et interrogatoire",
+         "suite": "Rien n'en sort. Livrée à Fabien, elle est vidée de ses secrets pendant la nuit, et les PJ reçoivent l'ordre de l'exécuter."
+        },
+        {
+         "t": "Filature",
+         "suite": "Les PJ remontent jusqu'à Alonzo Balmasquez."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-12-run-like-hell-2026-sc13",
+     "nom": "13. Pommes d'amour place de la Concorde",
+     "lieu": "Place de la Concorde et domicile d'Alonzo, Paris – J4 à J6",
+     "notes": "Alonzo Balmasquez vend des pommes d'amour au pied de la grande roue de la Concorde. Démon de Baalberith incarné illégalement, agent de liaison entre le Daemonis Maleficum et son prince, il est le maître d'œuvre sur Terre de l'opération « Jurassic Park ». Il n'est pas plus coopératif qu'Aurélie : armé d'un 9 mm, une dent creuse au cyanure, il ne se laissera pas prendre vivant.\n\nChez lui, plusieurs renseignements sur le Daemonis Maleficum et sur l'opération. Il faut démanteler cette branche de l'organisation.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-aurelie-13",
+       "nom": "Aurélie",
+       "source": "Démon de Baalberith, grade 0, secrétaire du Centre de Tri, taupe du Daemonis Maleficum",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 10,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 10,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 7,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Charme",
+         "r": 5
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 2
+        },
+        {
+         "n": "Polymorphie",
+         "r": 2
+        }
+       ],
+       "talents": "Corps à corps 3+, Baratin 4+, Hobby (vélo) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Elle remet aux PJ le faux Message officiel sur le quai de la gare et insiste au téléphone pour qu'il soit remis. Démasquée, elle change du tout au tout : elle crache, injurie, grimace, ne dit rien et tente de tuer ses geôliers ou de les monter les uns contre les autres."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-alonzo-balmasquez-13",
+       "nom": "Alonzo Balmasquez",
+       "source": "Démon de Baalberith, grade 1, agent de liaison du Daemonis Maleficum",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 10,
+        "vo": 10,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 17,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "9 mm",
+         "att": 9,
+         "prec": -2,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 9
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 4
+        },
+        {
+         "n": "Esprits multiples",
+         "r": 2
+        },
+        {
+         "n": "Cauchemar",
+         "r": 2
+        }
+       ],
+       "talents": "Tir 4+, Discrétion 3, Défense 4, « Pomme d'amourtche pour les chamoureutch ? » 2, « Pomme d'amourtche pour les petits vieutch ? » 2 ; pouvoirs de grade secrets : Administration 3, Messages 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petit Latino râblé, salopette verte et rouflaquettes, vendeur de pommes d'amour au pied de la grande roue de la Concorde. Incarné illégalement par Baalberith. Maître d'œuvre sur Terre de l'opération « Jurassic Park ». Toujours armé d'un 9 mm, dent creuse au cyanure."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-12-run-like-hell-2026-sc14",
+     "nom": "14. Le mieux est l'ennemi du bien",
+     "lieu": "Centre de Tri, Paris",
+     "notes": "En principe, cette partie s'achève sur la mort d'Aurélie et la révélation du complot : les PJ ont œuvré, sans le savoir, à la destitution d'Andromalius, commanditée par un autre prince-démon. Seul Baalberith semble en profiter, mais il est presque au-dessus de tout soupçon. De quoi perturber les joueurs.\n\nMis au courant, Beleth (Monsieur Fabien) demande aux PJ de ne pas ébruiter l'affaire : un nouveau scandale aux Enfers serait de trop dans la situation actuelle, et le prince responsable viendrait régler ses comptes. Mieux vaut attendre et se concentrer sur des questions plus pressantes : pourquoi Belial veut-il, à son tour, mettre la main sur Andrealphus ?\n\nRécompense : une semaine de congés et un pouvoir offert en secret par Beleth contre leur silence, à choisir dans la liste de ses pouvoirs privilégiés (sauf Cauchemar mortel). Huit jours aux Maldives avant le dernier quart de la campagne. Si les PJ ont rapporté l'enveloppe fermée sans rien comprendre : une semaine de repos sans récompense, et Aurélie reste une taupe.\n\nLes fiches des PNJ sont dans le fichier « Fire and Ice 12 – Run like Hell 2026 – PNJ ».",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-monsieur-fabien-14",
+       "nom": "Monsieur Fabien",
+       "source": "Démon de Baalberith, grade 2, chef du Centre de Tri (en réalité Beleth)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 10,
+        "vo": 8,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 24,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 10
+        },
+        {
+         "n": "Boomerang",
+         "r": 6
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Onde de choc",
+         "r": 4
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (administration) 7, Discussion 6, Baratin 4 ; avantage matériel : le Centre de Tri",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Il briefe les PJ sur la « mission » à Bâle sans savoir que l'ordre est un faux. Interrogé sur l'enveloppe, il dit faire confiance à Aurélie, mais Beleth vérifie de son côté et grille sa couverture."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-aurelie-14",
+       "nom": "Aurélie",
+       "source": "Démon de Baalberith, grade 0, secrétaire du Centre de Tri, taupe du Daemonis Maleficum",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 10,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 10,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 7,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Charme",
+         "r": 5
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 2
+        },
+        {
+         "n": "Polymorphie",
+         "r": 2
+        }
+       ],
+       "talents": "Corps à corps 3+, Baratin 4+, Hobby (vélo) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Elle remet aux PJ le faux Message officiel sur le quai de la gare et insiste au téléphone pour qu'il soit remis. Démasquée, elle change du tout au tout : elle crache, injurie, grimace, ne dit rien et tente de tuer ses geôliers ou de les monter les uns contre les autres."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-josiane-darmentiere-yolande-jolimont-and-14",
+       "nom": "Josiane Darmentière / Yolande Jolimont (Andrealphus)",
+       "source": "Prince-démon du Sexe, enceint de Damien",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 10,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 5,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 0
+        },
+        {
+         "n": "Orgasme mortel",
+         "r": 0
+        },
+        {
+         "n": "Polymorphie",
+         "r": 0
+        },
+        {
+         "n": "Invisibilité",
+         "r": 0
+        },
+        {
+         "n": "Téléportation",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique",
+         "r": 0
+        }
+       ],
+       "talents": "Séduction, Kama sutra",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fiche minimale. PP : 5 avant l'opéra, 0 après la poursuite, 3 à Grindelwald, 9 après avoir dévoré Hans Helmut. Jolie brune aux cheveux courts, vêtements amples griffés, bijoux offerts par Hans Helmut, faux accent anglais."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-12-run-like-hell-2026-sc15",
+     "nom": "Autres PNJ du scénario",
+     "lieu": "",
+     "notes": "PNJ du fichier des personnages qui ne sont cités dans aucune scène en particulier (rencontres, renforts, figurants).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-jacques-alexandre-florian-philippe-thoma-15",
+       "nom": "Jacques, Alexandre, Florian, Philippe, Thomas et Matthieu",
+       "source": "Démons de Belial, grade 1, Garde carmine (faux sapeurs-pompiers)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 6,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 11,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 13,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Lance-flammes",
+         "att": 8,
+         "prec": -3,
+         "puis": 9,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Jet de flammes",
+         "r": 6
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 4
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        }
+       ],
+       "talents": "Défense 5+, Corps à corps 5, Athlétisme 4, Tir 3 (armes de guerre 4), Conduite 4+, Pousser des cris de guerre 3, Se retourner tous en même temps 2 ; pouvoir Feu de Prométhée 2 (absent des règles du Grimoire)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Six jeunes gens de vingt à trente ans, plus petits, plus poilus et plus binoclards que la moyenne, crédibles en uniforme de pompiers français. Interchangeables, prompts au coup de feu, très soudés. Arme favorite : le lance-flammes. Véhicule : un faux camion de pompiers trafiqué. Mission : capturer Andrealphus et son fœtus. Ils trahissent toute alliance."
+      },
+      {
+       "id": "fire-and-ice-12-run-like-hell-2026-le-voisin-de-palier-d-aurelie-15",
+       "nom": "Le voisin de palier d'Aurélie",
+       "source": "Chômeur de longue durée",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nAmant d'Aurélie depuis deux ou trois ans, remonté par elle contre les cambrioleurs. Il surveille les allées et venues de l'immeuble.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

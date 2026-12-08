@@ -1,0 +1,2492 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "fire-and-ice-13-strategie-du-pourtour-2026",
+   "nom": "Fire and Ice 2026 (scénario 13) – La stratégie du pourtour",
+   "resume": "Andrealphus n'y est pour rien. Depuis le début de la campagne, Belial essaie d'invoquer son ex, la meuf, une humaine morte qui oscille entre le Paradis, la Marche des rêves et la Terre. Elle s'incarne malgré elle dans des corps d'accueil, qui finissent tous par une combustion spontanée.\n\nElle possédait Nathalie Hémon, Miss Bretagne. Mais le hasard s'en est mêlé : André Carrefour, un tueur en série local, a empoisonné la jeune femme avant terme. La meuf a trouvé un nouvel hôte : Jocelyne Rochot, poissonnière.",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « Fire and Ice (scénario 13) – La stratégie du pourtour ».\n\nFire and Ice 2, acte « Dies Irae », scénario 1, pour In Nomine Satanis, transposé en 2026. Suite de « Run like Hell ». La mort d'une Miss Bretagne à Douarnenez, une fausse piste, un coupable à fabriquer, un vrai tueur, et une villa où la Garde carmine retient la nouvelle hôte de la meuf.\n\nAmbiance. Enquête en province bretonne, pleine de fausses pistes et d'intrigues secondaires. Elle demande réflexion et évaluation des forces en présence. Jouée en bourrins, elle écrase les PJ. Le côté sale du travail démoniaque est central : il faut faire accuser un innocent.\n\nCE QUI SE PASSE VRAIMENT\nAndrealphus n'y est pour rien. Depuis le début de la campagne, Belial essaie d'invoquer son ex, la meuf, une humaine morte qui oscille entre le Paradis, la Marche des rêves et la Terre. Elle s'incarne malgré elle dans des corps d'accueil, qui finissent tous par une combustion spontanée.\n\nElle possédait Nathalie Hémon, Miss Bretagne. Mais le hasard s'en est mêlé : André Carrefour, un tueur en série local, a empoisonné la jeune femme avant terme. La meuf a trouvé un nouvel hôte : Jocelyne Rochot, poissonnière.\n\nLES FORCES EN PRÉSENCE\n• Les PJ, pour Fabien et Baalberith : retrouver Andrealphus, discrètement, et étouffer l'affaire.\n• La Garde carmine de Belial : cinq démons de grade 3 (Drummond, Virginia, Arnold, Willy, Madame Garret) et un sorcier pisteur, Henry Leones. Ils doivent effacer les traces des invocations ratées et exploiter le don de prophétie de la meuf : Belial veut connaître la date de son accession au trône.\n• La Tierce européenne d'Yves : trois anges de grade 3 (Saint Patrick, Stout, Pure Malt). Ils cherchent la meuf, aident discrètement les PJ (tags verts), puis éliminent la Garde.\n• André Carrefour, tueur en série possédé : le hasard qui a tué Nathalie avant terme.\n• Aurélie, si elle vit encore, renseigne le Daemonis Maleficum et s'est rangée du côté de Belial. Sinon, Baalberith a appris la mission des PJ par le micro qu'elle avait posé dans le bureau de Fabien.\n\nCHRONOLOGIE\nUne dizaine de jours après le scénario précédent.\n\n| Jour | Événements |\n|---|---|\n| Jeudi | Disparition de Nathalie Hémon. |\n| Vendredi | Son corps est retrouvé par un touriste écossais. |\n| Samedi | Article d'Ouest-France, briefing au Centre de Tri, départ pour Douarnenez. |\n| Dimanche | Enquête et fabrication d'un coupable idéal. |\n| Lundi | Entrevues avec Drummond et l'inspecteur Ascoët, identification et élimination d'André Carrefour. |\n| Mardi | Villa de la Garde carmine, bagarre contre les Belial, interrogatoire d'Henry Leones, train de retour pour Paris. |",
+   "scenes": [
+    {
+     "id": "fire-and-ice-13-strategie-du-pourtour-2026-sc1",
+     "nom": "1. Jogging like Hell : le briefing",
+     "lieu": "Centre de Tri, Paris – samedi, petit matin gris",
+     "notes": "Samedi, au petit matin gris. Monsieur Fabien convoque les PJ et leur montre un article d'Ouest-France sur sa tablette (il s'y est mis) : Nathalie Hémon, Miss Bretagne en route pour Miss France, disparue jeudi, retrouvée morte vendredi à l'aube par un touriste dans le ravin du sentier des Plomarc'h, à Douarnenez. Ni violence ni effraction. L'inspecteur Ascoët attend l'autopsie. On l'aurait vue parler à un inconnu la veille de sa mort. L'article évoque aussi la montée de la violence en Bretagne (une cache d'armes découverte).\n\nPour Fabien, c'est encore un coup d'Andrealphus. Billets de TGV pour Quimper dans la matinée, chambres d'hôtel déjà réservées. Mission : retrouver enfin le prince du Sexe, mais discrètement (la guerre civile met les démons en position délicate face aux anges, qui ne doivent pas se lancer eux aussi sur la piste), et camoufler l'étrangeté de l'affaire en livrant à la police un coupable local. Conseils de prudence, rapport téléphonique régulier.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-monsieur-fabien-1",
+       "nom": "Monsieur Fabien",
+       "source": "Démon de Baalberith, grade 2, chef du Centre de Tri (en réalité Beleth)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 10,
+        "vo": 8,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 24,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 10
+        },
+        {
+         "n": "Boomerang",
+         "r": 6
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Onde de choc",
+         "r": 4
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (administration) 7, Discussion 6, Baratin 4 ; avantage matériel : le Centre de Tri",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Persuadé qu'Andrealphus est derrière la mort de la reine de beauté, il envoie les PJ à Douarnenez. Surpris par le dessin aux pendentifs « B » et « C ». Inquiet de cette histoire de fin du monde."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-inspecteur-gwenael-ascoet-1",
+       "nom": "Inspecteur Gwénaël Ascoët",
+       "source": "Police judiciaire, chargé de l'enquête",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nPrès de deux mètres, gueule de bagnard de film avec Lino Ventura, laconique. Il déteste les journalistes et les curieux. Sans très bonne excuse, il éconduit les PJ.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-guy-et-marie-hemon-1",
+       "nom": "Guy et Marie Hémon",
+       "source": "Parents de Nathalie",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nGuy : professeur d'histoire-géo, militant d'un groupuscule d'ultra-droite catholique, fier d'avoir une Miss Bretagne « de souche ». Marie : effacée, éplorée, réfugiée dans le ménage et le point de croix. Ils montrent la chambre de Nathalie et son dessin.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-13-strategie-du-pourtour-2026-sc2",
+     "nom": "2. Aux sombres héros de l'amer : arrivée à Douarnenez",
+     "lieu": "Quimper puis Douarnenez – hôtel de la place de l'Enfer, samedi",
+     "notes": "De Quimper, voiture de location ou car jusqu'à Douarnenez (« Douar an Enez », la terre de l'île). Une ville de pêche sur le déclin : plages (le Ris, Pors Cad, plage des Dames…), sentiers des Roches Blanches et des Plomarc'h, port du Rosmeur, port de plaisance de Tréboul, port-musée. Des légendes locales sans incidence sur l'intrigue : Tristan et Iseult (l'île Tristan), la cité d'Ys et Dahut.\n\nL'hôtel est, ironiquement, place de l'Enfer : chambres confortables, déco orange et marron des années Pompidou. Anne Edec et son fils Erwan accueillent les PJ avec du kouign-amann et un « Lancelot » (bière blonde, cidre brut et chouchen à parts égales). Anne connaissait Nathalie et donne l'adresse des parents si on le lui demande gentiment.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-anne-edec-2",
+       "nom": "Anne Edec",
+       "source": "Logeuse de l'hôtel de la place de l'Enfer",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nVieille fille charmante qui tient l'hôtel avec son fils Erwan (quadragénaire maigrichon, grosses lunettes, pulls jacquard trop grands, un peu simplet). Kouign-amann et « Lancelot » pour les clients. Elle connaissait un peu Nathalie et sait tout sur les champignons du coin.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-13-strategie-du-pourtour-2026-sc3",
+     "nom": "3. Et la lauréate est… : l'enquête",
+     "lieu": "Douarnenez – sentier des Plomarc'h, commissariat, maison des Hémon – dimanche",
+     "notes": "• Les Plomarc'h : un sentier qui monte au-dessus de la baie depuis le port de pêche, des vestiges gallo-romains, des aires de jeux. Un pilier de comptoir à qui l'on paie à boire indique l'endroit. La police a déjà tout nettoyé : aucun indice. Balade agréable.\n• La police : l'inspecteur Ascoët envoie promener les curieux sans une très bonne excuse. Il n'en sait guère plus que le journal : touriste relâché, autopsie sans trace de traumatisme, suspects habituels inconsistants (Rachid, les rôlistes, Henri Petitbois). Pouvoirs ou violence contre un policier : mauvais pour la discrétion.\n• Les parents : Guy (extrême droite catho) et Marie (éplorée). La chambre de Nathalie, sans caractère, contient l'indice clé : un dessin au fusain d'une jeune femme noire qui se baigne, vue de dos, observée par deux hommes qui portent des pendentifs « B » et « C ». Nathalie dessinait les visions de la meuf pendant la possession. Elle en a aussi posté des photos floues sur son compte Instagram, avec la légende « rêve bizarre 🌊 ». Prévenu, Fabien est aussi surpris que les PJ : continuer l'enquête, prudemment, et trouver vite un coupable.\n• Marion Leguennec, la meilleure amie : Nathalie était sérieuse et gentille. Mise en confiance, Marion parle des rôlistes (son cousin Bernard et ses amis) et des mœurs d'Henri Petitbois.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-monsieur-fabien-3",
+       "nom": "Monsieur Fabien",
+       "source": "Démon de Baalberith, grade 2, chef du Centre de Tri (en réalité Beleth)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 10,
+        "vo": 8,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 24,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 10
+        },
+        {
+         "n": "Boomerang",
+         "r": 6
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Onde de choc",
+         "r": 4
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (administration) 7, Discussion 6, Baratin 4 ; avantage matériel : le Centre de Tri",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Persuadé qu'Andrealphus est derrière la mort de la reine de beauté, il envoie les PJ à Douarnenez. Surpris par le dessin aux pendentifs « B » et « C ». Inquiet de cette histoire de fin du monde."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-inspecteur-gwenael-ascoet-3",
+       "nom": "Inspecteur Gwénaël Ascoët",
+       "source": "Police judiciaire, chargé de l'enquête",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nPrès de deux mètres, gueule de bagnard de film avec Lino Ventura, laconique. Il déteste les journalistes et les curieux. Sans très bonne excuse, il éconduit les PJ.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-marion-leguennec-3",
+       "nom": "Marion Leguennec",
+       "source": "Meilleure amie de Nathalie",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nPetite brune ronde, effondrée, facile à faire parler. Mise en confiance, elle parle de son cousin Bernard et de ses amis rôlistes, et des mœurs d'Henri Petitbois.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-rachid-3",
+       "nom": "Rachid",
+       "source": "Jeune Kurde de Turquie sans papiers",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nCoupable idéal n° 1. Après plusieurs tentatives ratées de traversée de la Manche, il espère embarquer clandestinement depuis Douarnenez. Il dort sur la plage, mendie, et a parlé plusieurs fois avec Nathalie devant témoins. Le soir du meurtre, il a tenté de monter sur un cargo et s'est fait tabasser par l'équipage.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-henri-petitbois-3",
+       "nom": "Henri Petitbois",
+       "source": "Responsable du comité Miss local",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nCoupable idéal n° 2. Cinquantenaire mielleux qui abuse de sa position auprès des candidates. Il filme ses ébats sur son téléphone et garde les vidéos dans un dossier caché. On murmure qu'il était secrètement amoureux de Nathalie.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-les-rolistes-bernard-gregoire-ludovic-tr-3",
+       "nom": "Les rôlistes (Bernard, Grégoire, Ludovic, Tristan)",
+       "source": "Bande de joueurs de jeux de rôle",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nCoupables idéaux n° 3. Bernard Mazéas (23 ans, maigrichon, cousin de Nathalie), Grégoire Nepont (19 ans, grand et gros, streamer de parties en ligne), Ludovic Garnier (25 ans, métalleux, pentacle au cou), Tristan Stivell (20 ans, meneur de jeu « charismatique »). Ils jouent à un In Nomine Satanis maison (personnages de grade 3 à 70 PP…) et font des chasses à l'ange dans les bois.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-13-strategie-du-pourtour-2026-sc4",
+     "nom": "4. Dirty work : fabriquer un coupable",
+     "lieu": "Douarnenez – plage du Ris, comité Miss France, cave de Tristan – dimanche",
+     "notes": "Les PJ doivent faire porter le chapeau à un innocent. Laissez les joueurs inventer et improviser, sans leur rendre la tâche trop facile, et montrez-leur le côté sale de leur travail. La population est remontée : une manifestation, voire une tentative de lynchage, est possible si le pigeon est mal vu. En 2026, la rumeur part d'un groupe Facebook local et enfle en une soirée.\n\nLes trois suspects déjà dans le collimateur de la police :\n• Rachid, jeune Kurde sans papiers caché sur la plage du Ris, après plusieurs tentatives ratées de traversée de la Manche depuis le Nord. On l'a vu parler avec Nathalie, et il est introuvable depuis le meurtre. Il suffit de glisser sur lui des affaires de la victime et de le livrer. La police sera brutale.\n• Henri Petitbois, responsable du comité Miss local : les vidéos de ses ébats avec Nathalie, stockées sur son téléphone, en font un suspect parfait si la police les trouve.\n• Les rôlistes : jeux macabres, chasses à l'ange en forêt, profanations, et des avances repoussées par Nathalie (dont celles du cousin Bernard).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-rachid-4",
+       "nom": "Rachid",
+       "source": "Jeune Kurde de Turquie sans papiers",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nCoupable idéal n° 1. Après plusieurs tentatives ratées de traversée de la Manche, il espère embarquer clandestinement depuis Douarnenez. Il dort sur la plage, mendie, et a parlé plusieurs fois avec Nathalie devant témoins. Le soir du meurtre, il a tenté de monter sur un cargo et s'est fait tabasser par l'équipage.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-henri-petitbois-4",
+       "nom": "Henri Petitbois",
+       "source": "Responsable du comité Miss local",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nCoupable idéal n° 2. Cinquantenaire mielleux qui abuse de sa position auprès des candidates. Il filme ses ébats sur son téléphone et garde les vidéos dans un dossier caché. On murmure qu'il était secrètement amoureux de Nathalie.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-les-rolistes-bernard-gregoire-ludovic-tr-4",
+       "nom": "Les rôlistes (Bernard, Grégoire, Ludovic, Tristan)",
+       "source": "Bande de joueurs de jeux de rôle",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nCoupables idéaux n° 3. Bernard Mazéas (23 ans, maigrichon, cousin de Nathalie), Grégoire Nepont (19 ans, grand et gros, streamer de parties en ligne), Ludovic Garnier (25 ans, métalleux, pentacle au cou), Tristan Stivell (20 ans, meneur de jeu « charismatique »). Ils jouent à un In Nomine Satanis maison (personnages de grade 3 à 70 PP…) et font des chasses à l'ange dans les bois.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-sc4-ch1",
+       "q": "À qui les PJ font-ils porter le chapeau ?",
+       "opts": [
+        {
+         "t": "Rachid",
+         "suite": "Arrestation musclée, l'affaire se tasse côté presse. Risque de lynchage si la rumeur court avant."
+        },
+        {
+         "t": "Henri Petitbois",
+         "suite": "Les vidéos en font le suspect idéal. Scandale local."
+        },
+        {
+         "t": "Les rôlistes",
+         "suite": "Jeux de rôle « sataniques », chasses à l'ange et profanations. La population s'enflamme, débordements possibles."
+        },
+        {
+         "t": "Un autre bouc émissaire",
+         "suite": "Improvisez selon le plan des joueurs."
+        },
+        {
+         "t": "Personne pour l'instant",
+         "suite": "La police et la presse continuent de fouiner. Le meurtre d'Émeline Duchez, lundi, relance l'affaire."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-13-strategie-du-pourtour-2026-sc5",
+     "nom": "5. Personne au monde ne marche du même pas : Monsieur Drummond",
+     "lieu": "Hôtel de la place de l'Enfer – bar, lundi",
+     "notes": "En rentrant à l'hôtel, la logeuse annonce un visiteur au bar : un homme âgé, élégant, écharpe rouge carmin. Monsieur Drummond les invite à prendre le thé, et ne cache ni sa nature ni son appartenance à l'élite du prince du Feu. Belial sait que les PJ sont là et veut s'assurer de leur collaboration. Drummond les croit encore sur la fausse piste d'Andrealphus et les traite en alliés manipulables (plus froidement s'ils ont été reconnus lors de rixes précédentes).\n\nConversation feutrée et hypocrite : chacun essaie de tromper l'autre et de jauger ce qu'il sait. Drummond oriente les PJ vers une fausse piste : Andrealphus aurait fait des recherches à la médiathèque sur la cité d'Ys et loué un bateau la veille. Des PJ habiles peuvent apprendre qu'il est de la Garde carmine avec une équipe complète, qu'il sait la reine de beauté possédée par la meuf, qu'il reste sur place et qu'il connaît leur mission. S'ils sont lents, c'est lui qui découvre qu'ils savent pour la meuf, et il se ferme. Il part au bout de quelques minutes en conseillant à demi-mot de ne pas se mêler de ses affaires. Un van noir de location aux vitres teintées passe le prendre.\n\nAussitôt après, l'inspecteur Ascoët entre, énervé : une nouvelle victime, Émeline Duchez. Questions sur la nuit des PJ, papiers d'identité, fouille des chambres, questions sur la botanique et les champignons. Si on le fait parler : des traces d'un poison artisanal à base de champignons locaux dans le sang de Nathalie (information non publiée). Bizarre pour une possédée, mais c'est la piste à suivre.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-inspecteur-gwenael-ascoet-5",
+       "nom": "Inspecteur Gwénaël Ascoët",
+       "source": "Police judiciaire, chargé de l'enquête",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nPrès de deux mètres, gueule de bagnard de film avec Lino Ventura, laconique. Il déteste les journalistes et les curieux. Sans très bonne excuse, il éconduit les PJ.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-monsieur-drummond-5",
+       "nom": "Monsieur Drummond",
+       "source": "Démon de Belial, grade 3, chef de l'équipe de la Garde carmine",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 4,
+        "pe": 8,
+        "vo": 6,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 30,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Club de golf maudit mineur",
+         "att": 6,
+         "prec": 3,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Jet de flammes",
+         "r": 8
+        },
+        {
+         "n": "Incendie",
+         "r": 8
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Détection du bien",
+         "r": 4
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Peur",
+         "r": 2
+        },
+        {
+         "n": "Régénération",
+         "r": 2
+        },
+        {
+         "n": "Détection du danger",
+         "r": 4
+        },
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Tourbillon de feu",
+         "r": 4
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        }
+       ],
+       "talents": "Combat 3, Défense 3, Baratin 5, Conduite 3, Droit des affaires 4 ; avertissement sans frais : dandy. Feu de Prométhée 4 (pouvoir de la Garde carmine absent des règles, Fire and Ice p. 140 : langue de feu bleutée, précision +2, puissance niveau +3, portée très courte, brûle même les immunisés au feu ; en constant, enflamme une arme de contact en métal)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Homme mince d'une soixantaine d'années, dégarni, tiré à quatre épingles, écharpe rouge carmin. Poli, réservé, violent à froid. Chef sévère et juste, dévoué à Belial."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-sc5-ch1",
+       "q": "La conversation avec Drummond ?",
+       "opts": [
+        {
+         "t": "Les PJ le percent à jour",
+         "suite": "Ils apprennent tout ce qu'il y a à savoir et gardent l'avantage."
+        },
+        {
+         "t": "Match nul",
+         "suite": "Chacun garde ses cartes. Les PJ repartent avec la fausse piste de la cité d'Ys."
+        },
+        {
+         "t": "Drummond prend l'avantage",
+         "suite": "Il comprend qu'ils savent pour la meuf et se ferme. La Garde carmine sera sur ses gardes à la villa."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-13-strategie-du-pourtour-2026-sc6",
+     "nom": "6. Dementia profondis : André Carrefour",
+     "lieu": "Douarnenez – pharmacie et appartement d'André Carrefour, lundi",
+     "notes": "Le coupable est facile à trouver, et c'est un notable. La logeuse (une question sur les préparations aux champignons) ou la tournée des médecins, des étudiants en chimie et des pharmacies mènent au pharmacien André Carrefour, auteur des deux meurtres.\n\n• De jour, à la pharmacie bondée : sourire et mensonges par omission. Il connaît bien les champignons, ne connaissait pas Nathalie, n'a jamais préparé de décoction mortelle. Une Détection du mensonge est efficace si elle franchit ses défenses mentales (difficile). La manière forte est impossible sans briser la discrétion.\n• L'effraction de l'appartement, au-dessus : une alarme sonne dans la boutique et André arrive quelques minutes plus tard. Le soir, il erre en « repérage » jusqu'à minuit environ : champ libre.\n• L'appartement : un loft blanc d'un ordre maniaque (bibelots espacés de 6,66 cm). Dans le double fond du minibar : des champignons vénéneux. Derrière une tenture, écrits avec son sang : des colonnes de mensurations numérotées, les noms de tous les princes-démons et d'une centaine de démons, et sous le numéro et les mesures de Nathalie, ses derniers mots : « Trône » et « Fin du monde ».\n\nIl n'y a rien à tirer d'André, mécanique meurtrière qui ignore pourquoi il a écrit ces noms (il les entend en dormant) et ne sait rien d'Andrealphus ni de la meuf. Fabien conseille de se débarrasser de l'empoisonneur. Au combat, il Charme le démon le plus bourrin pour qu'il attaque ses camarades, mais il ne tient pas face au nombre. Son corps ne disparaît pas : il faut s'en débarrasser. Le mystère de sa nature reste ouvert.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-monsieur-fabien-6",
+       "nom": "Monsieur Fabien",
+       "source": "Démon de Baalberith, grade 2, chef du Centre de Tri (en réalité Beleth)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 10,
+        "vo": 8,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 24,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 10
+        },
+        {
+         "n": "Boomerang",
+         "r": 6
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Onde de choc",
+         "r": 4
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (administration) 7, Discussion 6, Baratin 4 ; avantage matériel : le Centre de Tri",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Persuadé qu'Andrealphus est derrière la mort de la reine de beauté, il envoie les PJ à Douarnenez. Surpris par le dessin aux pendentifs « B » et « C ». Inquiet de cette histoire de fin du monde."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-andre-carrefour-6",
+       "nom": "André Carrefour",
+       "source": "Tueur en série possédé, pharmacien à Douarnenez",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 26,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 6,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Peur",
+         "r": 6
+        },
+        {
+         "n": "Charme",
+         "r": 4
+        },
+        {
+         "n": "Augmentation de Volonté",
+         "r": 6
+        },
+        {
+         "n": "Régénération",
+         "r": 2
+        },
+        {
+         "n": "Détection des ennemis",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 6
+        },
+        {
+         "n": "Camisole",
+         "r": 4
+        }
+       ],
+       "talents": "Corps à corps 3, Défense 3, Pharmacologie 4, Vélo 3, Faire des cocktails 3 ; avertissement sans frais : tueur psychopathe",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Quinquagénaire, cheveu rare, moustache, sourire de pub pour dentifrice. Ancien pharmacien parisien coureur de jupons, mort d'une crise cardiaque en plein ébat puis « miraculeusement » ranimé. Installé à Douarnenez depuis un an, obsédé par les femmes, qu'il juge maléfiques, et par les chiffres de leurs corps. Nathalie est sa quatrième victime."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-sc6-ch1",
+       "q": "Que deviennent André Carrefour et son corps ?",
+       "opts": [
+        {
+         "t": "Éliminé, corps escamoté",
+         "suite": "Les meurtres cessent, et la piste du coupable fabriqué tient."
+        },
+        {
+         "t": "Éliminé, corps laissé ou mal caché",
+         "suite": "Un notable mort de façon suspecte. Ascoët et la presse s'agitent."
+        },
+        {
+         "t": "Livré à la police",
+         "suite": "Affaire close côté humains, mais les noms des princes-démons sur le mur posent question."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-13-strategie-du-pourtour-2026-sc7",
+     "nom": "7. C'est pas sorcier : la piste de la villa",
+     "lieu": "Quimper (agence de location du van), agences immobilières, abords de la villa – lundi soir / mardi",
+     "notes": "Partie optionnelle : les PJ peuvent déjà avoir compris que le meurtre est une fausse piste. Sinon, la Tierce irlandaise leur donne un coup de pouce en taguant à la bombe verte le nom du démon de Belial sur les murs de leurs chambres.\n\nDrummond a loué le van à Quimper sous un faux nom, mais un employé de l'agence de location se souvient de lui (« accompagné par Arnold et Willy ») et donne le nom du locataire : Georges Michel. Chou blanc dans les hôtels, mais les agences immobilières (ou une annonce sur un site de location entre particuliers) révèlent une petite villa louée sous la même identité, à quelques kilomètres de Douarnenez.\n\nSur place, Drummond et son équipe sont là en permanence et y interrogent, sans grand résultat, la poissonnière. Cinq démons de Belial à écharpe rouge : une attaque frontale est une très mauvaise idée. Faites-le bien comprendre aux joueurs.\n\nLa Tierce (Saint Patrick, Stout, Pure Malt) rôde dans les environs en 4L verte. Tiers parti, elle cherche la meuf pour Yves.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-monsieur-drummond-7",
+       "nom": "Monsieur Drummond",
+       "source": "Démon de Belial, grade 3, chef de l'équipe de la Garde carmine",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 4,
+        "pe": 8,
+        "vo": 6,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 30,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Club de golf maudit mineur",
+         "att": 6,
+         "prec": 3,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Jet de flammes",
+         "r": 8
+        },
+        {
+         "n": "Incendie",
+         "r": 8
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Détection du bien",
+         "r": 4
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Peur",
+         "r": 2
+        },
+        {
+         "n": "Régénération",
+         "r": 2
+        },
+        {
+         "n": "Détection du danger",
+         "r": 4
+        },
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Tourbillon de feu",
+         "r": 4
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        }
+       ],
+       "talents": "Combat 3, Défense 3, Baratin 5, Conduite 3, Droit des affaires 4 ; avertissement sans frais : dandy. Feu de Prométhée 4 (pouvoir de la Garde carmine absent des règles, Fire and Ice p. 140 : langue de feu bleutée, précision +2, puissance niveau +3, portée très courte, brûle même les immunisés au feu ; en constant, enflamme une arme de contact en métal)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Homme mince d'une soixantaine d'années, dégarni, tiré à quatre épingles, écharpe rouge carmin. Poli, réservé, violent à froid. Chef sévère et juste, dévoué à Belial."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-arnold-7",
+       "nom": "Arnold",
+       "source": "Démon de Belial, grade 3, Garde carmine",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 8,
+        "pe": 8,
+        "vo": 6,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 24,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 11,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Jet de flammes",
+         "r": 8
+        },
+        {
+         "n": "Incendie",
+         "r": 6
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 6
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Réduction",
+         "r": 8
+        },
+        {
+         "n": "Régénération",
+         "r": 2
+        },
+        {
+         "n": "Détection du danger",
+         "r": 4
+        },
+        {
+         "n": "Tourbillon de feu",
+         "r": 4
+        }
+       ],
+       "talents": "Corps à corps 5+, Défense 5, Combat 5, S'occuper des poissons rouges 3 ; avertissement sans frais : tic (« Qu'est-ce que tu me racontes là ? »). Feu de Prométhée 4 (pouvoir de la Garde carmine absent des règles, Fire and Ice p. 140 : langue de feu bleutée, précision +2, puissance niveau +3, portée très courte, brûle même les immunisés au feu ; en constant, enflamme une arme de contact en métal)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarné dans un gamin noir de douze ans à la bouille sympathique et au sourire permanent. Il joue l'enfant innocent, mais c'est un bagarreur cruel et vicieux."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-willy-7",
+       "nom": "Willy",
+       "source": "Démon de Belial, grade 3, Garde carmine",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 10,
+        "pe": 6,
+        "vo": 4,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 13,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 26,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Batte (arme estimée)",
+         "att": 14,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 6
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 6
+        },
+        {
+         "n": "Incendie",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 6
+        },
+        {
+         "n": "Non-détection",
+         "r": 6
+        },
+        {
+         "n": "Régénération",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 7, Défense 6+, Basket-ball 5 ; avertissement sans frais : kleptomanie. Feu de Prométhée 3 (pouvoir de la Garde carmine absent des règles, Fire and Ice p. 140 : langue de feu bleutée, précision +2, puissance niveau +3, portée très courte, brûle même les immunisés au feu ; en constant, enflamme une arme de contact en métal)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Grand ado noir, mince et musclé, habillé en petit bourgeois catholique (chemisette, pull marin, velours, mocassins). Obnubilé par Virginia, il la protège toujours au combat."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-saint-patrick-7",
+       "nom": "Saint Patrick",
+       "source": "Ange d'Yves, grade 3, chef de la Tierce européenne",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 6,
+        "pe": 6,
+        "vo": 10,
+        "pr": 6,
+        "foi": 10
+       },
+       "def": 12,
+       "prot": 7,
+       "pfFix": 9,
+       "pp": 38,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 12,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Aura de pacification",
+         "r": 6
+        },
+        {
+         "n": "Télépathie",
+         "r": 4
+        },
+        {
+         "n": "Philosophie",
+         "r": 8
+        },
+        {
+         "n": "Charme",
+         "r": 6
+        },
+        {
+         "n": "Bénédiction",
+         "r": 2
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 6
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 2
+        },
+        {
+         "n": "Augmentation de Volonté",
+         "r": 4
+        },
+        {
+         "n": "Psychométrie",
+         "r": 2
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 4
+        },
+        {
+         "n": "Esquive acrobatique",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 2
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        },
+        {
+         "n": "Champ de force",
+         "r": 4
+        }
+       ],
+       "talents": "Combat 6+, Corps à corps 6, Défense 6, Culture irlandaise 6, Gaélique 6, Savoir militaire 4 (tactique 7), Tenir l'alcool 5 ; Bénédiction « guérison de folies » ; avantages : Section d'enquête de serviteurs de Dieu (IRA – n'intervient pas ici), Contact avec un politicien (Sinn Féin) ; gilet pare-balles béni (protection 7)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Ange quadragénaire de Belfast, froid, renfermé, solitaire et têtu. Près de deux mètres, épaules larges, roux, collier de barbe. Évangélisateur de l'Irlande, il préfère défendre la culture irlandaise."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-stout-7",
+       "nom": "Stout",
+       "source": "Ange d'Yves, grade 3, Tierce européenne",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 10,
+        "pr": 10,
+        "foi": 10
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 35,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Revolver gros calibre (arme estimée)",
+         "att": 10,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Télépathie",
+         "r": 8
+        },
+        {
+         "n": "Philosophie",
+         "r": 8
+        },
+        {
+         "n": "Charme",
+         "r": 6
+        },
+        {
+         "n": "Bénédiction",
+         "r": 2
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 6
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 2
+        },
+        {
+         "n": "Augmentation de Volonté",
+         "r": 4
+        },
+        {
+         "n": "Psychométrie",
+         "r": 8
+        },
+        {
+         "n": "Détection des créatures invisibles",
+         "r": 2
+        },
+        {
+         "n": "Polymorphie",
+         "r": 8
+        },
+        {
+         "n": "Esquive acrobatique",
+         "r": 2
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        },
+        {
+         "n": "Invisibilité",
+         "r": 2
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        },
+        {
+         "n": "Déphasage",
+         "r": 2
+        },
+        {
+         "n": "Non-détection",
+         "r": 5
+        }
+       ],
+       "talents": "Combat 6+, Tir 3 (armes de poing 5), Corps à corps 5, Discrétion 5, Défense 6, Culture irlandaise 5+, Gaélique 5, Tenir l'alcool 4 ; Bénédiction « fertilité » ; avantage : Lieu de réunion (château)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La vingtaine apparente, blond, yeux verts, nez cassé avec élégance, plus d'1,90 m : il plaît beaucoup. Gardien des lutins et du gaélique depuis le Ve siècle, le plus discret et le plus subtil du trio."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-pure-malt-7",
+       "nom": "Pure Malt",
+       "source": "Ange d'Yves, grade 3, Tierce européenne",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 8,
+        "vo": 8,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 35,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 12,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Aura de pacification",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 4
+        },
+        {
+         "n": "Philosophie",
+         "r": 8
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 2
+        },
+        {
+         "n": "Psychométrie",
+         "r": 6
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 6
+        },
+        {
+         "n": "Esquive acrobatique",
+         "r": 2
+        },
+        {
+         "n": "Invisibilité",
+         "r": 2
+        },
+        {
+         "n": "Téléportation",
+         "r": 2
+        },
+        {
+         "n": "Régénération",
+         "r": 6
+        },
+        {
+         "n": "Membre blindé",
+         "r": 0
+        },
+        {
+         "n": "Décharge électrique",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 6, Corps à corps 6, Défense 6, Culture irlandaise 5+, Gaélique 5+, Baratin 7, Danses folkloriques irlandaises 5, Tenir l'alcool 7+ ; avertissement sans frais : gras",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Caricature d'Irlandais : gros ventre, oreilles décollées, nez rougi par la Guinness, cheveux roux frisés. Jovial, blagueur, toujours prêt à payer sa tournée… et à la fois très malin et très bourrin."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-13-strategie-du-pourtour-2026-sc8",
+     "nom": "8. La villa de la Garde carmine",
+     "lieu": "Villa louée près de Douarnenez – deux étages et une cave, mardi",
+     "notes": "L'infiltration. Deux étages et une cave. Un démon patrouille en permanence dans le jardin, aucune alarme. La cave abrite les prisonniers : Jocelyne Rochot et Henry Leones, le sorcier pisteur. Dès que les PJ y entrent, Henry les repère et leur parle par télépathie : il indique sa pièce et promet de tout dire s'ils le sauvent. Porte épaisse, serrure facile à crocheter.\n\nDès que les PJ entrent dans sa pièce, la Tierce attaque : une énorme explosion à l'étage, et le chaos total. Madame Garret et Willy descendent à la cave exfiltrer les prisonniers et tombent sur les PJ. Les autres démons de Belial affrontent Saint Patrick et Pure Malt. Stout entre dans la cave (Invisibilité, Déphasage), se téléporte dehors avec Jocelyne, la range dans la 4L et se jette dans la mêlée.\n\nIdéalement, les PJ sont au milieu du carnage quand Jocelyne sort de la voiture en psalmodiant quelque chose d'incompréhensible, puis s'enflamme et fond de l'intérieur : combustion spontanée. Henry hurle qu'il dira tout si on l'aide à fuir. Drummond et ses compagnons survivants tentent de poursuivre les PJ, la Tierce à leurs trousses. Les anges éliminent les démons de Belial, mais laissent fuir les PJ : ils savent ce qu'ils voulaient, et Yves pense que les PJ ont un rôle à jouer.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-jocelyne-rochot-8",
+       "nom": "Jocelyne Rochot",
+       "source": "Poissonnière, corps d'accueil de la meuf",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nMère de quatre enfants, mari alcoolique. Nouveau corps d'accueil de la meuf après la mort de Nathalie, prisonnière de la Garde carmine. Elle meurt de combustion spontanée pendant l'assaut.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-monsieur-drummond-8",
+       "nom": "Monsieur Drummond",
+       "source": "Démon de Belial, grade 3, chef de l'équipe de la Garde carmine",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 4,
+        "pe": 8,
+        "vo": 6,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 30,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Club de golf maudit mineur",
+         "att": 6,
+         "prec": 3,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Jet de flammes",
+         "r": 8
+        },
+        {
+         "n": "Incendie",
+         "r": 8
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Détection du bien",
+         "r": 4
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Peur",
+         "r": 2
+        },
+        {
+         "n": "Régénération",
+         "r": 2
+        },
+        {
+         "n": "Détection du danger",
+         "r": 4
+        },
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Tourbillon de feu",
+         "r": 4
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        }
+       ],
+       "talents": "Combat 3, Défense 3, Baratin 5, Conduite 3, Droit des affaires 4 ; avertissement sans frais : dandy. Feu de Prométhée 4 (pouvoir de la Garde carmine absent des règles, Fire and Ice p. 140 : langue de feu bleutée, précision +2, puissance niveau +3, portée très courte, brûle même les immunisés au feu ; en constant, enflamme une arme de contact en métal)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Homme mince d'une soixantaine d'années, dégarni, tiré à quatre épingles, écharpe rouge carmin. Poli, réservé, violent à froid. Chef sévère et juste, dévoué à Belial."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-willy-8",
+       "nom": "Willy",
+       "source": "Démon de Belial, grade 3, Garde carmine",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 10,
+        "pe": 6,
+        "vo": 4,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 13,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 26,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Batte (arme estimée)",
+         "att": 14,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 6
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 6
+        },
+        {
+         "n": "Incendie",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 6
+        },
+        {
+         "n": "Non-détection",
+         "r": 6
+        },
+        {
+         "n": "Régénération",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 7, Défense 6+, Basket-ball 5 ; avertissement sans frais : kleptomanie. Feu de Prométhée 3 (pouvoir de la Garde carmine absent des règles, Fire and Ice p. 140 : langue de feu bleutée, précision +2, puissance niveau +3, portée très courte, brûle même les immunisés au feu ; en constant, enflamme une arme de contact en métal)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Grand ado noir, mince et musclé, habillé en petit bourgeois catholique (chemisette, pull marin, velours, mocassins). Obnubilé par Virginia, il la protège toujours au combat."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-madame-garret-8",
+       "nom": "Madame Garret",
+       "source": "Démone de Belial, grade 3, Garde carmine (intendante)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 2,
+        "pe": 6,
+        "vo": 6,
+        "pr": 2,
+        "foi": 10
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 27,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Aspirateur chromé",
+         "att": 15,
+         "prec": -2,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Jet de flammes",
+         "r": 8
+        },
+        {
+         "n": "Incendie",
+         "r": 8
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Vitesse",
+         "r": 6
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Peur",
+         "r": 6
+        },
+        {
+         "n": "Régénération",
+         "r": 2
+        },
+        {
+         "n": "Détection du danger",
+         "r": 4
+        },
+        {
+         "n": "Tourbillon de feu",
+         "r": 4
+        }
+       ],
+       "talents": "Combat 7+, Défense 2, Tir 3, Torture 3, Faire le thé 4 ; avertissement sans frais : grasse. Feu de Prométhée 4 (pouvoir de la Garde carmine absent des règles, Fire and Ice p. 140 : langue de feu bleutée, précision +2, puissance niveau +3, portée très courte, brûle même les immunisés au feu ; en constant, enflamme une arme de contact en métal)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Grosse dame d'une cinquantaine d'années, chignon, tailleur beigeasse : mère poule souriante qui veille à la santé et à l'intendance du groupe. Au combat, elle manie avec une redoutable efficacité un aspirateur chromé."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-henry-leones-8",
+       "nom": "Henry Leones",
+       "source": "Sorcier, pisteur prisonnier de la Garde carmine",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 4,
+        "vo": 8,
+        "pr": 4,
+        "foi": 5
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3, Aisance sociale 3, Baratin 2, Écrire des nouvelles fantastiques 4 ; sorcellerie : Pentacle pour ange 2, Invocation d'un ange 2, Demande à un ange 2, Contrôle d'un ange 2, Basse sorcellerie 3 ; sorts annexes : Vrai nom, Localisation",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La vingtaine, long et maigre, grosses lunettes rondes, crâne rasé. Étudiant en sorcellerie et auteur de nouvelles jusqu'à son enlèvement par les serviteurs de Belial. Malin : sa seule chance est de trahir ses employeurs."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-saint-patrick-8",
+       "nom": "Saint Patrick",
+       "source": "Ange d'Yves, grade 3, chef de la Tierce européenne",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 6,
+        "pe": 6,
+        "vo": 10,
+        "pr": 6,
+        "foi": 10
+       },
+       "def": 12,
+       "prot": 7,
+       "pfFix": 9,
+       "pp": 38,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 12,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Aura de pacification",
+         "r": 6
+        },
+        {
+         "n": "Télépathie",
+         "r": 4
+        },
+        {
+         "n": "Philosophie",
+         "r": 8
+        },
+        {
+         "n": "Charme",
+         "r": 6
+        },
+        {
+         "n": "Bénédiction",
+         "r": 2
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 6
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 2
+        },
+        {
+         "n": "Augmentation de Volonté",
+         "r": 4
+        },
+        {
+         "n": "Psychométrie",
+         "r": 2
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 4
+        },
+        {
+         "n": "Esquive acrobatique",
+         "r": 6
+        },
+        {
+         "n": "Invisibilité",
+         "r": 2
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        },
+        {
+         "n": "Champ de force",
+         "r": 4
+        }
+       ],
+       "talents": "Combat 6+, Corps à corps 6, Défense 6, Culture irlandaise 6, Gaélique 6, Savoir militaire 4 (tactique 7), Tenir l'alcool 5 ; Bénédiction « guérison de folies » ; avantages : Section d'enquête de serviteurs de Dieu (IRA – n'intervient pas ici), Contact avec un politicien (Sinn Féin) ; gilet pare-balles béni (protection 7)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Ange quadragénaire de Belfast, froid, renfermé, solitaire et têtu. Près de deux mètres, épaules larges, roux, collier de barbe. Évangélisateur de l'Irlande, il préfère défendre la culture irlandaise."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-stout-8",
+       "nom": "Stout",
+       "source": "Ange d'Yves, grade 3, Tierce européenne",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 6,
+        "vo": 10,
+        "pr": 10,
+        "foi": 10
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 35,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Revolver gros calibre (arme estimée)",
+         "att": 10,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Télépathie",
+         "r": 8
+        },
+        {
+         "n": "Philosophie",
+         "r": 8
+        },
+        {
+         "n": "Charme",
+         "r": 6
+        },
+        {
+         "n": "Bénédiction",
+         "r": 2
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 6
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 2
+        },
+        {
+         "n": "Augmentation de Volonté",
+         "r": 4
+        },
+        {
+         "n": "Psychométrie",
+         "r": 8
+        },
+        {
+         "n": "Détection des créatures invisibles",
+         "r": 2
+        },
+        {
+         "n": "Polymorphie",
+         "r": 8
+        },
+        {
+         "n": "Esquive acrobatique",
+         "r": 2
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        },
+        {
+         "n": "Invisibilité",
+         "r": 2
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        },
+        {
+         "n": "Déphasage",
+         "r": 2
+        },
+        {
+         "n": "Non-détection",
+         "r": 5
+        }
+       ],
+       "talents": "Combat 6+, Tir 3 (armes de poing 5), Corps à corps 5, Discrétion 5, Défense 6, Culture irlandaise 5+, Gaélique 5, Tenir l'alcool 4 ; Bénédiction « fertilité » ; avantage : Lieu de réunion (château)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La vingtaine apparente, blond, yeux verts, nez cassé avec élégance, plus d'1,90 m : il plaît beaucoup. Gardien des lutins et du gaélique depuis le Ve siècle, le plus discret et le plus subtil du trio."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-pure-malt-8",
+       "nom": "Pure Malt",
+       "source": "Ange d'Yves, grade 3, Tierce européenne",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 8,
+        "vo": 8,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 35,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 12,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Aura de pacification",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 4
+        },
+        {
+         "n": "Philosophie",
+         "r": 8
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 2
+        },
+        {
+         "n": "Psychométrie",
+         "r": 6
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 6
+        },
+        {
+         "n": "Esquive acrobatique",
+         "r": 2
+        },
+        {
+         "n": "Invisibilité",
+         "r": 2
+        },
+        {
+         "n": "Téléportation",
+         "r": 2
+        },
+        {
+         "n": "Régénération",
+         "r": 6
+        },
+        {
+         "n": "Membre blindé",
+         "r": 0
+        },
+        {
+         "n": "Décharge électrique",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 6, Corps à corps 6, Défense 6, Culture irlandaise 5+, Gaélique 5+, Baratin 7, Danses folkloriques irlandaises 5, Tenir l'alcool 7+ ; avertissement sans frais : gras",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Caricature d'Irlandais : gros ventre, oreilles décollées, nez rougi par la Guinness, cheveux roux frisés. Jovial, blagueur, toujours prêt à payer sa tournée… et à la fois très malin et très bourrin."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-sc8-ch1",
+       "q": "Comment aborder la villa ?",
+       "opts": [
+        {
+         "t": "Infiltration discrète par la cave",
+         "suite": "Henry les contacte. L'assaut de la Tierce éclate quand ils ouvrent sa porte."
+        },
+        {
+         "t": "Attaque frontale",
+         "suite": "Les cinq gardes de grade 3 les reçoivent au complet avant l'arrivée de la Tierce. Très dangereux."
+        },
+        {
+         "t": "Ils restent en observation",
+         "suite": "La Tierce attaque seule. Les PJ assistent de loin à la combustion de Jocelyne et peuvent récupérer Henry en fuite."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-13-strategie-du-pourtour-2026-sc9",
+     "nom": "9. A good omen : l'interrogatoire d'Henry",
+     "lieu": "En lieu sûr, puis le train du retour pour Paris – mardi",
+     "notes": "Au calme, Henry raconte. La meuf est une humaine morte que Belial essaie d'invoquer depuis un moment. Les corps d'accueil humains ne tiennent pas et finissent en combustion spontanée au bout de quelques jours, ou de quelques heures. L'invocation ratée la fait osciller entre les Marches et la Terre, et la Garde carmine est là pour effacer les traces. Elle se rapprochera de la Terre d'ici quelque temps (il ne sait pas quand), et Belial semble avoir un projet pour cette occasion.\n\nD'après les conversations des démons, l'incarnation ne chasse pas l'esprit de l'hôte : leurs esprits se mêlent, ce qui donne à la meuf le don de prophétie. Henry n'a jamais eu le droit d'approcher les incarnations, mais Drummond lui a avoué que cela avait à voir avec la fin du monde.\n\nFabien laisse carte blanche pour Henry, mais ordonne de rentrer au plus vite : cette histoire de fin du monde ne le rassure pas du tout. Les PJ prennent le train pour Paris. La suite, « Interzone », commence par l'attaque du Centre de Tri par la Garde carmine.\n\nRécompense : le livre n'indique pas de PA pour ce scénario.\n\nLes fiches des PNJ sont dans le fichier « Fire and Ice 13 – La stratégie du pourtour 2026 – PNJ ».",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-monsieur-fabien-9",
+       "nom": "Monsieur Fabien",
+       "source": "Démon de Baalberith, grade 2, chef du Centre de Tri (en réalité Beleth)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 10,
+        "vo": 8,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 24,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Message officiel",
+         "r": 0
+        },
+        {
+         "n": "Télépathie",
+         "r": 10
+        },
+        {
+         "n": "Boomerang",
+         "r": 6
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Onde de choc",
+         "r": 4
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        },
+        {
+         "n": "Détection du futur proche",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (administration) 7, Discussion 6, Baratin 4 ; avantage matériel : le Centre de Tri",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Persuadé qu'Andrealphus est derrière la mort de la reine de beauté, il envoie les PJ à Douarnenez. Surpris par le dessin aux pendentifs « B » et « C ». Inquiet de cette histoire de fin du monde."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-monsieur-drummond-9",
+       "nom": "Monsieur Drummond",
+       "source": "Démon de Belial, grade 3, chef de l'équipe de la Garde carmine",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 4,
+        "pe": 8,
+        "vo": 6,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 30,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Club de golf maudit mineur",
+         "att": 6,
+         "prec": 3,
+         "puis": 3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Jet de flammes",
+         "r": 8
+        },
+        {
+         "n": "Incendie",
+         "r": 8
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Détection du bien",
+         "r": 4
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Peur",
+         "r": 2
+        },
+        {
+         "n": "Régénération",
+         "r": 2
+        },
+        {
+         "n": "Détection du danger",
+         "r": 4
+        },
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Tourbillon de feu",
+         "r": 4
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        }
+       ],
+       "talents": "Combat 3, Défense 3, Baratin 5, Conduite 3, Droit des affaires 4 ; avertissement sans frais : dandy. Feu de Prométhée 4 (pouvoir de la Garde carmine absent des règles, Fire and Ice p. 140 : langue de feu bleutée, précision +2, puissance niveau +3, portée très courte, brûle même les immunisés au feu ; en constant, enflamme une arme de contact en métal)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Homme mince d'une soixantaine d'années, dégarni, tiré à quatre épingles, écharpe rouge carmin. Poli, réservé, violent à froid. Chef sévère et juste, dévoué à Belial."
+      },
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-henry-leones-9",
+       "nom": "Henry Leones",
+       "source": "Sorcier, pisteur prisonnier de la Garde carmine",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 4,
+        "vo": 8,
+        "pr": 4,
+        "foi": 5
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Discussion 3, Aisance sociale 3, Baratin 2, Écrire des nouvelles fantastiques 4 ; sorcellerie : Pentacle pour ange 2, Invocation d'un ange 2, Demande à un ange 2, Contrôle d'un ange 2, Basse sorcellerie 3 ; sorts annexes : Vrai nom, Localisation",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La vingtaine, long et maigre, grosses lunettes rondes, crâne rasé. Étudiant en sorcellerie et auteur de nouvelles jusqu'à son enlèvement par les serviteurs de Belial. Malin : sa seule chance est de trahir ses employeurs."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-sc9-ch1",
+       "q": "Que font les PJ d'Henry ?",
+       "opts": [
+        {
+         "t": "Ils le ramènent au Centre de Tri",
+         "suite": "Fabien récupère un sorcier capable de pister la meuf. Belial a une raison de plus d'en vouloir au Centre."
+        },
+        {
+         "t": "Ils le relâchent",
+         "suite": "Henry disparaît dans la nature, trop heureux d'avoir échappé à Belial."
+        },
+        {
+         "t": "Ils le tuent",
+         "suite": "Plus de témoin humain. Ce qu'il savait ne survit que dans le rapport des PJ."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-13-strategie-du-pourtour-2026-sc10",
+     "nom": "Autres PNJ du scénario",
+     "lieu": "",
+     "notes": "PNJ du fichier des personnages qui ne sont cités dans aucune scène en particulier (rencontres, renforts, figurants).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-13-strategie-du-pourtour-2026-virginia-10",
+       "nom": "Virginia",
+       "source": "Démone de Belial, grade 3, Garde carmine",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 8,
+        "pe": 4,
+        "vo": 8,
+        "pr": 6,
+        "foi": 10
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 25,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Revolver petit calibre (arme estimée)",
+         "att": 6,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Jet de flammes",
+         "r": 6
+        },
+        {
+         "n": "Incendie",
+         "r": 6
+        },
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Détection du bien",
+         "r": 6
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 6
+        },
+        {
+         "n": "Peur",
+         "r": 4
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Détection du danger",
+         "r": 6
+        },
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Tourbillon de feu",
+         "r": 4
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        },
+        {
+         "n": "Charme",
+         "r": 6
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 6
+        }
+       ],
+       "talents": "Tir 3, Défense 5, Séduction 4, Rouler des joints 4 ; avertissement sans frais : besoin d'acte sexuel. Feu de Prométhée 3 (pouvoir de la Garde carmine absent des règles, Fire and Ice p. 140 : langue de feu bleutée, précision +2, puissance niveau +3, portée très courte, brûle même les immunisés au feu ; en constant, enflamme une arme de contact en métal)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Grande rousse de 19 ans, mi-provocante mi-sainte-nitouche : chemisier, jupe plissée et couettes, mais bas résille et talons aiguilles démesurés. Elle mène Willy par le bout du nez."
+      }
+     ],
+     "live": null,
+     "choix": []
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

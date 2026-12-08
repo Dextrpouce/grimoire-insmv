@@ -1,0 +1,2824 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "ag7-dollars-eau-fraiche-2026",
+   "nom": "Angelots en gelée 2026 – De dollars et d'eau fraîche",
+   "resume": "Yukie 3, satellite de télécommunication norvégien, a été modifié par Shaksaya (Vapula) pour offrir aux réseaux d'Ouikka des fréquences protégées des anges : d'abord pour des terroristes humains, puis pour tout le réseau démoniaque. C'est le projet « Têtard du Cosmos ».\n\nGojgat, démon de Mammon de grade 1, l'a appris en graissant la patte de Shaksaya. Il préparait déjà le sabotage d'un lancement de Nanane 5, financé par un concurrent humain : un échec ruinerait l'aérospatiale franco-européenne et l'influence de Notre-Dame sur le secteur. Il a avancé l'opération pour ensuite vendre à Ouikka son propre projet, « Grenouille du sub-espace ».\n\nMammon, qui a senti la spéculation, laisse faire mais ne veut pas y être mêlé. Il envoie une mission officielle (les PJ) pour « vérifier les rumeurs d'attentat », prévient Ouikka par Baalberith, et donne à Gojgat l'adresse du contact des PJ.\n\nLes complices de Gojgat :\n• Miju, démon de combat corrompu avec des sucettes, tue le contact Ujkze ;\n• Shaksaya (100 000 $ et une clé USB) ;\n• Grax, alias Annette Ferrojite, démon d'Haagenti infiltré comme stagiaire, qui a piégé le réseau, puis a été rendu fou par un démon d'Abalam ;\n• le chef de la cellule terroriste, corrompu pour le « détournement » ;\n• le préfet, corrompu.\n\nLes anges du 9-7 : le capitaine Dupont et le lieutenant Trondin (Laurent), le colonel Moustache (Joseph). Ils protègent les intérêts franco-européens : ce sont des alliés de fait tant qu'ils ignorent Têtard du Cosmos.\n\nChronologie du lancement :\n\n| Minute | Événement |\n|---|---|\n| Avant 0 | Deux minutes pour réagir aux terroristes |\n| 1 à 4 | Shaksaya, Marie-Madeleine |\n| 5 à 7 | Assaut des paras et des anges |\n| 8 à 10 | Négociation |\n| 19 | Le grand bug |\n| 21 | Arrivée de Moustache (le dossier lui parvient deux heures plus tard) |\n| 181 | Shaksaya torturé, s'il est capturé |\n| 800 | Fin de l'énergie de Yukie 3 ; Chronopost pour Kuala Lumpur |\n\nRécompenses :\n\n| Résultat | PA |\n|---|---|\n| Par ange exterminé | +1 |\n| Yukie 3 sur orbite | +6 |\n| Gojgat démasqué | +3 |\n| Shaksaya détruit | −1 |\n| Yukie 3 perdu | −6 |\n| Par PJ corrompu et dénoncé | +1 |\n\nSuite possible : Gojgat en PNJ récurrent.",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « Angelots en gelée – De dollars et d'eau fraîche ».\n\nScénario INS parodique (« Space Devils »), en une grosse séance, pour 3 à 5 démons de grade 0 ou bas grade 1 (100 à 120 PA chacun), transposé en 2026. Les PJ doivent garantir la mise en orbite de Yukie 3, un satellite trafiqué pour Ouikka, lancé par Nanane 5 depuis la base guyanaise de Kurukuku. Ils affrontent en temps réel des apprentis terroristes, un démon de Vapula corrompu, des parachutistes menés par des anges de Laurent, puis un bug informatique que seule une stagiaire possédée peut réparer.\n\nAmbiance. Un téléfilm catastrophe minuté, à la seconde près dans la tour de contrôle, puis une enquête sentimentale et grotesque pour remettre une stagiaire sur pied. Pour des PJ plus puissants, gonflez les PNJ.\n\nCE QUI SE PASSE VRAIMENT\nYukie 3, satellite de télécommunication norvégien, a été modifié par Shaksaya (Vapula) pour offrir aux réseaux d'Ouikka des fréquences protégées des anges : d'abord pour des terroristes humains, puis pour tout le réseau démoniaque. C'est le projet « Têtard du Cosmos ».\n\nGojgat, démon de Mammon de grade 1, l'a appris en graissant la patte de Shaksaya. Il préparait déjà le sabotage d'un lancement de Nanane 5, financé par un concurrent humain : un échec ruinerait l'aérospatiale franco-européenne et l'influence de Notre-Dame sur le secteur. Il a avancé l'opération pour ensuite vendre à Ouikka son propre projet, « Grenouille du sub-espace ».\n\nMammon, qui a senti la spéculation, laisse faire mais ne veut pas y être mêlé. Il envoie une mission officielle (les PJ) pour « vérifier les rumeurs d'attentat », prévient Ouikka par Baalberith, et donne à Gojgat l'adresse du contact des PJ.\n\nLes complices de Gojgat :\n• Miju, démon de combat corrompu avec des sucettes, tue le contact Ujkze ;\n• Shaksaya (100 000 $ et une clé USB) ;\n• Grax, alias Annette Ferrojite, démon d'Haagenti infiltré comme stagiaire, qui a piégé le réseau, puis a été rendu fou par un démon d'Abalam ;\n• le chef de la cellule terroriste, corrompu pour le « détournement » ;\n• le préfet, corrompu.\n\nLes anges du 9-7 : le capitaine Dupont et le lieutenant Trondin (Laurent), le colonel Moustache (Joseph). Ils protègent les intérêts franco-européens : ce sont des alliés de fait tant qu'ils ignorent Têtard du Cosmos.\n\nChronologie du lancement :\n\n| Minute | Événement |\n|---|---|\n| Avant 0 | Deux minutes pour réagir aux terroristes |\n| 1 à 4 | Shaksaya, Marie-Madeleine |\n| 5 à 7 | Assaut des paras et des anges |\n| 8 à 10 | Négociation |\n| 19 | Le grand bug |\n| 21 | Arrivée de Moustache (le dossier lui parvient deux heures plus tard) |\n| 181 | Shaksaya torturé, s'il est capturé |\n| 800 | Fin de l'énergie de Yukie 3 ; Chronopost pour Kuala Lumpur |\n\nRécompenses :\n\n| Résultat | PA |\n|---|---|\n| Par ange exterminé | +1 |\n| Yukie 3 sur orbite | +6 |\n| Gojgat démasqué | +3 |\n| Shaksaya détruit | −1 |\n| Yukie 3 perdu | −6 |\n| Par PJ corrompu et dénoncé | +1 |\n\nSuite possible : Gojgat en PNJ récurrent.",
+   "scenes": [
+    {
+     "id": "ag7-dollars-eau-fraiche-2026-sc1",
+     "nom": "0. Prologue (pour le MJ)",
+     "lieu": "New York, suite de luxe ; puis le 114 allée des Groseilles",
+     "notes": "New York, une suite de luxe ; puis le 114 allée des Groseilles.\n\nÀ lire ou à jouer pour planter le décor, sans les PJ. Gojgat, démon de Mammon, spécule sur l'aérospatial : il mise tout sur un concurrent de Nanane Espace en attendant une catastrophe au prochain lancement. Mammon le surprend, flaire la combine et réclame sa part (66,6 % du chiffre d'affaires). Il refuse d'avoir l'air d'y tremper, mais lui donne l'adresse du contact de la mission officielle qu'il vient d'envoyer à Kurukuku.\n\nGojgat se rend au 114 allée des Groseilles, polymorphé en femme, et corrompt le démon de combat qui lui ouvre avec un pot de sucettes. On entend des hurlements dans le bureau.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-gojgat-alias-kidman-alias-cruise-alias-b-1",
+       "nom": "Gojgat, alias Kidman, alias Cruise, alias Bawr",
+       "source": "Démon de Mammon, grade 1",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 8,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 20,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Petit calibre",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 5
+        },
+        {
+         "n": "Corruption",
+         "r": 7
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Non-détection",
+         "r": 2
+        },
+        {
+         "n": "Polymorphie",
+         "r": 2
+        },
+        {
+         "n": "Téléportation",
+         "r": 2
+        }
+       ],
+       "talents": "Aisance sociale 5, Athlétisme 2, Baratin 5, Corps à corps 2, Culture générale 2 (économie 6), Défense 3, Discussion 5, Discrétion 3+, Enquête 5+, Informatique 3, Savoir criminel 3 (blanchiment d'argent 4), Séduction 4, Tir 1+ (armes de poing 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Malin, vicieux, avare, narcissique et ambitieux. Le cerveau du sabotage : il spécule sur l'aérospatial et veut vendre ensuite à Ouikka son projet « Grenouille du sub-espace ». Il prend les traits de Nicole Kidman, Tom Cruise ou Abu Al Bawr (n° 3 de la cellule) selon les besoins."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-la-grenouille-gojgat-1",
+       "nom": "La grenouille Gojgat",
+       "source": "Familier (Gojgat puni par Mammon)",
+       "type": "familier",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 8,
+        "pe": 6,
+        "vo": 6,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 6,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Caméléon",
+         "r": 2
+        },
+        {
+         "n": "Contrôle des animaux",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        }
+       ],
+       "talents": "Acrobatie 3, Aisance sociale 3, Athlétisme 2, Baratin 3, Culture générale 1 (économie 3), Corps à corps 2, Défense 3, Discrétion 3, Survie 1 (étangs 3), Mal digérer 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Si Yukie 3 est sur orbite, Ouikka présente cette grosse grenouille : le PJ le moins efficace ou le plus corrompu voit tous les PA gagnés dans la mission convertis en acquisition de ce familier."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag7-dollars-eau-fraiche-2026-sc2",
+     "nom": "1. Requiem pour un non-briefing",
+     "lieu": "114 allée des Groseilles (pavillon dans un quartier résidentiel désert)",
+     "notes": "114 allée des Groseilles, un pavillon dans un quartier résidentiel désert.\n\nChaque PJ reçoit un ordre de mission officiel, apporté par un livreur cul-de-jatte de Spaza' Trente (il surgit de la rue, du sol ou de sous le lit : les témoins humains sont à faire disparaître). L'ordre : contacter au plus vite le démon Ujkze au 114 allée des Groseilles.\n\nPar la fenêtre, un démon de combat à grandes cornes fait les cent pas, un pot de sucettes Chubie Chuba à la main. Il ouvre si on sonne, cache maladroitement le pot dans son dos, transpire la culpabilité, et affirme qu'Ujkze est sorti.\n\nMiju a l'esprit d'un enfant de huit ans. En le cuisinant gentiment, on lui fait tout avouer. Une « Nicole Kidman » est passée le matin et lui a offert les sucettes pour éliminer Ujkze et faire disparaître ses dossiers (Corruption de Mammon). Ujkze a fait « plop ». Les dossiers sont dans la grande poubelle de dehors… et les PJ se souviennent d'avoir croisé le camion des éboueurs en arrivant.\n\nMenacer Miju ou le frapper le met dans une colère noire.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-miju-2",
+       "nom": "Miju",
+       "source": "Démon de combat (grandes cornes, QI d'un enfant de huit ans)",
+       "type": "combat",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 6,
+        "pe": 4,
+        "vo": 3,
+        "pr": 6,
+        "foi": 4
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 10,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Grandes cornes",
+         "att": 10,
+         "prec": -2,
+         "puis": 2,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 2
+        },
+        {
+         "n": "Forme de combat",
+         "r": 2
+        },
+        {
+         "n": "Membre exotique : grandes cornes",
+         "r": 0
+        },
+        {
+         "n": "Peur",
+         "r": 2
+        }
+       ],
+       "talents": "Athlétisme 4, Corps à corps 5, Intimidation 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Garde le pavillon du 114 allée des Groseilles. Corrompu par Gojgat (déguisé en Nicole Kidman) pour un pot de sucettes Chubie Chuba : il a éliminé Ujkze, le contact, et jeté ses dossiers dans la grande poubelle de dehors. Menteur maladroit, il cache son pot de sucettes dans son dos. Se met à table si on le cuisine gentiment ; menaces physiques ou coups le rendent fou furieux."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-sc2-ch1",
+       "q": "Comment les PJ font-ils parler Miju ?",
+       "opts": [
+        {
+         "t": "En douceur (flatterie, sucettes, ruse)",
+         "suite": "Il raconte la visite de « Nicole Kidman », la mort d'Ujkze et la poubelle."
+        },
+        {
+         "t": "Par la menace ou les coups",
+         "suite": "Miju se fâche tout rouge. Combat contre un démon de combat. Les dossiers restent à retrouver seuls."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag7-dollars-eau-fraiche-2026-sc3",
+     "nom": "2. La chasse au camion-poubelle",
+     "lieu": "Rues du chef-lieu, camion des éboueurs",
+     "notes": "Seule solution : rattraper et détourner le camion, puis plonger les mains dedans. Le fouiller sur la voie publique attire l'attention des humains (et de leurs téléphones) et entraîne des complications en chaîne. Un peu de professionnalisme est attendu.\n\nUne fouille minutieuse rapporte : de fausses cartes de la DGSI et de faux passeports aux noms bidon, mais avec les photos des couvertures des PJ, des accréditations pour la base spatiale de Kurukuku (Guyane), et des billets pour le prochain vol.\n\nOption (pour ne pas jouer en mode « demi-dieu ») : un dossier technique avec l'objectif. Les plans du lanceur Nanane 5 et des satellites de télécommunication, dont Yukie 3, trafiqué pour offrir aux sbires d'Ouikka des canaux sécurisés contre les anges. Les PJ doivent s'assurer que Yukie 3 soit bien mis en orbite, car une tentative de détournement de Nanane 5 au décollage est redoutée.\n\nLe décollage a lieu dans douze heures, à peu près le temps du voyage.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-ouikka-avatar-3",
+       "nom": "Ouikka (avatar)",
+       "source": "Prince-démon des terroristes, sous l'apparence d'un enfant de huit ans",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nReçoit les PJ au débriefing, dans un temple bouddhiste réaménagé en mosquée. Il joue les naïfs, exige qu'ils dévoilent leur aura, et pousse chacun à dénoncer les autres. L'attaquer est suicidaire : il se téléporte et le temple explose une seconde plus tard.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-sc3-ch1",
+       "q": "Où les PJ fouillent-ils le camion ?",
+       "opts": [
+        {
+         "t": "À l'abri des regards",
+         "suite": "Ils récupèrent tout tranquillement."
+        },
+        {
+         "t": "En pleine rue",
+         "suite": "Témoins, police, vidéos en ligne, presse locale. Complications en chaîne, à vous de broder."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag7-dollars-eau-fraiche-2026-sc4",
+     "nom": "3. Le 9-7 et sa base spatiale",
+     "lieu": "Kurukuku (Guyane), base de Nanane Espace, centre de commandement (CoC)",
+     "notes": "Kurukuku (Guyane), base de Nanane Espace, centre de commandement (CoC).\n\nPas de tourisme : un taxi, puis la base. Grâce aux accréditations, les PJ passent six check-points en jeep jusqu'au CoC. La base comprend la rampe d'assemblage (BIF), le stockage des satellites (BAF), le pas de tir (Truz), la R&D (RuD) et le centre logistique (LOG), plein de produits chimiques prêts à sauter.\n\nDans la tour de contrôle : 150 ingénieurs en open space devant les écrans, la rampe derrière les baies vitrées. Au-dessus, dans le sas de coordination, quatre coordinateurs, les douze directeurs techniques des satellites, la directrice Geogie Pepelkuet et le chef de la sécurité Marcsoin Debonnaire. Le personnel fait de la figuration (« Hourra ! », « Mon Dieu ! »).\n\nCe que personne ne sait : douze jeunes Créoles de la branche locale de la cellule terroriste ont infiltré le centre de sécurité du CoC avec de faux badges. Ils contrôlent les portes et la vidéosurveillance.\n\nPendant que Marcsoin vient s'enquérir de la visite de la DGSI, le haut-parleur égrène la procédure de mise à feu (à imiter au micro). Les PJ ont environ deux minutes. Sous pression, Marcsoin appelle le centre de sécurité, qui répond que tout va bien… en jurant sur la Mecque.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-geogie-pepelkuet-4",
+       "nom": "Geogie Pepelkuet",
+       "source": "Directrice de la mission Nanane 5",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Aisance sociale 3 (estimé), Technique 3 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petite brune impeccable qui dirige le CoC d'une main de fer ; elle prend d'abord les faux agents de la DGSI pour des subalternes. Les catastrophes la font craquer peu à peu, jusqu'à s'en remettre totalement aux PJ s'ils se montrent « les hommes de la situation ». Elle peut leur donner l'adresse d'Annette et, en cas de réussite, leur propose un rendez-vous à la minute 800. S'ils se sont mis le personnel à dos, elle se tourne vers Dupont et Trondin."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-marcsoin-debonnaire-4",
+       "nom": "Marcsoin Debonnaire",
+       "source": "Responsable de la sécurité de Nanane Espace",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nGrand métis baraqué, aux petits soins pour Geogie, méprisant avec les autres, totalement dépassé, mais prompt à s'attribuer les idées d'autrui. Sous pression, il appelle le centre de sécurité pour prouver que tout va bien (réponse : « RAS »).\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag7-dollars-eau-fraiche-2026-sc5",
+     "nom": "4. Détournement de Nanane",
+     "lieu": "Tour de contrôle du CoC : sas de coordination, coursives, centre de sécurité",
+     "notes": "Tour de contrôle du CoC : sas de coordination, coursives, centre de sécurité.\n\nLes terroristes : deux au centre de sécurité, six par équipes de deux contre les trois accès de la tour (ils abattent les agents de sécurité à l'Uzi silencieux), et quatre qui font irruption dans le sas.\n\nSi les PJ ne font rien en deux minutes : les quatre déboulent, tout le monde se jette au sol (Marcsoin en profite pour plaquer Geogie… par la poitrine), ils tirent sur les terminaux et la mission est fichue.\n\nS'ils réagissent à temps : ils nettoient les coursives, grimpent par une échelle externe au centre de sécurité, etc. Toute idée, même fumeuse, doit marcher : ce ne sont que des humains, et les PJ doivent se sentir puissants. Nanane 5 décolle, les terroristes sont maîtrisés.\n\nPendant la lutte, un terminal du sas surnommé « Robert Mitchum » plante, et on passe en manuel. Un PJ resté dans le sas voit un directeur technique en profiter pour brancher une clé USB dans un autre ordinateur. Geogie appelle le centre de télémesure de Toulouse : « Toulouse, nous avons un problème. »",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-geogie-pepelkuet-5",
+       "nom": "Geogie Pepelkuet",
+       "source": "Directrice de la mission Nanane 5",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Aisance sociale 3 (estimé), Technique 3 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petite brune impeccable qui dirige le CoC d'une main de fer ; elle prend d'abord les faux agents de la DGSI pour des subalternes. Les catastrophes la font craquer peu à peu, jusqu'à s'en remettre totalement aux PJ s'ils se montrent « les hommes de la situation ». Elle peut leur donner l'adresse d'Annette et, en cas de réussite, leur propose un rendez-vous à la minute 800. S'ils se sont mis le personnel à dos, elle se tourne vers Dupont et Trondin."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-marcsoin-debonnaire-5",
+       "nom": "Marcsoin Debonnaire",
+       "source": "Responsable de la sécurité de Nanane Espace",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nGrand métis baraqué, aux petits soins pour Geogie, méprisant avec les autres, totalement dépassé, mais prompt à s'attribuer les idées d'autrui. Sous pression, il appelle le centre de sécurité pour prouver que tout va bien (réponse : « RAS »).\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-sc5-ch1",
+       "q": "Les PJ empêchent-ils le détournement ?",
+       "opts": [
+        {
+         "t": "Oui",
+         "suite": "Nanane 5 décolle, les terroristes sont maîtrisés. Un directeur a profité de la confusion pour brancher une clé USB."
+        },
+        {
+         "t": "Non",
+         "suite": "Les terroristes détruisent les terminaux. La mission de lancement est perdue."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag7-dollars-eau-fraiche-2026-sc6",
+     "nom": "5. Dix-huit minutes : le Norvégien",
+     "lieu": "Sas de coordination, puis les toilettes du CoC",
+     "notes": "Sas de coordination, puis les toilettes du CoC.\n\nAu ralenti : le directeur à la clé USB est Andrej Belowahf, chef de projet norvégien de Yukie 3. C'est en réalité Shaksaya, démon de Vapula de l'équipe qui a trafiqué le satellite. Corrompu par Gojgat, il sabote sa propre mission. Robert Mitchum n'était qu'une diversion (Poltergeist). La clé envoie un signal au réseau du CoC. Une stagiaire a piégé l'architecture du réseau pour déclencher le « grand bug » dès réception du signal, dix-huit minutes plus tard, au largage des satellites.\n\n• Minute 1 : panique. Un PJ qui l'a vu faire, ou qui a une Perception supérieure à 3, remarque le Norvégien qui file vers la porte.\n• L'interrogatoire aux toilettes : il se débat, se rend, essaie de tenir dix-huit minutes. Il finit par lâcher que « Tom Cruise » lui a donné 100 000 $ et la clé il y a deux jours, et propose l'argent contre sa liberté. Avec Rêve, on trouve le nom de Gojgat (Mammon), avec qui il fait la fête de temps à autre.\n• Minute 3 : Geogie remotive ses troupes. Nanane 5 est sur la bonne trajectoire.\n• Minute 4 : au haut-parleur, « Marie-Madeleine est demandée à son poste ». Cet ingénieur prosélyte, serviteur de Dieu infiltré, a prévenu les anges et s'éclipse. On peut l'attraper si on contrôle les accès.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-shaksaya-alias-andrej-belowahf-6",
+       "nom": "Shaksaya, alias Andrej Belowahf",
+       "source": "Démon de Vapula, grade 1 (chef de projet norvégien de Yukie 3)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 22,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Jet d'acide",
+         "att": 6,
+         "prec": 2,
+         "puis": 6,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Corps liquide",
+         "r": 0
+        },
+        {
+         "n": "Déguisement superficiel",
+         "r": 6
+        },
+        {
+         "n": "Esprits multiples",
+         "r": 2
+        },
+        {
+         "n": "Invention",
+         "r": 10
+        },
+        {
+         "n": "Jet d'acide",
+         "r": 4
+        },
+        {
+         "n": "Langage universel",
+         "r": 0
+        },
+        {
+         "n": "Non-détection",
+         "r": 4
+        },
+        {
+         "n": "Poltergeist",
+         "r": 6
+        },
+        {
+         "n": "Psychométrie",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 2
+        }
+       ],
+       "talents": "Athlétisme 2, Aisance sociale 3, Baratin 4, Conduite 4, Corps à corps 3, Défense 4, Discussion 5, Discrétion 4, Enquête 3, Informatique 6, Intrusion 2+, Science 3 (astrophysique 4), Technique (télécommunications) 8, Tir 3 (armes lourdes 6)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "A trafiqué Yukie 3 pour le projet Têtard du Cosmos, puis s'est laissé corrompre par Gojgat (déguisé en Tom Cruise) : 100 000 $ (le livre parle aussi de 200 000 $) et une clé USB à brancher au CoC. Il a fait planter « Robert Mitchum » par Poltergeist pour faire diversion. Aigri : le logiciel de Vapula a donné « son » grade 2 à un grade 0."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-gojgat-alias-kidman-alias-cruise-alias-b-6",
+       "nom": "Gojgat, alias Kidman, alias Cruise, alias Bawr",
+       "source": "Démon de Mammon, grade 1",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 8,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 20,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Petit calibre",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 5
+        },
+        {
+         "n": "Corruption",
+         "r": 7
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Non-détection",
+         "r": 2
+        },
+        {
+         "n": "Polymorphie",
+         "r": 2
+        },
+        {
+         "n": "Téléportation",
+         "r": 2
+        }
+       ],
+       "talents": "Aisance sociale 5, Athlétisme 2, Baratin 5, Corps à corps 2, Culture générale 2 (économie 6), Défense 3, Discussion 5, Discrétion 3+, Enquête 5+, Informatique 3, Savoir criminel 3 (blanchiment d'argent 4), Séduction 4, Tir 1+ (armes de poing 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Malin, vicieux, avare, narcissique et ambitieux. Le cerveau du sabotage : il spécule sur l'aérospatial et veut vendre ensuite à Ouikka son projet « Grenouille du sub-espace ». Il prend les traits de Nicole Kidman, Tom Cruise ou Abu Al Bawr (n° 3 de la cellule) selon les besoins."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-la-grenouille-gojgat-6",
+       "nom": "La grenouille Gojgat",
+       "source": "Familier (Gojgat puni par Mammon)",
+       "type": "familier",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 8,
+        "pe": 6,
+        "vo": 6,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 6,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Caméléon",
+         "r": 2
+        },
+        {
+         "n": "Contrôle des animaux",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        }
+       ],
+       "talents": "Acrobatie 3, Aisance sociale 3, Athlétisme 2, Baratin 3, Culture générale 1 (économie 3), Corps à corps 2, Défense 3, Discrétion 3, Survie 1 (étangs 3), Mal digérer 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Si Yukie 3 est sur orbite, Ouikka présente cette grosse grenouille : le PJ le moins efficace ou le plus corrompu voit tous les PA gagnés dans la mission convertis en acquisition de ce familier."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-marie-madeleine-6",
+       "nom": "« Marie-Madeleine »",
+       "source": "Ingénieur du CoC, serviteur de Dieu infiltré",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 5,
+        "pr": 4,
+        "foi": 5
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 6,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Acrobatie 2, Aisance sociale 2, Corps à corps 2, Discrétion 2, Enquête 2, Fouille 2, Intrusion 2, Informatique 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Surnommé ainsi parce qu'il cherche ostensiblement à convertir ses collègues. A repéré les terroristes une heure avant et prévenu les anges ; quand il entend son surnom au haut-parleur (minute 4), il file en douce. Si les PJ contrôlent les accès, ils peuvent l'attraper : il ne sait que ce qui se passera entre les minutes 5 et 7 (l'arrivée des anges)."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-geogie-pepelkuet-6",
+       "nom": "Geogie Pepelkuet",
+       "source": "Directrice de la mission Nanane 5",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Aisance sociale 3 (estimé), Technique 3 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petite brune impeccable qui dirige le CoC d'une main de fer ; elle prend d'abord les faux agents de la DGSI pour des subalternes. Les catastrophes la font craquer peu à peu, jusqu'à s'en remettre totalement aux PJ s'ils se montrent « les hommes de la situation ». Elle peut leur donner l'adresse d'Annette et, en cas de réussite, leur propose un rendez-vous à la minute 800. S'ils se sont mis le personnel à dos, elle se tourne vers Dupont et Trondin."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-sc6-ch1",
+       "q": "Que font les PJ de Shaksaya ?",
+       "opts": [
+        {
+         "t": "Ils le gardent sous la main",
+         "suite": "Il reste un levier (ses 100 000 $), mais il ne doit surtout pas tomber aux mains des anges."
+        },
+        {
+         "t": "Ils le laissent filer contre l'argent",
+         "suite": "Les 100 000 $ changent de mains. Il peut être capturé plus tard par Moustache."
+        },
+        {
+         "t": "Ils le détruisent",
+         "suite": "−1 PA au débriefing."
+        },
+        {
+         "t": "Les anges le capturent",
+         "suite": "Ils le font parler. Sous la torture, le projet Têtard du Cosmos est révélé (vers la minute 181)."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag7-dollars-eau-fraiche-2026-sc7",
+     "nom": "6. Minutes 5 à 10 : la cavalerie",
+     "lieu": "CoC encerclé : check-points, toit, centre de sécurité, tour de contrôle",
+     "notes": "Le CoC encerclé : check-points, toit, centre de sécurité, tour de contrôle.\n\n• Minute 5 : rafales à l'extérieur. Debonnaire (ou son adjoint) hurle des ordres sans rien comprendre.\n• Minutes 5 à 7 : vingt parachutistes donnent l'assaut, avec le feu vert de la Défense (alerte terroriste). Dix encerclent les check-points, huit sautent sur le toit, deux ratent leur atterrissage. Ils tirent sur la sécurité si elle ne se rend pas. Si les PJ ne font rien, elle se rend à la minute 7, avec deux blessés graves.\n\nSi les PJ s'en mêlent : ils peuvent prendre le commandement de la sécurité par radio (jet d'opposition tactique contre le capitaine : en cas de réussite, la sécurité se retranche dans le CoC ; en cas d'échec, deux morts et douze blessés graves) et tenir le centre de sécurité, qui commande les portes.\n\nAvec les paras : le capitaine Dupont et le lieutenant Trondin, anges de Laurent sous couverture, qui s'attendent à une présence démoniaque. Six paras tiennent le toit pendant que les anges foncent au centre de sécurité. Ils n'emploient leurs pouvoirs qu'après les démons (« c'est toi qui as commencé »). Les témoins humains de la sécurité sont à éliminer. L'idée : forcer les PJ à se retrancher dans la tour. Si la résistance est trop forte, les anges se replient sur le toit avec les paras, et une grenade « salvatrice » enverra ensuite les témoins au paradis.\n\n• Minute 8 : Robert Mitchum redémarre.\n• Minutes 8 à 10 : trois cas possibles (PJ retranchés dans la tour ; PJ maîtres du CoC et anges sur le toit ; bagarre générale sur le toit). Dans tous les cas, Dupont ouvre la négociation. En jouant fin, les PJ comprennent que Notre-Dame a infiltré la Défense, donc Nanane Espace, et qu'un échec serait sans doute le dernier lancement d'une entreprise au bord de la faillite, déjà distancée par les lanceurs réutilisables américains. Les anges sont là pour protéger les intérêts franco-européens… tant qu'ils ignorent Têtard du Cosmos. Shaksaya ne doit pas tomber entre leurs mains.\n\nDehors, l'armée est prête à l'assaut, et le personnel ne restera pas longtemps derrière les PJ. Arrangez-vous pour qu'au moins un PJ soit encore dans le CoC à la minute 19. Les non-combattants présents (Geogie, Marcsoin, le personnel) sont à protéger, ou à prendre en otage.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-shaksaya-alias-andrej-belowahf-7",
+       "nom": "Shaksaya, alias Andrej Belowahf",
+       "source": "Démon de Vapula, grade 1 (chef de projet norvégien de Yukie 3)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 22,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Jet d'acide",
+         "att": 6,
+         "prec": 2,
+         "puis": 6,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Corps liquide",
+         "r": 0
+        },
+        {
+         "n": "Déguisement superficiel",
+         "r": 6
+        },
+        {
+         "n": "Esprits multiples",
+         "r": 2
+        },
+        {
+         "n": "Invention",
+         "r": 10
+        },
+        {
+         "n": "Jet d'acide",
+         "r": 4
+        },
+        {
+         "n": "Langage universel",
+         "r": 0
+        },
+        {
+         "n": "Non-détection",
+         "r": 4
+        },
+        {
+         "n": "Poltergeist",
+         "r": 6
+        },
+        {
+         "n": "Psychométrie",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 2
+        }
+       ],
+       "talents": "Athlétisme 2, Aisance sociale 3, Baratin 4, Conduite 4, Corps à corps 3, Défense 4, Discussion 5, Discrétion 4, Enquête 3, Informatique 6, Intrusion 2+, Science 3 (astrophysique 4), Technique (télécommunications) 8, Tir 3 (armes lourdes 6)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "A trafiqué Yukie 3 pour le projet Têtard du Cosmos, puis s'est laissé corrompre par Gojgat (déguisé en Tom Cruise) : 100 000 $ (le livre parle aussi de 200 000 $) et une clé USB à brancher au CoC. Il a fait planter « Robert Mitchum » par Poltergeist pour faire diversion. Aigri : le logiciel de Vapula a donné « son » grade 2 à un grade 0."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-lieutenant-trondin-7",
+       "nom": "Lieutenant Trondin",
+       "source": "Ange de Laurent, grade 1 (exterminateur sous couverture militaire)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 6,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 16,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Épée bénie mineure",
+         "att": 14,
+         "prec": 2,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Famas",
+         "att": 10,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Esquive acrobatique",
+         "r": 2
+        },
+        {
+         "n": "Juste-lame",
+         "r": 4
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        }
+       ],
+       "talents": "Acrobatie 4, Athlétisme 5, Baratin 2, Corps à corps 4, Combat 3 (épée 7), Conduite 2, Défense 5, Discrétion 4, Intimidation 5, Hobby (parachutisme) 4, Savoir militaire 3, Survie 3, Séduction 3, Tir 3 (armes automatiques 5), Parler rarement 6, Épée bénie mineure (objet)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Taiseux, se voit en héros du film. Ne rêve que d'exterminer la racaille démoniaque mais attend le feu vert de Dupont ; il compte laisser ensuite les humains s'entretuer. Il peut aller jusqu'à séduire Annette pour l'approcher, et les PJ peuvent même le manipuler pour qu'il joue le prince charmant à leur place."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-capitaine-dupont-7",
+       "nom": "Capitaine Dupont",
+       "source": "Ange de Laurent, grade 1 (chef du détachement de paras)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 6,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 17,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Épée bénie mineure",
+         "att": 14,
+         "prec": 2,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Famas",
+         "att": 10,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 2
+        },
+        {
+         "n": "Juste-lame",
+         "r": 4
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        }
+       ],
+       "talents": "Acrobatie 4, Athlétisme 5, Baratin 3, Corps à corps 3, Combat 3 (épée 7), Conduite 2, Défense 4, Discrétion 4, Discussion 3, Intimidation 5, Hobby (parachutisme) 4, Savoir militaire 3 (tactique 5), Survie 3, Tir 3 (armes automatiques 5), Vouloir négocier 4, Épée bénie mineure (objet)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La mission avant tout : il adore discuter avec le camp d'en face avant de se battre et préfère prêcher la bonne parole. C'est lui qui ouvre les négociations entre les minutes 8 et 10 ; en cas de succès au lancement, il peut aller jusqu'à embrasser un démon."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-geogie-pepelkuet-7",
+       "nom": "Geogie Pepelkuet",
+       "source": "Directrice de la mission Nanane 5",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Aisance sociale 3 (estimé), Technique 3 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petite brune impeccable qui dirige le CoC d'une main de fer ; elle prend d'abord les faux agents de la DGSI pour des subalternes. Les catastrophes la font craquer peu à peu, jusqu'à s'en remettre totalement aux PJ s'ils se montrent « les hommes de la situation ». Elle peut leur donner l'adresse d'Annette et, en cas de réussite, leur propose un rendez-vous à la minute 800. S'ils se sont mis le personnel à dos, elle se tourne vers Dupont et Trondin."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-marcsoin-debonnaire-7",
+       "nom": "Marcsoin Debonnaire",
+       "source": "Responsable de la sécurité de Nanane Espace",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nGrand métis baraqué, aux petits soins pour Geogie, méprisant avec les autres, totalement dépassé, mais prompt à s'attribuer les idées d'autrui. Sous pression, il appelle le centre de sécurité pour prouver que tout va bien (réponse : « RAS »).\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-sc7-ch1",
+       "q": "Comment se terminent les négociations avec Dupont ?",
+       "opts": [
+        {
+         "t": "Trêve",
+         "suite": "Les anges attendent la mise en orbite pour régler leurs comptes dans la jungle. Ils accompagnent les PJ et fouinent partout."
+        },
+        {
+         "t": "Guerre",
+         "suite": "Les PJ doivent quitter une base encerclée. Les anges retrouvent seuls la piste d'Annette et débarquent chez elle."
+        },
+        {
+         "t": "Les anges apprennent Têtard du Cosmos",
+         "suite": "Ils sabotent l'alimentation et le groupe de secours. Mission ratée, « attentat terroriste » à la une."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag7-dollars-eau-fraiche-2026-sc8",
+     "nom": "7. Le grand bug de la minute dix-neuf",
+     "lieu": "Tour de contrôle du CoC",
+     "notes": "Tour de contrôle du CoC.\n\nAmbiance de téléfilm catastrophe. Orbite de transfert atteinte, séparation réussie : « Hourra ! » général (Dupont, s'il est là, embrasse un démon). Trois secondes plus tard, tout le réseau de la tour plante.\n\nCoup de fil d'Okinawa : Yukie 3 n'a pas lancé son logiciel de vol automatique. Tant que le réseau est en panne, rien ne peut être transmis. Le satellite ne déploie pas son générateur solaire et, dans 799 minutes, il sera à court d'énergie et fondra comme une aspirine.\n\nGeogie convoque l'ingénieur réseau Herbert Podzeron, à moitié hébété, qui finit par avouer : c'est sa stagiaire, Mlle Annette Ferrojite, qui a refait toute l'architecture il y a trois mois pendant qu'il jouait au golf, et il l'a renvoyée la semaine dernière. Personne sur place ne sait réparer.\n\nUn PJ avec Informatique supérieure à 3 voit qu'il s'agit d'un sabotage de petit génie. Il pourrait relancer le réseau, mais en des heures, voire des jours. Cas particuliers : s'il s'y est mis dès la clé USB, il voit le signal mais doit chercher des heures. S'il fait 666, il comprend tout d'avance (le bug, le logiciel de vol, un saboteur aux capacités surhumaines) mais ne peut que couper le courant, et Nanane 5 file droit dans l'espace (échec ; en bonus, une vidéo compromettante de Margaret Thatcher).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-capitaine-dupont-8",
+       "nom": "Capitaine Dupont",
+       "source": "Ange de Laurent, grade 1 (chef du détachement de paras)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 6,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 17,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Épée bénie mineure",
+         "att": 14,
+         "prec": 2,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Famas",
+         "att": 10,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 2
+        },
+        {
+         "n": "Juste-lame",
+         "r": 4
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        }
+       ],
+       "talents": "Acrobatie 4, Athlétisme 5, Baratin 3, Corps à corps 3, Combat 3 (épée 7), Conduite 2, Défense 4, Discrétion 4, Discussion 3, Intimidation 5, Hobby (parachutisme) 4, Savoir militaire 3 (tactique 5), Survie 3, Tir 3 (armes automatiques 5), Vouloir négocier 4, Épée bénie mineure (objet)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La mission avant tout : il adore discuter avec le camp d'en face avant de se battre et préfère prêcher la bonne parole. C'est lui qui ouvre les négociations entre les minutes 8 et 10 ; en cas de succès au lancement, il peut aller jusqu'à embrasser un démon."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-geogie-pepelkuet-8",
+       "nom": "Geogie Pepelkuet",
+       "source": "Directrice de la mission Nanane 5",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Aisance sociale 3 (estimé), Technique 3 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petite brune impeccable qui dirige le CoC d'une main de fer ; elle prend d'abord les faux agents de la DGSI pour des subalternes. Les catastrophes la font craquer peu à peu, jusqu'à s'en remettre totalement aux PJ s'ils se montrent « les hommes de la situation ». Elle peut leur donner l'adresse d'Annette et, en cas de réussite, leur propose un rendez-vous à la minute 800. S'ils se sont mis le personnel à dos, elle se tourne vers Dupont et Trondin."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-herbert-podzeron-8",
+       "nom": "Herbert Podzeron",
+       "source": "Ingénieur maintenance réseau de Nanane Espace",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nA l'air à moitié hébété : il prétend maîtriser la situation mais avoue vite qu'il ne comprend rien. C'est sa stagiaire Annette Ferrojite qui a refait toute l'architecture du réseau pendant qu'il jouait au golf, et il l'a virée la semaine dernière. Ses excuses minables pourraient déclencher une crise de Grax.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-sc8-ch1",
+       "q": "Comment les PJ réagissent-ils au bug ?",
+       "opts": [
+        {
+         "t": "Ils remontent la piste de la stagiaire",
+         "suite": "Direction Annette Ferrojite (scène suivante)."
+        },
+        {
+         "t": "Un PJ coupe l'alimentation",
+         "suite": "Nanane 5 poursuit sa course. Yukie 3 est perdu."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag7-dollars-eau-fraiche-2026-sc9",
+     "nom": "8. Ferrojite aiguë",
+     "lieu": "CoC, bâtiments administratifs de la base",
+     "notes": "CoC, bâtiments administratifs de la base.\n\nLe bilan : les terroristes ne savent rien (leur chef, corrompu, est au Soudan). Shaksaya a tout dit, sauf qu'il a gardé 100 000 $. Il ne parlera pas aux anges, mais leur chef, un expert de Joseph, peut le faire parler en trois heures s'il est capturé.\n\nL'adresse d'Annette : Geogie la récupère et la donne aux PJ s'ils ont bien joué. Sinon, il faut s'introduire dans l'administration et fouiller les fichiers du personnel. Si les PJ se sont mis le personnel à dos (menaces, refus de négocier, attitude bien peu DGSI), Geogie se tourne vers Dupont et Trondin.\n• Trêve : les anges veulent comprendre pourquoi les démons sauvent le lancement. L'histoire d'un démon renégat qui aurait commandité l'attaque peut les convaincre. Ils accompagnent les PJ chez Annette.\n• Guerre : les PJ doivent quitter la base encerclée. Les anges apprennent l'adresse et arrivent chez Annette. Ils doivent gêner les PJ tout le long : évitez qu'ils meurent trop tôt.\n\nCe que révèle l'enquête : Grax, démon d'Haagenti et informaticien hors pair, a été recruté il y a trois mois par Gojgat pour piéger le réseau (le plan A ; les terroristes ne servaient qu'à brouiller les pistes). Pour effacer ses traces, Gojgat l'a fait rendre fou par un démon d'Abalam. Grax se prend pour sa couverture humaine et ne se souvient de rien, mais il peut réparer le réseau en dix minutes.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-shaksaya-alias-andrej-belowahf-9",
+       "nom": "Shaksaya, alias Andrej Belowahf",
+       "source": "Démon de Vapula, grade 1 (chef de projet norvégien de Yukie 3)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 22,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Jet d'acide",
+         "att": 6,
+         "prec": 2,
+         "puis": 6,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Corps liquide",
+         "r": 0
+        },
+        {
+         "n": "Déguisement superficiel",
+         "r": 6
+        },
+        {
+         "n": "Esprits multiples",
+         "r": 2
+        },
+        {
+         "n": "Invention",
+         "r": 10
+        },
+        {
+         "n": "Jet d'acide",
+         "r": 4
+        },
+        {
+         "n": "Langage universel",
+         "r": 0
+        },
+        {
+         "n": "Non-détection",
+         "r": 4
+        },
+        {
+         "n": "Poltergeist",
+         "r": 6
+        },
+        {
+         "n": "Psychométrie",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 2
+        }
+       ],
+       "talents": "Athlétisme 2, Aisance sociale 3, Baratin 4, Conduite 4, Corps à corps 3, Défense 4, Discussion 5, Discrétion 4, Enquête 3, Informatique 6, Intrusion 2+, Science 3 (astrophysique 4), Technique (télécommunications) 8, Tir 3 (armes lourdes 6)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "A trafiqué Yukie 3 pour le projet Têtard du Cosmos, puis s'est laissé corrompre par Gojgat (déguisé en Tom Cruise) : 100 000 $ (le livre parle aussi de 200 000 $) et une clé USB à brancher au CoC. Il a fait planter « Robert Mitchum » par Poltergeist pour faire diversion. Aigri : le logiciel de Vapula a donné « son » grade 2 à un grade 0."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-gojgat-alias-kidman-alias-cruise-alias-b-9",
+       "nom": "Gojgat, alias Kidman, alias Cruise, alias Bawr",
+       "source": "Démon de Mammon, grade 1",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 8,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 20,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Petit calibre",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 5
+        },
+        {
+         "n": "Corruption",
+         "r": 7
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Non-détection",
+         "r": 2
+        },
+        {
+         "n": "Polymorphie",
+         "r": 2
+        },
+        {
+         "n": "Téléportation",
+         "r": 2
+        }
+       ],
+       "talents": "Aisance sociale 5, Athlétisme 2, Baratin 5, Corps à corps 2, Culture générale 2 (économie 6), Défense 3, Discussion 5, Discrétion 3+, Enquête 5+, Informatique 3, Savoir criminel 3 (blanchiment d'argent 4), Séduction 4, Tir 1+ (armes de poing 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Malin, vicieux, avare, narcissique et ambitieux. Le cerveau du sabotage : il spécule sur l'aérospatial et veut vendre ensuite à Ouikka son projet « Grenouille du sub-espace ». Il prend les traits de Nicole Kidman, Tom Cruise ou Abu Al Bawr (n° 3 de la cellule) selon les besoins."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-grax-alias-annette-ferrojite-9",
+       "nom": "Grax, alias Annette Ferrojite",
+       "source": "Démon d'Haagenti, grade 1 (stagiaire informaticienne renvoyée)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 18,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Crocs",
+         "att": 10,
+         "prec": 3,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Goinfrerie",
+         "r": 6
+        },
+        {
+         "n": "Graisse",
+         "r": 4
+        },
+        {
+         "n": "Membre exotique : crocs",
+         "r": 0
+        },
+        {
+         "n": "Peur",
+         "r": 4
+        }
+       ],
+       "talents": "Aisance sociale 2, Athlétisme 2, Baratin 3, Corps à corps 5, Culture générale 2 (soap 4), Défense 4, Discussion 3, Discrétion 3, Informatique 6, Hobby (cuisine) 5, Séduction 1, Manger des confitures de goyave 7",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Jeune femme timide et complexée, suicidée après un chagrin d'amour (Wilmid Cancan), dont l'enveloppe a accueilli Grax. Recruté il y a trois mois par Gojgat pour saboter le réseau de Nanane Espace ; un démon d'Abalam l'a ensuite rendu fou : il se prend pour sa couverture et ne se souvient de rien. C'est pourtant la seule capable de réparer le réseau en moins de dix minutes."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-la-grenouille-gojgat-9",
+       "nom": "La grenouille Gojgat",
+       "source": "Familier (Gojgat puni par Mammon)",
+       "type": "familier",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 8,
+        "pe": 6,
+        "vo": 6,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 6,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Caméléon",
+         "r": 2
+        },
+        {
+         "n": "Contrôle des animaux",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        }
+       ],
+       "talents": "Acrobatie 3, Aisance sociale 3, Athlétisme 2, Baratin 3, Culture générale 1 (économie 3), Corps à corps 2, Défense 3, Discrétion 3, Survie 1 (étangs 3), Mal digérer 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Si Yukie 3 est sur orbite, Ouikka présente cette grosse grenouille : le PJ le moins efficace ou le plus corrompu voit tous les PA gagnés dans la mission convertis en acquisition de ce familier."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-lieutenant-trondin-9",
+       "nom": "Lieutenant Trondin",
+       "source": "Ange de Laurent, grade 1 (exterminateur sous couverture militaire)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 6,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 16,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Épée bénie mineure",
+         "att": 14,
+         "prec": 2,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Famas",
+         "att": 10,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Esquive acrobatique",
+         "r": 2
+        },
+        {
+         "n": "Juste-lame",
+         "r": 4
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        }
+       ],
+       "talents": "Acrobatie 4, Athlétisme 5, Baratin 2, Corps à corps 4, Combat 3 (épée 7), Conduite 2, Défense 5, Discrétion 4, Intimidation 5, Hobby (parachutisme) 4, Savoir militaire 3, Survie 3, Séduction 3, Tir 3 (armes automatiques 5), Parler rarement 6, Épée bénie mineure (objet)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Taiseux, se voit en héros du film. Ne rêve que d'exterminer la racaille démoniaque mais attend le feu vert de Dupont ; il compte laisser ensuite les humains s'entretuer. Il peut aller jusqu'à séduire Annette pour l'approcher, et les PJ peuvent même le manipuler pour qu'il joue le prince charmant à leur place."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-capitaine-dupont-9",
+       "nom": "Capitaine Dupont",
+       "source": "Ange de Laurent, grade 1 (chef du détachement de paras)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 6,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 17,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Épée bénie mineure",
+         "att": 14,
+         "prec": 2,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Famas",
+         "att": 10,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 2
+        },
+        {
+         "n": "Juste-lame",
+         "r": 4
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        }
+       ],
+       "talents": "Acrobatie 4, Athlétisme 5, Baratin 3, Corps à corps 3, Combat 3 (épée 7), Conduite 2, Défense 4, Discrétion 4, Discussion 3, Intimidation 5, Hobby (parachutisme) 4, Savoir militaire 3 (tactique 5), Survie 3, Tir 3 (armes automatiques 5), Vouloir négocier 4, Épée bénie mineure (objet)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La mission avant tout : il adore discuter avec le camp d'en face avant de se battre et préfère prêcher la bonne parole. C'est lui qui ouvre les négociations entre les minutes 8 et 10 ; en cas de succès au lancement, il peut aller jusqu'à embrasser un démon."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-geogie-pepelkuet-9",
+       "nom": "Geogie Pepelkuet",
+       "source": "Directrice de la mission Nanane 5",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Aisance sociale 3 (estimé), Technique 3 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petite brune impeccable qui dirige le CoC d'une main de fer ; elle prend d'abord les faux agents de la DGSI pour des subalternes. Les catastrophes la font craquer peu à peu, jusqu'à s'en remettre totalement aux PJ s'ils se montrent « les hommes de la situation ». Elle peut leur donner l'adresse d'Annette et, en cas de réussite, leur propose un rendez-vous à la minute 800. S'ils se sont mis le personnel à dos, elle se tourne vers Dupont et Trondin."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag7-dollars-eau-fraiche-2026-sc10",
+     "nom": "9. Annette et la confiture de goyave",
+     "lieu": "Appartement de 90 m² dans une résidence chic du quartier du Lac au Diable",
+     "notes": "Un appartement de 90 m² dans une résidence chic du quartier du Lac au Diable.\n\nAnnette vit son renvoi comme un échec cuisant, et se gave de confiture de goyave devant des séries en streaming depuis une semaine : l'appartement est jonché de pots vides. Fragile, elle croit les pires bobards. Elle refuse catégoriquement de revenir au centre, et ne croira jamais qu'on lui offre un emploi.\n\nSi on la brusque, Grax prend le dessus, comme une possession : il frappe tout ce qui bouge et dévore tout. On peut la pousser à s'inscrire au Club Med ou à vendre son âme, mais pas la maltraiter.\n\nLes pouvoirs :\n• Charme marche, mais parler de Nanane Espace déclenche Grax (qui s'en prend aux autres ou au mobilier) ;\n• Possession est sans effet sur un démon ;\n• Camisole la rend encore plus folle ;\n• Corruption coûte au moins un million de dollars ;\n• un Pari stupide (« pas cap' de réparer le réseau ») peut marcher.\n\nLa seule vraie solution : lui redonner confiance, être gentil (le pire des supplices pour un démon). Son complexe vient de Wilmid Cancan, l'amour de jeunesse qui l'a poussée à se jeter par la fenêtre. Il faut jouer au prince charmant : dîner aux chandelles, limousine sur la côte, panne sèche dans la jungle. Le coup de maître : convaincre Trondin de faire le prince charmant à leur place. Attention avec Rêve, Lire les pensées ou Polymorphie (elle pense sans cesse à Wilmid) : un faux Wilmid qui disparaît faute de PP met Grax en rage. Plus elle reprend confiance, plus vite Grax s'énerve quand on la contrarie.\n\nSi Grax est détruit, la mission est perdue.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-grax-alias-annette-ferrojite-10",
+       "nom": "Grax, alias Annette Ferrojite",
+       "source": "Démon d'Haagenti, grade 1 (stagiaire informaticienne renvoyée)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 18,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Crocs",
+         "att": 10,
+         "prec": 3,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Goinfrerie",
+         "r": 6
+        },
+        {
+         "n": "Graisse",
+         "r": 4
+        },
+        {
+         "n": "Membre exotique : crocs",
+         "r": 0
+        },
+        {
+         "n": "Peur",
+         "r": 4
+        }
+       ],
+       "talents": "Aisance sociale 2, Athlétisme 2, Baratin 3, Corps à corps 5, Culture générale 2 (soap 4), Défense 4, Discussion 3, Discrétion 3, Informatique 6, Hobby (cuisine) 5, Séduction 1, Manger des confitures de goyave 7",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Jeune femme timide et complexée, suicidée après un chagrin d'amour (Wilmid Cancan), dont l'enveloppe a accueilli Grax. Recruté il y a trois mois par Gojgat pour saboter le réseau de Nanane Espace ; un démon d'Abalam l'a ensuite rendu fou : il se prend pour sa couverture et ne se souvient de rien. C'est pourtant la seule capable de réparer le réseau en moins de dix minutes."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-lieutenant-trondin-10",
+       "nom": "Lieutenant Trondin",
+       "source": "Ange de Laurent, grade 1 (exterminateur sous couverture militaire)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 6,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 16,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Épée bénie mineure",
+         "att": 14,
+         "prec": 2,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Famas",
+         "att": 10,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Esquive acrobatique",
+         "r": 2
+        },
+        {
+         "n": "Juste-lame",
+         "r": 4
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        }
+       ],
+       "talents": "Acrobatie 4, Athlétisme 5, Baratin 2, Corps à corps 4, Combat 3 (épée 7), Conduite 2, Défense 5, Discrétion 4, Intimidation 5, Hobby (parachutisme) 4, Savoir militaire 3, Survie 3, Séduction 3, Tir 3 (armes automatiques 5), Parler rarement 6, Épée bénie mineure (objet)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Taiseux, se voit en héros du film. Ne rêve que d'exterminer la racaille démoniaque mais attend le feu vert de Dupont ; il compte laisser ensuite les humains s'entretuer. Il peut aller jusqu'à séduire Annette pour l'approcher, et les PJ peuvent même le manipuler pour qu'il joue le prince charmant à leur place."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-sc10-ch1",
+       "q": "Comment les PJ convainquent-ils Annette ?",
+       "opts": [
+        {
+         "t": "Gentillesse et prince charmant",
+         "suite": "Elle reprend confiance et accepte de réparer le réseau."
+        },
+        {
+         "t": "Charme, Pari stupide ou Corruption",
+         "suite": "Possible, à condition de ne pas évoquer Nanane Espace trop tôt (Corruption : un million de dollars)."
+        },
+        {
+         "t": "Menaces ou maltraitance",
+         "suite": "Crise de Grax. Combat contre un démon d'Haagenti affamé. Le nourrir d'un ange le calme."
+        },
+        {
+         "t": "Grax est détruit",
+         "suite": "Le réseau ne sera pas réparé. Yukie 3 est perdu."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag7-dollars-eau-fraiche-2026-sc11",
+     "nom": "10. L'arrivée du colonel Moustache",
+     "lieu": "Abords du centre spatial, domicile d'Annette, partout où sont les PJ",
+     "notes": "Abords du centre spatial, domicile d'Annette, partout où sont les PJ.\n\nLe troisième ange de la cellule du 9-7 est le colonel Louis Moustache (Joseph), sous couverture de haut gradé. Il commande le régiment de paras et a l'oreille de la préfecture et de la gendarmerie. Les trois anges sont de grade 1, mais ils se réfèrent à leurs grades militaires : Moustache a autorité morale sur les deux autres.\n\nIl arrive à la minute 21 et prend en main le bataillon autour du centre. Deux heures plus tard, un admirateur anonyme (Gojgat) lui envoie le dossier Têtard du Cosmos. Méfiant (de l'intox démoniaque ?), il enquête minutieusement.\n\n• Si Shaksaya est aux mains de l'armée, Moustache le fait parler vers la minute 181 (Torture). Convaincu, il ordonne à Dupont et Trondin d'éliminer Annette en priorité, puis les démons s'ils ont le temps. Avec finesse, autant que possible : Trondin propose par exemple de séduire Annette pour se retrouver seul avec elle.\n• Sinon, Moustache cherche à capturer Shaksaya, ou rejoint ses acolytes pour capturer un PJ en douce et le faire parler. Les PJ n'ont alors qu'une marge très réduite pour faire croire qu'ils réparent juste les bêtises d'un collègue et que Yukie 3 est un banal satellite.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-shaksaya-alias-andrej-belowahf-11",
+       "nom": "Shaksaya, alias Andrej Belowahf",
+       "source": "Démon de Vapula, grade 1 (chef de projet norvégien de Yukie 3)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 22,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Jet d'acide",
+         "att": 6,
+         "prec": 2,
+         "puis": 6,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Corps liquide",
+         "r": 0
+        },
+        {
+         "n": "Déguisement superficiel",
+         "r": 6
+        },
+        {
+         "n": "Esprits multiples",
+         "r": 2
+        },
+        {
+         "n": "Invention",
+         "r": 10
+        },
+        {
+         "n": "Jet d'acide",
+         "r": 4
+        },
+        {
+         "n": "Langage universel",
+         "r": 0
+        },
+        {
+         "n": "Non-détection",
+         "r": 4
+        },
+        {
+         "n": "Poltergeist",
+         "r": 6
+        },
+        {
+         "n": "Psychométrie",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 2
+        }
+       ],
+       "talents": "Athlétisme 2, Aisance sociale 3, Baratin 4, Conduite 4, Corps à corps 3, Défense 4, Discussion 5, Discrétion 4, Enquête 3, Informatique 6, Intrusion 2+, Science 3 (astrophysique 4), Technique (télécommunications) 8, Tir 3 (armes lourdes 6)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "A trafiqué Yukie 3 pour le projet Têtard du Cosmos, puis s'est laissé corrompre par Gojgat (déguisé en Tom Cruise) : 100 000 $ (le livre parle aussi de 200 000 $) et une clé USB à brancher au CoC. Il a fait planter « Robert Mitchum » par Poltergeist pour faire diversion. Aigri : le logiciel de Vapula a donné « son » grade 2 à un grade 0."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-gojgat-alias-kidman-alias-cruise-alias-b-11",
+       "nom": "Gojgat, alias Kidman, alias Cruise, alias Bawr",
+       "source": "Démon de Mammon, grade 1",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 8,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 20,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Petit calibre",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 5
+        },
+        {
+         "n": "Corruption",
+         "r": 7
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Non-détection",
+         "r": 2
+        },
+        {
+         "n": "Polymorphie",
+         "r": 2
+        },
+        {
+         "n": "Téléportation",
+         "r": 2
+        }
+       ],
+       "talents": "Aisance sociale 5, Athlétisme 2, Baratin 5, Corps à corps 2, Culture générale 2 (économie 6), Défense 3, Discussion 5, Discrétion 3+, Enquête 5+, Informatique 3, Savoir criminel 3 (blanchiment d'argent 4), Séduction 4, Tir 1+ (armes de poing 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Malin, vicieux, avare, narcissique et ambitieux. Le cerveau du sabotage : il spécule sur l'aérospatial et veut vendre ensuite à Ouikka son projet « Grenouille du sub-espace ». Il prend les traits de Nicole Kidman, Tom Cruise ou Abu Al Bawr (n° 3 de la cellule) selon les besoins."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-la-grenouille-gojgat-11",
+       "nom": "La grenouille Gojgat",
+       "source": "Familier (Gojgat puni par Mammon)",
+       "type": "familier",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 8,
+        "pe": 6,
+        "vo": 6,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 6,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Caméléon",
+         "r": 2
+        },
+        {
+         "n": "Contrôle des animaux",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        }
+       ],
+       "talents": "Acrobatie 3, Aisance sociale 3, Athlétisme 2, Baratin 3, Culture générale 1 (économie 3), Corps à corps 2, Défense 3, Discrétion 3, Survie 1 (étangs 3), Mal digérer 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Si Yukie 3 est sur orbite, Ouikka présente cette grosse grenouille : le PJ le moins efficace ou le plus corrompu voit tous les PA gagnés dans la mission convertis en acquisition de ce familier."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-lieutenant-trondin-11",
+       "nom": "Lieutenant Trondin",
+       "source": "Ange de Laurent, grade 1 (exterminateur sous couverture militaire)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 6,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 16,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Épée bénie mineure",
+         "att": 14,
+         "prec": 2,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Famas",
+         "att": 10,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Esquive acrobatique",
+         "r": 2
+        },
+        {
+         "n": "Juste-lame",
+         "r": 4
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        }
+       ],
+       "talents": "Acrobatie 4, Athlétisme 5, Baratin 2, Corps à corps 4, Combat 3 (épée 7), Conduite 2, Défense 5, Discrétion 4, Intimidation 5, Hobby (parachutisme) 4, Savoir militaire 3, Survie 3, Séduction 3, Tir 3 (armes automatiques 5), Parler rarement 6, Épée bénie mineure (objet)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Taiseux, se voit en héros du film. Ne rêve que d'exterminer la racaille démoniaque mais attend le feu vert de Dupont ; il compte laisser ensuite les humains s'entretuer. Il peut aller jusqu'à séduire Annette pour l'approcher, et les PJ peuvent même le manipuler pour qu'il joue le prince charmant à leur place."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-capitaine-dupont-11",
+       "nom": "Capitaine Dupont",
+       "source": "Ange de Laurent, grade 1 (chef du détachement de paras)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 6,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 17,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Épée bénie mineure",
+         "att": 14,
+         "prec": 2,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Famas",
+         "att": 10,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 2
+        },
+        {
+         "n": "Juste-lame",
+         "r": 4
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        }
+       ],
+       "talents": "Acrobatie 4, Athlétisme 5, Baratin 3, Corps à corps 3, Combat 3 (épée 7), Conduite 2, Défense 4, Discrétion 4, Discussion 3, Intimidation 5, Hobby (parachutisme) 4, Savoir militaire 3 (tactique 5), Survie 3, Tir 3 (armes automatiques 5), Vouloir négocier 4, Épée bénie mineure (objet)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La mission avant tout : il adore discuter avec le camp d'en face avant de se battre et préfère prêcher la bonne parole. C'est lui qui ouvre les négociations entre les minutes 8 et 10 ; en cas de succès au lancement, il peut aller jusqu'à embrasser un démon."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-colonel-louis-moustache-11",
+       "nom": "Colonel Louis Moustache",
+       "source": "Ange de Joseph, grade 1 (haut gradé de l'armée, chef de la cellule angélique du 9-7)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 4,
+        "pe": 6,
+        "vo": 8,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 19,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Gros calibre",
+         "att": 6,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Jet d'eau bénite",
+         "att": 4,
+         "prec": 2,
+         "puis": 5,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Détection du mensonge",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 2
+        },
+        {
+         "n": "Jet d'eau bénite",
+         "r": 3
+        },
+        {
+         "n": "Psychométrie",
+         "r": 4
+        },
+        {
+         "n": "Torture",
+         "r": 6
+        }
+       ],
+       "talents": "Aisance sociale 3, Athlétisme 3, Baratin 4, Corps à corps 3, Combat 3, Conduite 2, Défense 3, Discussion 4, Discrétion 3, Enquête 4+, Fouille 3, Savoir militaire 2 (« guerre totale » 4), Survie 2 (jungle 3), Torture 7, Tir 2 (armes de poing 3), Se lisser la moustache 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Barbouze plus qu'ange ; autorité sur le régiment de paras, excellentes relations avec la préfecture et la gendarmerie. Arrive à la minute 19 + 2 ; deux heures plus tard, Gojgat lui fait parvenir le dossier Têtard du Cosmos. S'il tient Shaksaya, il le fait parler (Torture) vers la minute 181, puis ordonne à Dupont et Trondin d'éliminer Annette en priorité."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-sc11-ch1",
+       "q": "Moustache découvre-t-il la vérité sur Têtard du Cosmos ?",
+       "opts": [
+        {
+         "t": "Oui (Shaksaya ou un PJ a parlé)",
+         "suite": "Les anges cherchent à tuer Annette en priorité."
+        },
+        {
+         "t": "Non, les PJ le bluffent",
+         "suite": "Les anges restent méfiants, mais ne visent pas Annette."
+        },
+        {
+         "t": "Les anges sont détruits",
+         "suite": "+1 PA par ange exterminé. L'entrée au CoC devient facile."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag7-dollars-eau-fraiche-2026-sc12",
+     "nom": "11. Gojgat entre en scène",
+     "lieu": "Rendez-vous « neutre » choisi par Gojgat",
+     "notes": "Un rendez-vous « neutre » choisi par Gojgat.\n\nGojgat roule pour lui : beaucoup d'argent, donc de puissance, et des « super plans » à vendre à ses supérieurs. Certains PJ pourraient s'y retrouver. Il suit l'opération de loin grâce à des employés de Kurukuku, de Toulouse et d'Okinawa, et croit Grax hors d'état de nuire. Il espère que Moustache gênera les PJ, voire les renverra en Enfer.\n\nPlutôt que de corrompre les anges, il tente sa chance sur un PJ. Au téléphone, il se présente comme Abu Al Bawr, numéro 3 de la cellule terroriste, parle en démoniaque et promet des informations sur Têtard du Cosmos. Il vient seul, polymorphé en barbu, mais il a corrompu le préfet : si les PJ appellent les forces de l'ordre pour arrêter un terroriste, la gendarmerie déclenche le plan « Pépépervier » et tente de les arrêter pour usurpation de fonction.\n\nAu rendez-vous, il fait profil bas, flatte les PJ, et leur propose un compte en Suisse garni d'un million de dollars pour qu'ils laissent tomber Yukie 3. Corruption vise un seul PJ, de préférence le « butor ». Un PJ joué « loyauté sans faille » est incorruptible. Dans tous les cas, les PJ repartent avec un crédit d'un million (c'est la condition de son pouvoir). En cas de grabuge, Gojgat se téléporte.\n\nS'il a corrompu un PJ sans être attaqué, il lui dévoile le projet Grenouille du sub-espace, sur place ou plus tard au téléphone.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-gojgat-alias-kidman-alias-cruise-alias-b-12",
+       "nom": "Gojgat, alias Kidman, alias Cruise, alias Bawr",
+       "source": "Démon de Mammon, grade 1",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 8,
+        "foi": 8
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 20,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Petit calibre",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 5
+        },
+        {
+         "n": "Corruption",
+         "r": 7
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 4
+        },
+        {
+         "n": "Non-détection",
+         "r": 2
+        },
+        {
+         "n": "Polymorphie",
+         "r": 2
+        },
+        {
+         "n": "Téléportation",
+         "r": 2
+        }
+       ],
+       "talents": "Aisance sociale 5, Athlétisme 2, Baratin 5, Corps à corps 2, Culture générale 2 (économie 6), Défense 3, Discussion 5, Discrétion 3+, Enquête 5+, Informatique 3, Savoir criminel 3 (blanchiment d'argent 4), Séduction 4, Tir 1+ (armes de poing 2)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Malin, vicieux, avare, narcissique et ambitieux. Le cerveau du sabotage : il spécule sur l'aérospatial et veut vendre ensuite à Ouikka son projet « Grenouille du sub-espace ». Il prend les traits de Nicole Kidman, Tom Cruise ou Abu Al Bawr (n° 3 de la cellule) selon les besoins."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-grax-alias-annette-ferrojite-12",
+       "nom": "Grax, alias Annette Ferrojite",
+       "source": "Démon d'Haagenti, grade 1 (stagiaire informaticienne renvoyée)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 18,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Crocs",
+         "att": 10,
+         "prec": 3,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Goinfrerie",
+         "r": 6
+        },
+        {
+         "n": "Graisse",
+         "r": 4
+        },
+        {
+         "n": "Membre exotique : crocs",
+         "r": 0
+        },
+        {
+         "n": "Peur",
+         "r": 4
+        }
+       ],
+       "talents": "Aisance sociale 2, Athlétisme 2, Baratin 3, Corps à corps 5, Culture générale 2 (soap 4), Défense 4, Discussion 3, Discrétion 3, Informatique 6, Hobby (cuisine) 5, Séduction 1, Manger des confitures de goyave 7",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Jeune femme timide et complexée, suicidée après un chagrin d'amour (Wilmid Cancan), dont l'enveloppe a accueilli Grax. Recruté il y a trois mois par Gojgat pour saboter le réseau de Nanane Espace ; un démon d'Abalam l'a ensuite rendu fou : il se prend pour sa couverture et ne se souvient de rien. C'est pourtant la seule capable de réparer le réseau en moins de dix minutes."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-la-grenouille-gojgat-12",
+       "nom": "La grenouille Gojgat",
+       "source": "Familier (Gojgat puni par Mammon)",
+       "type": "familier",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 8,
+        "pe": 6,
+        "vo": 6,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 6,
+       "seuilsFix": [
+        2,
+        5,
+        7,
+        10
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Caméléon",
+         "r": 2
+        },
+        {
+         "n": "Contrôle des animaux",
+         "r": 2
+        },
+        {
+         "n": "Vol",
+         "r": 2
+        }
+       ],
+       "talents": "Acrobatie 3, Aisance sociale 3, Athlétisme 2, Baratin 3, Culture générale 1 (économie 3), Corps à corps 2, Défense 3, Discrétion 3, Survie 1 (étangs 3), Mal digérer 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Si Yukie 3 est sur orbite, Ouikka présente cette grosse grenouille : le PJ le moins efficace ou le plus corrompu voit tous les PA gagnés dans la mission convertis en acquisition de ce familier."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-colonel-louis-moustache-12",
+       "nom": "Colonel Louis Moustache",
+       "source": "Ange de Joseph, grade 1 (haut gradé de l'armée, chef de la cellule angélique du 9-7)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 4,
+        "pe": 6,
+        "vo": 8,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 19,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Gros calibre",
+         "att": 6,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Jet d'eau bénite",
+         "att": 4,
+         "prec": 2,
+         "puis": 5,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Détection du mensonge",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 2
+        },
+        {
+         "n": "Jet d'eau bénite",
+         "r": 3
+        },
+        {
+         "n": "Psychométrie",
+         "r": 4
+        },
+        {
+         "n": "Torture",
+         "r": 6
+        }
+       ],
+       "talents": "Aisance sociale 3, Athlétisme 3, Baratin 4, Corps à corps 3, Combat 3, Conduite 2, Défense 3, Discussion 4, Discrétion 3, Enquête 4+, Fouille 3, Savoir militaire 2 (« guerre totale » 4), Survie 2 (jungle 3), Torture 7, Tir 2 (armes de poing 3), Se lisser la moustache 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Barbouze plus qu'ange ; autorité sur le régiment de paras, excellentes relations avec la préfecture et la gendarmerie. Arrive à la minute 19 + 2 ; deux heures plus tard, Gojgat lui fait parvenir le dossier Têtard du Cosmos. S'il tient Shaksaya, il le fait parler (Torture) vers la minute 181, puis ordonne à Dupont et Trondin d'éliminer Annette en priorité."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-sc12-ch1",
+       "q": "Comment se passe le rendez-vous avec Gojgat ?",
+       "opts": [
+        {
+         "t": "Un PJ est corrompu",
+         "suite": "Il touche le million (que Ouikka saisira) et apprend le projet Grenouille du sub-espace. +1 PA par PJ corrompu et dénoncé au débriefing."
+        },
+        {
+         "t": "Les PJ refusent ou le démasquent",
+         "suite": "+3 PA si Gojgat est démasqué devant Ouikka."
+        },
+        {
+         "t": "Les PJ l'attaquent",
+         "suite": "Gojgat se téléporte. Le compte suisse reste crédité."
+        },
+        {
+         "t": "Les PJ appellent la police",
+         "suite": "Plan Pépépervier. La gendarmerie tente de les arrêter."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag7-dollars-eau-fraiche-2026-sc13",
+     "nom": "12. Annette et les moustachus : retour au CoC",
+     "lieu": "Check-points et tour de contrôle de Nanane Espace",
+     "notes": "Check-points et tour de contrôle de Nanane Espace.\n\nÀ un moment, la nature démoniaque d'Annette la fait pencher vers les PJ (par exemple si on donne un ange à manger à Grax en pleine crise).\n\nEntrer au CoC avec elle : facile si les trois anges sont détruits, ou s'ils sont vivants mais ignorent Têtard du Cosmos (les paras laissent passer les agents de la DGSI attendus par Geogie, et les anges proposent un règlement de comptes à l'ancienne ensuite). Sinon, il faut s'infiltrer.\n\nPendant qu'Annette répare le réseau, évitez toute crise de Grax (par exemple si Podzeron vient s'excuser).\n\nMinute 800 : « Oh mon Dieu » ou « Hourra », selon que le générateur solaire de Yukie 3 se déploie ou non. En cas de succès, Geogie propose un rendez-vous à un PJ.\n\nÀ cette même minute, chaque PJ reçoit par Chronopost un ordre de mission officiel et un billet pour Kuala Lumpur, avec ordre de ramener Grax, et Shaksaya s'il est encore dans les parages.\n\nLes fiches des PNJ sont dans le fichier « Angelots en gelée 7 – De dollars et d'eau fraîche 2026 – PNJ ».",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-shaksaya-alias-andrej-belowahf-13",
+       "nom": "Shaksaya, alias Andrej Belowahf",
+       "source": "Démon de Vapula, grade 1 (chef de projet norvégien de Yukie 3)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 22,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Jet d'acide",
+         "att": 6,
+         "prec": 2,
+         "puis": 6,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Corps liquide",
+         "r": 0
+        },
+        {
+         "n": "Déguisement superficiel",
+         "r": 6
+        },
+        {
+         "n": "Esprits multiples",
+         "r": 2
+        },
+        {
+         "n": "Invention",
+         "r": 10
+        },
+        {
+         "n": "Jet d'acide",
+         "r": 4
+        },
+        {
+         "n": "Langage universel",
+         "r": 0
+        },
+        {
+         "n": "Non-détection",
+         "r": 4
+        },
+        {
+         "n": "Poltergeist",
+         "r": 6
+        },
+        {
+         "n": "Psychométrie",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 2
+        }
+       ],
+       "talents": "Athlétisme 2, Aisance sociale 3, Baratin 4, Conduite 4, Corps à corps 3, Défense 4, Discussion 5, Discrétion 4, Enquête 3, Informatique 6, Intrusion 2+, Science 3 (astrophysique 4), Technique (télécommunications) 8, Tir 3 (armes lourdes 6)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "A trafiqué Yukie 3 pour le projet Têtard du Cosmos, puis s'est laissé corrompre par Gojgat (déguisé en Tom Cruise) : 100 000 $ (le livre parle aussi de 200 000 $) et une clé USB à brancher au CoC. Il a fait planter « Robert Mitchum » par Poltergeist pour faire diversion. Aigri : le logiciel de Vapula a donné « son » grade 2 à un grade 0."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-grax-alias-annette-ferrojite-13",
+       "nom": "Grax, alias Annette Ferrojite",
+       "source": "Démon d'Haagenti, grade 1 (stagiaire informaticienne renvoyée)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 18,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Crocs",
+         "att": 10,
+         "prec": 3,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Goinfrerie",
+         "r": 6
+        },
+        {
+         "n": "Graisse",
+         "r": 4
+        },
+        {
+         "n": "Membre exotique : crocs",
+         "r": 0
+        },
+        {
+         "n": "Peur",
+         "r": 4
+        }
+       ],
+       "talents": "Aisance sociale 2, Athlétisme 2, Baratin 3, Corps à corps 5, Culture générale 2 (soap 4), Défense 4, Discussion 3, Discrétion 3, Informatique 6, Hobby (cuisine) 5, Séduction 1, Manger des confitures de goyave 7",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Jeune femme timide et complexée, suicidée après un chagrin d'amour (Wilmid Cancan), dont l'enveloppe a accueilli Grax. Recruté il y a trois mois par Gojgat pour saboter le réseau de Nanane Espace ; un démon d'Abalam l'a ensuite rendu fou : il se prend pour sa couverture et ne se souvient de rien. C'est pourtant la seule capable de réparer le réseau en moins de dix minutes."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-geogie-pepelkuet-13",
+       "nom": "Geogie Pepelkuet",
+       "source": "Directrice de la mission Nanane 5",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Aisance sociale 3 (estimé), Technique 3 (estimé)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petite brune impeccable qui dirige le CoC d'une main de fer ; elle prend d'abord les faux agents de la DGSI pour des subalternes. Les catastrophes la font craquer peu à peu, jusqu'à s'en remettre totalement aux PJ s'ils se montrent « les hommes de la situation ». Elle peut leur donner l'adresse d'Annette et, en cas de réussite, leur propose un rendez-vous à la minute 800. S'ils se sont mis le personnel à dos, elle se tourne vers Dupont et Trondin."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-herbert-podzeron-13",
+       "nom": "Herbert Podzeron",
+       "source": "Ingénieur maintenance réseau de Nanane Espace",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nA l'air à moitié hébété : il prétend maîtriser la situation mais avoue vite qu'il ne comprend rien. C'est sa stagiaire Annette Ferrojite qui a refait toute l'architecture du réseau pendant qu'il jouait au golf, et il l'a virée la semaine dernière. Ses excuses minables pourraient déclencher une crise de Grax.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-sc13-ch1",
+       "q": "Yukie 3 déploie-t-il son générateur solaire à la minute 800 ?",
+       "opts": [
+        {
+         "t": "Oui",
+         "suite": "« Hourra ». Yukie 3 est sur orbite (+6 PA)."
+        },
+        {
+         "t": "Non",
+         "suite": "« Oh mon Dieu ». Yukie 3 est perdu (−6 PA)."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag7-dollars-eau-fraiche-2026-sc14",
+     "nom": "Autres PNJ du scénario",
+     "lieu": "",
+     "notes": "PNJ du fichier des personnages qui ne sont cités dans aucune scène en particulier (rencontres, renforts, figurants).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-apprentis-terroristes-14",
+       "nom": "Apprentis terroristes",
+       "source": "Branche locale de la cellule (jeunes créoles armés d'Uzi)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 2,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 3,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Uzi avec silencieux",
+         "att": 4,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Athlétisme 2, Baratin 1+, Conduite 2, Corps à corps 2, Défense 1+, Tir 1+ (Uzi 2), Jurer sur la vie de la Mecque 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Douze en tout : deux tiennent le centre de sécurité, six (par deux) attaquent les trois accès de la tour de contrôle, quatre font irruption dans le sas de coordination. Ils ne savent rien : leur chef, qui a donné l'ordre, a été corrompu et se trouve dans un camp d'entraînement au Soudan."
+      },
+      {
+       "id": "ag7-dollars-eau-fraiche-2026-parachutistes-en-operation-14",
+       "nom": "Parachutistes en opération",
+       "source": "Régiment en garnison à Kurukuku (humains)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 4,
+        "vo": 2,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Fusil d'assaut",
+         "att": 6,
+         "prec": -1,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Athlétisme 3+, Conduite 2, Corps à corps 3, Défense 2, Hobby (parachutisme) 3, Savoir militaire 2 (fermer sa gueule 3), Tir 2 (armes d'épaule 3), Attendre la solde 3+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Vingt prennent la base d'assaut : dix autour des check-points, huit sur le toit du CoC (six arrivent avec les anges), deux ont raté leur atterrissage. Le reste du régiment encercle la station."
+      }
+     ],
+     "live": null,
+     "choix": []
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

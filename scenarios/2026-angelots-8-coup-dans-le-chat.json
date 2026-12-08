@@ -1,0 +1,2869 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "ag8-coup-dans-le-chat-2026",
+   "nom": "Angelots en gelée 2026 – Un coup dans le chat… c'est l'amour en chapeau",
+   "resume": "Gildas Brunet, trader licencié et ruiné, se fait briser les jambes par deux souteneurs roumains. Dans son délire, il tente une invocation, à laquelle Hornet répond en envoyant Trixi.\n\nLe plan d'Hornet : acheter à bas prix des jeunes femmes d'Europe de l'Est sans attaches, les tuer et les relever en zombies, les faire travailler via le site sexybitches.vu, puis fournir des escouades de morts-vivants aux démons méritants.\n\nLe père Desfossés découvre le site et y entraîne des collègues : 10 % de la CEF. Lors d'une soirée à Pantin, Nico Montane tue Fournier. Desfossés, Larvols, Wasselynck et Papin ramènent le corps et, avec Mgr Lagarde, maquillent un suicide.\n\nLa chronologie :\n\n| Quand | Ce qui se passe |\n|---|---|\n| Il y a 17 mois | Gildas est licencié |\n| 14 mois | Sa compagne le quitte |\n| 7 mois | Jambes brisées par Nicolas et Tonino Balardio |\n| 5 mois et demi | « Invocation » de Trixi |\n| 5 mois | Premières filles zombifiées |\n| 4 mois et demi | Ouverture du site |\n| 3 mois | Première visite de Desfossés |\n| 2 mois | Les Balardio dévorés par des zombies |\n| Il y a deux jours | Mort de Fournier |\n| Hier | « Découverte » du corps |\n| Ce matin | Arad ouvre l'enquête |\n\nIl n'y a pas de chronologie imposée pour l'enquête : tout dépend des PJ. Les scènes 2 à 7 se jouent dans n'importe quel ordre.\n\nRécompenses : pas de barème chiffré. Arad accorde ou non des PA selon le caractère officiel de la mission et la cohérence du rapport. Les prélats peuvent offrir des PA, des appuis et de l'argent en échange d'arrangements. Démanteler le réseau sans enquête officielle ne rapporte rien auprès d'Arad.\n\nNote. Dans l'original, le secrétaire général et le conseiller pour Caritas portaient les noms de deux vrais prélats. Comme le scénario en fait des complices de meurtre, ils sont renommés ici Mgr Hubert Lagarde et le père Gérard Desfossés.",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « Angelots en gelée – Un coup dans le chat… c'est l'amour en chapeau ».\n\nScénario MV à Paris, réservé aux tables adultes et averties, transposé en 2026. Les anges héritent d'une enquête de routine sur le « suicide » d'Armand Fournier, bras droit du secrétaire général de la Conférence des évêques de France. En réalité, Fournier a été tué par accident lors d'une soirée sordide organisée par un réseau de prostitution dont les filles sont des mortes-vivantes. Quatre prélats présents ont maquillé la mort avec l'aval du secrétaire général.\n\nAmbiance. Enquête libre dans les couloirs feutrés de l'Église de France : logs informatiques, corps, vidéosurveillance, interrogatoires gradués. Puis un choix entre la vérité et les arrangements, avant de remonter éventuellement jusqu'au réseau pour le démanteler.\n\nCE QUI SE PASSE VRAIMENT\nGildas Brunet, trader licencié et ruiné, se fait briser les jambes par deux souteneurs roumains. Dans son délire, il tente une invocation, à laquelle Hornet répond en envoyant Trixi.\n\nLe plan d'Hornet : acheter à bas prix des jeunes femmes d'Europe de l'Est sans attaches, les tuer et les relever en zombies, les faire travailler via le site sexybitches.vu, puis fournir des escouades de morts-vivants aux démons méritants.\n\nLe père Desfossés découvre le site et y entraîne des collègues : 10 % de la CEF. Lors d'une soirée à Pantin, Nico Montane tue Fournier. Desfossés, Larvols, Wasselynck et Papin ramènent le corps et, avec Mgr Lagarde, maquillent un suicide.\n\nLa chronologie :\n\n| Quand | Ce qui se passe |\n|---|---|\n| Il y a 17 mois | Gildas est licencié |\n| 14 mois | Sa compagne le quitte |\n| 7 mois | Jambes brisées par Nicolas et Tonino Balardio |\n| 5 mois et demi | « Invocation » de Trixi |\n| 5 mois | Premières filles zombifiées |\n| 4 mois et demi | Ouverture du site |\n| 3 mois | Première visite de Desfossés |\n| 2 mois | Les Balardio dévorés par des zombies |\n| Il y a deux jours | Mort de Fournier |\n| Hier | « Découverte » du corps |\n| Ce matin | Arad ouvre l'enquête |\n\nIl n'y a pas de chronologie imposée pour l'enquête : tout dépend des PJ. Les scènes 2 à 7 se jouent dans n'importe quel ordre.\n\nRécompenses : pas de barème chiffré. Arad accorde ou non des PA selon le caractère officiel de la mission et la cohérence du rapport. Les prélats peuvent offrir des PA, des appuis et de l'argent en échange d'arrangements. Démanteler le réseau sans enquête officielle ne rapporte rien auprès d'Arad.\n\nNote. Dans l'original, le secrétaire général et le conseiller pour Caritas portaient les noms de deux vrais prélats. Comme le scénario en fait des complices de meurtre, ils sont renommés ici Mgr Hubert Lagarde et le père Gérard Desfossés.",
+   "scenes": [
+    {
+     "id": "ag8-coup-dans-le-chat-2026-sc1",
+     "nom": "1. Sale affaire, patron",
+     "lieu": "Notre-Dame – bureau du chargé de mission des PJ",
+     "notes": "Notre-Dame, bureau du chargé de mission des PJ.\n\nLe chargé de mission, blasé, confie aux PJ (en intermission) un dossier de routine. Il attend un « non-résultat » sous quelques jours, et les prie de ménager les susceptibilités de la Conférence des évêques de France (CEF).\n\nLe dossier : le formulaire de mort violente d'Armand Fournier (35 ans, bras droit du secrétaire général), retrouvé avec un tournevis dans la tête dans sa cellule de fonction ; l'ordre de mission ; le formulaire 0412078 rempli par Arad, ange bureaucrate de Novalis. Un seul nom est donné : celui du découvreur officiel, Mgr Hubert Lagarde, secrétaire général de la CEF.\n\nPour le MJ : dans le jeu, la CEF siège au 7 rue Saint-Vincent, derrière le Sacré-Cœur. C'est la vraie tête humaine de l'Église en France, divisée en trois secrétariats rivaux (pastoral : Hayet ; apostolat des laïcs : Larvols ; administratif et financier : Lebel), arbitrés par Lagarde. Environ 120 personnes y vivent et y travaillent.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-hubert-lagarde-1",
+       "nom": "Père Hubert Lagarde",
+       "source": "Serviteur de Dieu de Didier – secrétaire général de la Conférence des évêques de France",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 4,
+        "vo": 7,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 6,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Aura de pacification",
+         "r": 2
+        }
+       ],
+       "talents": "Baratin 2, Discussion 3, Aisance sociale 3, Culture générale 2 (politique de la CEF 4), Savoir occulte 1 (hiérarchie angélique 3), Latin 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "71 ans, petit, chauve, lunettes. Jésuite, l'homme le plus puissant de l'Église de France. Joue au vieux sage modeste ; en réalité froid, calculateur, n'a que des intérêts. Répond par des questions."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-bernard-hayet-1",
+       "nom": "Père Bernard Hayet",
+       "source": "Serviteur de Dieu de Dominique – secrétaire pour les questions pastorales",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 4,
+        "vo": 6,
+        "pr": 4,
+        "foi": 7
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 6,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Détection du mal",
+         "r": 3
+        }
+       ],
+       "talents": "Baratin 1, Discussion 2, Enquête 3, Fouille 2, Aisance sociale 2, Intimidation 4, Savoir occulte 1 (hiérarchie angélique 2), Culture générale 2 (politique de la CEF 2), Latin 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "68 ans, cheveux blancs. Narcissique, théocrate d'extrême droite, coups de gueule légendaires. Bloqué dans sa carrière, il rêve de prendre la place de Lagarde et voit dans l'affaire un scandale à exploiter. Innocent : il ignore tout des soirées, que Wasselynck (son subordonné, inquisiteur de la CEF) lui cache."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-jean-paul-larvols-1",
+       "nom": "Père Jean-Paul Larvols",
+       "source": "Serviteur de Dieu d'Ange – secrétaire pour l'apostolat des laïcs",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 4,
+        "pe": 6,
+        "vo": 7,
+        "pr": 4,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 4,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Assaut spirituel",
+         "r": 2
+        }
+       ],
+       "talents": "Baratin 4, Discussion 2, Aisance sociale 2, Intimidation 6, Savoir occulte 2 (hiérarchie angélique 3), Culture générale 2 (politique de la CEF 3), Latin 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "77 ans, petit, chauve, lunettes. « Honnête ordure » : manipulateur, lâche, opportuniste, il tient son monde par le chantage. Était l'amant de Fournier. Complice : présent à la soirée, c'est lui qui a mis Lagarde dans la confidence. Pseudo sur le site : « Gros Dégueulasse » (sa boîte est la plus ancienne de la CEF)."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-olivier-lebel-1",
+       "nom": "Olivier Lebel",
+       "source": "Serviteur de Dieu au service de Marc – secrétaire pour les questions administratives, juridiques et financières",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 5,
+        "pr": 6,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 3,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Augmentation de Présence",
+         "r": 2
+        }
+       ],
+       "talents": "Culture générale 2 (économie 4), Informatique 2, Latin 1, Discussion 4, Connaissance occulte 0 (hiérarchie angélique 1)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "49 ans. Laïc, calme, consciencieux, neutre dans les luttes de pouvoir ; tient les cordons de la bourse. Totalement innocent, mais sait que l'innocence ne suffit pas toujours à l'Église : il peut paniquer plus qu'un coupable."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-arad-1",
+       "nom": "Arad",
+       "source": "Ange de Novalis, grade 1 – bureaucrate à Notre-Dame, chargé du dossier",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 4,
+        "pe": 8,
+        "vo": 6,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 6,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Pollen",
+         "r": 2
+        },
+        {
+         "n": "Sens surdéveloppés",
+         "r": 0
+        },
+        {
+         "n": "Caméléon",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (bureaucratie) 3, Discussion 5, Science (botanique) 4, Informatique 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "38 ans d'apparence, chauve. Bureaucrate heureux, fanatique du « zéro papier » (pour sauver les arbres). Il a ouvert l'enquête obligatoire et juge seul la réussite de la mission : il veut un dossier cohérent, mené selon les règles. Il avale n'importe quelle conclusion crédible (suicide, faux coupable…) mais lance une enquête interne s'il repère des incohérences ou des mensonges (jusqu'à l'arrivée d'anges de Dominique). Déteste qu'on gaspille l'argent du Paradis."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag8-coup-dans-le-chat-2026-sc2",
+     "nom": "2. La cellule de Fournier",
+     "lieu": "Siège de la CEF, Montmartre – studio sous les toits",
+     "notes": "Siège de la CEF, Montmartre, un studio sous les toits.\n\nUn studio confortable, intact depuis la découverte. Le corps est à la morgue des pompes funèbres. Les PJ ont accès à tout : Lagarde joue la transparence pour qu'ils repartent vite. Des milliers de dossiers, autant de fausses pistes.\n\nIndices :\n• L'ordinateur portable : Fournier surfait beaucoup, mais un logiciel efface toute trace. Informatique moyen pour s'en rendre compte ; difficile pour penser au pare-feu du prestataire informatique de la CEF, KTOSI.\n• Le tournevis, bien en évidence : seulement les empreintes de Fournier, mais mal placées (Savoir d'espion, Enquête ou Perception très difficile, puis Perception).\n• Médecine : trop peu de sang pour une arme blanche. Très difficile : le sang sur la tige a été badigeonné, et il était déjà sec. Très difficile : l'heure du décès ne colle pas avec la « visite » de Papin et Wasselynck.\n\nAucune trace des perversions de Fournier dans le studio : il était paranoïaque.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-hubert-lagarde-2",
+       "nom": "Père Hubert Lagarde",
+       "source": "Serviteur de Dieu de Didier – secrétaire général de la Conférence des évêques de France",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 4,
+        "vo": 7,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 6,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Aura de pacification",
+         "r": 2
+        }
+       ],
+       "talents": "Baratin 2, Discussion 3, Aisance sociale 3, Culture générale 2 (politique de la CEF 4), Savoir occulte 1 (hiérarchie angélique 3), Latin 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "71 ans, petit, chauve, lunettes. Jésuite, l'homme le plus puissant de l'Église de France. Joue au vieux sage modeste ; en réalité froid, calculateur, n'a que des intérêts. Répond par des questions."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-rene-wasselynck-2",
+       "nom": "Père René Wasselynck",
+       "source": "Serviteur de Dieu de Joseph – secrétaire délégué à la doctrine de la foi (inquisiteur de la CEF)",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 2,
+        "vo": 5,
+        "pr": 4,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 3,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Détection du mensonge",
+         "r": 2
+        }
+       ],
+       "talents": "Culture générale 2 (histoire 4), Baratin 1, Discussion 3, Intimidation 4, Savoir occulte 2 (hiérarchie angélique 4), Latin 4, Torture 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "77 ans, ancien aumônier de la Marine. Sadique, royaliste, homosexuel refoulé. A suivi Desfossés pour le prendre la main dans le sac, puis est devenu lui-même accro aux soirées, en simple spectateur. Pseudo : « Roberto Malone »."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-jean-louis-papin-2",
+       "nom": "Jean-Louis Papin",
+       "source": "Soldat de Dieu de Laurent – garde du corps du secrétaire général",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 2,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 2,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Couteau Rambo",
+         "att": 8,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Juste-lame",
+         "r": 4
+        }
+       ],
+       "talents": "Combat 2 (couteau Rambo 4), Défense 2, Fouille 3, Athlétisme 2, Intimidation 2, Savoir militaire (protection rapprochée 2), Acrobatie 1, Films de Stallone 2, Bodybuilding 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "27 ans, grand et costaud. Gros bras simple et timide, qui ne parle qu'en répliques de Stallone. Pseudo : « Rambo ». A conduit la camionnette du Secours catholique jusqu'à Pantin, a ramené le corps dans la cellule (aidé sans le savoir par Christophe Lemaire), puis a mis en scène le suicide avec un tournevis trop petit."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag8-coup-dans-le-chat-2026-sc3",
+     "nom": "3. KTOSI, les logs et la boîte aux lettres",
+     "lieu": "KTOSI, petite SSII de la CEF – puis les locaux techniques de la CEF",
+     "notes": "KTOSI, petite entreprise informatique au service de la CEF, puis les locaux techniques de la CEF.\n\nKTOSI : douze employés catholiques fiers de servir le clergé. Le PDG, Luc Favier de Coulomb, ne donne rien sans réquisition judiciaire ou sans l'accord de Lagarde. On peut l'impressionner en se faisant passer pour des envoyés du Vatican (ou d'encore plus haut). Sinon, il reste le piratage sur place, dans les locaux de la CEF (Informatique très difficile).\n\nLes logs (trois mois, quelques heures d'étude) : 80 % des postes de la CEF visitent des sites pornographiques, 20 % des sites extrêmes, et 10 % ont une adresse de messagerie sur sexybitches.vu, dont tous les comploteurs sauf Lagarde. Les noms se déduisent avec l'annuaire interne. Les mots de passe sont chiffrés : Informatique et une dizaine d'heures par boîte. Personne à la CEF ne reconnaît ces logs comme preuve, sauf Hayet, mais ils donnent prise sur 10 % du personnel.\n\nLa boîte de Fournier : les pseudos Judas (Desfossés), Rambo (Papin), Roberto Malone (Wasselynck), Satan M'habite (Fournier), Gros Dégueulasse (Larvols), et huit autres membres de la CEF de votre choix. Les plus vieilles boîtes ont quatre mois (celle de Larvols d'abord). Le webmaster « Satan » envoie la liste de diffusion. Science (psychologie) : il y a deux auteurs différents, l'un froid et professionnel (90 % des messages, Trixi), l'autre impulsif et paranoïaque (Gildas).\n\nDeux messages clés de J-3 : l'invitation de « Satan » à une soirée réservée aux initiés avec sept « sujets » sacrifiés, et le transfert de Judas aux quatre autres. Fournier s'inscrivait à une de ces soirées la veille de sa mort.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-hubert-lagarde-3",
+       "nom": "Père Hubert Lagarde",
+       "source": "Serviteur de Dieu de Didier – secrétaire général de la Conférence des évêques de France",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 4,
+        "vo": 7,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 6,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Aura de pacification",
+         "r": 2
+        }
+       ],
+       "talents": "Baratin 2, Discussion 3, Aisance sociale 3, Culture générale 2 (politique de la CEF 4), Savoir occulte 1 (hiérarchie angélique 3), Latin 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "71 ans, petit, chauve, lunettes. Jésuite, l'homme le plus puissant de l'Église de France. Joue au vieux sage modeste ; en réalité froid, calculateur, n'a que des intérêts. Répond par des questions."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-bernard-hayet-3",
+       "nom": "Père Bernard Hayet",
+       "source": "Serviteur de Dieu de Dominique – secrétaire pour les questions pastorales",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 4,
+        "vo": 6,
+        "pr": 4,
+        "foi": 7
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 6,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Détection du mal",
+         "r": 3
+        }
+       ],
+       "talents": "Baratin 1, Discussion 2, Enquête 3, Fouille 2, Aisance sociale 2, Intimidation 4, Savoir occulte 1 (hiérarchie angélique 2), Culture générale 2 (politique de la CEF 2), Latin 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "68 ans, cheveux blancs. Narcissique, théocrate d'extrême droite, coups de gueule légendaires. Bloqué dans sa carrière, il rêve de prendre la place de Lagarde et voit dans l'affaire un scandale à exploiter. Innocent : il ignore tout des soirées, que Wasselynck (son subordonné, inquisiteur de la CEF) lui cache."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-jean-paul-larvols-3",
+       "nom": "Père Jean-Paul Larvols",
+       "source": "Serviteur de Dieu d'Ange – secrétaire pour l'apostolat des laïcs",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 4,
+        "pe": 6,
+        "vo": 7,
+        "pr": 4,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 4,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Assaut spirituel",
+         "r": 2
+        }
+       ],
+       "talents": "Baratin 4, Discussion 2, Aisance sociale 2, Intimidation 6, Savoir occulte 2 (hiérarchie angélique 3), Culture générale 2 (politique de la CEF 3), Latin 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "77 ans, petit, chauve, lunettes. « Honnête ordure » : manipulateur, lâche, opportuniste, il tient son monde par le chantage. Était l'amant de Fournier. Complice : présent à la soirée, c'est lui qui a mis Lagarde dans la confidence. Pseudo sur le site : « Gros Dégueulasse » (sa boîte est la plus ancienne de la CEF)."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-gerard-desfosses-3",
+       "nom": "Père Gérard Desfossés",
+       "source": "Serviteur de Dieu de Guy – conseiller pour Caritas (Secours catholique)",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 2,
+        "pe": 4,
+        "vo": 3,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 2,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Bénédiction : guérison de maladies",
+         "r": 4
+        }
+       ],
+       "talents": "Aisance sociale 1, Culture générale 2, Médecine 2, Savoir occulte 1 (hiérarchie angélique 2), Cinéma érotique européen 4, Latin 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "48 ans, chauve, corpulent. Croyant sincère rongé par une addiction sexuelle de plus en plus extrême ; premier client du site à la CEF, il y a entraîné ses collègues. Ignore la vraie nature des filles (ses notions de médecine le font douter). Pseudo : « Judas »."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-rene-wasselynck-3",
+       "nom": "Père René Wasselynck",
+       "source": "Serviteur de Dieu de Joseph – secrétaire délégué à la doctrine de la foi (inquisiteur de la CEF)",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 2,
+        "vo": 5,
+        "pr": 4,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 3,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Détection du mensonge",
+         "r": 2
+        }
+       ],
+       "talents": "Culture générale 2 (histoire 4), Baratin 1, Discussion 3, Intimidation 4, Savoir occulte 2 (hiérarchie angélique 4), Latin 4, Torture 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "77 ans, ancien aumônier de la Marine. Sadique, royaliste, homosexuel refoulé. A suivi Desfossés pour le prendre la main dans le sac, puis est devenu lui-même accro aux soirées, en simple spectateur. Pseudo : « Roberto Malone »."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-jean-louis-papin-3",
+       "nom": "Jean-Louis Papin",
+       "source": "Soldat de Dieu de Laurent – garde du corps du secrétaire général",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 2,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 2,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Couteau Rambo",
+         "att": 8,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Juste-lame",
+         "r": 4
+        }
+       ],
+       "talents": "Combat 2 (couteau Rambo 4), Défense 2, Fouille 3, Athlétisme 2, Intimidation 2, Savoir militaire (protection rapprochée 2), Acrobatie 1, Films de Stallone 2, Bodybuilding 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "27 ans, grand et costaud. Gros bras simple et timide, qui ne parle qu'en répliques de Stallone. Pseudo : « Rambo ». A conduit la camionnette du Secours catholique jusqu'à Pantin, a ramené le corps dans la cellule (aidé sans le savoir par Christophe Lemaire), puis a mis en scène le suicide avec un tournevis trop petit."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-gildas-brunet-satan-3",
+       "nom": "Gildas Brunet (« Satan »)",
+       "source": "Faux sorcier en formation, ex-trader, gérant de sexybitches.vu",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 2,
+        "vo": 6,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 2, Séances SM extrêmes 4+, Métier (finance) 2, Torture 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "33 ans, petit et gras, habillé cher. Ex-trader licencié pour fraude, ruiné, jambes brisées par deux souteneurs roumains (dévorés depuis par ses zombies). Son invocation ratée a attiré Trixi. Se fait appeler « Satan » sur le site (l'auteur instable de 10 % des messages), reçoit ses invités depuis son fauteuil roulant et met en scène les soirées. Fou, mégalomane, persuadé d'être le chef alors que Trixi contrôle tout."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-trixi-franck-fauvin-3",
+       "nom": "Trixi (Franck Fauvin)",
+       "source": "Démon d'Hornet, grade 1 – le vrai patron du réseau",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 8,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 12,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        },
+        {
+         "n": "Pistolet",
+         "att": 8,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Résurrection macabre",
+         "r": 8
+        },
+        {
+         "n": "Nécrose",
+         "r": 6
+        },
+        {
+         "n": "Champ de force",
+         "r": 4
+        }
+       ],
+       "talents": "Corps à corps 4, Défense 4, Métier (gestion) 3, Discussion 3, Intimidation 5, Tir 2 (armes de poing 4)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "47 ans d'apparence, costume trois pièces, lunettes. Démon consciencieux, plein d'humour, qui fait le Mal par métier plus que par goût ; il se lasse de diriger cette « usine à zombies » et demande en vain à Hornet d'être remplacé. Le plan d'Hornet : acheter des filles à l'Est, les tuer, les relever en zombies, les faire travailler, puis fournir des escouades de morts-vivants aux démons méritants."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-sc3-ch1",
+       "q": "Les PJ obtiennent-ils les logs ?",
+       "opts": [
+        {
+         "t": "Oui, par KTOSI ou par piratage",
+         "suite": "Ils identifient les clients du site à la CEF et ont barre sur eux. Avec Hayet, ces preuves pèsent."
+        },
+        {
+         "t": "Non",
+         "suite": "Ils doivent s'appuyer sur les témoignages, le corps et les vidéos."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag8-coup-dans-le-chat-2026-sc4",
+     "nom": "4. Le corps et les pompes funèbres",
+     "lieu": "Pompes funèbres Saint-Jean (morgue) – CHU de la Pitié-Salpêtrière",
+     "notes": "Pompes funèbres Saint-Jean (morgue), CHU de la Pitié-Salpêtrière.\n\nLe corps : un coup de tournevis sous l'oreille droite, de bas en haut, jusqu'au cerveau (c'est possible seul, mais jamais vu). Le tournevis responsable n'a pas la même taille que celui qu'on a retrouvé. Des morsures profondes (féminines, Médecine) sur les cuisses. L'analyse toxicologique révèle une IST et la séropositivité.\n\nEric Blanloeil, directeur des pompes funèbres, a tout remarqué, mais s'en tient à un suicide maquillé par charité, refuse toute autre idée et cherche à faire enterrer le corps au plus vite.\n\nLe docteur Biguet a signé le certificat sans se déplacer, pour rendre service à Blanloeil : une négligence, rien de plus.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-eric-blanloeil-4",
+       "nom": "Eric Blanloeil",
+       "source": "Directeur des Pompes funèbres Saint-Jean",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nLa soixantaine, l'air douloureusement compatissant. Pas « aware ». Admirateur de Lagarde. A vu tout de suite que le tournevis était trop petit et qu'il n'y avait pas assez de sang, et en a conclu à un vrai suicide maquillé pour épargner la CEF. Refuse d'admettre la moindre irrégularité (y compris le certificat signé sans examen) et pousse à un enterrement rapide.\nPas de caractéristiques."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-docteur-gilles-biguet-4",
+       "nom": "Docteur Gilles Biguet",
+       "source": "Gynécologue à la Pitié-Salpêtrière, notable catholique intégriste",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nA signé le certificat de décès sans voir le corps, à la demande de son ami Blanloeil. Répond aux envoyés de l'Église avec un jargon pompeux, mais n'a rien à cacher d'autre que sa négligence.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-sc4-ch1",
+       "q": "Les PJ arrivent-ils avant l'enterrement ?",
+       "opts": [
+        {
+         "t": "Oui",
+         "suite": "Ils peuvent faire examiner le corps (Médecine) et relever toutes les incohérences."
+        },
+        {
+         "t": "Non",
+         "suite": "Le corps est enterré. Il faut une exhumation, ou se contenter des autres indices."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag8-coup-dans-le-chat-2026-sc5",
+     "nom": "5. La vidéosurveillance et les emplois du temps",
+     "lieu": "Siège de la CEF – poste des gardiens de nuit, cellules",
+     "notes": "Siège de la CEF : poste des gardiens de nuit, cellules.\n\nDes caméras à toutes les issues, avec un enregistreur numérique au poste de garde. Christophe Lemaire, le gardien de nuit, dit naïvement avoir remis la copie des enregistrements (une clé USB) à Wasselynck, et l'enregistreur a été effacé. Wasselynck prétend l'avoir prise à cause du suicide (découvert pourtant bien plus tard). Confronté, il invoque la Providence, accepte de la rendre, puis « découvre » qu'on la lui a volée. Elle est dans son bréviaire creusé. On y voit Papin entrer en portant Fournier, puis les trois autres se faufiler ensemble.\n\nLes emplois du temps : en interrogeant les pensionnaires, on établit que Wasselynck, Papin, Larvols et Desfossés sont rentrés vers 6 h, le matin du « suicide ». Les voisins levés pour matines les ont entendus.\n\nLa chronologie réelle (pour le MJ) :\n\n| Quand | Ce qui se passe |\n|---|---|\n| J-3, 17 h | Desfossés confirme sa venue et celle de quatre collègues |\n| J-3, 23 h | Départ en civil dans une camionnette du Secours catholique, conduite par Papin, vers une ancienne usine électrique de Pantin (une dizaine de clients, dont Montane, plus Trixi et Gildas) |\n| J-2, 2 h | Montane tue Fournier d'un coup de tournevis. Trixi renvoie les prêtres avec le corps et rançonne Montane |\n| 5 h 30 | Papin remonte le corps (aidé par Lemaire) |\n| 6 h | Wasselynck prend les enregistrements |\n| 9 h | Larvols prévient Lagarde, qui propose le faux suicide |\n| 11 h | Réunion chez Lagarde |\n| 12 h | Papin et Wasselynck mettent en scène le suicide |\n| 15 h | Isabelle Lemaire découvre le corps |\n| 17 h | Les pompes funèbres l'emportent |\n| J-1, 15 h | Desfossés fait envoyer la demande d'enquête à Arad |",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-hubert-lagarde-5",
+       "nom": "Père Hubert Lagarde",
+       "source": "Serviteur de Dieu de Didier – secrétaire général de la Conférence des évêques de France",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 4,
+        "vo": 7,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 6,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Aura de pacification",
+         "r": 2
+        }
+       ],
+       "talents": "Baratin 2, Discussion 3, Aisance sociale 3, Culture générale 2 (politique de la CEF 4), Savoir occulte 1 (hiérarchie angélique 3), Latin 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "71 ans, petit, chauve, lunettes. Jésuite, l'homme le plus puissant de l'Église de France. Joue au vieux sage modeste ; en réalité froid, calculateur, n'a que des intérêts. Répond par des questions."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-jean-paul-larvols-5",
+       "nom": "Père Jean-Paul Larvols",
+       "source": "Serviteur de Dieu d'Ange – secrétaire pour l'apostolat des laïcs",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 4,
+        "pe": 6,
+        "vo": 7,
+        "pr": 4,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 4,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Assaut spirituel",
+         "r": 2
+        }
+       ],
+       "talents": "Baratin 4, Discussion 2, Aisance sociale 2, Intimidation 6, Savoir occulte 2 (hiérarchie angélique 3), Culture générale 2 (politique de la CEF 3), Latin 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "77 ans, petit, chauve, lunettes. « Honnête ordure » : manipulateur, lâche, opportuniste, il tient son monde par le chantage. Était l'amant de Fournier. Complice : présent à la soirée, c'est lui qui a mis Lagarde dans la confidence. Pseudo sur le site : « Gros Dégueulasse » (sa boîte est la plus ancienne de la CEF)."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-gerard-desfosses-5",
+       "nom": "Père Gérard Desfossés",
+       "source": "Serviteur de Dieu de Guy – conseiller pour Caritas (Secours catholique)",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 2,
+        "pe": 4,
+        "vo": 3,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 2,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Bénédiction : guérison de maladies",
+         "r": 4
+        }
+       ],
+       "talents": "Aisance sociale 1, Culture générale 2, Médecine 2, Savoir occulte 1 (hiérarchie angélique 2), Cinéma érotique européen 4, Latin 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "48 ans, chauve, corpulent. Croyant sincère rongé par une addiction sexuelle de plus en plus extrême ; premier client du site à la CEF, il y a entraîné ses collègues. Ignore la vraie nature des filles (ses notions de médecine le font douter). Pseudo : « Judas »."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-rene-wasselynck-5",
+       "nom": "Père René Wasselynck",
+       "source": "Serviteur de Dieu de Joseph – secrétaire délégué à la doctrine de la foi (inquisiteur de la CEF)",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 2,
+        "vo": 5,
+        "pr": 4,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 3,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Détection du mensonge",
+         "r": 2
+        }
+       ],
+       "talents": "Culture générale 2 (histoire 4), Baratin 1, Discussion 3, Intimidation 4, Savoir occulte 2 (hiérarchie angélique 4), Latin 4, Torture 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "77 ans, ancien aumônier de la Marine. Sadique, royaliste, homosexuel refoulé. A suivi Desfossés pour le prendre la main dans le sac, puis est devenu lui-même accro aux soirées, en simple spectateur. Pseudo : « Roberto Malone »."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-jean-louis-papin-5",
+       "nom": "Jean-Louis Papin",
+       "source": "Soldat de Dieu de Laurent – garde du corps du secrétaire général",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 2,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 2,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Couteau Rambo",
+         "att": 8,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Juste-lame",
+         "r": 4
+        }
+       ],
+       "talents": "Combat 2 (couteau Rambo 4), Défense 2, Fouille 3, Athlétisme 2, Intimidation 2, Savoir militaire (protection rapprochée 2), Acrobatie 1, Films de Stallone 2, Bodybuilding 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "27 ans, grand et costaud. Gros bras simple et timide, qui ne parle qu'en répliques de Stallone. Pseudo : « Rambo ». A conduit la camionnette du Secours catholique jusqu'à Pantin, a ramené le corps dans la cellule (aidé sans le savoir par Christophe Lemaire), puis a mis en scène le suicide avec un tournevis trop petit."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-christophe-lemaire-5",
+       "nom": "Christophe Lemaire",
+       "source": "Gardien de nuit de la CEF",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 3,
+        "pr": 4,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Gardiennage 1, Balayage 1, Cantique 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "59 ans. Orphelin élevé par la CEF, comme sa sœur Isabelle ; innocent, naïf, incapable de voir le mal. A aidé Papin à porter Fournier jusqu'à son lit sans rien comprendre, et a remis les enregistrements vidéo à Wasselynck. Coupable idéal que les PJ pourraient être tentés d'accuser."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-isabelle-lemaire-5",
+       "nom": "Isabelle Lemaire",
+       "source": "Assistante du père Lagarde",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 4,
+        "pe": 2,
+        "vo": 2,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 2,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Métier (secrétariat) 2, Tricot 2, Bonnes actions 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "63 ans. Sœur de Christophe, aussi innocente que lui. Envoyée par Lagarde chercher Fournier (J-2 à 15 h), elle a découvert le corps ; Lagarde lui a interdit d'appeler les secours. Encore sous le choc."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-nico-montane-5",
+       "nom": "Nico Montane",
+       "source": "PDG véreux de Montane Electronic, client du réseau",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 3,
+        "vo": 3,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Science 1 (électronique 2), Discussion 2, Gestion 2, Torture 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "58 ans, émigré roumain enrichi, méprisant et sadique, l'un des pires clients du site (pseudo « Don Juan »). C'est lui qui a tué Fournier, par accident, pendant la soirée de Pantin ; Trixi lui a extorqué une grosse somme pour étouffer l'affaire et le fait chanter depuis."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-arad-5",
+       "nom": "Arad",
+       "source": "Ange de Novalis, grade 1 – bureaucrate à Notre-Dame, chargé du dossier",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 4,
+        "pe": 8,
+        "vo": 6,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 6,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Pollen",
+         "r": 2
+        },
+        {
+         "n": "Sens surdéveloppés",
+         "r": 0
+        },
+        {
+         "n": "Caméléon",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (bureaucratie) 3, Discussion 5, Science (botanique) 4, Informatique 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "38 ans d'apparence, chauve. Bureaucrate heureux, fanatique du « zéro papier » (pour sauver les arbres). Il a ouvert l'enquête obligatoire et juge seul la réussite de la mission : il veut un dossier cohérent, mené selon les règles. Il avale n'importe quelle conclusion crédible (suicide, faux coupable…) mais lance une enquête interne s'il repère des incohérences ou des mensonges (jusqu'à l'arrivée d'anges de Dominique). Déteste qu'on gaspille l'argent du Paradis."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-gildas-brunet-satan-5",
+       "nom": "Gildas Brunet (« Satan »)",
+       "source": "Faux sorcier en formation, ex-trader, gérant de sexybitches.vu",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 2,
+        "vo": 6,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 2, Séances SM extrêmes 4+, Métier (finance) 2, Torture 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "33 ans, petit et gras, habillé cher. Ex-trader licencié pour fraude, ruiné, jambes brisées par deux souteneurs roumains (dévorés depuis par ses zombies). Son invocation ratée a attiré Trixi. Se fait appeler « Satan » sur le site (l'auteur instable de 10 % des messages), reçoit ses invités depuis son fauteuil roulant et met en scène les soirées. Fou, mégalomane, persuadé d'être le chef alors que Trixi contrôle tout."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-trixi-franck-fauvin-5",
+       "nom": "Trixi (Franck Fauvin)",
+       "source": "Démon d'Hornet, grade 1 – le vrai patron du réseau",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 8,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 12,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        },
+        {
+         "n": "Pistolet",
+         "att": 8,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Résurrection macabre",
+         "r": 8
+        },
+        {
+         "n": "Nécrose",
+         "r": 6
+        },
+        {
+         "n": "Champ de force",
+         "r": 4
+        }
+       ],
+       "talents": "Corps à corps 4, Défense 4, Métier (gestion) 3, Discussion 3, Intimidation 5, Tir 2 (armes de poing 4)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "47 ans d'apparence, costume trois pièces, lunettes. Démon consciencieux, plein d'humour, qui fait le Mal par métier plus que par goût ; il se lasse de diriger cette « usine à zombies » et demande en vain à Hornet d'être remplacé. Le plan d'Hornet : acheter des filles à l'Est, les tuer, les relever en zombies, les faire travailler, puis fournir des escouades de morts-vivants aux démons méritants."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag8-coup-dans-le-chat-2026-sc6",
+     "nom": "6. Témoignages : les dirigeants de la CEF",
+     "lieu": "Siège de la CEF – bureaux des secrétariats",
+     "notes": "Siège de la CEF, bureaux des secrétariats.\n\nLa grille d'interrogatoire, du plus doux au plus dur :\n1. Décontractée : simple formalité, aucune suspicion affichée.\n2. Officielle un peu dure : les PJ jouent les flics, personne n'est tout à fait innocent.\n3. Accusation voilée, avec proposition de discussion : les PJ laissent entendre qu'ils savent, et proposent un arrangement.\n4. Accusation claire, avec ouverture : attaque frontale, preuves sur la table, mais une porte de sortie (dénoncer les autres).\n5. Accusation ferme sans preuve : l'interrogatoire dérape sur une accusation non étayée.\n6. Accusation ferme avec preuves : procès anticipé, preuves (réelles ou supposées) présentées.\n\nCes réactions sont des repères : adaptez-les aux pouvoirs, aux jets et au jeu des joueurs, et récompensez les pièges subtils.\n\n| Approche | Lagarde (complice du maquillage) | Hayet (innocent, ambitieux) | Larvols (complice, amant de Fournier) | Lebel (innocent) |\n|---|---|---|---|---|\n| 1 | Hypocrite, faussement coopératif, imbu de son rang | Les prend de haut et met en doute leur professionnalisme | Affable, choqué, pleure et prie pour Fournier | Professionnel et respectueux envers des immortels |\n| 2 | Faussement choqué : on ne traite pas ainsi un homme de son rang | Approuve, et leur conseille d'être fermes avec tout le monde | Se plie avec servilité à toutes les humiliations | Courbe l'échine, mais les PJ baissent dans son estime |\n| 3 | Très réceptif. N'avoue au pire que des négligences « par bonté d'âme », prêt à tous les compromis pour rester hors de cause | Rit, menace de représailles. Ne négocie que si on lui fait comprendre que la conduite de Wasselynck, son subordonné, va rejaillir sur lui | Cherche ce que savent les PJ, laisse entendre qu'un tel scandale ne doit pas sortir, lâche des bribes sur le meurtre selon ce qu'ils savent déjà | Fait semblant de ne pas comprendre les avances |\n| 4 | Calme, déçu. Menaces floues mais répétées sur les conséquences pour leur carrière ; leur demande où est leur intérêt | Accusé, il brandit l'Inquisition. Sinon, il met ses moyens au service des PJ et accable Lagarde, sauf si celui-ci démissionne en sa faveur | Pareil | Très tendu. Prouve son ignorance, prêt à tout pour être blanchi, jusqu'à s'accuser au début |\n| 5 | Sourit, leur répète qu'ils se mettent dans une situation très pénible, sans préciser | Seuls les aveux comptent : il offre ses moyens « d'interrogatoire ». Accusé, il fait venir des anges de Dominique enquêter sur les PJ pour outrage | Pareil, en plus paniqué : prêt à plaider coupable pour obtenir l'indulgence et faire tomber les autres | Panique et perd pied : prêt à n'importe quel témoignage pour éviter la damnation |\n| 6 | Propose un arrangement à l'amiable sans rien reconnaître, et négocie leur silence contre des PA ou des services | Ravi, il sonne l'hallali. Un allié de poids, mais il rend toute négociation avec les accusés difficile | Très tendu : dit tout contre l'immunité, et lâche des informations importantes pour appâter | Impossible : il est innocent |\n\nCe que chacun peut offrir figure dans les fiches. Lagarde n'a pas de garde du corps en dehors de Papin.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-hubert-lagarde-6",
+       "nom": "Père Hubert Lagarde",
+       "source": "Serviteur de Dieu de Didier – secrétaire général de la Conférence des évêques de France",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 4,
+        "vo": 7,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 6,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Aura de pacification",
+         "r": 2
+        }
+       ],
+       "talents": "Baratin 2, Discussion 3, Aisance sociale 3, Culture générale 2 (politique de la CEF 4), Savoir occulte 1 (hiérarchie angélique 3), Latin 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "71 ans, petit, chauve, lunettes. Jésuite, l'homme le plus puissant de l'Église de France. Joue au vieux sage modeste ; en réalité froid, calculateur, n'a que des intérêts. Répond par des questions."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-bernard-hayet-6",
+       "nom": "Père Bernard Hayet",
+       "source": "Serviteur de Dieu de Dominique – secrétaire pour les questions pastorales",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 4,
+        "vo": 6,
+        "pr": 4,
+        "foi": 7
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 6,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Détection du mal",
+         "r": 3
+        }
+       ],
+       "talents": "Baratin 1, Discussion 2, Enquête 3, Fouille 2, Aisance sociale 2, Intimidation 4, Savoir occulte 1 (hiérarchie angélique 2), Culture générale 2 (politique de la CEF 2), Latin 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "68 ans, cheveux blancs. Narcissique, théocrate d'extrême droite, coups de gueule légendaires. Bloqué dans sa carrière, il rêve de prendre la place de Lagarde et voit dans l'affaire un scandale à exploiter. Innocent : il ignore tout des soirées, que Wasselynck (son subordonné, inquisiteur de la CEF) lui cache."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-jean-paul-larvols-6",
+       "nom": "Père Jean-Paul Larvols",
+       "source": "Serviteur de Dieu d'Ange – secrétaire pour l'apostolat des laïcs",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 4,
+        "pe": 6,
+        "vo": 7,
+        "pr": 4,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 4,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Assaut spirituel",
+         "r": 2
+        }
+       ],
+       "talents": "Baratin 4, Discussion 2, Aisance sociale 2, Intimidation 6, Savoir occulte 2 (hiérarchie angélique 3), Culture générale 2 (politique de la CEF 3), Latin 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "77 ans, petit, chauve, lunettes. « Honnête ordure » : manipulateur, lâche, opportuniste, il tient son monde par le chantage. Était l'amant de Fournier. Complice : présent à la soirée, c'est lui qui a mis Lagarde dans la confidence. Pseudo sur le site : « Gros Dégueulasse » (sa boîte est la plus ancienne de la CEF)."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-olivier-lebel-6",
+       "nom": "Olivier Lebel",
+       "source": "Serviteur de Dieu au service de Marc – secrétaire pour les questions administratives, juridiques et financières",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 5,
+        "pr": 6,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 3,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Augmentation de Présence",
+         "r": 2
+        }
+       ],
+       "talents": "Culture générale 2 (économie 4), Informatique 2, Latin 1, Discussion 4, Connaissance occulte 0 (hiérarchie angélique 1)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "49 ans. Laïc, calme, consciencieux, neutre dans les luttes de pouvoir ; tient les cordons de la bourse. Totalement innocent, mais sait que l'innocence ne suffit pas toujours à l'Église : il peut paniquer plus qu'un coupable."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-rene-wasselynck-6",
+       "nom": "Père René Wasselynck",
+       "source": "Serviteur de Dieu de Joseph – secrétaire délégué à la doctrine de la foi (inquisiteur de la CEF)",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 2,
+        "vo": 5,
+        "pr": 4,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 3,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Détection du mensonge",
+         "r": 2
+        }
+       ],
+       "talents": "Culture générale 2 (histoire 4), Baratin 1, Discussion 3, Intimidation 4, Savoir occulte 2 (hiérarchie angélique 4), Latin 4, Torture 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "77 ans, ancien aumônier de la Marine. Sadique, royaliste, homosexuel refoulé. A suivi Desfossés pour le prendre la main dans le sac, puis est devenu lui-même accro aux soirées, en simple spectateur. Pseudo : « Roberto Malone »."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-jean-louis-papin-6",
+       "nom": "Jean-Louis Papin",
+       "source": "Soldat de Dieu de Laurent – garde du corps du secrétaire général",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 2,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 2,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Couteau Rambo",
+         "att": 8,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Juste-lame",
+         "r": 4
+        }
+       ],
+       "talents": "Combat 2 (couteau Rambo 4), Défense 2, Fouille 3, Athlétisme 2, Intimidation 2, Savoir militaire (protection rapprochée 2), Acrobatie 1, Films de Stallone 2, Bodybuilding 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "27 ans, grand et costaud. Gros bras simple et timide, qui ne parle qu'en répliques de Stallone. Pseudo : « Rambo ». A conduit la camionnette du Secours catholique jusqu'à Pantin, a ramené le corps dans la cellule (aidé sans le savoir par Christophe Lemaire), puis a mis en scène le suicide avec un tournevis trop petit."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag8-coup-dans-le-chat-2026-sc7",
+     "nom": "7. Témoignages : les complices et le personnel",
+     "lieu": "Siège de la CEF – cellules, secrétariats, loge",
+     "notes": "Siège de la CEF : cellules, secrétariats, loge.\n\nMême grille d'approches.\n\n| Approche | Desfossés (complice, rongé par la culpabilité) | Wasselynck (complice, inquisiteur) | Papin (complice, garde du corps) |\n|---|---|---|---|\n| 1 | Très disponible, veut que la vérité éclate | Cassant, met en doute la compétence des PJ : l'affaire est close | Une formalité. Discute entre collègues, surtout avec les PJ combattants |\n| 2 | Se soumet, prêche que tout le monde est coupable | Contre-attaque, se porte garant de la CEF, colère bien feinte | Répond en soldat (« Colonel ! »), ment mal |\n| 3 | Grandes phrases sur la justice, refuse de transiger | Paranoïaque : ne lâche rien avant de savoir ce qu'ils savent, évoque des « hérétiques » à la CEF | Ne comprend pas les allusions |\n| 4 | Refuse tout arrangement. Ne parle que s'il est sûr que tous les coupables tomberont avec lui | Dévoile certaines cartes (la vidéo). Offre un ou deux coupables, Papin d'abord, contre son immunité, voire un piège ; nie toute culpabilité ou se dit infiltré | Laisse entendre que le repos du guerrier est permis, et que ce n'est pas lui qui a versé le premier sang |\n| 5 | Soulagé : il déballe tout | Joue le collègue enquêteur infiltré sur des hérétiques, en accord avec Lagarde, et ordonne aux PJ de ne pas gâcher son enquête | Se raidit, reconnaît les faits si tous plongent avec lui, demande à voir ses complices, qu'il nomme |\n| 6 | Avoue tout et exige que tous tombent, sans arrangement | Colère noire. Reprend l'histoire de l'infiltré, prévient que l'affaire les dépasse, propose un témoignage arrangé de Lagarde. N'avoue jamais | Baisse la tête, se met aux arrêts, attend l'Inquisition et prie |\n\n| Approche | Christophe Lemaire (innocent) | Isabelle Lemaire (innocente) | Patricia Besset-Vazin (innocente) |\n|---|---|---|---|\n| 1 | Très respectueux, raconte tout ce qu'il a vu sans malice | Très coopérative, mais ne sait presque rien | Joue la secrétaire importante |\n| 2 | Panique, bégaie, se contredit | Sanglote | Courbe l'échine en se plaignant du manque de respect |\n| 3 | Trop naïf pour comprendre que l'Église pourrait être en faute | Ne comprend pas qu'on négocie la vérité, de plus en plus choquée | Outrée, nie tout. Si on lui fait entrevoir qu'elle sera épargnée, elle détaille l'emploi du temps de Desfossés et ses visites de sites, puis règle tous ses comptes |\n| 4 | Finit par se croire lui-même coupable, et avoue tout ce qu'on lui reproche | Craque, pleure, prie | Charge son patron et ses compagnons de sortie. D'après les rumeurs, plus de la moitié de la CEF serait coupable |\n| 5 | Transe mystique : se flagelle, prie à grands cris, propos incohérents | Hurle, doit être internée (retraite spirituelle dans un couvent des Vosges) | Prostrée, répète qu'elle est innocente. Ne sait pas mentir : l'emploi du temps de Desfossés, son insistance pour la demande d'enquête |\n| 6 | Pareil | Impossible : elle est innocente | Impossible : elle est innocente |",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-hubert-lagarde-7",
+       "nom": "Père Hubert Lagarde",
+       "source": "Serviteur de Dieu de Didier – secrétaire général de la Conférence des évêques de France",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 4,
+        "vo": 7,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 6,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Aura de pacification",
+         "r": 2
+        }
+       ],
+       "talents": "Baratin 2, Discussion 3, Aisance sociale 3, Culture générale 2 (politique de la CEF 4), Savoir occulte 1 (hiérarchie angélique 3), Latin 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "71 ans, petit, chauve, lunettes. Jésuite, l'homme le plus puissant de l'Église de France. Joue au vieux sage modeste ; en réalité froid, calculateur, n'a que des intérêts. Répond par des questions."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-gerard-desfosses-7",
+       "nom": "Père Gérard Desfossés",
+       "source": "Serviteur de Dieu de Guy – conseiller pour Caritas (Secours catholique)",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 2,
+        "pe": 4,
+        "vo": 3,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 2,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Bénédiction : guérison de maladies",
+         "r": 4
+        }
+       ],
+       "talents": "Aisance sociale 1, Culture générale 2, Médecine 2, Savoir occulte 1 (hiérarchie angélique 2), Cinéma érotique européen 4, Latin 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "48 ans, chauve, corpulent. Croyant sincère rongé par une addiction sexuelle de plus en plus extrême ; premier client du site à la CEF, il y a entraîné ses collègues. Ignore la vraie nature des filles (ses notions de médecine le font douter). Pseudo : « Judas »."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-rene-wasselynck-7",
+       "nom": "Père René Wasselynck",
+       "source": "Serviteur de Dieu de Joseph – secrétaire délégué à la doctrine de la foi (inquisiteur de la CEF)",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 2,
+        "vo": 5,
+        "pr": 4,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 3,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Détection du mensonge",
+         "r": 2
+        }
+       ],
+       "talents": "Culture générale 2 (histoire 4), Baratin 1, Discussion 3, Intimidation 4, Savoir occulte 2 (hiérarchie angélique 4), Latin 4, Torture 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "77 ans, ancien aumônier de la Marine. Sadique, royaliste, homosexuel refoulé. A suivi Desfossés pour le prendre la main dans le sac, puis est devenu lui-même accro aux soirées, en simple spectateur. Pseudo : « Roberto Malone »."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-jean-louis-papin-7",
+       "nom": "Jean-Louis Papin",
+       "source": "Soldat de Dieu de Laurent – garde du corps du secrétaire général",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 2,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 2,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Couteau Rambo",
+         "att": 8,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Juste-lame",
+         "r": 4
+        }
+       ],
+       "talents": "Combat 2 (couteau Rambo 4), Défense 2, Fouille 3, Athlétisme 2, Intimidation 2, Savoir militaire (protection rapprochée 2), Acrobatie 1, Films de Stallone 2, Bodybuilding 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "27 ans, grand et costaud. Gros bras simple et timide, qui ne parle qu'en répliques de Stallone. Pseudo : « Rambo ». A conduit la camionnette du Secours catholique jusqu'à Pantin, a ramené le corps dans la cellule (aidé sans le savoir par Christophe Lemaire), puis a mis en scène le suicide avec un tournevis trop petit."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-christophe-lemaire-7",
+       "nom": "Christophe Lemaire",
+       "source": "Gardien de nuit de la CEF",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 3,
+        "pr": 4,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Gardiennage 1, Balayage 1, Cantique 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "59 ans. Orphelin élevé par la CEF, comme sa sœur Isabelle ; innocent, naïf, incapable de voir le mal. A aidé Papin à porter Fournier jusqu'à son lit sans rien comprendre, et a remis les enregistrements vidéo à Wasselynck. Coupable idéal que les PJ pourraient être tentés d'accuser."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-isabelle-lemaire-7",
+       "nom": "Isabelle Lemaire",
+       "source": "Assistante du père Lagarde",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 4,
+        "pe": 2,
+        "vo": 2,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 2,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Métier (secrétariat) 2, Tricot 2, Bonnes actions 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "63 ans. Sœur de Christophe, aussi innocente que lui. Envoyée par Lagarde chercher Fournier (J-2 à 15 h), elle a découvert le corps ; Lagarde lui a interdit d'appeler les secours. Encore sous le choc."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-patricia-besset-vazin-7",
+       "nom": "Patricia Besset-Vazin",
+       "source": "Secrétaire personnelle du père Desfossés",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 3,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Culture générale 1, Savoir occulte 0+ (hiérarchie angélique 1), Métier (secrétariat) 1, Latin 1, Intimidation 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "47 ans, bourgeoise versaillaise mariée, sept enfants, aigrie et mesquine ; barrage redoutable devant la porte de Desfossés. A signé la demande d'enquête envoyée à Notre-Dame. Sait que son patron a un emploi du temps bizarre et fréquente des sites pornographiques, et a entendu des rumeurs sur les sorties nocturnes de la moitié de la CEF."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag8-coup-dans-le-chat-2026-sc8",
+     "nom": "8. Arrangements et rapport à Arad",
+     "lieu": "Notre-Dame – bureau d'Arad",
+     "notes": "Notre-Dame, bureau d'Arad.\n\nLe vrai but n'est pas de trouver les coupables, mais de faire découvrir le trafic et de placer les PJ dans un jeu de pouvoirs. Les prélats ont des archanges derrière eux, et proposent des arrangements (voir les fiches). Les anges veulent des PA et de l'avancement, pas forcément la justice.\n\nLe choix cornélien : faire éclater la vérité et se mettre à dos la CEF et des archanges (Joseph surtout, si Wasselynck tombe), ou accepter des PA pour accuser un innocent (Lemaire), ne frapper qu'une partie des coupables (Papin) ou conclure au suicide.\n\nArad juge seul le résultat. Il veut un dossier cohérent, mené selon les règles. Suicide, faux coupable tremblant ou vérité : tout lui va si le rapport tient. S'il repère des incohérences, des approximations ou des mensonges, il ouvre une enquête interne, qui peut s'éteindre vite, ou amener des anges de Dominique à la recherche de ripoux.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-pere-rene-wasselynck-8",
+       "nom": "Père René Wasselynck",
+       "source": "Serviteur de Dieu de Joseph – secrétaire délégué à la doctrine de la foi (inquisiteur de la CEF)",
+       "type": "serviteur",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 2,
+        "vo": 5,
+        "pr": 4,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 3,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Détection du mensonge",
+         "r": 2
+        }
+       ],
+       "talents": "Culture générale 2 (histoire 4), Baratin 1, Discussion 3, Intimidation 4, Savoir occulte 2 (hiérarchie angélique 4), Latin 4, Torture 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "77 ans, ancien aumônier de la Marine. Sadique, royaliste, homosexuel refoulé. A suivi Desfossés pour le prendre la main dans le sac, puis est devenu lui-même accro aux soirées, en simple spectateur. Pseudo : « Roberto Malone »."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-jean-louis-papin-8",
+       "nom": "Jean-Louis Papin",
+       "source": "Soldat de Dieu de Laurent – garde du corps du secrétaire général",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 2,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 2,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Couteau Rambo",
+         "att": 8,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Juste-lame",
+         "r": 4
+        }
+       ],
+       "talents": "Combat 2 (couteau Rambo 4), Défense 2, Fouille 3, Athlétisme 2, Intimidation 2, Savoir militaire (protection rapprochée 2), Acrobatie 1, Films de Stallone 2, Bodybuilding 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "27 ans, grand et costaud. Gros bras simple et timide, qui ne parle qu'en répliques de Stallone. Pseudo : « Rambo ». A conduit la camionnette du Secours catholique jusqu'à Pantin, a ramené le corps dans la cellule (aidé sans le savoir par Christophe Lemaire), puis a mis en scène le suicide avec un tournevis trop petit."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-christophe-lemaire-8",
+       "nom": "Christophe Lemaire",
+       "source": "Gardien de nuit de la CEF",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 3,
+        "pr": 4,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Gardiennage 1, Balayage 1, Cantique 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "59 ans. Orphelin élevé par la CEF, comme sa sœur Isabelle ; innocent, naïf, incapable de voir le mal. A aidé Papin à porter Fournier jusqu'à son lit sans rien comprendre, et a remis les enregistrements vidéo à Wasselynck. Coupable idéal que les PJ pourraient être tentés d'accuser."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-isabelle-lemaire-8",
+       "nom": "Isabelle Lemaire",
+       "source": "Assistante du père Lagarde",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 4,
+        "pe": 2,
+        "vo": 2,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 2,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Métier (secrétariat) 2, Tricot 2, Bonnes actions 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "63 ans. Sœur de Christophe, aussi innocente que lui. Envoyée par Lagarde chercher Fournier (J-2 à 15 h), elle a découvert le corps ; Lagarde lui a interdit d'appeler les secours. Encore sous le choc."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-arad-8",
+       "nom": "Arad",
+       "source": "Ange de Novalis, grade 1 – bureaucrate à Notre-Dame, chargé du dossier",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 4,
+        "pe": 8,
+        "vo": 6,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 6,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Pollen",
+         "r": 2
+        },
+        {
+         "n": "Sens surdéveloppés",
+         "r": 0
+        },
+        {
+         "n": "Caméléon",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (bureaucratie) 3, Discussion 5, Science (botanique) 4, Informatique 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "38 ans d'apparence, chauve. Bureaucrate heureux, fanatique du « zéro papier » (pour sauver les arbres). Il a ouvert l'enquête obligatoire et juge seul la réussite de la mission : il veut un dossier cohérent, mené selon les règles. Il avale n'importe quelle conclusion crédible (suicide, faux coupable…) mais lance une enquête interne s'il repère des incohérences ou des mensonges (jusqu'à l'arrivée d'anges de Dominique). Déteste qu'on gaspille l'argent du Paradis."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-sc8-ch1",
+       "q": "Que concluent les PJ dans leur rapport ?",
+       "opts": [
+        {
+         "t": "La vérité",
+         "suite": "Scandale. La CEF et certains archanges leur en veulent (Joseph si Wasselynck tombe ; Didier lâche Lagarde, Ange lâche Larvols, Laurent fait arrêter ou tuer Papin). Hayet et Dominique deviennent des alliés."
+        },
+        {
+         "t": "Un arrangement",
+         "suite": "Les prélats tiennent parole (PA, appuis, argent). Arad est satisfait si le dossier est cohérent."
+        },
+        {
+         "t": "Un innocent accusé, ou le suicide",
+         "suite": "Arad classe l'affaire si rien ne cloche. Sinon, enquête interne contre les PJ."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag8-coup-dans-le-chat-2026-sc9",
+     "nom": "9. La suite : sexybitches.vu",
+     "lieu": "Internet – société SB Inc (boîte postale au Vanuatu)",
+     "notes": "Internet, société SB Inc (boîte postale au Vanuatu).\n\nQuelle que soit la conclusion, les PJ devraient apprendre l'existence des soirées, et vouloir enquêter. Officiellement, il faut demander à Arad d'ouvrir une enquête : une dizaine de formulaires électroniques, et autant de fois les mêmes questions. Il refuse de payer les « frais ».\n\nLe site est hébergé au Vanuatu, sans aucune obligation de coopération, et payé en cryptomonnaie. Les prestations extrêmes ne sont visibles que des « membres ». Pour le devenir, il faut le parrainage d'un membre : il faut faire pression sur Montane ou sur un comploteur. Une fois le parrain introduit, « Satan » envoie un message (pseudo, mot de passe) qui ouvre la messagerie des membres et l'annonce des soirées.\n\nLes comploteurs (sauf Papin) ont entendu Montane crier le nom de sa société pendant la soirée. Ils le donnent contre une remise de peine.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-jean-louis-papin-9",
+       "nom": "Jean-Louis Papin",
+       "source": "Soldat de Dieu de Laurent – garde du corps du secrétaire général",
+       "type": "soldat",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 6,
+        "vo": 2,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 2,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Couteau Rambo",
+         "att": 8,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Juste-lame",
+         "r": 4
+        }
+       ],
+       "talents": "Combat 2 (couteau Rambo 4), Défense 2, Fouille 3, Athlétisme 2, Intimidation 2, Savoir militaire (protection rapprochée 2), Acrobatie 1, Films de Stallone 2, Bodybuilding 1",
+       "esquive": false,
+       "volonte": false,
+       "notes": "27 ans, grand et costaud. Gros bras simple et timide, qui ne parle qu'en répliques de Stallone. Pseudo : « Rambo ». A conduit la camionnette du Secours catholique jusqu'à Pantin, a ramené le corps dans la cellule (aidé sans le savoir par Christophe Lemaire), puis a mis en scène le suicide avec un tournevis trop petit."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-nico-montane-9",
+       "nom": "Nico Montane",
+       "source": "PDG véreux de Montane Electronic, client du réseau",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 3,
+        "vo": 3,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Science 1 (électronique 2), Discussion 2, Gestion 2, Torture 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "58 ans, émigré roumain enrichi, méprisant et sadique, l'un des pires clients du site (pseudo « Don Juan »). C'est lui qui a tué Fournier, par accident, pendant la soirée de Pantin ; Trixi lui a extorqué une grosse somme pour étouffer l'affaire et le fait chanter depuis."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-arad-9",
+       "nom": "Arad",
+       "source": "Ange de Novalis, grade 1 – bureaucrate à Notre-Dame, chargé du dossier",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 4,
+        "pe": 8,
+        "vo": 6,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 6,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Pollen",
+         "r": 2
+        },
+        {
+         "n": "Sens surdéveloppés",
+         "r": 0
+        },
+        {
+         "n": "Caméléon",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (bureaucratie) 3, Discussion 5, Science (botanique) 4, Informatique 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "38 ans d'apparence, chauve. Bureaucrate heureux, fanatique du « zéro papier » (pour sauver les arbres). Il a ouvert l'enquête obligatoire et juge seul la réussite de la mission : il veut un dossier cohérent, mené selon les règles. Il avale n'importe quelle conclusion crédible (suicide, faux coupable…) mais lance une enquête interne s'il repère des incohérences ou des mensonges (jusqu'à l'arrivée d'anges de Dominique). Déteste qu'on gaspille l'argent du Paradis."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-sc9-ch1",
+       "q": "Qui parraine les PJ ?",
+       "opts": [
+        {
+         "t": "Montane",
+         "suite": "Il les inscrit et leur donne le lieu et l'heure de la prochaine soirée."
+        },
+        {
+         "t": "Un comploteur de la CEF",
+         "suite": "Inscription possible, mais le comploteur peut prévenir « Satan » s'il se sent trahi."
+        },
+        {
+         "t": "Personne",
+         "suite": "Il faut passer par le milieu ou par les hommes de main pour remonter le réseau."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag8-coup-dans-le-chat-2026-sc10",
+     "nom": "10. Montane Electronic",
+     "lieu": "Pavillon près des Buttes-Chaumont (19e)",
+     "notes": "Un pavillon près des Buttes-Chaumont (19e).\n\nLe rendez-vous est facile, à condition de forcer le barrage de la secrétaire. Montane, que Trixi fait chanter, craque vite face à des PJ un peu virils et pas tout à fait légaux. Il propose 100 000 € pour qu'ils éliminent Trixi, en se justifiant par le sort des filles. Il n'ira jamais à la police. Il parraine volontiers les PJ (pseudo « Don Juan ») et donne le lieu et l'heure de la prochaine soirée.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-nico-montane-10",
+       "nom": "Nico Montane",
+       "source": "PDG véreux de Montane Electronic, client du réseau",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 3,
+        "vo": 3,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 3,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Science 1 (électronique 2), Discussion 2, Gestion 2, Torture 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "58 ans, émigré roumain enrichi, méprisant et sadique, l'un des pires clients du site (pseudo « Don Juan »). C'est lui qui a tué Fournier, par accident, pendant la soirée de Pantin ; Trixi lui a extorqué une grosse somme pour étouffer l'affaire et le fait chanter depuis."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-trixi-franck-fauvin-10",
+       "nom": "Trixi (Franck Fauvin)",
+       "source": "Démon d'Hornet, grade 1 – le vrai patron du réseau",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 8,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 12,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        },
+        {
+         "n": "Pistolet",
+         "att": 8,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Résurrection macabre",
+         "r": 8
+        },
+        {
+         "n": "Nécrose",
+         "r": 6
+        },
+        {
+         "n": "Champ de force",
+         "r": 4
+        }
+       ],
+       "talents": "Corps à corps 4, Défense 4, Métier (gestion) 3, Discussion 3, Intimidation 5, Tir 2 (armes de poing 4)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "47 ans d'apparence, costume trois pièces, lunettes. Démon consciencieux, plein d'humour, qui fait le Mal par métier plus que par goût ; il se lasse de diriger cette « usine à zombies » et demande en vain à Hornet d'être remplacé. Le plan d'Hornet : acheter des filles à l'Est, les tuer, les relever en zombies, les faire travailler, puis fournir des escouades de morts-vivants aux démons méritants."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-sc10-ch1",
+       "q": "Les PJ acceptent-ils l'argent de Montane ?",
+       "opts": [
+        {
+         "t": "Oui",
+         "suite": "Ils deviennent les tueurs à gages d'un meurtrier. À Arad et à leur conscience d'en juger."
+        },
+        {
+         "t": "Non",
+         "suite": "Ils obtiennent tout de même le parrainage et la date de la soirée. Montane reste à leur merci."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag8-coup-dans-le-chat-2026-sc11",
+     "nom": "11. Le milieu, les hommes de main et les hangars",
+     "lieu": "Boulevards des Maréchaux, baraques de chantier, pavillons de banlieue",
+     "notes": "Boulevards des Maréchaux, baraques de chantier, pavillons de banlieue.\n\nLe milieu : par des contacts dans la police ou la justice, on apprend qu'une organisation menée par un certain « Satan », fou en fauteuil roulant, a pris le contrôle de la prostitution à Paris en quelques mois. Les bandes rivales ont été anéanties ou ralliées, et des rumeurs de cannibalisme circulent.\n\nLes services : l'exploitation de filles vivantes sur les Maréchaux, gardées par de nombreux employés ; des séances livrées à domicile ou à l'hôtel avec une fille zombie (qui sait se défendre), réservées via une messagerie chiffrée ; et les soirées réservées aux membres.\n\nLes hommes de main sont le maillon faible. Ils connaissent une ou deux planques, et ont vu « Satan » et Trixi. Les caporaux ont le numéro de messagerie de Trixi : un faux appel peut l'attirer dans une planque, pour lui tendre une embuscade.\n\nLes hangars : plusieurs pavillons de banlieue où les zombies sont stockées sous la garde de deux ou trois employés. Trixi y passe souvent, notamment pour remettre des escouades de morts-vivants à des démons récompensés par l'Enfer.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-trixi-franck-fauvin-11",
+       "nom": "Trixi (Franck Fauvin)",
+       "source": "Démon d'Hornet, grade 1 – le vrai patron du réseau",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 8,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 12,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        },
+        {
+         "n": "Pistolet",
+         "att": 8,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Résurrection macabre",
+         "r": 8
+        },
+        {
+         "n": "Nécrose",
+         "r": 6
+        },
+        {
+         "n": "Champ de force",
+         "r": 4
+        }
+       ],
+       "talents": "Corps à corps 4, Défense 4, Métier (gestion) 3, Discussion 3, Intimidation 5, Tir 2 (armes de poing 4)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "47 ans d'apparence, costume trois pièces, lunettes. Démon consciencieux, plein d'humour, qui fait le Mal par métier plus que par goût ; il se lasse de diriger cette « usine à zombies » et demande en vain à Hornet d'être remplacé. Le plan d'Hornet : acheter des filles à l'Est, les tuer, les relever en zombies, les faire travailler, puis fournir des escouades de morts-vivants aux démons méritants."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-sc11-ch1",
+       "q": "Les PJ tendent-ils un piège à Trixi par sa messagerie ?",
+       "opts": [
+        {
+         "t": "Oui",
+         "suite": "Trixi vient régler le « problème » dans une planque. Embuscade possible, mais il fuit s'il sent des anges."
+        },
+        {
+         "t": "Non",
+         "suite": "Il reste la soirée à thème pour atteindre Trixi et Gildas."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag8-coup-dans-le-chat-2026-sc12",
+     "nom": "12. C'est lundi, c'est ravioli !",
+     "lieu": "Lieu de la prochaine soirée : maison en ruine, lotissement inachevé ou usine désaffectée",
+     "notes": "Le lieu de la prochaine soirée : une maison en ruine, un lotissement inachevé ou une usine désaffectée.\n\nUne ou deux soirées par mois, toutes d'une violence extrême, certaines avec mise à mort. Trixi choisit les lieux et y place deux ou trois employés une semaine avant. Le soir venu, une trentaine d'employés armés patrouillent discrètement autour. Ce ne sont pas des soldats : ils sont faciles à surprendre et à neutraliser un par un, mais ils tirent dans le tas à la moindre alerte.\n\nLe déroulement (à résumer sobrement) : Gildas accueille les invités depuis son fauteuil, Trixi tient le rôle de majordome. Dix à trente clients, voyeurs ou participants. Des mises en scène à thème orchestrées par Gildas, au terme desquelles une fille est souvent tuée (pour devenir zombie) ou une zombie « décommissionnée ». L'entrée coûte 1 000 € pour un voyeur, 10 000 € pour un participant.\n\nLes PJ peuvent venir en invités (grâce au parrainage) ou en commando.\n\nEn cas d'incident, Trixi fait évacuer les clients et lance les zombies (qui feignent de fuir en appelant à l'aide) sur les intrus, qu'il prend pour la police ou pour des rivaux. Au moindre signe d'anges, il s'enfuit en ordonnant aux zombies de tuer tout le monde, Gildas et les employés compris, puis fait le tour de ses hangars pour mettre son cheptel à l'abri : c'est la fin de sexybitches.vu.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-gildas-brunet-satan-12",
+       "nom": "Gildas Brunet (« Satan »)",
+       "source": "Faux sorcier en formation, ex-trader, gérant de sexybitches.vu",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 2,
+        "vo": 6,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 2, Séances SM extrêmes 4+, Métier (finance) 2, Torture 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "33 ans, petit et gras, habillé cher. Ex-trader licencié pour fraude, ruiné, jambes brisées par deux souteneurs roumains (dévorés depuis par ses zombies). Son invocation ratée a attiré Trixi. Se fait appeler « Satan » sur le site (l'auteur instable de 10 % des messages), reçoit ses invités depuis son fauteuil roulant et met en scène les soirées. Fou, mégalomane, persuadé d'être le chef alors que Trixi contrôle tout."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-trixi-franck-fauvin-12",
+       "nom": "Trixi (Franck Fauvin)",
+       "source": "Démon d'Hornet, grade 1 – le vrai patron du réseau",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 8,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 12,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        },
+        {
+         "n": "Pistolet",
+         "att": 8,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Résurrection macabre",
+         "r": 8
+        },
+        {
+         "n": "Nécrose",
+         "r": 6
+        },
+        {
+         "n": "Champ de force",
+         "r": 4
+        }
+       ],
+       "talents": "Corps à corps 4, Défense 4, Métier (gestion) 3, Discussion 3, Intimidation 5, Tir 2 (armes de poing 4)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "47 ans d'apparence, costume trois pièces, lunettes. Démon consciencieux, plein d'humour, qui fait le Mal par métier plus que par goût ; il se lasse de diriger cette « usine à zombies » et demande en vain à Hornet d'être remplacé. Le plan d'Hornet : acheter des filles à l'Est, les tuer, les relever en zombies, les faire travailler, puis fournir des escouades de morts-vivants aux démons méritants."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-sc12-ch1",
+       "q": "Trixi parvient-il à fuir ?",
+       "opts": [
+        {
+         "t": "Non",
+         "suite": "Le réseau est démantelé à la source. Les hangars restent à nettoyer."
+        },
+        {
+         "t": "Oui",
+         "suite": "Il met ses zombies à l'abri et reste une menace (PNJ récurrent possible). Le site ferme."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "ag8-coup-dans-le-chat-2026-sc13",
+     "nom": "13. Épilogue",
+     "lieu": "Notre-Dame – bureau d'Arad",
+     "notes": "Notre-Dame, bureau d'Arad.\n\nLes PA dépendent du caractère officiel ou non de la mission, et Arad est intraitable : même si les PJ ont démantelé tout un réseau de morts-vivants, il estime qu'ils n'avaient pas à prendre cette initiative sans enquête officielle. Les arrangements passés avec les prélats (PA, appuis, argent) et les rancunes des archanges s'appliquent selon les choix faits en scène 8.\n\nLes fiches des PNJ sont dans le fichier « Angelots en gelée 8 – Un coup dans le chat, c'est l'amour en chapeau 2026 – PNJ ».",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-arad-13",
+       "nom": "Arad",
+       "source": "Ange de Novalis, grade 1 – bureaucrate à Notre-Dame, chargé du dossier",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 4,
+        "pe": 8,
+        "vo": 6,
+        "pr": 8,
+        "foi": 6
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 6,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Pollen",
+         "r": 2
+        },
+        {
+         "n": "Sens surdéveloppés",
+         "r": 0
+        },
+        {
+         "n": "Caméléon",
+         "r": 4
+        }
+       ],
+       "talents": "Métier (bureaucratie) 3, Discussion 5, Science (botanique) 4, Informatique 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "38 ans d'apparence, chauve. Bureaucrate heureux, fanatique du « zéro papier » (pour sauver les arbres). Il a ouvert l'enquête obligatoire et juge seul la réussite de la mission : il veut un dossier cohérent, mené selon les règles. Il avale n'importe quelle conclusion crédible (suicide, faux coupable…) mais lance une enquête interne s'il repère des incohérences ou des mensonges (jusqu'à l'arrivée d'anges de Dominique). Déteste qu'on gaspille l'argent du Paradis."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ag8-coup-dans-le-chat-2026-sc14",
+     "nom": "Autres PNJ du scénario",
+     "lieu": "",
+     "notes": "PNJ du fichier des personnages qui ne sont cités dans aucune scène en particulier (rencontres, renforts, figurants).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ag8-coup-dans-le-chat-2026-maquereaux-et-hommes-de-main-14",
+       "nom": "Maquereaux et hommes de main",
+       "source": "Employés de Trixi et Brunet",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 4,
+        "vo": 4,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Pistolet",
+         "att": 6,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Intimidation 3, Tir 2 (armes de poing 3), Défense 1, Séduction 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petits criminels ralliés au réseau. Ne savent pas grand-chose : ont vu « Satan » et Trixi, connaissent une ou deux planques. Une dizaine de « caporaux » ont le numéro de Trixi. Peu habitués au combat : faciles à surprendre, mais tirent dans le tas à la moindre alerte."
+      },
+      {
+       "id": "ag8-coup-dans-le-chat-2026-prostituees-zombies-14",
+       "nom": "Prostituées zombies",
+       "source": "Mortes-vivantes de Trixi",
+       "type": "mortvivant",
+       "qty": 1,
+       "car": {
+        "fo": 9,
+        "ag": 2,
+        "pe": 2,
+        "vo": 2,
+        "pr": 2,
+        "foi": 2
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 2,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 8,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Douleur",
+         "r": 2
+        }
+       ],
+       "talents": "Corps à corps 4, Kama-sutra 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Jeunes femmes achetées en Europe de l'Est, tuées et relevées par Trixi. Parfaitement dociles, capables de se défendre seules, elles obéissent à Trixi jusqu'au massacre."
+      }
+     ],
+     "live": null,
+     "choix": []
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

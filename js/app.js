@@ -25,7 +25,7 @@ const CAMP_ICO = {
 const CAMP_TXT = { ange: 'anges', demon: 'démons', tiers: 'Troisième Force' };
 const campIco = (k) => (CAMP_ICO[k] ? `<span class="camp-ico ${k}" title="${CAMP_TXT[k]}">${CAMP_ICO[k]}</span>` : '');
 const campTag = (k) => (CAMP_ICO[k] ? `<span class="camp-tag ${k}">${campIco(k)}${CAMP_TXT[k]}</span>` : '');
-const BOOK_RANK = [[/écran/i, 2], [/règles|livre de base|livret (in nomine|magna|ins|mv)/i, 1], [/fire (and|&) ice (2|volume 2)/i, 4], [/fire (and|&) ice/i, 3],
+const BOOK_RANK = [[/édition 2026/i, 0], [/écran/i, 2], [/règles|livre de base|livret (in nomine|magna|ins|mv)/i, 1], [/fire (and|&) ice (2|volume 2)/i, 4], [/fire (and|&) ice/i, 3],
   [/jésus reviens/i, 5], [/petites apocalypses/i, 6], [/angelots/i, 7], [/bible à dudule/i, 8], [/on ferme/i, 9]];
 const bookRank = (s) => BOOK_RANK.find(([re]) => re.test(String(s || '')))?.[1] ?? 99;
 const byBook = (f) => (a, b) => bookRank(f(a)) - bookRank(f(b)); // tri stable : l'ordre du livre est gardé
@@ -1811,17 +1811,19 @@ function tableRow(t, v) {
   return v < rows[0][1] ? rows[0][0] : rows[rows.length - 1][0];
 }
 // Tables écrites pour des scénarios des livres : table → fichiers des scénarios (s.livre des copies)
-const FI = (n) => SCENARIOS_LIVRES.filter((x) => /^fire-and-ice-\d+/.test(x.file) && (!n || n.includes(+x.file.match(/\d+/)[0]))).map((x) => x.file);
+// (avec les éditions 2026 : fichiers « 2026-<scénario d'origine> »)
+const FI = (n) => SCENARIOS_LIVRES.filter((x) => /^(2026-)?fire-and-ice-\d+/.test(x.file) && (!n || n.includes(+x.file.match(/fire-and-ice-(\d+)/)[1]))).map((x) => x.file);
+const AND26 = (...l) => l.flatMap((f) => [f, `2026-${f}`]);
 const TABLE_SCENS = {
-  'evenements-guerre': ['livret-mv-2-notre-peuple-vaincra'],
+  'evenements-guerre': AND26('livret-mv-2-notre-peuple-vaincra'),
   'incidents-centre-de-tri': FI(),
   'trouver-chez-regis': FI([6, 11]),
-  'theories-pink-queens': ['jesus-reviens-3-new-york'],
+  'theories-pink-queens': AND26('jesus-reviens-3-new-york'),
 };
 const scenNom = (file) => SCENARIOS_LIVRES.find((x) => x.file === file)?.nom || file;
 function tableScenTxt(t) {
   const l = TABLE_SCENS[t.id]; if (!l) return '';
-  const fi = l.length > 2 && l.every((f) => f.startsWith('fire-and-ice'));
+  const fi = l.length > 2 && l.every((f) => /^(2026-)?fire-and-ice/.test(f));
   return ` · <b>scénario${l.length > 1 ? 's' : ''} : ${esc(fi ? 'campagne Fire and Ice' : l.map(scenNom).join(', '))}</b>`;
 }
 // Tables d'un scénario : celles du livre (selon son fichier d'origine) puis celles ajoutées par le MJ

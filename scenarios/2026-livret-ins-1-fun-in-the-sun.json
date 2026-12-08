@@ -1,0 +1,1713 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "ins1-fun-in-the-sun-2026",
+   "nom": "Livret INS 2026 – Fun in the sun !",
+   "resume": "Il y a des millénaires, Caym, prince des Animaux, s'était offert à Babylone un petit caprice : un zoo de créatures fabuleuses. Licornes, trolls, basilics, tout ce qui fait rêver les enfants et transpirer les comptables du Grand Jeu. Un soir de fête, Caym y a invité Haagenti et Kobal. Il n'est pas resté grand-chose du zoo, ni des pensionnaires. Pour effacer les preuves, les trois princes ont provoqué un séisme qui a enseveli le tout.\n\nUn pensionnaire a survécu, parce qu'il dormait au fond de son trou : un dragon. Pas un dragon de légende, plutôt un crapaud de quatre mètres, bave acide et ailes de décoration. Il s'est rendormi sous les décombres et n'a plus bougé pendant des siècles.\n\nCaym n'a jamais parlé de ce zoo à Satan. Il n'a aucune envie que ça change.\n\nAvril 2026. La coalition boucle le retrait de ses dernières troupes, les milices se disputent les dépôts d'armes, et les drones de cinq ou six nationalités tournent au-dessus du pays comme des mouches. Une nuit, une frappe de drone pulvérise un dépôt de munitions caché près des ruines de Babylone. L'explosion réveille le dragon. Affamé, il sort, mange ce qu'il trouve (des chacals, une patrouille, un berger distrait) et retourne se coucher.\n\nLe lendemain, une vidéo TikTok de onze secondes, floue, tournée de nuit au téléphone par un adolescent d'Hilla, montre « une bête énorme » qui traverse un champ. Elle fait 40 000 vues avant d'être supprimée. Un grade 3 de Caym la voit passer. Caym comprend tout de suite. Des comptes OSINT, ces analystes amateurs qui géolocalisent les vidéos à partir d'un poteau électrique ou d'une ombre, se sont déjà mis au travail.\n\nCaym veut récupérer la bête vivante, en douce, pour la voir de ses propres yeux et être sûr que l'affaire est enterrée. La tuer et faire disparaître le corps n'est qu'un pis-aller. Surtout, que personne ne sache, ni à Paris, ni en Enfer.\n\nC'est là qu'interviennent les PJ.",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « Livret INS – Fun in the sun ! ».\n\nScénario d'introduction pour In Nomine Satanis, transposé en 2026 à partir de « Fun in the sun ! » (livret INS du livre de base, p. 54-61). Pour trois à cinq démons de grade 0 ou 1. Les prétirés « Démons typiques » du livret conviennent très bien.\n\nAmbiance. Comédie de guerre absurde, version 2026 : des drones partout, des téléphones qui trahissent tout le monde, des influenceurs dans les ruines et un dragon que personne ne croit réel. Pour l'esprit, pensez à War Dogs et à Generation Kill, avec une louche de vidéos virales.\n\nAvertissement. Tout ce qui arrive en Irak dans ce scénario est inventé : la frappe, les milices, le village.\n\nCE QUI SE PASSE VRAIMENT\nIl y a des millénaires, Caym, prince des Animaux, s'était offert à Babylone un petit caprice : un zoo de créatures fabuleuses. Licornes, trolls, basilics, tout ce qui fait rêver les enfants et transpirer les comptables du Grand Jeu. Un soir de fête, Caym y a invité Haagenti et Kobal. Il n'est pas resté grand-chose du zoo, ni des pensionnaires. Pour effacer les preuves, les trois princes ont provoqué un séisme qui a enseveli le tout.\n\nUn pensionnaire a survécu, parce qu'il dormait au fond de son trou : un dragon. Pas un dragon de légende, plutôt un crapaud de quatre mètres, bave acide et ailes de décoration. Il s'est rendormi sous les décombres et n'a plus bougé pendant des siècles.\n\nCaym n'a jamais parlé de ce zoo à Satan. Il n'a aucune envie que ça change.\n\nAvril 2026. La coalition boucle le retrait de ses dernières troupes, les milices se disputent les dépôts d'armes, et les drones de cinq ou six nationalités tournent au-dessus du pays comme des mouches. Une nuit, une frappe de drone pulvérise un dépôt de munitions caché près des ruines de Babylone. L'explosion réveille le dragon. Affamé, il sort, mange ce qu'il trouve (des chacals, une patrouille, un berger distrait) et retourne se coucher.\n\nLe lendemain, une vidéo TikTok de onze secondes, floue, tournée de nuit au téléphone par un adolescent d'Hilla, montre « une bête énorme » qui traverse un champ. Elle fait 40 000 vues avant d'être supprimée. Un grade 3 de Caym la voit passer. Caym comprend tout de suite. Des comptes OSINT, ces analystes amateurs qui géolocalisent les vidéos à partir d'un poteau électrique ou d'une ombre, se sont déjà mis au travail.\n\nCaym veut récupérer la bête vivante, en douce, pour la voir de ses propres yeux et être sûr que l'affaire est enterrée. La tuer et faire disparaître le corps n'est qu'un pis-aller. Surtout, que personne ne sache, ni à Paris, ni en Enfer.\n\nC'est là qu'interviennent les PJ.",
+   "scenes": [
+    {
+     "id": "ins1-fun-in-the-sun-2026-sc1",
+     "nom": "1. Un livreur sonne toujours deux fois",
+     "lieu": "Chez les PJ, puis un fast-food de zone commerciale à Créteil",
+     "notes": "Un matin, on sonne chez les PJ (ou chez l'un d'eux, s'ils ne vivent pas ensemble). C'est un livreur à vélo, casque sur la tête, sac isotherme sur le dos. Il tend un sac en papier kraft taché de gras : « Commande pour vous. Déjà payée. » Il repart avant qu'on ait pu dire qu'on n'a rien commandé.\n\nDans le sac, emballé dans du papier sulfurisé, il y a un bras d'enfant. Encore tiède. La main serre un ticket de caisse. Au dos, un QR code, et au stylo : « Créteil, 11 h. Venez manger. » Le QR code mène à l'emplacement d'un fast-food de zone commerciale. Rien n'indique que le message soit officiel, et pour cause : il ne l'est pas.\n\nLe fast-food est un coupe-gorge de banlieue à l'heure du déjeuner : bornes de commande en panne, vigile qui dort, clientèle qui n'aime pas qu'on la regarde. Les PJ ont intérêt à se tenir tranquilles. Chaque client peut être un serviteur de quelqu'un, et filmer une bagarre prend trois secondes à n'importe qui.\n\nLeur contact les attend au fond, devant un menu XXL : une grande blonde vulgaire au regard absent, plateformes en plastique transparent avec un poisson rouge vivant dans chaque talon. C'est un familier de Caym. Elle parle d'une voix monocorde, sans jamais lever les yeux de son téléphone.\n\nCe qu'elle a à dire tient en peu de mots :\n\n• La mission est officieuse, mais Caym saura se montrer très généreux.\n• Il faut aller dans les ruines de Babylone, en Irak, récupérer un « animal » que Caym a oublié là-bas. Elle ne sait pas ce que c'est. « Vous le reconnaîtrez. »\n• Il faut le ramener vivant à une adresse de Koweït City. Sur place, le contact s'appelle Toufik : un numéro WhatsApp, à n'utiliser qu'une fois l'animal récupéré. Pas avant.\n• L'affaire n'a rien à voir avec ce qui se passe là-bas. C'est ce qui se passe là-bas qui la complique.\n\nElle fait glisser vers eux un téléphone reconditionné, sans carte SIM. Dessus, un portefeuille de cryptomonnaie qui vaut un peu plus de 20 000 dollars. Elle y ajoute une enveloppe de billets de cent, « pour les gens qui n'ont pas d'appli », des billets d'avion Roissy–Koweït City modifiables et des e-visas déjà validés.\n\nSi un PJ demande comment on va de Koweït City à Babylone, elle part d'un fou rire de hyène qui fait se retourner toute la salle. Puis elle finit son menu, se lève, gifle le PJ le plus costaud et s'en va.\n\nGrand Jeu. Tuer la grue en plein fast-food devant quarante témoins et autant de téléphones serait une faute grave. Même si elle l'a cherché.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ins1-fun-in-the-sun-2026-la-grue-familier-de-caym-1",
+       "nom": "La grue (familier de Caym)",
+       "source": "Contact du briefing.",
+       "type": "familier",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nGrande blonde vulgaire, plateformes transparentes avec un poisson rouge vivant dans chaque talon, voix monocorde, regard absent, toujours le nez sur son téléphone. Elle donne la mission, l'argent et les billets, gifle le PJ le plus costaud et s'en va. Caym n'aime que les chiens, pas les grues.\nPas de caractéristiques : elle ne se bat pas, et la tuer en public serait une faute."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-le-dragon-de-caym-1",
+       "nom": "Le dragon de Caym",
+       "source": "Le héros de ce sympathique scénario.",
+       "type": "monstre",
+       "qty": 1,
+       "car": {
+        "fo": 16,
+        "ag": 3,
+        "pe": 6,
+        "vo": 8,
+        "pr": 2,
+        "foi": 5
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 12,
+       "pp": 22,
+       "seuilsFix": [
+        12,
+        24,
+        36,
+        48
+       ],
+       "armes": [
+        {
+         "n": "mâchoire",
+         "att": 12,
+         "prec": 2,
+         "puis": 10,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Apparence horrifique",
+         "r": 6
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 7
+        },
+        {
+         "n": "Vol",
+         "r": 8
+        }
+       ],
+       "talents": "Corps à corps 6, Défense 5, Discrétion 1+, Survie 1+ (désert 5)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Gros crapaud de quatre mètres, bave acide, petite queue ridicule, ailes décoratives (il vole par magie). Vrai abruti : il ne parle qu'avec peine les langues mortes. Il déteste les véhicules (« les conserves ») et prend les drones pour de gros insectes. Il entre dans une rage folle s'il sent une créature du Bien."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-toufik-1",
+       "nom": "Toufik",
+       "source": "Intendant de la villa de Koweït City.",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nServiteur des forces du Mal qui ne veut surtout pas d'histoires. Ne pas le contacter avant d'avoir le dragon.\nPas de caractéristiques."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-caym-dans-le-lapin-blanc-1",
+       "nom": "Caym (dans le lapin blanc)",
+       "source": "Prince-démon des Animaux, commanditaire.",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nIl s'incarne dans un petit lapin blanc du zoo privé (l'original finit explosé dans les toilettes). Il tient à voir le dragon vivant… pour le tuer lui-même sous les yeux des PJ.\nHors combat : c'est un prince-démon."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ins1-fun-in-the-sun-2026-sc2",
+     "nom": "2. Le voyage pour l'Irak",
+     "lieu": "Paris, Roissy",
+     "notes": "Les PJ disposent de quelques jours pour préparer leur couverture. Partir sans en avoir est une erreur : à Koweït City, il sera trop tard pour en improviser une. Et en 2026, une couverture, ce n'est pas seulement des papiers. C'est aussi une présence en ligne : un vrai contractuel a un profil LinkedIn, un vrai influenceur a des abonnés, un vrai archéologue a des publications. Les démons de Nybbas et d'Andromalius sont précieux à ce stade.\n\nTrois couvertures tiennent la route.\n\nContractuels d'une société militaire privée. C'est la version « militaire ». On joue les gros bras d'une boîte de sécurité qui escorte des convois ou protège un chantier pétrolier : barbes taillées, lunettes de soleil enveloppantes, tatouages, casquettes à écusson. Il faut un contrat crédible, une société-écran avec un site web, des papiers pour les check-points et quelques contacts dans le milieu. Attention : le milieu est petit, tout le monde y connaît tout le monde, et les anges y sont nombreux. Certains vrais contractuels savent très bien qui est censé être où.\n\nInfluenceurs. C'est la version « médias ». Une chaîne d'exploration urbaine, du genre « On a passé la nuit dans les ruines les plus dangereuses du monde ». C'est plus facile à monter et beaucoup plus dangereux à jouer. Il faut une vraie chaîne avec un vrai historique : un démon de Nybbas peut gonfler les chiffres en une nuit. Les autorités ont l'habitude de ces imbéciles et les surveillent de près.\n\nArchéologues ou mission de l'UNESCO. C'est la couverture la plus élégante. Babylone est inscrite au patrimoine mondial depuis 2019, et des équipes y travaillent. Il faut des diplômes, des publications et une lettre d'invitation d'une université ou d'un ministère, donc du chantage, de la corruption ou un démon d'Andromalius bien placé. En échange, les PJ ont une excellente raison de creuser dans les ruines.\n\nMauvaise idée : l'humanitaire. Les convois d'ONG sont suivis à la trace, enregistrés, escortés et contrôlés. Une mission menée sous ce déguisement est quasiment ratée d'avance.\n\nÀ Roissy, tout passe à la reconnaissance faciale. Les douaniers ne s'intéressent pas vraiment aux PJ, mais ils peuvent leur demander l'objet du voyage. Un influenceur avec trois ring lights dans sa valise doit savoir expliquer ce qu'il va filmer. Tout ce que les PJ publient avant de partir peut être retrouvé par n'importe qui, et en particulier par un ange.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ins1-fun-in-the-sun-2026-contractuels-et-soldats-de-check-point-2",
+       "nom": "Contractuels et soldats de check-point",
+       "source": "Ils tirent sur tout ce qui bouge dans le désert. Par groupes de six.",
+       "type": "humain",
+       "qty": 6,
+       "car": {
+        "fo": 5,
+        "ag": 4,
+        "pe": 5,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "fusil d'assaut",
+         "att": 6,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "lance-roquettes antichar",
+         "att": 3,
+         "prec": -7,
+         "puis": 13,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Corps à corps 2, Défense 2, Discrétion 1+, Fouille 2, Tir 1+ (armes automatiques 3)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Contractuels égarés, soldats des check-points, ou escorte de l'ange de Dominique : six hommes parfaitement normaux, qui ignorent tout de sa nature."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-contractuels-soldats-de-dieu-2",
+       "nom": "Contractuels soldats de Dieu",
+       "source": "Ils ont massacré l'équipe de Jo. Il en reste quatre à Babylone.",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 6,
+        "pe": 6,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 7,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "fusil d'assaut",
+         "att": 7,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Augmentation de Perception",
+         "r": 2
+        },
+        {
+         "n": "Champ de force",
+         "r": 2
+        }
+       ],
+       "talents": "Corps à corps 2+, Défense 2+, Discrétion 2, Fouille 3, Intrusion 2+, Tir 2 (armes automatiques 3+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": ""
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ins1-fun-in-the-sun-2026-sc3",
+     "nom": "3. Road to Babylon",
+     "lieu": "Koweït City, frontière, routes d'Irak (Babylone à 160 km au sud de Bagdad)",
+     "notes": "L'arrivée à Koweït City est le moment le plus délicat. Les contrôles sont biométriques, les téléphones peuvent être examinés, et les profils en ligne sont vérifiés en direct. Les influenceurs doivent promettre de ne filmer que les centres commerciaux et les gratte-ciel. Une détention de deux à quarante-huit heures est possible, avec ou sans politesse. Ensuite, les PJ sont suivis pendant tout leur séjour. Il leur faudra semer leurs « anges gardiens » (c'est une façon de parler… ou pas), trouver un véhicule et un guide, et passer la frontière.\n\nL'observateur. Où qu'ils aillent, les PJ croisent un grand blond impassible : à l'aéroport, dans le hall de l'hôtel, sur une base, à un check-point au milieu de nulle part. Il porte des lunettes connectées, il ne fait rien, il regarde. Toujours en public, jamais de près. C'est un démon de Caym, envoyé pour suivre la mission. Il ne doit pas intervenir, mais il le fera en douce si les PJ sont vraiment perdus. Sa présence suffit à mettre la pression.\n\nSelon la couverture :\n\n• Contractuels. Il faut entrer dans une base (une base de la coalition en plein démontage, ou un camp de sous-traitants), se faire attribuer matériel, papiers et 4×4 blindé, puis ressortir, le tout en parlant un anglais crédible. Une fois sur la route, un colonel britannique repère leurs écussons et les interpelle devant tout le monde. Il a vérifié auprès du QG : il a besoin d'une équipe pour une mission « prioritaire ». Il s'agit de désigner au laser la villa d'un chef de milice, dans les faubourgs de Bassora, pour une frappe de drone. Les PJ peuvent faire semblant d'avoir vu la cible, mais ils doivent aller jusqu'à la villa. Si la cible s'en sort, personne ne soupçonnera une équipe de contractuels.\n• Influenceurs. En sortant des grands axes, ils risquent fort de se faire capturer par une milice qui cherche des otages bien visibles sur les réseaux. Ils s'en sortent, mais leur véhicule part en fumée. Pour le remplacer : un vieux pick-up avec une mitrailleuse soudée sur le plateau, ou un camion de chantier. Chaque jour, une attaque de drone a lieu sur 1d6 : 1 ou 2 pour le camion, 1 à 4 pour le pick-up armé, qui ressemble trop à une cible.\n• Archéologues. Ils peuvent prendre la grande route, avec une escorte de la police irakienne qui leur colle aux basques et un fonctionnaire du ministère des Antiquités qui veut voir tout ce qu'ils déterrent.\n\nAvec de la persuasion et des dollars, des habitants peuvent les guider jusqu'à Babylone par les petites routes.\n\nLa règle des téléphones. En 2026, ce qui tue, ce sont les ondes. Un téléphone allumé au mauvais endroit, un direct via une antenne satellite, une montre connectée qui synchronise : en quelques minutes, un drone vient voir. Le GPS est brouillé sur certains tronçons, et les applications de navigation envoient alors le convoi en plein désert, ou en plein camp militaire.\n\nNote. Comme dans l'original : pas de mort « au hasard ». Un drone, un tir de sniper ou un obus peut blesser, effrayer, détruire un véhicule, mais un PJ ne meurt que d'une erreur tactique. Les traumatiser est, en revanche, vivement recommandé.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ins1-fun-in-the-sun-2026-l-observateur-demon-de-caym-grade-2-3",
+       "nom": "L'observateur (démon de Caym, grade 2)",
+       "source": "Taciturne et mystérieux. Couverture : officier de liaison d'une agence de renseignement américaine.",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 9,
+        "ag": 9,
+        "pe": 8,
+        "vo": 5,
+        "pr": 4,
+        "foi": 5
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 28,
+       "seuilsFix": [
+        6,
+        13,
+        19,
+        26
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 10,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 6
+        },
+        {
+         "n": "Augmentation d'Agilité",
+         "r": 6
+        },
+        {
+         "n": "Augmentation de Perception",
+         "r": 6
+        },
+        {
+         "n": "Contrôle des animaux",
+         "r": 9
+        },
+        {
+         "n": "Esquive acrobatique",
+         "r": 8
+        },
+        {
+         "n": "Transformation",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 2 (contondantes 1), Corps à corps 5, Défense 4, Discrétion 4+, Discussion 2, Enquête 5, Fouille 6, Intrusion 5+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Grand, blond, mâchoire carrée, veste de treillis, yeux gris de serpent : on le prendrait pour un ange de Laurent. Il porte des lunettes connectées qui filment tout. Il observe les PJ sans jamais intervenir directement, les met sous pression et peut les tirer d'affaire en douce."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-le-colonel-britannique-3",
+       "nom": "Le colonel britannique",
+       "source": "Officier à court de personnel (version contractuels).",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nIl repère les écussons des PJ et les interpelle devant tout le monde pour une mission « prioritaire » : désigner au laser la villa d'un chef de milice pour une frappe de drone. Il a vérifié auprès du QG.\nPas de caractéristiques : humain ordinaire, très insistant."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-contractuels-et-soldats-de-check-point-3",
+       "nom": "Contractuels et soldats de check-point",
+       "source": "Ils tirent sur tout ce qui bouge dans le désert. Par groupes de six.",
+       "type": "humain",
+       "qty": 6,
+       "car": {
+        "fo": 5,
+        "ag": 4,
+        "pe": 5,
+        "vo": 4,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "fusil d'assaut",
+         "att": 6,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "lance-roquettes antichar",
+         "att": 3,
+         "prec": -7,
+         "puis": 13,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Corps à corps 2, Défense 2, Discrétion 1+, Fouille 2, Tir 1+ (armes automatiques 3)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Contractuels égarés, soldats des check-points, ou escorte de l'ange de Dominique : six hommes parfaitement normaux, qui ignorent tout de sa nature."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-le-dragon-de-caym-3",
+       "nom": "Le dragon de Caym",
+       "source": "Le héros de ce sympathique scénario.",
+       "type": "monstre",
+       "qty": 1,
+       "car": {
+        "fo": 16,
+        "ag": 3,
+        "pe": 6,
+        "vo": 8,
+        "pr": 2,
+        "foi": 5
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 12,
+       "pp": 22,
+       "seuilsFix": [
+        12,
+        24,
+        36,
+        48
+       ],
+       "armes": [
+        {
+         "n": "mâchoire",
+         "att": 12,
+         "prec": 2,
+         "puis": 10,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Apparence horrifique",
+         "r": 6
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 7
+        },
+        {
+         "n": "Vol",
+         "r": 8
+        }
+       ],
+       "talents": "Corps à corps 6, Défense 5, Discrétion 1+, Survie 1+ (désert 5)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Gros crapaud de quatre mètres, bave acide, petite queue ridicule, ailes décoratives (il vole par magie). Vrai abruti : il ne parle qu'avec peine les langues mortes. Il déteste les véhicules (« les conserves ») et prend les drones pour de gros insectes. Il entre dans une rage folle s'il sent une créature du Bien."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-contractuels-soldats-de-dieu-3",
+       "nom": "Contractuels soldats de Dieu",
+       "source": "Ils ont massacré l'équipe de Jo. Il en reste quatre à Babylone.",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 6,
+        "pe": 6,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 7,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "fusil d'assaut",
+         "att": 7,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Augmentation de Perception",
+         "r": 2
+        },
+        {
+         "n": "Champ de force",
+         "r": 2
+        }
+       ],
+       "talents": "Corps à corps 2+, Défense 2+, Discrétion 2, Fouille 3, Intrusion 2+, Tir 2 (armes automatiques 3+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": ""
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-caym-dans-le-lapin-blanc-3",
+       "nom": "Caym (dans le lapin blanc)",
+       "source": "Prince-démon des Animaux, commanditaire.",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nIl s'incarne dans un petit lapin blanc du zoo privé (l'original finit explosé dans les toilettes). Il tient à voir le dragon vivant… pour le tuer lui-même sous les yeux des PJ.\nHors combat : c'est un prince-démon."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ins1-fun-in-the-sun-2026-sc4",
+     "nom": "4. Un compagnon encombrant",
+     "lieu": "En route vers Babylone",
+     "notes": "À force de prendre des risques et d'utiliser leurs pouvoirs n'importe comment, les PJ finissent par être repérés par un collègue. Il ne les lâchera plus.\n\nVersion contractuels : Jo, démon de Baal. Ancien major des Rangers, Jo s'est reconverti dans le privé quand l'armée est partie. Il est le seul survivant de son équipe, massacrée il y a trois jours par un commando de contractuels mené par un ange de Michel. Des soldats de Dieu, à n'en pas douter : ils ont tiré sans la moindre hésitation. Jo s'en est tiré en fuyant au lieu de se battre, et il ne s'en remet pas. Il veut s'amuser, et les PJ ont l'air de s'amuser. Il ne dort presque jamais, retrouve toujours le groupe, provoque tous les combats et ramène des miliciens agonisants pour leur raconter ses exploits. Sa puissance de feu est réelle. Le problème, c'est qu'il finit par appeler sa hiérarchie pour demander s'il peut rester avec eux. La mission étant officieuse, les PJ devront le semer (bon courage) ou s'arranger pour qu'il se fasse tuer avant la fin.\n\nVersion influenceurs : un démon de Nybbas streamer. Son cadreur vient de se faire tuer par un drone, et il cherche une nouvelle équipe pour son live. Il diffuse en direct au milieu des combats, avec une antenne satellite dans son sac à dos et un compteur de spectateurs qui le rend hystérique. Il veut absolument filmer « la bête » dont tout le monde parle sur les forums. Chaque direct attire des drones sur toute la zone.\n\nVersion archéologues : au choix du MJ, l'un ou l'autre. Jo peut faire partie de leur escorte privée, et le streamer peut s'incruster comme « vulgarisateur » mandaté par le ministère pour les réseaux sociaux.\n\nLes rencontres avec les milices sont à éviter (lance-roquettes, mortiers, drones de fabrication artisanale). Elles ne doivent pas durer, et ne finissent pas forcément en combat.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ins1-fun-in-the-sun-2026-le-streamer-demon-de-nybbas-grade-1-4",
+       "nom": "Le streamer (démon de Nybbas, grade 1)",
+       "source": "Tout aussi pénible que Jo, version influenceurs.",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 5,
+        "vo": 8,
+        "pr": 8,
+        "foi": 7
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 12,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "poings (aucun talent de combat)",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Absorption de présence",
+         "r": 2
+        },
+        {
+         "n": "Aura d'inattention",
+         "r": 2
+        },
+        {
+         "n": "Charme",
+         "r": 2
+        },
+        {
+         "n": "Message subliminal",
+         "r": 0
+        },
+        {
+         "n": "Paralysie",
+         "r": 2
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Baratin 3+, Défense 2+, Discrétion 2+, Discussion 4+, Séduction 3+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Son cadreur vient d'être tué par un drone. Il diffuse en direct au milieu des combats, avec une antenne satellite dans son sac à dos, et ne vit que pour son compteur de spectateurs. Chaque direct attire des drones sur la zone."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-contractuels-soldats-de-dieu-4",
+       "nom": "Contractuels soldats de Dieu",
+       "source": "Ils ont massacré l'équipe de Jo. Il en reste quatre à Babylone.",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 6,
+        "pe": 6,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 7,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "fusil d'assaut",
+         "att": 7,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Augmentation de Perception",
+         "r": 2
+        },
+        {
+         "n": "Champ de force",
+         "r": 2
+        }
+       ],
+       "talents": "Corps à corps 2+, Défense 2+, Discrétion 2, Fouille 3, Intrusion 2+, Tir 2 (armes automatiques 3+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": ""
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ins1-fun-in-the-sun-2026-sc5",
+     "nom": "5. Babylone",
+     "lieu": "Ruines de Babylone (Irak) et leurs abords",
+     "notes": "Les ruines sont plus fréquentées qu'on ne le croirait. Il y a des archéologues, une poignée de touristes courageux, des gardiens du site et une patrouille de la police irakienne. Et, depuis la vidéo, des curieux : deux youtubeurs américains en bermuda, un analyste OSINT néerlandais qui croit avoir trouvé le bon champ, et une équipe de télévision locale. Les PJ ne sont pas les seuls à chercher. Ils doivent simplement être les premiers, et les plus discrets.\n\nEn périphérie du site (le zoo n'était pas au cœur de la ville), les PJ trouvent le cratère de la frappe : un dépôt de munitions éventré, deux pick-up calcinés, des caisses de roquettes éparpillées. Des traces de lutte autour, et ce que les chacals ont laissé d'une patrouille. Sous les gravats, le sol s'est effondré. Il mène à une salle souterraine à moitié écroulée, où dort le dragon.\n\nLe dragon. C'est un gros crapaud de quatre mètres, bave acide, petite queue ridicule, ailes purement décoratives : il vole par magie. Il est repu, encore engourdi, et complètement abruti. Il ne parle qu'avec peine des langues mortes (akkadien, araméen, un peu de sumérien). Il a un problème avec la technologie : il déteste les « conserves » (les véhicules) et prend les drones pour de gros insectes appétissants. Le faire sortir du trou et monter dans un camion sera laborieux. Il faut le convaincre, l'appâter ou le droguer, et dans tous les cas le cacher.\n\nC'est alors que tout se complique. Le commando qui a massacré l'équipe de Jo revient sur les lieux : quatre contractuels soldats de Dieu et leur chef, un ange de Michel. Lui était déjà en Irak en 2003, simple soldat à l'époque, et il a toujours juré qu'il avait vu « quelque chose » près de Babylone. Il revient finir le travail. Le dragon n'a pas senti de créature du Bien depuis des millénaires. Il entre dans une rage folle et n'écoute plus personne. Il se charge du plus gros du combat, ce qui est une bonne nouvelle pour les PJ, et une mauvaise pour ceux qui voulaient le garder intact.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ins1-fun-in-the-sun-2026-contractuels-soldats-de-dieu-5",
+       "nom": "Contractuels soldats de Dieu",
+       "source": "Ils ont massacré l'équipe de Jo. Il en reste quatre à Babylone.",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 6,
+        "pe": 6,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 7,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "fusil d'assaut",
+         "att": 7,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Augmentation de Perception",
+         "r": 2
+        },
+        {
+         "n": "Champ de force",
+         "r": 2
+        }
+       ],
+       "talents": "Corps à corps 2+, Défense 2+, Discrétion 2, Fouille 3, Intrusion 2+, Tir 2 (armes automatiques 3+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": ""
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ins1-fun-in-the-sun-2026-sc6",
+     "nom": "6. Le voyage de retour",
+     "lieu": "D'Irak vers Koweït City",
+     "notes": "Même route qu'à l'aller, mais avec une grosse bête baveuse qui n'a qu'une idée : s'envoler pour aller croquer les drones qui passent. Pour le Grand Jeu, ce serait carton rouge. Si les PJ craquent et le tuent, c'est ce que Caym aurait fini par faire de toute façon, mais la récompense sera moindre.\n\nLes PJ sont sûrement déjà bien abîmés. Allégez les combats. Deux rencontres sont possibles, voir l'annexe : « Promenade du matin, chagrin » et « Petites tracasseries biométriques ».\n\nL'observateur de Caym, lui, suit le convoi de loin. S'il voit le dragon filer vers une zone habitée, il peut l'abattre lui-même.\n\nSi le dragon s'envole et se montre. En une heure, la vidéo est partout : TikTok, X, chaînes d'information en continu. Et c'est là que 2026 vient au secours des PJ : personne n'y croit. « Encore une IA. » Les vérificateurs de faits publient des analyses image par image pour démontrer que c'est un montage. Le Grand Jeu est presque sauvé par le scepticisme ambiant. Presque. En Enfer, Andromalius sait parfaitement faire la différence entre un deepfake et un vrai dragon. Il va vouloir savoir qui conduisait le camion.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ins1-fun-in-the-sun-2026-l-observateur-demon-de-caym-grade-2-6",
+       "nom": "L'observateur (démon de Caym, grade 2)",
+       "source": "Taciturne et mystérieux. Couverture : officier de liaison d'une agence de renseignement américaine.",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 9,
+        "ag": 9,
+        "pe": 8,
+        "vo": 5,
+        "pr": 4,
+        "foi": 5
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 28,
+       "seuilsFix": [
+        6,
+        13,
+        19,
+        26
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 10,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 6
+        },
+        {
+         "n": "Augmentation d'Agilité",
+         "r": 6
+        },
+        {
+         "n": "Augmentation de Perception",
+         "r": 6
+        },
+        {
+         "n": "Contrôle des animaux",
+         "r": 9
+        },
+        {
+         "n": "Esquive acrobatique",
+         "r": 8
+        },
+        {
+         "n": "Transformation",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 2 (contondantes 1), Corps à corps 5, Défense 4, Discrétion 4+, Discussion 2, Enquête 5, Fouille 6, Intrusion 5+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Grand, blond, mâchoire carrée, veste de treillis, yeux gris de serpent : on le prendrait pour un ange de Laurent. Il porte des lunettes connectées qui filment tout. Il observe les PJ sans jamais intervenir directement, les met sous pression et peut les tirer d'affaire en douce."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-le-dragon-de-caym-6",
+       "nom": "Le dragon de Caym",
+       "source": "Le héros de ce sympathique scénario.",
+       "type": "monstre",
+       "qty": 1,
+       "car": {
+        "fo": 16,
+        "ag": 3,
+        "pe": 6,
+        "vo": 8,
+        "pr": 2,
+        "foi": 5
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 12,
+       "pp": 22,
+       "seuilsFix": [
+        12,
+        24,
+        36,
+        48
+       ],
+       "armes": [
+        {
+         "n": "mâchoire",
+         "att": 12,
+         "prec": 2,
+         "puis": 10,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Apparence horrifique",
+         "r": 6
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 7
+        },
+        {
+         "n": "Vol",
+         "r": 8
+        }
+       ],
+       "talents": "Corps à corps 6, Défense 5, Discrétion 1+, Survie 1+ (désert 5)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Gros crapaud de quatre mètres, bave acide, petite queue ridicule, ailes décoratives (il vole par magie). Vrai abruti : il ne parle qu'avec peine les langues mortes. Il déteste les véhicules (« les conserves ») et prend les drones pour de gros insectes. Il entre dans une rage folle s'il sent une créature du Bien."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-caym-dans-le-lapin-blanc-6",
+       "nom": "Caym (dans le lapin blanc)",
+       "source": "Prince-démon des Animaux, commanditaire.",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nIl s'incarne dans un petit lapin blanc du zoo privé (l'original finit explosé dans les toilettes). Il tient à voir le dragon vivant… pour le tuer lui-même sous les yeux des PJ.\nHors combat : c'est un prince-démon."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ins1-fun-in-the-sun-2026-sc7",
+     "nom": "7. La villa de Koweït City",
+     "lieu": "Grande villa au sud de Koweït City",
+     "notes": "L'adresse donnée par la grue correspond à une grande villa un peu à l'écart de la ville : murs blancs, barbelés, caméras, gardes armés. À l'intérieur, c'est paisible et climatisé. C'est la propriété d'un jeune influenceur koweïtien, fils de très bonne famille, qui possède un zoo privé : deux tigres blancs, un guépard qui porte un collier en diamants, des perroquets et un lémurien dépressif. Tout ça pour ses vidéos.\n\nLe contact est Toufik, l'intendant. C'est un serviteur des forces du Mal qui ne veut surtout pas d'histoires. Il les accueille par l'entrée de service.\n\nLe destinataire du dragon est un adorable petit lapin blanc, logé dans un enclos climatisé de soixante mètres carrés, entre les deux tigres qui n'osent pas le regarder. Caym s'est incarné dans ce lapin. L'original a fini explosé dans les toilettes de la villa. Le jeune influenceur va pleurer, en direct, devant deux millions d'abonnés.\n\nSi les PJ ramènent le dragon vivant, Caym s'empresse de le tuer lui-même, sous leurs yeux, d'une façon que les PJ n'oublieront pas de sitôt. Puis il les remercie, très poliment, pour leur discrétion.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ins1-fun-in-the-sun-2026-la-grue-familier-de-caym-7",
+       "nom": "La grue (familier de Caym)",
+       "source": "Contact du briefing.",
+       "type": "familier",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nGrande blonde vulgaire, plateformes transparentes avec un poisson rouge vivant dans chaque talon, voix monocorde, regard absent, toujours le nez sur son téléphone. Elle donne la mission, l'argent et les billets, gifle le PJ le plus costaud et s'en va. Caym n'aime que les chiens, pas les grues.\nPas de caractéristiques : elle ne se bat pas, et la tuer en public serait une faute."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-le-dragon-de-caym-7",
+       "nom": "Le dragon de Caym",
+       "source": "Le héros de ce sympathique scénario.",
+       "type": "monstre",
+       "qty": 1,
+       "car": {
+        "fo": 16,
+        "ag": 3,
+        "pe": 6,
+        "vo": 8,
+        "pr": 2,
+        "foi": 5
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 12,
+       "pp": 22,
+       "seuilsFix": [
+        12,
+        24,
+        36,
+        48
+       ],
+       "armes": [
+        {
+         "n": "mâchoire",
+         "att": 12,
+         "prec": 2,
+         "puis": 10,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Apparence horrifique",
+         "r": 6
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 7
+        },
+        {
+         "n": "Vol",
+         "r": 8
+        }
+       ],
+       "talents": "Corps à corps 6, Défense 5, Discrétion 1+, Survie 1+ (désert 5)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Gros crapaud de quatre mètres, bave acide, petite queue ridicule, ailes décoratives (il vole par magie). Vrai abruti : il ne parle qu'avec peine les langues mortes. Il déteste les véhicules (« les conserves ») et prend les drones pour de gros insectes. Il entre dans une rage folle s'il sent une créature du Bien."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-toufik-7",
+       "nom": "Toufik",
+       "source": "Intendant de la villa de Koweït City.",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nServiteur des forces du Mal qui ne veut surtout pas d'histoires. Ne pas le contacter avant d'avoir le dragon.\nPas de caractéristiques."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-caym-dans-le-lapin-blanc-7",
+       "nom": "Caym (dans le lapin blanc)",
+       "source": "Prince-démon des Animaux, commanditaire.",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nIl s'incarne dans un petit lapin blanc du zoo privé (l'original finit explosé dans les toilettes). Il tient à voir le dragon vivant… pour le tuer lui-même sous les yeux des PJ.\nHors combat : c'est un prince-démon."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ins1-fun-in-the-sun-2026-sc8",
+     "nom": "8. Épilogue",
+     "lieu": "Après la mission",
+     "notes": "Caym distribue lui-même les PA :\n\n| Résultat | Récompense |\n|---|---|\n| Dragon ramené vivant et livré à Caym | 4 à 6 PA |\n| Dragon tué, avec preuve (dépouille rapportée à Caym) | 1 à 3 PA |\n| Dragon tué sans preuve, sans avoir bafoué le Grand Jeu | Ni gain ni perte |\n| Dragon vu sur les réseaux, mais tout le monde croit à une IA | Pas de punition, si rien ne relie les PJ à l'affaire |\n| Les autorités démoniaques découvrent leur implication | −1 à −3 PA et convocation par un grade 3 d'Andromalius |\n| … et les PJ nient le rôle de Caym | Encore −1 à −3 PA |\n| … et les PJ dénoncent Caym | Les pertes sont annulées, mais Caym devient leur ennemi juré |\n\nEt après ? Une vidéo est toujours quelque part. Le compte OSINT néerlandais n'a pas abandonné. Le streamer de Nybbas (s'il a survécu) a gardé des images. Et l'ange de Michel, s'il s'en est tiré, sait maintenant qu'il n'était pas fou en 2003. De quoi nourrir quelques fils pour la suite de la campagne.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ins1-fun-in-the-sun-2026-le-streamer-demon-de-nybbas-grade-1-8",
+       "nom": "Le streamer (démon de Nybbas, grade 1)",
+       "source": "Tout aussi pénible que Jo, version influenceurs.",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 5,
+        "vo": 8,
+        "pr": 8,
+        "foi": 7
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 12,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "poings (aucun talent de combat)",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Absorption de présence",
+         "r": 2
+        },
+        {
+         "n": "Aura d'inattention",
+         "r": 2
+        },
+        {
+         "n": "Charme",
+         "r": 2
+        },
+        {
+         "n": "Message subliminal",
+         "r": 0
+        },
+        {
+         "n": "Paralysie",
+         "r": 2
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Baratin 3+, Défense 2+, Discrétion 2+, Discussion 4+, Séduction 3+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Son cadreur vient d'être tué par un drone. Il diffuse en direct au milieu des combats, avec une antenne satellite dans son sac à dos, et ne vit que pour son compteur de spectateurs. Chaque direct attire des drones sur la zone."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-le-dragon-de-caym-8",
+       "nom": "Le dragon de Caym",
+       "source": "Le héros de ce sympathique scénario.",
+       "type": "monstre",
+       "qty": 1,
+       "car": {
+        "fo": 16,
+        "ag": 3,
+        "pe": 6,
+        "vo": 8,
+        "pr": 2,
+        "foi": 5
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 12,
+       "pp": 22,
+       "seuilsFix": [
+        12,
+        24,
+        36,
+        48
+       ],
+       "armes": [
+        {
+         "n": "mâchoire",
+         "att": 12,
+         "prec": 2,
+         "puis": 10,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Apparence horrifique",
+         "r": 6
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 7
+        },
+        {
+         "n": "Vol",
+         "r": 8
+        }
+       ],
+       "talents": "Corps à corps 6, Défense 5, Discrétion 1+, Survie 1+ (désert 5)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Gros crapaud de quatre mètres, bave acide, petite queue ridicule, ailes décoratives (il vole par magie). Vrai abruti : il ne parle qu'avec peine les langues mortes. Il déteste les véhicules (« les conserves ») et prend les drones pour de gros insectes. Il entre dans une rage folle s'il sent une créature du Bien."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-caym-dans-le-lapin-blanc-8",
+       "nom": "Caym (dans le lapin blanc)",
+       "source": "Prince-démon des Animaux, commanditaire.",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nIl s'incarne dans un petit lapin blanc du zoo privé (l'original finit explosé dans les toilettes). Il tient à voir le dragon vivant… pour le tuer lui-même sous les yeux des PJ.\nHors combat : c'est un prince-démon."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ins1-fun-in-the-sun-2026-sc9",
+     "nom": "Annexe A : rencontres",
+     "lieu": "Petit village irakien au bord d'un cours d'eau",
+     "notes": "— Promenade du matin, chagrin —\nDe temps en temps, le dragon part se dégourdir les pattes et mange ce qu'il trouve. S'il choisit un troupeau ou un berger, les PJ ne s'en aperçoivent pas, à moins de monter une garde permanente. S'il tombe sur des gens armés, ça tourne mal. Il revient se cacher près des PJ, avec à ses trousses une demi-douzaine de miliciens, ou de contractuels égarés dans le désert. Il n'attaque jamais les véhicules (il déteste les conserves), mais il gobe volontiers les drones qui passent à sa portée. Ceux-ci coûtent cher, et leurs propriétaires viennent voir ce qui s'est passé.\n\n— Petites tracasseries biométriques —\nAvec ou sans dragon, les check-points se multiplient. En général, les soldats ne posent pas de problème. Mais un gradé tatillon décide de tout vérifier : scan de l'iris, empreintes, prélèvement ADN « pour la base de données », fouille des téléphones.\n\nC'est un ange de Dominique débutant, chargé de traquer les anges de Michel infiltrés parmi les contractuels. Il n'imagine pas une seconde croiser des démons ici, vu le nombre d'anges dans le coin. Il a une tablette reliée à des fichiers qu'il n'est pas censé consulter, et six soldats parfaitement normaux qui ignorent tout de sa nature.\n\nAux PJ de garder un profil bas… ou de massacrer tout le monde, ce qui fera beaucoup de bruit sur les réseaux.\n\n— Le village (facultative) —\nRencontre facultative, comme dans l'original.\n\nSur la route, un petit village au bord d'un canal a été le théâtre d'un massacre. En fouillant, les PJ trouvent dans une cave un contractuel couvert de sang, une machette à la main, endormi. Il ne sent pas l'alcool. C'est lui le seul responsable.\n\nLes plus perspicaces voient qu'anges et démons se sont battus ici : traces de flammes, douilles partout, mais aucun corps de combattant, puisqu'ils ont disparu en mourant. Les deux derniers survivants, un ange de Michel et un démon de Majûj, se sont affrontés. Avant de mourir, le démon a utilisé Bestialité sur l'ange. Sous l'emprise du pouvoir, l'ange a massacré le village, puis s'est effondré. Il ne se souvient de rien. Au fil de la conversation, sa mémoire revient peu à peu…\n\nLes fiches des PNJ sont dans le fichier « Fun in the sun 2026 – PNJ ».",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "ins1-fun-in-the-sun-2026-le-grade-tatillon-ange-de-dominique-grad-9",
+       "nom": "Le gradé tatillon (ange de Dominique, grade 1)",
+       "source": "Adepte de l'administration… et des bases de données.",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 8,
+        "vo": 10,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 3,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 17,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "pistolet",
+         "att": 6,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 2
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 2
+        },
+        {
+         "n": "Détection du mal",
+         "r": 4
+        },
+        {
+         "n": "Jugement",
+         "r": 4
+        },
+        {
+         "n": "Rêve",
+         "r": 2
+        }
+       ],
+       "talents": "Baratin 4+, Discussion 5, Enquête 6, Fouille 5, Tir 1+ (armes de poing 3)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Il scanne les iris, prélève l'ADN et fouille les téléphones pour traquer les anges de Michel infiltrés parmi les contractuels. Il n'imagine pas croiser des démons. Escorté de six soldats normaux."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "ins1-fun-in-the-sun-2026-sc10",
+     "nom": "Autres PNJ du scénario",
+     "lieu": "",
+     "notes": "PNJ du fichier des personnages qui ne sont cités dans aucune scène en particulier (rencontres, renforts, figurants).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "ins1-fun-in-the-sun-2026-jo-demon-de-baal-grade-1-10",
+       "nom": "Jo (démon de Baal, grade 1)",
+       "source": "Ancien major des Rangers reconverti en contractuel, et emmerdeur à ses heures.",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 9,
+        "ag": 7,
+        "pe": 6,
+        "vo": 6,
+        "pr": 4,
+        "foi": 5
+       },
+       "def": 7,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 12,
+       "seuilsFix": [
+        6,
+        13,
+        19,
+        26
+       ],
+       "armes": [
+        {
+         "n": "fusil d'assaut (attaque multiple)",
+         "att": 7,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "couteau de combat",
+         "att": 11,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        },
+        {
+         "n": "poings",
+         "att": 11,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Art de combat",
+         "r": 5
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 4
+        },
+        {
+         "n": "Augmentation de Force",
+         "r": 3
+        },
+        {
+         "n": "Éventration",
+         "r": 2
+        },
+        {
+         "n": "Forme de combat",
+         "r": 2
+        },
+        {
+         "n": "Régénération",
+         "r": 2
+        }
+       ],
+       "talents": "Combat 5+, Corps à corps 5+, Défense 3+, Discrétion 4+, Tir 3+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Seul survivant de son équipe, massacrée par le commando de l'ange de Michel. Il ne dort presque jamais, retrouve toujours le groupe, cherche la bagarre en permanence et achève même les miliciens qui se rendent."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-miliciens-10",
+       "nom": "Miliciens",
+       "source": "Ils se battent un peu quand même. Par groupes de six.",
+       "type": "humain",
+       "qty": 6,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 5,
+        "vo": 4,
+        "pr": 4,
+        "foi": 5
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "fusil d'assaut",
+         "att": 5,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "lance-roquettes antichar",
+         "att": 2,
+         "prec": -7,
+         "puis": 13,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Corps à corps 2+, Défense 3, Discrétion 3+, Fouille 2+, Intrusion 2, Survie 1 (désert 3+), Tir 1 (armes automatiques 2+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Moral variable, matériel lourd (lance-roquettes, mortiers, drones artisanaux). Ils sont tentés de s'en prendre à un petit groupe isolé. Avec des influenceurs, certains acceptent de servir de guides contre des dollars… ou de les prendre en otages pour la même somme."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-soldats-britanniques-10",
+       "nom": "Soldats britanniques",
+       "source": "Les mêmes, mais en ville (Bassora, version contractuels).",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 6,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "fusil d'assaut",
+         "att": 7,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "lance-roquettes antichar",
+         "att": 4,
+         "prec": -7,
+         "puis": 13,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Corps à corps 2+, Défense 2+, Discrétion 2, Fouille 3, Intrusion 2+, Tir 2 (armes automatiques 3+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": ""
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-drone-fpv-kamikaze-10",
+       "nom": "Drone FPV kamikaze",
+       "source": "Nouveauté 2026. Un pilote invisible, quelque part à quelques kilomètres.",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nIl arrive en sifflant, en vue subjective, et explose au contact. On peut le repérer (Perception, difficile) et l'abattre avant l'impact (Tir, très difficile, ou n'importe quelle attaque à distance au niveau du pilote). Il est détruit au premier dommage. Le dragon les gobe avec plaisir.\n\n• Brouillage : un brouilleur ou un pouvoir adapté le fait tomber ou partir dans le décor"
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-le-contractuel-a-la-machette-ange-de-mic-10",
+       "nom": "Le contractuel à la machette (ange de Michel, grade 1)",
+       "source": "Rencontre facultative « Le village ».",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 9,
+        "ag": 9,
+        "pe": 7,
+        "vo": 7,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 15,
+       "seuilsFix": [
+        7,
+        15,
+        22,
+        30
+       ],
+       "armes": [
+        {
+         "n": "fusil d'assaut",
+         "att": 11,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "machette",
+         "att": 9,
+         "prec": -1,
+         "puis": 2,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Arme exaltée",
+         "r": 3
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 4
+        },
+        {
+         "n": "Augmentation de Force",
+         "r": 3
+        },
+        {
+         "n": "Maîtrise martiale",
+         "r": 4
+        }
+       ],
+       "talents": "Combat 4+, Défense 4, Discrétion 2+, Intrusion 3+, Survie 2+ (désert 4+), Tir 3+ (armes automatiques 5+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Dernier survivant d'un affrontement contre un démon de Majûj, qui l'a fait basculer avec Bestialité avant de mourir. Sous l'emprise du pouvoir, il a massacré tout le village, puis s'est effondré dans une cave. Il ne se souvient de rien au réveil ; la mémoire lui revient peu à peu."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-l-ange-de-michel-revanchard-grade-2-10",
+       "nom": "L'ange de Michel revanchard (grade 2)",
+       "source": "Vétéran d'Irak 2003, chef du commando de contractuels soldats de Dieu.",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 8,
+        "pe": 8,
+        "vo": 5,
+        "pr": 7,
+        "foi": 8
+       },
+       "def": 13,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 24,
+       "seuilsFix": [
+        9,
+        18,
+        27,
+        36
+       ],
+       "armes": [
+        {
+         "n": "fusil d'assaut béni (arme majeure, attaque multiple) (pénétration importante, portée longue)",
+         "att": 14,
+         "prec": 2,
+         "puis": 9,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 5
+        },
+        {
+         "n": "Augmentation de Force",
+         "r": 4
+        },
+        {
+         "n": "Maîtrise martiale",
+         "r": 11
+        },
+        {
+         "n": "Membre blindé",
+         "r": 0
+        },
+        {
+         "n": "Trait d'énergie",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 11
+        }
+       ],
+       "talents": "Corps à corps 7+, Défense 6+, Discrétion 4, Fouille 2, Tir 3+ (armes automatiques 7)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Simple soldat en 2003, il a toujours juré avoir vu « quelque chose » près de Babylone. Il revient finir le travail. Crétin notoire, mais redoutable. Son arrivée met le dragon dans une rage folle."
+      },
+      {
+       "id": "ins1-fun-in-the-sun-2026-figurants-2026-10",
+       "nom": "Figurants 2026",
+       "source": "",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\n• L'analyste OSINT néerlandais : il a presque trouvé le bon champ. Inoffensif, mais tenace, et très actif sur les réseaux.\n• Les deux youtubeurs américains : en bermuda, sans gilet pare-balles, persuadés que tout est un décor.\n• Le jeune influenceur koweïtien : propriétaire du zoo privé, deux millions d'abonnés, va pleurer son lapin en direct."
+      }
+     ],
+     "live": null,
+     "choix": []
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

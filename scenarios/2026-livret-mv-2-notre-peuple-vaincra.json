@@ -1,0 +1,2892 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "mv2-notre-peuple-vaincra-2026",
+   "nom": "Livret MV 2026 – Notre peuple vaincra !",
+   "resume": "Nisroch, le plus récemment promu des princes-démons, s'ennuie depuis longtemps. Il a laissé les affaires courantes à son bras droit, Trads, et vit en humain en Russie sous le nom de Nickolaï Strachnoff. Il a bâti un conglomérat qui mêle défense, médias et énergie, s'est offert une société militaire privée, le groupe Volkhov, et a repris le trafic de drogue par nostalgie. Dans le milieu, on l'appelle « le cruel ». Marié depuis 1996 à Loubiana, ex-mannequin biélorusse, il vit en famille dans une tour stalinienne de Moscou. Les autres princes le croient perdu dans un « trip » interminable. Personne ne s'en soucie.\n\nEn 2025, la mort soudaine du chef de la république tchétchène ouvre une guerre de succession. Les clans prennent les armes, Moscou envoie l'armée et les contractuels, des combattants étrangers affluent, les deux mafias se partagent les ruines. Voyant les anges musulmans soutenir le camp indépendantiste, Nisroch a renforcé son appui aux forces fédérales et ses trafics à Groznyï (armes, drogue, prostitution, jeux en ligne) par l'intermédiaire de Sergeï Lewenski, un mafieux qui lui a vendu son âme.\n\nDébordés, les anges musulmans ont demandé l'aide du Paradis. Le Conseil s'est déchiré. Pour une intervention : Didier, Yves, Jordi, Novalis, Mathias ou Emmanuel, Christophe, Jean-Luc, Janus, Blandine, Francis, Marc, Guy et Jean. Les autres sont contre. Yves a ajourné le débat en laissant entendre que chacun était libre d'agir. Didier s'est engouffré dans la brèche.",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « Livret MV – Notre peuple vaincra ! ».\n\nScénario pour Magna Veritas, enquête ouverte en zone de guerre, transposé en 2026 à partir de « Notre peuple vaincra ! » (livret MV du livre de base). Pour trois à cinq anges de grade 1 ou 2, plutôt expérimentés : c'est un scénario dur.\n\nAmbiance. Une guerre sale où les anges ne pèsent rien. Des drones au-dessus de chaque rue, des chaînes Telegram qui annoncent les frappes avant qu'elles tombent, des contractuels payés à la tête, des mafias qui encaissent en cryptomonnaie. Pensez Lord of War et Come and See, avec un parrain en fin de partie.\n\nNote. La deuxième guerre de Tchétchénie est finie depuis longtemps. Cette version imagine donc une troisième guerre, née d'une crise de succession à la tête de la république en 2025, pour garder le chaos de l'original.\n\nCE QUI SE PASSE VRAIMENT\nNisroch, le plus récemment promu des princes-démons, s'ennuie depuis longtemps. Il a laissé les affaires courantes à son bras droit, Trads, et vit en humain en Russie sous le nom de Nickolaï Strachnoff. Il a bâti un conglomérat qui mêle défense, médias et énergie, s'est offert une société militaire privée, le groupe Volkhov, et a repris le trafic de drogue par nostalgie. Dans le milieu, on l'appelle « le cruel ». Marié depuis 1996 à Loubiana, ex-mannequin biélorusse, il vit en famille dans une tour stalinienne de Moscou. Les autres princes le croient perdu dans un « trip » interminable. Personne ne s'en soucie.\n\nEn 2025, la mort soudaine du chef de la république tchétchène ouvre une guerre de succession. Les clans prennent les armes, Moscou envoie l'armée et les contractuels, des combattants étrangers affluent, les deux mafias se partagent les ruines. Voyant les anges musulmans soutenir le camp indépendantiste, Nisroch a renforcé son appui aux forces fédérales et ses trafics à Groznyï (armes, drogue, prostitution, jeux en ligne) par l'intermédiaire de Sergeï Lewenski, un mafieux qui lui a vendu son âme.\n\nDébordés, les anges musulmans ont demandé l'aide du Paradis. Le Conseil s'est déchiré. Pour une intervention : Didier, Yves, Jordi, Novalis, Mathias ou Emmanuel, Christophe, Jean-Luc, Janus, Blandine, Francis, Marc, Guy et Jean. Les autres sont contre. Yves a ajourné le débat en laissant entendre que chacun était libre d'agir. Didier s'est engouffré dans la brèche.\n\nDÉROULEMENT\nBriefing à Roissy → Tbilissi (contact et matériel) → voyage → Groznyï, enquête ouverte dans treize lieux (scènes 5 à 17, dans l'ordre que choisissent les PJ) → Moscou → scène finale.\n\nLes preuves qui comptent : le témoignage enregistré de Sergeï (ou Sergeï lui-même ramené en France), les archives du colonel Bokonov, les photos du docteur Tarkov, les documents du coffre de Nisroch.\n\nOUTILS DU MJ\n\nCOUVERTURES ET SYMPATHIE DES FACTIONS\n1 tirent à vue · 2 antipathie farouche · 3 mépris neutre · 4 a priori positif · 5 sympathie. Deux valeurs : selon que les PJ se déclarent amis ou ennemis de la faction.\n\nFactions : FF forces fédérales · L milices loyalistes · I combattants indépendantistes · V volontaires étrangers djihadistes · MR mafia russe · MT mafia tchétchène · P population.\n\n| Couverture | FF | L | I | V | MR | MT | P | Avantage | Inconvénient |\n|---|---|---|---|---|---|---|---|---|---|\n| Médecins d'une ONG | 2 | 2 | 3 | 2 | 3 | 3 | 5 | Accès presque partout | On leur demandera vraiment de soigner |\n| Journalistes occidentaux | 2 | 2 | 4 | 2 | 1 | 1 | 4 | Presque intouchables | Pris à partie pour couvrir un événement ; téléphones fouillés à chaque barrage |\n| Journalistes de médias musulmans | 2 | 2 | 4 | 4 | 1 | 1 | 4 | Presque intouchables | Idem |\n| Contractuels | 1 ou 4 | 2 ou 4 | 1 ou 5 | 1 | 3 ou 4 | 2 ou 4 | 1 | Port d'arme, peuvent se vendre à une faction | Loyauté douteuse, arrestation possible à tout moment |\n| « Hommes d'affaires » | 5 | 4 | 3 | 1 | 1 ou 5 | 1 ou 5 | 1 | L'argent ouvre toutes les portes | Se faire braquer, ou vider son portefeuille crypto sous la menace |\n| ONG humanitaire occidentale | 2 | 3 | 4 | 3 | 2 | 2 | 5 ou 2 | Presque intouchables | Mépris des populations pro-indépendance |\n| ONG humanitaire musulmane | 2 | 3 | 3 | 5 | 1 | 1 | 5 ou 2 | Presque intouchables | Mépris des populations loyalistes |\n\nExemple : les forces fédérales accueillent bien (4) des contractuels venus les aider contre les « terroristes », mais tirent à vue (1) sur un contractuel soupçonné de travailler pour les indépendantistes.\n\nCouverture numérique. En 2026, chaque barrage fouille les téléphones : messageries, photos, historique de navigation. Un journaliste sans articles en ligne ou un contractuel sans passé ne tient pas cinq minutes. Prévoyez des téléphones « propres » et une présence en ligne crédible.\n\nMARCHÉ NOIR CAUCASIEN (TBILISSI)\n| Article | Prix | Délai |\n|---|---|---|\n| Arme de poing | 800 $ | 1 jour |\n| Fusil d'assaut | 1 500 $ | 1d2 jours |\n| Lance-roquettes antichar | 3 000 $ | 1d6 jours |\n| Drone de reconnaissance civil | 2 000 $ | 1 jour |\n| Drone FPV armé, avec pilote | 5 000 $ | 1d3 jours |\n| Brouilleur portatif anti-drones | 4 000 $ | 1d6 jours |\n| Voiture d'occasion | 5 000 $ | 1 jour |\n| 4×4 japonais | 9 000 $ | 1d3 jours |\n| Faux papiers géorgiens, ingouches, daghestanais, arméniens ou tchétchènes | 5 000 $ | 1d3+1 jours |\n| Faux papiers russes (qui passent la reconnaissance faciale) | 15 000 $ | 1d6 jours |\n| Terminal Starlink et abonnement | 3 000 $ | 1d6 jours |\n| Téléphones « propres » et cartes SIM locales | 500 $ | 1 jour |\n| Nourriture, matériel de camping, tentes | 1 000 $ | 1d3 jours |\n| Vol en avion de tourisme | 2 500 $ | 1d3 jours |\n| Passage en 4×4 par l'Ingouchie | 1 000 $ | 1 jour |\n| Passage en 4×4 par le Daghestan | 2 000 $ | 1 jour |\n| Prostituées | 50 $ | immédiat |\n| Drogue | 100 $ | immédiat |\n| Matériel médical | 1 000 $ | 1d3 jours |\n\nLe séjour à Tbilissi dure de un à six jours, selon le matériel demandé.\n\nÉVÉNEMENTS EN TEMPS DE GUERRE (2D6)\n« Carte chance : vous n'avez pas de chance. » À tirer pendant les déplacements.\n\n| 2d6 | Événement |\n|---|---|\n| 2 | Frappe ratée. Un obus, une roquette ou un drone kamikaze tombe tout près. Au choix du MJ, blessure de niveau de dommage 1d6+3. |\n| 3 | Rafle loyaliste. Miliciens ou contractuels, parfois encadrés par le FSB, contrôlent papiers et téléphones, tuent ou arrêtent les suspects. |\n| 4 | Prêche enflammé d'un imam de rue contre les infidèles, l'Occident et la Russie chrétienne, filmé et diffusé en direct. La foule cherche un bouc émissaire. |\n| 5 | Convoi de la Croix-Rouge ou du Croissant-Rouge, escorté par des fédéraux, des miliciens ou des indépendantistes. |\n| 6 | Croisade orthodoxe. Menés par un pope, des russophones rançonnent les « hérétiques » de leur quartier. |\n| 7 | Combats de rue entre factions ennemies. Les balles perdues ne le sont pas pour tout le monde. |\n| 8 | Enterrement russe ou tchétchène. Ambiance lourde, la moindre provocation met le feu aux poudres. |\n| 9 | Poste d'une ONG, menacé par une population à bout. |\n| 10 | Rafle indépendantiste. Combattants et volontaires bouclent le secteur et vérifient les motivations de chacun. Exécutions sommaires. |\n| 11 | Les restes d'un raid : quelques survivants pansent leurs blessures. Une chaîne Telegram en publie déjà les images. |\n| 12 | Tireur embusqué, ou drone qui plonge sans prévenir. |\n\nLES LIEUX DE GROZNYÏ",
+   "scenes": [
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc1",
+     "nom": "1. Mission prioritaire",
+     "lieu": "Hôtel Sheraton de Roissy – briefing à 6 h, avant le vol pour Tbilissi via Istanbul",
+     "notes": "Appel urgent du contact des PJ : briefing à l'hôtel Sheraton de Roissy au plus tard le lendemain à 6 h, juste avant le vol pour Tbilissi, via Istanbul. La mission est d'une durée indéterminée et vient directement d'un archange, Didier, qui veut le moins de monde possible au courant.\n\nLe but : rapporter des preuves irréfutables que les forces russes sont noyautées ou aidées par des princes-démons « classiques ». Côté indépendantiste, tout le monde sait que les extrémistes sont infiltrés par les princes-démons musulmans. Le témoignage des PJ ne suffira pas, et le temps est compté. Avec ces preuves, Didier espère convaincre le Conseil d'aider les anges musulmans et de renouer avec cette branche perdue.\n\nLe matériel : 200 000 dollars, moitié en liquide, moitié en cryptomonnaie stable sur des portefeuilles matériels, et des passeports suisses. La couverture est libre, à trouver vite : le chargé de mission la transmet au contact sur place dès que les PJ sont dans l'avion.\n\nUn choix imposé : un seul contact, chrétien ou musulman, pour des raisons politiques. Le contact des PJ ne cache pas son aversion pour l'option musulmane, mais n'insiste pas. Aucune des deux n'est meilleure. Des joueurs débrouillards peuvent changer de camp en cours de route, mais le scénario prendra des voies différentes.",
+     "combat": false,
+     "npcs": [],
+     "live": null,
+     "choix": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-sc1-ch1",
+       "q": "Quel contact ?",
+       "opts": [
+        {
+         "t": "« Fromage » : Sulejman Sarovic",
+         "suite": "(musulman). Passage par l'Ingouchie, matériel illimité sans bakchich. Meilleur accueil chez les indépendantistes, méfiance côté russe."
+        },
+        {
+         "t": "« Dessert » : Andranik Gougassian",
+         "suite": "(chrétien). Petit jet de trafiquants ou route du Daghestan, bakchichs à prévoir. Meilleur accueil côté russe et orthodoxe, hostilité côté indépendantiste."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc2",
+     "nom": "2. Tbilissi",
+     "lieu": "Tbilissi (Géorgie), hôtel Sheraton – 1 à 6 jours",
+     "notes": "Le contact attend les PJ à la descente d'avion et les installe dans un hôtel de luxe pour préparer la suite. Il peut leur faire découvrir la fête géorgienne : vin orange, chants polyphoniques, toasts à n'en plus finir. Le séjour dure de un à six jours, selon le matériel commandé.\n\nLe contact tolère les écarts de conduite (sexe, drogue…) sans rien dire. Mais il traitera alors les PJ en clients, et non en frères de combat.\n\nLe voyage :\n• Avec Andranik : petit jet privé direct ou longue route par le Daghestan. Il faut une couverture en béton face aux Russes, et pas d'armes, ou des bakchichs énormes : 1d6 × 100 $ par arme, jusqu'à 2d6 × 100 $ par lance-roquettes ou drone armé. Il veille au confort de ses clients.\n• Avec Sulejman : uniquement par l'Ingouchie, sans bakchich. Un don à la cause est bienvenu.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-sulejman-sarovic-2",
+       "nom": "Sulejman Sarovic",
+       "source": "Contact musulman à Tbilissi",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 6,
+        "vo": 4,
+        "pr": 5,
+        "foi": 5
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3, Corps à corps 1+, Défense 2, Discussion 2, Enquête 1+, Fouille 1+, Médecine 2, Savoir criminel 2 (mafia tchétchène 3+), Savoir militaire 1 (résistants tchétchènes 2), Survie 1 (urbain 2+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Tchétchène de 28 ans, réfugié en Géorgie depuis la première vague de 2025. Haine viscérale des Russes, mais pas le courage de prendre les armes : il aide la cause à sa façon, en faisant passer du matériel. Contact obtenu par un imam londonien. Passe par l'Ingouchie, matériel en quantité illimitée, pas de bakchich (un don à la cause est apprécié). Accompagne à contrecœur les PJ dans le quartier russe."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-andranik-gougassian-2",
+       "nom": "Andranik Gougassian",
+       "source": "Contact chrétien à Tbilissi",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 6,
+        "vo": 4,
+        "pr": 5,
+        "foi": 5
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3, Corps à corps 1+, Défense 2, Discussion 2, Enquête 1+, Fouille 1+, Médecine 2, Savoir criminel 2 (mafia russe 3+), Savoir militaire 1 (armée d'occupation 2), Survie 1 (urbain 2+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Arménien de 42 ans, « homme d'affaires » caucasien qui trafique de tout, des drones aux cartes SIM. Catholique arménien non pratiquant et islamophobe acharné. Connaît la mafia russe et la fuit autant qu'il peut. Voit dans les PJ une mine d'or : le client est roi. Propose un petit jet de trafiquants ou la longue route par le Daghestan."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-sc2-ch1",
+       "q": "Comment rejoindre Groznyï ?",
+       "opts": [
+        {
+         "t": "Petit jet de trafiquants",
+         "suite": "Rapide, mais contrôles russes à l'arrivée, avec reconnaissance faciale. La couverture doit tenir."
+        },
+        {
+         "t": "4×4 par le Daghestan",
+         "suite": "Long voyage, barrages russes et bakchichs."
+        },
+        {
+         "t": "4×4 par l'Ingouchie",
+         "suite": "Avec Sulejman, à travers les secteurs rebelles. Risque de mauvaise rencontre avec les Russes, et avec leurs drones."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc3",
+     "nom": "3. Groznyï, terminus",
+     "lieu": "Route du Caucase et entrée dans Groznyï",
+     "notes": "Détaillez le voyage selon vos goûts. Son issue dépend du matériel transporté, de la crédibilité de la couverture, de l'argent distribué et des erreurs commises. Sauf énorme bêtise, les PJ arrivent à Groznyï. Les imprudents paient : tout s'achète, y compris la tranquillité.\n\nPar la route : villages pillés, fosses communes, bandes de contractuels dans le sillage des régiments, carcasses de blindés et de drones abattus. Paysage montagneux aride, froid sec, plus aucune infrastructure. Le bourdonnement des drones ne s'arrête jamais, et les téléphones affichent des positions GPS fantaisistes à cause du brouillage.\n\nLa ville : les tours de verre construites dans les années 2010 sont éventrées, les mosquées géantes criblées d'éclats. La ville est quadrillée par les militaires russes, les contractuels et les milices loyalistes. Tireurs embusqués, embuscades, mines, frappes de drones. Le gouvernement provisoire sert de prétexte pour éloigner les journalistes. Seuls refuges : quelques villages isolés, les bâtiments officiels et les camps protégés par le FSB.\n\nBarrage possible : soldats russes ou contractuels du groupe Volkhov.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-contractuels-du-groupe-volkhov-3",
+       "nom": "Contractuels du groupe Volkhov",
+       "source": "Mercenaires typiques",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 5,
+        "pe": 5,
+        "vo": 4,
+        "pr": 3,
+        "foi": 4
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "Fusil-mitrailleur",
+         "att": 6,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 4,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        },
+        {
+         "n": "Lance-roquettes antichar",
+         "att": 6,
+         "prec": -7,
+         "puis": 13,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Combat 1 (couteaux 2), Corps à corps 2+, Défense 2+, Discrétion 2, Savoir militaire 1 (armée russe 1+), Tir 1 (armes automatiques 3)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Anciens détenus recrutés en prison, asociaux et psychopathes venus de toute l'ex-URSS. Payés à la tête et filmés par leurs propres drones pour toucher la prime : ils voient des « terroristes » partout et massacrent sans discernement. Détestés de tous."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc4",
+     "nom": "4. Quel beau temps pour la saison ! (enquête ouverte)",
+     "lieu": "Groznyï, hôtel Lénine (place Lénine, centre russe) – boue de printemps",
+     "notes": "Boue de printemps, froid, rues inondées et criblées d'impacts. La ville est officiellement aux mains des Russes et du gouvernement provisoire. La nuit, seuls les quartiers militaires et officiels sont à peu près sûrs. Le jour, des quartiers entiers sont tenus par les indépendantistes.\n\nSauf si les PJ rejoignent ouvertement la résistance, leur guide leur conseille l'hôtel Lénine, une bâtisse stalinienne glaciale en plein centre russe, où le Wi-Fi fonctionne une heure par jour. Sulejman y va à reculons.\n\nC'est une enquête ouverte, sans chronologie : la guerre continue sans les PJ. Ils n'ont aucune piste au départ. Il faut demander au guide et aux factions s'ils ont entendu parler d'événements bizarres, voire satanistes. Les PJ doivent sentir qu'ils ne pèsent rien dans ce chaos.\n\nChaque lieu donne ses PNJ, ses liens (où les PNJ orientent les PJ après un bon roleplay) et ses preuves. Les preuves qui concernent des anges ne servent guère la mission. La clé, c'est la piste de Sergeï Lewenski, qui mène à Nisroch.\n\nForces en présence : environ 35 000 soldats russes (FSB, forces spéciales, Garde nationale) ; plusieurs milliers de contractuels, dont le groupe Volkhov ; les milices loyalistes ; la mafia russe (Nisroch, jamais sur place) ; les combattants indépendantistes ; les volontaires djihadistes étrangers ; la mafia tchétchène ; la population.\n\nSurnaturel : une vingtaine d'anges de Khalid, officiers chez les indépendantistes et surtout chez les volontaires ; une douzaine d'anges de Hassan dans les deux camps politiques ; trois démons de Ouikka chez des montagnards ; une trentaine de démons de Majûj et Dajjâl dans la population et la mafia tchétchène ; quelques anges de Laurent, de Michel et de vieux anges de Georges côté russe ; et Nisroch, inconnu même des autres démons.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-sulejman-sarovic-4",
+       "nom": "Sulejman Sarovic",
+       "source": "Contact musulman à Tbilissi",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 6,
+        "vo": 4,
+        "pr": 5,
+        "foi": 5
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 3,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3, Corps à corps 1+, Défense 2, Discussion 2, Enquête 1+, Fouille 1+, Médecine 2, Savoir criminel 2 (mafia tchétchène 3+), Savoir militaire 1 (résistants tchétchènes 2), Survie 1 (urbain 2+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Tchétchène de 28 ans, réfugié en Géorgie depuis la première vague de 2025. Haine viscérale des Russes, mais pas le courage de prendre les armes : il aide la cause à sa façon, en faisant passer du matériel. Contact obtenu par un imam londonien. Passe par l'Ingouchie, matériel en quantité illimitée, pas de bakchich (un don à la cause est apprécié). Accompagne à contrecœur les PJ dans le quartier russe."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-contractuels-du-groupe-volkhov-4",
+       "nom": "Contractuels du groupe Volkhov",
+       "source": "Mercenaires typiques",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 5,
+        "pe": 5,
+        "vo": 4,
+        "pr": 3,
+        "foi": 4
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "Fusil-mitrailleur",
+         "att": 6,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 4,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        },
+        {
+         "n": "Lance-roquettes antichar",
+         "att": 6,
+         "prec": -7,
+         "puis": 13,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Combat 1 (couteaux 2), Corps à corps 2+, Défense 2+, Discrétion 2, Savoir militaire 1 (armée russe 1+), Tir 1 (armes automatiques 3)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Anciens détenus recrutés en prison, asociaux et psychopathes venus de toute l'ex-URSS. Payés à la tête et filmés par leurs propres drones pour toucher la prime : ils voient des « terroristes » partout et massacrent sans discernement. Détestés de tous."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-sergei-vladimirovitch-lewenski-4",
+       "nom": "Sergeï Vladimirovitch Lewenski",
+       "source": "Représentant de Nisroch, chef de la mafia russe locale",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 5,
+        "vo": 5,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Revolver gros calibre",
+         "att": 5,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 5,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3+, Combat 1 (couteaux 2+), Corps à corps 1+, Culture générale 1+ (religion catholique 3), Défense 2, Discrétion 1+, Discussion 3, Enquête 2+, Fouille 3, Savoir occulte 1+ (satanisme 2), Tir 1+ (armes de poing 2+), Torture 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Polonais de 36 ans, enfant des rues de Gdansk. Tient le Vedeno, une quarantaine d'établissements rue Pabody et une dizaine à Kalinine : toutes les bandes russes lui reversent leur part, en liquide ou en USDT. Guerre totale contre Alkhazurov, qu'il s'est juré de crucifier lui-même (il le sait démon). Catholique superstitieux, il a vendu son âme à Strachnoff et le regrette amèrement : il prie seul, ivre, devant des icônes."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-nisroch-nickolai-strachnoff-4",
+       "nom": "Nisroch (Nickolaï Strachnoff)",
+       "source": "Prince-démon « à la retraite », oligarque moscovite",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Aucune caractéristique dans le livre",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le plus récemment promu des princes-démons. Il s'ennuyait : il vit en humain en Russie depuis des années, a laissé son empire infernal à Trads et ne répond plus aux convocations du Conseil. Fortune bâtie sur les privatisations des années 1990, conglomérat défense-médias-énergie, société militaire privée Volkhov, retour au trafic de drogue : « le cruel ». Marié depuis 1996 à Loubiana, père de famille. Hors combat : c'est un prince-démon."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc5",
+     "nom": "5. Camp Kirov, QG des forces russes",
+     "lieu": "Camp Kirov – QG russe pour toute la Tchétchénie",
+     "notes": "PNJ : capitaine Boris Stransky (Zverboy), colonel Piotr Bokonov.\nLiens : gouvernement provisoire, mafia russe, basilique Saint-Georges, contractuels du stade Dinamo, mosquée Al Cairo, milices loyalistes.\nPreuves : des anges de Laurent et de Georges dans l'armée et chez les contractuels ; l'intime conviction d'une présence angélique chez les musulmans ; des soupçons de démons dans la mafia tchétchène.\n\nLe plus grand centre militaire du pays. Sécurité très stricte à l'entrée (scanner facial, téléphones confisqués), mais une fois dedans, le désordre permet de circuler avec un visage slave ou occidental. Pour rencontrer des officiers supérieurs, il faut payer gardes et sous-officiers, ou trouver une bonne excuse.\n\nLes militaires veulent une meilleure image et des succès. Leur proposer de l'aide ouvre des portes. Parler misère et criminalité vaut au mieux une oreille sourde, au pire une expulsion. Entre officiers, les pots-de-vin sont rares, on parle plutôt de « tarifs préférentiels ». Soldats et sous-officiers vivent en symbiose avec la mafia russe (protection, clientèle) : attaquer la mafia, c'est attaquer l'armée.\n\nIndice majeur : les archives de Bokonov, dans son bureau et sur un disque dur dans un coffre en ville, contiennent des photos des rituels et des sacrifices de Sergeï.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-zverboy-capitaine-boris-ivanovitch-stran-5",
+       "nom": "Zverboy (capitaine Boris Ivanovitch Stransky)",
+       "source": "Ange de Laurent, grade 2 (camp Kirov)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 9,
+        "ag": 10,
+        "pe": 9,
+        "vo": 7,
+        "pr": 4,
+        "foi": 9
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 25,
+       "seuilsFix": [
+        7,
+        15,
+        22,
+        30
+       ],
+       "armes": [
+        {
+         "n": "Épée",
+         "att": 13,
+         "prec": 0,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Fusil-mitrailleur",
+         "att": 15,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Arme exaltée",
+         "r": 6
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Aura de courage",
+         "r": 6
+        },
+        {
+         "n": "Champ de force",
+         "r": 8
+        },
+        {
+         "n": "Décharge électrique",
+         "r": 6
+        },
+        {
+         "n": "Juste-lame",
+         "r": 8
+        }
+       ],
+       "talents": "Combat 5 (épées 6+), Corps à corps 2+, Défense 5, Discussion 2+, Enquête 3+, Fouille 4, Savoir militaire 2+ (armée russe 5), Tir 5 (armes automatiques 7+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Biélorusse de 33 ans, blond aux yeux verts. Rattaché à l'Église orthodoxe, fanatique qui vit la guerre comme une croisade : conversion forcée ou massacre. Il rêve d'une équipe d'anges pour éliminer en douce les modérés du gouvernement provisoire et les gradés trop mous. Meilleur contact possible côté russe, à condition de partager son intégrisme. Proche de Blakanov."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-colonel-piotr-sergeievitch-bokonov-5",
+       "nom": "Colonel Piotr Sergeïevitch Bokonov",
+       "source": "Officier russe chargé des relations avec le gouvernement provisoire",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 5,
+        "pe": 5,
+        "vo": 5,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "Fusil-mitrailleur",
+         "att": 6,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 4,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Combat 1 (couteaux 2), Corps à corps 1+, Défense 2, Fouille 3, Intimidation 2+, Savoir militaire 2 (armée russe 4), Tir 1 (armes automatiques 3)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Russe de 47 ans, militaire arriviste et sans scrupules, plus souvent au bureau qu'au front. Agnostique, il joue l'orthodoxe pratiquant auprès du pope Vlassov. Il peut ouvrir des portes aux PJ s'il y trouve un intérêt politique ou financier. Il reçoit régulièrement de Lewenski un virement en cryptomonnaie, sans l'avoir jamais rencontré, et garde des archives compromettantes (photos des rituels de Sergeï) sur un disque dur, dans un coffre en ville."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-sergei-vladimirovitch-lewenski-5",
+       "nom": "Sergeï Vladimirovitch Lewenski",
+       "source": "Représentant de Nisroch, chef de la mafia russe locale",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 5,
+        "vo": 5,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Revolver gros calibre",
+         "att": 5,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 5,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3+, Combat 1 (couteaux 2+), Corps à corps 1+, Culture générale 1+ (religion catholique 3), Défense 2, Discrétion 1+, Discussion 3, Enquête 2+, Fouille 3, Savoir occulte 1+ (satanisme 2), Tir 1+ (armes de poing 2+), Torture 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Polonais de 36 ans, enfant des rues de Gdansk. Tient le Vedeno, une quarantaine d'établissements rue Pabody et une dizaine à Kalinine : toutes les bandes russes lui reversent leur part, en liquide ou en USDT. Guerre totale contre Alkhazurov, qu'il s'est juré de crucifier lui-même (il le sait démon). Catholique superstitieux, il a vendu son âme à Strachnoff et le regrette amèrement : il prie seul, ivre, devant des icônes."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc6",
+     "nom": "6. Caserne Karpinka, QG des milices loyalistes",
+     "lieu": "Caserne Karpinka",
+     "notes": "PNJ : commandant Mourad Kardanov.\nLiens : forces russes, gouvernement provisoire, mosquée Al Cairo, mafia tchétchène, mafia russe, hôpital Khankala.\nPreuves : du satanisme au sein de la mafia russe.\n\nLes milices loyalistes sont méprisées par la population, haïes des indépendantistes et suspectes aux yeux des Russes. Bras armé du gouvernement provisoire, elles gardent les bâtiments secondaires et maintiennent mal l'ordre. Corruption et désertions. Kardanov se confie vite à des étrangers respectueux : il parle d'un mafieux drogué qui évoquait un « prince-démon » et un « Grand Jeu » avant de disparaître, et des crucifixions macabres des hommes de Sergeï.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-commandant-mourad-kardanov-6",
+       "nom": "Commandant Mourad Kardanov",
+       "source": "Milices loyalistes (caserne Karpinka)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 5,
+        "vo": 6,
+        "pr": 4,
+        "foi": 3
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Revolver petit calibre",
+         "att": 6,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 4,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 2+, Combat 1 (couteaux 2), Corps à corps 2, Défense 2, Savoir militaire 1 (armée tchétchène 3+), Tir 1 (armes de poing 3)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Tchétchène de 35 ans, patriote athée, convaincu que l'avenir est avec Moscou : un traître pour tous. Il a échappé à une dizaine d'attentats et perdu toute sa famille. Méprise les salafistes, les indépendantistes et les deux mafias. Bon contact avec l'hôpital Khankala, s'entend avec Bokonov sans s'y fier. Fait vite confiance aux étrangers respectueux."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-sergei-vladimirovitch-lewenski-6",
+       "nom": "Sergeï Vladimirovitch Lewenski",
+       "source": "Représentant de Nisroch, chef de la mafia russe locale",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 5,
+        "vo": 5,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Revolver gros calibre",
+         "att": 5,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 5,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3+, Combat 1 (couteaux 2+), Corps à corps 1+, Culture générale 1+ (religion catholique 3), Défense 2, Discrétion 1+, Discussion 3, Enquête 2+, Fouille 3, Savoir occulte 1+ (satanisme 2), Tir 1+ (armes de poing 2+), Torture 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Polonais de 36 ans, enfant des rues de Gdansk. Tient le Vedeno, une quarantaine d'établissements rue Pabody et une dizaine à Kalinine : toutes les bandes russes lui reversent leur part, en liquide ou en USDT. Guerre totale contre Alkhazurov, qu'il s'est juré de crucifier lui-même (il le sait démon). Catholique superstitieux, il a vendu son âme à Strachnoff et le regrette amèrement : il prie seul, ivre, devant des icônes."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc7",
+     "nom": "7. Stade Dinamo, camp des contractuels",
+     "lieu": "Stade Dinamo",
+     "notes": "PNJ : sergent Tuomas Holpainen (Nightwish), commandant Vladimir Blakanov (Dubitchou), colonel Bokonov.\nLiens : mafia russe, forces russes, hôpital Sakaline.\nPreuves : des anges de Georges ; l'intime conviction d'anges chez les volontaires djihadistes et de démons dans la mafia tchétchène.\n\nUne cour des miracles paranoïaque : attentats et règlements de comptes quotidiens. Une cinquantaine de compagnies rivales, de cent à plusieurs centaines d'hommes, dont la moitié en opération à tout moment. Beaucoup sont d'anciens détenus recrutés en prison, payés à la tête et filmés par leurs propres drones pour toucher la prime. Le reste du temps : trafics, rue Pabody, raids meurtriers chez les musulmans.\n\nOctobre Rouge (Tuomas) et Saint-Georges (Blakanov) campent aux deux bouts du stade et se haïssent. Entrer chez Octobre Rouge ne demande aucune sélection, mais un bizutage en première ligne, lors d'une descente chez les indépendantistes, sous l'œil de vétérans (plus de 80 % de pertes). Devenus potes, les PJ finissent au bar Vedeno avec Tuomas, qui peut les présenter à Sergeï. Blakanov, lui, invite volontiers des PJ philosophes à ses soirées de thé avec le docteur Tarkov.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-colonel-piotr-sergeievitch-bokonov-7",
+       "nom": "Colonel Piotr Sergeïevitch Bokonov",
+       "source": "Officier russe chargé des relations avec le gouvernement provisoire",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 5,
+        "pe": 5,
+        "vo": 5,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "Fusil-mitrailleur",
+         "att": 6,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 4,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Combat 1 (couteaux 2), Corps à corps 1+, Défense 2, Fouille 3, Intimidation 2+, Savoir militaire 2 (armée russe 4), Tir 1 (armes automatiques 3)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Russe de 47 ans, militaire arriviste et sans scrupules, plus souvent au bureau qu'au front. Agnostique, il joue l'orthodoxe pratiquant auprès du pope Vlassov. Il peut ouvrir des portes aux PJ s'il y trouve un intérêt politique ou financier. Il reçoit régulièrement de Lewenski un virement en cryptomonnaie, sans l'avoir jamais rencontré, et garde des archives compromettantes (photos des rituels de Sergeï) sur un disque dur, dans un coffre en ville."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-nightwish-sergent-tuomas-holpainen-7",
+       "nom": "Nightwish (sergent Tuomas Holpainen)",
+       "source": "Ange de Georges, grade 2 (compagnie Octobre Rouge)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 13,
+        "ag": 11,
+        "pe": 6,
+        "vo": 7,
+        "pr": 4,
+        "foi": 7
+       },
+       "def": 9,
+       "prot": 0,
+       "pfFix": 10,
+       "pp": 28,
+       "seuilsFix": [
+        9,
+        19,
+        28,
+        38
+       ],
+       "armes": [
+        {
+         "n": "Couteau de combat",
+         "att": 16,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        },
+        {
+         "n": "Fusil-mitrailleur",
+         "att": 7,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Arme exaltée",
+         "r": 11
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 10
+        },
+        {
+         "n": "Augmentation de Force",
+         "r": 6
+        },
+        {
+         "n": "Champ de force",
+         "r": 9
+        },
+        {
+         "n": "Colère divine",
+         "r": 4
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 10
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Combat 8, Corps à corps 6, Défense 4+, Discussion 3+, Fouille 5, Médecine 4, Savoir militaire 5 (mercenaires 6), Survie 3 (urbain 6+), Tir 3+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Estonien de 27 ans, stalinien convaincu : tout plutôt que l'islam. Commande les deux cents hommes d'Octobre Rouge, compagnie fière et détestée, en guerre ouverte avec celle de Saint-Georges. Recrute n'importe qui, bizutage en première ligne compris. Très lié à la mafia russe : il peut présenter les PJ à Sergeï."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-dubitchou-commandant-vladimir-ilitch-bla-7",
+       "nom": "Dubitchou (commandant Vladimir Ilitch Blakanov)",
+       "source": "Ange de Georges, grade 3 (compagnie Saint-Georges)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 13,
+        "ag": 13,
+        "pe": 8,
+        "vo": 9,
+        "pr": 6,
+        "foi": 7
+       },
+       "def": 15,
+       "prot": 0,
+       "pfFix": 11,
+       "pp": 43,
+       "seuilsFix": [
+        9,
+        19,
+        28,
+        38
+       ],
+       "armes": [
+        {
+         "n": "Sabre",
+         "att": 18,
+         "prec": 0,
+         "puis": 2,
+         "melee": true
+        },
+        {
+         "n": "Fusil-mitrailleur",
+         "att": 11,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Arme exaltée",
+         "r": 15
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 15
+        },
+        {
+         "n": "Augmentation de Force",
+         "r": 10
+        },
+        {
+         "n": "Champ de force",
+         "r": 15
+        },
+        {
+         "n": "Colère divine",
+         "r": 7
+        },
+        {
+         "n": "Conversion physique",
+         "r": 12
+        },
+        {
+         "n": "Décharge électrique",
+         "r": 14
+        },
+        {
+         "n": "Trait d'énergie",
+         "r": 15
+        },
+        {
+         "n": "Vitesse",
+         "r": 12
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 6
+        }
+       ],
+       "talents": "Combat 9, Corps à corps 8, Défense 7+, Discussion 5+, Fouille 7, Médecine 6, Savoir criminel 2 (mafia russe 4), Savoir militaire 5 (mercenaires 6), Survie 5 (urbain 9), Tir 5+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Ukrainien de 49 ans, ange de Georges qui a refusé la retraite et le changement d'archange, protégé par l'Église orthodoxe : il mène une croisade panslave. Chef de la compagnie la plus grosse et la plus disciplinée du stade Dinamo. Cynique et cruel : tout est permis à ses hommes s'ils se battent bien. Soirées de thé avec le docteur Tarkov. Méprise Tuomas."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-sergei-vladimirovitch-lewenski-7",
+       "nom": "Sergeï Vladimirovitch Lewenski",
+       "source": "Représentant de Nisroch, chef de la mafia russe locale",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 5,
+        "vo": 5,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Revolver gros calibre",
+         "att": 5,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 5,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3+, Combat 1 (couteaux 2+), Corps à corps 1+, Culture générale 1+ (religion catholique 3), Défense 2, Discrétion 1+, Discussion 3, Enquête 2+, Fouille 3, Savoir occulte 1+ (satanisme 2), Tir 1+ (armes de poing 2+), Torture 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Polonais de 36 ans, enfant des rues de Gdansk. Tient le Vedeno, une quarantaine d'établissements rue Pabody et une dizaine à Kalinine : toutes les bandes russes lui reversent leur part, en liquide ou en USDT. Guerre totale contre Alkhazurov, qu'il s'est juré de crucifier lui-même (il le sait démon). Catholique superstitieux, il a vendu son âme à Strachnoff et le regrette amèrement : il prie seul, ivre, devant des icônes."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-docteur-christian-allanovitch-tarkov-7",
+       "nom": "Docteur Christian Allanovitch Tarkov",
+       "source": "Directeur de l'hôpital Sakaline (ONG occidentales)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 7,
+        "pr": 3,
+        "foi": 4
+       },
+       "def": 3,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 2, Défense 1+, Discussion 3+, Hobby (marxisme-léninisme) 3+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "31 ans, marxiste désabusé. Son hôpital accueille tout le monde, sans arme ; il a mis fin aux règlements de comptes en refusant les patients de la faction fautive. Adore débattre (thé avec Blakanov). Prêt à partager ses photos et témoignages, sur disque chiffré, avec qui garantit son anonymat."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-sc7-ch1",
+       "q": "Les PJ s'engagent-ils chez Octobre Rouge ?",
+       "opts": [
+        {
+         "t": "Oui, ils passent le bizutage",
+         "suite": "Descente meurtrière chez les indépendantistes. Ils sont acceptés s'ils survivent et se montrent impitoyables. Tuomas les mène au Vedeno et à Sergeï."
+        },
+        {
+         "t": "Non, ils restent observateurs",
+         "suite": "Contacts plus froids. Il faudra une autre porte d'entrée vers la mafia russe."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc8",
+     "nom": "8. Rue Pabody, quartier chaud prorusse",
+     "lieu": "Rue Pabody et bar Vedeno",
+     "notes": "PNJ : Sergeï Lewenski.\nLiens : Nisroch, forces russes, contractuels.\nPreuves : activités sataniques dans les mafias musulmane et russe.\n\nLe centre du quartier chaud. La violence y est contenue par les mafieux, soucieux de leurs affaires. Le Vedeno (bar, bordel, restaurant, salle de jeux en ligne, fumerie) accueille contractuels, Tchétchènes, quelques militaires et des « touristes de guerre » venus faire des vidéos. Sergeï le tient d'une main de fer.\n\nSergeï est la pièce maîtresse. Il peut mener les PJ à Nisroch, et son témoignage, enregistré proprement ou porté en France par lui-même, réussit la mission. Il est toujours escorté d'une dizaine d'hommes et se déplace en blindé, sous un drone d'escorte. Face au surnaturel, il panique, peut se confesser à des anges et, s'il les sait anges, il voudra traquer Alkhazurov avec eux pour sauver son âme.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-sergei-vladimirovitch-lewenski-8",
+       "nom": "Sergeï Vladimirovitch Lewenski",
+       "source": "Représentant de Nisroch, chef de la mafia russe locale",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 5,
+        "vo": 5,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Revolver gros calibre",
+         "att": 5,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 5,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3+, Combat 1 (couteaux 2+), Corps à corps 1+, Culture générale 1+ (religion catholique 3), Défense 2, Discrétion 1+, Discussion 3, Enquête 2+, Fouille 3, Savoir occulte 1+ (satanisme 2), Tir 1+ (armes de poing 2+), Torture 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Polonais de 36 ans, enfant des rues de Gdansk. Tient le Vedeno, une quarantaine d'établissements rue Pabody et une dizaine à Kalinine : toutes les bandes russes lui reversent leur part, en liquide ou en USDT. Guerre totale contre Alkhazurov, qu'il s'est juré de crucifier lui-même (il le sait démon). Catholique superstitieux, il a vendu son âme à Strachnoff et le regrette amèrement : il prie seul, ivre, devant des icônes."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-nisroch-nickolai-strachnoff-8",
+       "nom": "Nisroch (Nickolaï Strachnoff)",
+       "source": "Prince-démon « à la retraite », oligarque moscovite",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Aucune caractéristique dans le livre",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le plus récemment promu des princes-démons. Il s'ennuyait : il vit en humain en Russie depuis des années, a laissé son empire infernal à Trads et ne répond plus aux convocations du Conseil. Fortune bâtie sur les privatisations des années 1990, conglomérat défense-médias-énergie, société militaire privée Volkhov, retour au trafic de drogue : « le cruel ». Marié depuis 1996 à Loubiana, père de famille. Hors combat : c'est un prince-démon."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-el-borak-abubakar-alkhazurov-le-raboteur-8",
+       "nom": "El Borak (Abubakar Alkhazurov, « le raboteur »)",
+       "source": "Démon de Majûj, grade 2, caïd de la mafia tchétchène",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 7,
+        "ag": 10,
+        "pe": 4,
+        "vo": 7,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 11,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 20,
+       "seuilsFix": [
+        5,
+        11,
+        16,
+        22
+       ],
+       "armes": [
+        {
+         "n": "Rabot électrique",
+         "att": 16,
+         "prec": -3,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Pistolet",
+         "att": 8,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 5
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 6
+        },
+        {
+         "n": "Barbarie",
+         "r": 10
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Détection du danger",
+         "r": 5
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 3
+        },
+        {
+         "n": "Peur",
+         "r": 5
+        }
+       ],
+       "talents": "Combat 6 (armes improvisées 8), Corps à corps 7, Défense 5+, Discussion 4+, Fouille 3, Médecine 3, Savoir criminel 5+, Tir 3 (armes de poing 4), Torture 8",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Tchétchène de 25 ans, tyran du quartier de la rue Lénine et dernier démon musulman survivant de Groznyï. Il défigure au rabot électrique ceux qui enfreignent ses règles et diffuse les vidéos sur Telegram. Fou à la perversité sans bornes, mais pas idiot : jamais deux nuits au même endroit, jamais de téléphone sur lui, toujours au moins dix gardes du corps drogués."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-sc8-ch1",
+       "q": "Que deviennent Sergeï et son témoignage ?",
+       "opts": [
+        {
+         "t": "Témoignage enregistré",
+         "suite": "Preuve solide pour la mission. Il peut encore les guider vers Nisroch. Attention à la copie : un fichier, ça se perd, ça se pirate, ça se « deepfake » aux yeux d'un Conseil sceptique."
+        },
+        {
+         "t": "Sergeï ramené en France",
+         "suite": "Mission réussie en soi. Nisroch apprendra vite la défection."
+        },
+        {
+         "t": "Il les accompagne à Moscou",
+         "suite": "Approche de Nisroch facilitée. Il espère son salut."
+        },
+        {
+         "t": "Il est tué ou s'enfuit",
+         "suite": "La piste principale est perdue. Il faudra les archives de Bokonov ou les photos de Tarkov."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc9",
+     "nom": "9. Kalinine, quartier chaud des troupes russes",
+     "lieu": "Quartier Kalinine",
+     "notes": "PNJ : Sergeï Lewenski. Liens et preuves : comme rue Pabody.\n\nLa version luxe et très protégée de la rue Pabody : bordels, salles de jeux, fumeries et bars à chicha chics, gardés à tour de rôle par les troupes russes. Un Las Vegas post-apocalyptique où l'on paie en roubles, en dollars ou en USDT. Sergeï y soigne ses relations avec officiers et soldats : une dizaine d'établissements lui appartiennent.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-sergei-vladimirovitch-lewenski-9",
+       "nom": "Sergeï Vladimirovitch Lewenski",
+       "source": "Représentant de Nisroch, chef de la mafia russe locale",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 5,
+        "vo": 5,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Revolver gros calibre",
+         "att": 5,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 5,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3+, Combat 1 (couteaux 2+), Corps à corps 1+, Culture générale 1+ (religion catholique 3), Défense 2, Discrétion 1+, Discussion 3, Enquête 2+, Fouille 3, Savoir occulte 1+ (satanisme 2), Tir 1+ (armes de poing 2+), Torture 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Polonais de 36 ans, enfant des rues de Gdansk. Tient le Vedeno, une quarantaine d'établissements rue Pabody et une dizaine à Kalinine : toutes les bandes russes lui reversent leur part, en liquide ou en USDT. Guerre totale contre Alkhazurov, qu'il s'est juré de crucifier lui-même (il le sait démon). Catholique superstitieux, il a vendu son âme à Strachnoff et le regrette amèrement : il prie seul, ivre, devant des icônes."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc10",
+     "nom": "10. Basilique Saint-Georges",
+     "lieu": "Basilique Saint Georges",
+     "notes": "PNJ : pope Vlassov.\nLiens : forces russes, contractuels.\nPreuves : rituels sataniques dans la mafia russe ; soupçons de démons dans la mafia tchétchène ; anges chez les volontaires djihadistes et dans les forces russes.\n\nLe vieux pope a tout vu et ne s'étonne plus de rien. Gardien d'une mine de confessions, il se ferme comme une huître devant des Occidentaux qui semblent connaître le Grand Jeu, et refuse de pactiser avec les « papistes ». Seul un roleplay intense lui fait dire ce qu'il sait.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-pope-vlassov-10",
+       "nom": "Pope Vlassov",
+       "source": "Basilique Saint-Georges",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 3,
+        "pe": 4,
+        "vo": 7,
+        "pr": 6,
+        "foi": 7
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 2+, Défense 2, Discussion 3+, Métier (pope) 3+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Ukrainien de 55 ans, survivant de toutes les persécutions. Il connaît le Grand Jeu, sait que Tuomas et Vladimir sont des anges (et Stransky, qu'il évite comme « papiste ») et garde le secret par égard pour les anges orphelins de Georges. Confessions à foison : bizarreries de la bande à Sergeï, comportements anormaux de Mohamed Islam."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc11",
+     "nom": "11. Mosquée Al Cairo, modérée",
+     "lieu": "Mosquée Al Cairo et cafés voisins",
+     "notes": "PNJ : imam Mohammed Vasnadov.\nLiens : forces russes, mosquée Al Watan, gouvernement provisoire, milices loyalistes.\nPreuves : anges chez les volontaires djihadistes ; soupçons de démons musulmans chez les mafieux tchétchènes ; intime conviction de démons chrétiens chez les mafieux russes.\n\nLe QG des musulmans modérés, entre indépendantistes et loyalistes. Les débats sont vifs, mais ne débordent jamais, grâce au respect qu'inspire l'imam. Sécurité faible. C'est la meilleure porte d'entrée vers le monde tchétchène non gouvernemental et ses éléments durs. Vasnadov peut organiser un entretien avec à peu près n'importe qui, Mohamed Islam compris, s'il y voit un pas vers la paix.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-imam-mohammed-vasnadov-11",
+       "nom": "Imam Mohammed Vasnadov",
+       "source": "Mosquée Al Cairo (modérée)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 3,
+        "pe": 4,
+        "vo": 6,
+        "pr": 5,
+        "foi": 5
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 1+, Défense 2+, Discussion 3, Métier (imam) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Ossète de 47 ans, petit imam espiègle au charisme saisissant, respecté de tous : aucune frappe n'a jamais touché sa mosquée. Partisan d'une paix négociée. Il sait que Mohamed Islam et ses hommes sont des « soufis guerriers » (pas des anges, selon lui), soupçonne des démons chez les mafieux tchétchènes et voit en Sergeï un djinn malsain. Peut organiser presque n'importe quel entretien."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-cat-mohamed-islam-11",
+       "nom": "Cat (Mohamed Islam)",
+       "source": "Ange de Khalid, grade 2 (mosquée Al Watan)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 8,
+        "pr": 5,
+        "foi": 13
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 20,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Tulwar magique",
+         "att": 16,
+         "prec": 2,
+         "puis": 8,
+         "melee": true
+        },
+        {
+         "n": "Fusil-mitrailleur",
+         "att": 6,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Champ de force",
+         "r": 4
+        },
+        {
+         "n": "Colère de Dieu",
+         "r": 6
+        },
+        {
+         "n": "Conversion physique",
+         "r": 2
+        },
+        {
+         "n": "Détection des ennemis",
+         "r": 6
+        },
+        {
+         "n": "Détection du mal",
+         "r": 8
+        },
+        {
+         "n": "Esquive acrobatique",
+         "r": 2
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Combat 3 (épées 8), Corps à corps 3, Défense 6, Discrétion 4, Tir 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Daghestanais de 28 ans, 1,95 m. Chef incontesté de la mosquée salafiste Al Watan. Fanatique : tout non-salafiste est une créature du Malin. Cloîtré dans sa mosquée, il n'en sort que pour des attaques discrètes. Voit des démons partout : inutile pour l'enquête, mais partant pour toute expédition punitive."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc12",
+     "nom": "12. Rue Lénine, quartier chaud indépendantiste",
+     "lieu": "Quartier de la rue Lénine",
+     "notes": "PNJ : Abubakar Alkhazurov (El Borak).\nLiens : milices loyalistes, combattants indépendantistes, quartier Musorova.\nPreuves : des démons dans la mafia ; soupçons d'anges chez les volontaires et de démons dans la mafia russe.\n\nL'enfer sur terre : le pire de la mafia tchétchène, des survivants noyés dans le vice, des ruffians de tout poil. Une ville dans la ville, avec ses lois. Tout le monde est surarmé et les solitaires ne font pas long feu. Alkhazurov règne par la terreur et filme ses punitions pour les diffuser sur Telegram : ses bavures nourrissent sa légende. Il s'allie volontiers à qui veut détruire ou capturer Sergeï. Tuer ce démon peut plaire à Sergeï, qui rêve de le crucifier, et compter dans le bilan face à Nisroch.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-sergei-vladimirovitch-lewenski-12",
+       "nom": "Sergeï Vladimirovitch Lewenski",
+       "source": "Représentant de Nisroch, chef de la mafia russe locale",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 5,
+        "vo": 5,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Revolver gros calibre",
+         "att": 5,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 5,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3+, Combat 1 (couteaux 2+), Corps à corps 1+, Culture générale 1+ (religion catholique 3), Défense 2, Discrétion 1+, Discussion 3, Enquête 2+, Fouille 3, Savoir occulte 1+ (satanisme 2), Tir 1+ (armes de poing 2+), Torture 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Polonais de 36 ans, enfant des rues de Gdansk. Tient le Vedeno, une quarantaine d'établissements rue Pabody et une dizaine à Kalinine : toutes les bandes russes lui reversent leur part, en liquide ou en USDT. Guerre totale contre Alkhazurov, qu'il s'est juré de crucifier lui-même (il le sait démon). Catholique superstitieux, il a vendu son âme à Strachnoff et le regrette amèrement : il prie seul, ivre, devant des icônes."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-nisroch-nickolai-strachnoff-12",
+       "nom": "Nisroch (Nickolaï Strachnoff)",
+       "source": "Prince-démon « à la retraite », oligarque moscovite",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Aucune caractéristique dans le livre",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le plus récemment promu des princes-démons. Il s'ennuyait : il vit en humain en Russie depuis des années, a laissé son empire infernal à Trads et ne répond plus aux convocations du Conseil. Fortune bâtie sur les privatisations des années 1990, conglomérat défense-médias-énergie, société militaire privée Volkhov, retour au trafic de drogue : « le cruel ». Marié depuis 1996 à Loubiana, père de famille. Hors combat : c'est un prince-démon."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-el-borak-abubakar-alkhazurov-le-raboteur-12",
+       "nom": "El Borak (Abubakar Alkhazurov, « le raboteur »)",
+       "source": "Démon de Majûj, grade 2, caïd de la mafia tchétchène",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 7,
+        "ag": 10,
+        "pe": 4,
+        "vo": 7,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 11,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 20,
+       "seuilsFix": [
+        5,
+        11,
+        16,
+        22
+       ],
+       "armes": [
+        {
+         "n": "Rabot électrique",
+         "att": 16,
+         "prec": -3,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Pistolet",
+         "att": 8,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 5
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 6
+        },
+        {
+         "n": "Barbarie",
+         "r": 10
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Détection du danger",
+         "r": 5
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 3
+        },
+        {
+         "n": "Peur",
+         "r": 5
+        }
+       ],
+       "talents": "Combat 6 (armes improvisées 8), Corps à corps 7, Défense 5+, Discussion 4+, Fouille 3, Médecine 3, Savoir criminel 5+, Tir 3 (armes de poing 4), Torture 8",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Tchétchène de 25 ans, tyran du quartier de la rue Lénine et dernier démon musulman survivant de Groznyï. Il défigure au rabot électrique ceux qui enfreignent ses règles et diffuse les vidéos sur Telegram. Fou à la perversité sans bornes, mais pas idiot : jamais deux nuits au même endroit, jamais de téléphone sur lui, toujours au moins dix gardes du corps drogués."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-sc12-ch1",
+       "q": "Quelle attitude face à Alkhazurov ?",
+       "opts": [
+        {
+         "t": "Alliance contre Sergeï",
+         "suite": "Il fournit hommes et informations. Les PJ risquent de perdre leur témoin principal."
+        },
+        {
+         "t": "Ils l'éliminent",
+         "suite": "Combat sanglant contre ses gardes. Sergeï leur en sera reconnaissant."
+        },
+        {
+         "t": "Ils l'évitent",
+         "suite": "Pas de conflit immédiat. Il fait surveiller ces étrangers."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc13",
+     "nom": "13. Mosquée Al Watan, mosquée salafiste",
+     "lieu": "Mosquée Al Watan",
+     "notes": "PNJ : Mohamed Islam (Cat).\nLiens : combattants indépendantistes, mosquée Al Cairo, hôpital Khankala.\nPreuves : des anges musulmans chez les volontaires djihadistes.\n\nUne forteresse de l'intégrisme, financée par des associations caritatives du Golfe, populaire grâce à son aide matérielle et à ses prêches véhéments diffusés sur Telegram. Mohamed Islam, jugé extrémiste même par ses coreligionnaires, n'aidera pas l'enquête. Mais il participera à toute action punitive contre une cible non salafiste présentée comme démoniaque (Alkhazurov, Sergeï…). La visite peut tourner au combat si les PJ se montrent « impies ».",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-sergei-vladimirovitch-lewenski-13",
+       "nom": "Sergeï Vladimirovitch Lewenski",
+       "source": "Représentant de Nisroch, chef de la mafia russe locale",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 5,
+        "vo": 5,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Revolver gros calibre",
+         "att": 5,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 5,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3+, Combat 1 (couteaux 2+), Corps à corps 1+, Culture générale 1+ (religion catholique 3), Défense 2, Discrétion 1+, Discussion 3, Enquête 2+, Fouille 3, Savoir occulte 1+ (satanisme 2), Tir 1+ (armes de poing 2+), Torture 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Polonais de 36 ans, enfant des rues de Gdansk. Tient le Vedeno, une quarantaine d'établissements rue Pabody et une dizaine à Kalinine : toutes les bandes russes lui reversent leur part, en liquide ou en USDT. Guerre totale contre Alkhazurov, qu'il s'est juré de crucifier lui-même (il le sait démon). Catholique superstitieux, il a vendu son âme à Strachnoff et le regrette amèrement : il prie seul, ivre, devant des icônes."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-el-borak-abubakar-alkhazurov-le-raboteur-13",
+       "nom": "El Borak (Abubakar Alkhazurov, « le raboteur »)",
+       "source": "Démon de Majûj, grade 2, caïd de la mafia tchétchène",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 7,
+        "ag": 10,
+        "pe": 4,
+        "vo": 7,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 11,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 20,
+       "seuilsFix": [
+        5,
+        11,
+        16,
+        22
+       ],
+       "armes": [
+        {
+         "n": "Rabot électrique",
+         "att": 16,
+         "prec": -3,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Pistolet",
+         "att": 8,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 5
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 6
+        },
+        {
+         "n": "Barbarie",
+         "r": 10
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Détection du danger",
+         "r": 5
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 3
+        },
+        {
+         "n": "Peur",
+         "r": 5
+        }
+       ],
+       "talents": "Combat 6 (armes improvisées 8), Corps à corps 7, Défense 5+, Discussion 4+, Fouille 3, Médecine 3, Savoir criminel 5+, Tir 3 (armes de poing 4), Torture 8",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Tchétchène de 25 ans, tyran du quartier de la rue Lénine et dernier démon musulman survivant de Groznyï. Il défigure au rabot électrique ceux qui enfreignent ses règles et diffuse les vidéos sur Telegram. Fou à la perversité sans bornes, mais pas idiot : jamais deux nuits au même endroit, jamais de téléphone sur lui, toujours au moins dix gardes du corps drogués."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-cat-mohamed-islam-13",
+       "nom": "Cat (Mohamed Islam)",
+       "source": "Ange de Khalid, grade 2 (mosquée Al Watan)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 8,
+        "pr": 5,
+        "foi": 13
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 20,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Tulwar magique",
+         "att": 16,
+         "prec": 2,
+         "puis": 8,
+         "melee": true
+        },
+        {
+         "n": "Fusil-mitrailleur",
+         "att": 6,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Champ de force",
+         "r": 4
+        },
+        {
+         "n": "Colère de Dieu",
+         "r": 6
+        },
+        {
+         "n": "Conversion physique",
+         "r": 2
+        },
+        {
+         "n": "Détection des ennemis",
+         "r": 6
+        },
+        {
+         "n": "Détection du mal",
+         "r": 8
+        },
+        {
+         "n": "Esquive acrobatique",
+         "r": 2
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Combat 3 (épées 8), Corps à corps 3, Défense 6, Discrétion 4, Tir 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Daghestanais de 28 ans, 1,95 m. Chef incontesté de la mosquée salafiste Al Watan. Fanatique : tout non-salafiste est une créature du Malin. Cloîtré dans sa mosquée, il n'en sort que pour des attaques discrètes. Voit des démons partout : inutile pour l'enquête, mais partant pour toute expédition punitive."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc14",
+     "nom": "14. Hôpital Sakaline, ONG occidentales",
+     "lieu": "Hôpital Sakaline",
+     "notes": "PNJ : docteur Christian Tarkov.\nLiens : gouvernement provisoire, milices loyalistes, forces russes.\nPreuves : la perversité d'Alkhazurov, les rituels sataniques de Sergeï, le fanatisme de Mohamed Islam.\n\nUn havre de paix financé par des ONG et l'Union européenne : tous les patients sont admis, aucune arme n'entre. Le personnel international est épuisé, mais le moral tient. Tarkov partage volontiers sa collection de photos et de témoignages, stockée sur un disque chiffré, avec des libres penseurs qui garantissent son anonymat. Une mine de preuves.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-sergei-vladimirovitch-lewenski-14",
+       "nom": "Sergeï Vladimirovitch Lewenski",
+       "source": "Représentant de Nisroch, chef de la mafia russe locale",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 5,
+        "vo": 5,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Revolver gros calibre",
+         "att": 5,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 5,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3+, Combat 1 (couteaux 2+), Corps à corps 1+, Culture générale 1+ (religion catholique 3), Défense 2, Discrétion 1+, Discussion 3, Enquête 2+, Fouille 3, Savoir occulte 1+ (satanisme 2), Tir 1+ (armes de poing 2+), Torture 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Polonais de 36 ans, enfant des rues de Gdansk. Tient le Vedeno, une quarantaine d'établissements rue Pabody et une dizaine à Kalinine : toutes les bandes russes lui reversent leur part, en liquide ou en USDT. Guerre totale contre Alkhazurov, qu'il s'est juré de crucifier lui-même (il le sait démon). Catholique superstitieux, il a vendu son âme à Strachnoff et le regrette amèrement : il prie seul, ivre, devant des icônes."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-el-borak-abubakar-alkhazurov-le-raboteur-14",
+       "nom": "El Borak (Abubakar Alkhazurov, « le raboteur »)",
+       "source": "Démon de Majûj, grade 2, caïd de la mafia tchétchène",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 7,
+        "ag": 10,
+        "pe": 4,
+        "vo": 7,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 11,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 20,
+       "seuilsFix": [
+        5,
+        11,
+        16,
+        22
+       ],
+       "armes": [
+        {
+         "n": "Rabot électrique",
+         "att": 16,
+         "prec": -3,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Pistolet",
+         "att": 8,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 5
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 6
+        },
+        {
+         "n": "Barbarie",
+         "r": 10
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Détection du danger",
+         "r": 5
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 3
+        },
+        {
+         "n": "Peur",
+         "r": 5
+        }
+       ],
+       "talents": "Combat 6 (armes improvisées 8), Corps à corps 7, Défense 5+, Discussion 4+, Fouille 3, Médecine 3, Savoir criminel 5+, Tir 3 (armes de poing 4), Torture 8",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Tchétchène de 25 ans, tyran du quartier de la rue Lénine et dernier démon musulman survivant de Groznyï. Il défigure au rabot électrique ceux qui enfreignent ses règles et diffuse les vidéos sur Telegram. Fou à la perversité sans bornes, mais pas idiot : jamais deux nuits au même endroit, jamais de téléphone sur lui, toujours au moins dix gardes du corps drogués."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-cat-mohamed-islam-14",
+       "nom": "Cat (Mohamed Islam)",
+       "source": "Ange de Khalid, grade 2 (mosquée Al Watan)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 8,
+        "pr": 5,
+        "foi": 13
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 20,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Tulwar magique",
+         "att": 16,
+         "prec": 2,
+         "puis": 8,
+         "melee": true
+        },
+        {
+         "n": "Fusil-mitrailleur",
+         "att": 6,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Champ de force",
+         "r": 4
+        },
+        {
+         "n": "Colère de Dieu",
+         "r": 6
+        },
+        {
+         "n": "Conversion physique",
+         "r": 2
+        },
+        {
+         "n": "Détection des ennemis",
+         "r": 6
+        },
+        {
+         "n": "Détection du mal",
+         "r": 8
+        },
+        {
+         "n": "Esquive acrobatique",
+         "r": 2
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Combat 3 (épées 8), Corps à corps 3, Défense 6, Discrétion 4, Tir 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Daghestanais de 28 ans, 1,95 m. Chef incontesté de la mosquée salafiste Al Watan. Fanatique : tout non-salafiste est une créature du Malin. Cloîtré dans sa mosquée, il n'en sort que pour des attaques discrètes. Voit des démons partout : inutile pour l'enquête, mais partant pour toute expédition punitive."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-docteur-christian-allanovitch-tarkov-14",
+       "nom": "Docteur Christian Allanovitch Tarkov",
+       "source": "Directeur de l'hôpital Sakaline (ONG occidentales)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 7,
+        "pr": 3,
+        "foi": 4
+       },
+       "def": 3,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 2, Défense 1+, Discussion 3+, Hobby (marxisme-léninisme) 3+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "31 ans, marxiste désabusé. Son hôpital accueille tout le monde, sans arme ; il a mis fin aux règlements de comptes en refusant les patients de la faction fautive. Adore débattre (thé avec Blakanov). Prêt à partager ses photos et témoignages, sur disque chiffré, avec qui garantit son anonymat."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc15",
+     "nom": "15. Hôpital Khankala, ONG musulmanes",
+     "lieu": "Hôpital Khankala",
+     "notes": "PNJ : Nouredine El Khâdi (Ahmed).\nLiens : milices loyalistes, mosquée Al Cairo, combattants indépendantistes, gouvernement provisoire.\nPreuves : les exactions sordides d'Alkhazurov ; des anges au sein des deux camps politiques.\n\nLe pendant musulman de Sakaline, financé par plusieurs États et ONG : chaque donateur impose sa version de l'islam et l'hôpital est mal dirigé. Il n'admet que les patients approuvés par les volontaires qui le « protègent ». Racket, corruption, trafics : la mafia tchétchène y entre discrètement.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-el-borak-abubakar-alkhazurov-le-raboteur-15",
+       "nom": "El Borak (Abubakar Alkhazurov, « le raboteur »)",
+       "source": "Démon de Majûj, grade 2, caïd de la mafia tchétchène",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 7,
+        "ag": 10,
+        "pe": 4,
+        "vo": 7,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 11,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 20,
+       "seuilsFix": [
+        5,
+        11,
+        16,
+        22
+       ],
+       "armes": [
+        {
+         "n": "Rabot électrique",
+         "att": 16,
+         "prec": -3,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Pistolet",
+         "att": 8,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 5
+        },
+        {
+         "n": "Arts martiaux",
+         "r": 6
+        },
+        {
+         "n": "Barbarie",
+         "r": 10
+        },
+        {
+         "n": "Cauchemar",
+         "r": 6
+        },
+        {
+         "n": "Détection du danger",
+         "r": 5
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 3
+        },
+        {
+         "n": "Peur",
+         "r": 5
+        }
+       ],
+       "talents": "Combat 6 (armes improvisées 8), Corps à corps 7, Défense 5+, Discussion 4+, Fouille 3, Médecine 3, Savoir criminel 5+, Tir 3 (armes de poing 4), Torture 8",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Tchétchène de 25 ans, tyran du quartier de la rue Lénine et dernier démon musulman survivant de Groznyï. Il défigure au rabot électrique ceux qui enfreignent ses règles et diffuse les vidéos sur Telegram. Fou à la perversité sans bornes, mais pas idiot : jamais deux nuits au même endroit, jamais de téléphone sur lui, toujours au moins dix gardes du corps drogués."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-ahmed-nouredine-el-khadi-15",
+       "nom": "Ahmed (Nouredine El Khâdi)",
+       "source": "Ange de Hassan, grade 2 (hôpital Khankala)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 5,
+        "pe": 7,
+        "vo": 10,
+        "pr": 9,
+        "foi": 9
+       },
+       "def": 7,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 20,
+       "seuilsFix": [
+        5,
+        11,
+        16,
+        22
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 6
+        },
+        {
+         "n": "Détection du mal",
+         "r": 8
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 5
+        },
+        {
+         "n": "Télépathie",
+         "r": 6
+        },
+        {
+         "n": "Tolérance",
+         "r": 7
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 5
+        }
+       ],
+       "talents": "Baratin 4, Culture générale 3 (islam 8), Défense 3+, Discussion 7, Médecine 4, Séduction 2+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Marocain de 48 ans, frêle. Dirige l'hôpital musulman sous les ordres de Salaam, mais passe son temps en palabres avec les factions et les donateurs. Déteste les armes, noie son stress dans l'alcool (mains tremblantes, collyre). Sait que Hajj Zoumana, Sysoyev et Mohamed Islam sont des anges."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc16",
+     "nom": "16. Musorova, quartier indépendantiste",
+     "lieu": "Quartier Musorova",
+     "notes": "PNJ : Hajj Zoumana (Sternberg).\nLiens : mosquée Al Watan, mosquée Al Cairo, hôpital Khankala, milices loyalistes.\nPreuves : des anges de Hassan ; soupçons de démons de Ouikka chez les combattants des montagnes.\n\nUn quasi-havre indépendantiste où l'armée russe entre rarement. Les combattants y viennent voir leur famille et se reposer. C'est la représentation diplomatique officieuse du camp indépendantiste, tolérée par les anges de Hassan et par le colonel Bokonov. La neutralité de façade n'empêche pas les trafics. Un Occidental ou un prorusse seul a peu de chances d'en ressortir vivant.\n\nSi les PJ veulent chasser les démons de Ouikka, ils quittent la ville et le scénario : improvisez une intrigue dans les montagnes.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-colonel-piotr-sergeievitch-bokonov-16",
+       "nom": "Colonel Piotr Sergeïevitch Bokonov",
+       "source": "Officier russe chargé des relations avec le gouvernement provisoire",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 5,
+        "pe": 5,
+        "vo": 5,
+        "pr": 5,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "Fusil-mitrailleur",
+         "att": 6,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 4,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Combat 1 (couteaux 2), Corps à corps 1+, Défense 2, Fouille 3, Intimidation 2+, Savoir militaire 2 (armée russe 4), Tir 1 (armes automatiques 3)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Russe de 47 ans, militaire arriviste et sans scrupules, plus souvent au bureau qu'au front. Agnostique, il joue l'orthodoxe pratiquant auprès du pope Vlassov. Il peut ouvrir des portes aux PJ s'il y trouve un intérêt politique ou financier. Il reçoit régulièrement de Lewenski un virement en cryptomonnaie, sans l'avoir jamais rencontré, et garde des archives compromettantes (photos des rituels de Sergeï) sur un disque dur, dans un coffre en ville."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-sternberg-hajj-zoumana-16",
+       "nom": "Sternberg (Hajj Zoumana)",
+       "source": "Ange de Hassan, grade 1 (quartier Musorova)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 5,
+        "pe": 7,
+        "vo": 8,
+        "pr": 8,
+        "foi": 9
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 15,
+       "seuilsFix": [
+        5,
+        11,
+        16,
+        22
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 2
+        },
+        {
+         "n": "Charme",
+         "r": 2
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 2
+        },
+        {
+         "n": "Sommeil",
+         "r": 2
+        },
+        {
+         "n": "Télépathie",
+         "r": 2
+        },
+        {
+         "n": "Tolérance",
+         "r": 2
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 2
+        }
+       ],
+       "talents": "Baratin 3, Culture générale 3 (islam 6), Défense 2+, Discussion 5, Médecine 3, Séduction 2+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Libanais de 47 ans, blond teint en brun. Sympathique et dévoué, mais partisan de la lutte armée : il laisse filer des bavures pour peser sur les négociations. Dirige officieusement le quartier « diplomatique » indépendantiste. Passe-temps : la chasse aux démons de Ouikka, avec un épais dossier sur ceux déjà tombés."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-sc16-ch1",
+       "q": "Hajj Zoumana soupçonne-t-il les PJ ?",
+       "opts": [
+        {
+         "t": "Non",
+         "suite": "Il les laisse circuler dans le quartier."
+        },
+        {
+         "t": "Oui",
+         "suite": "Il les fait passer pour des espions auprès des combattants. Embuscades et attentats très meurtriers."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc17",
+     "nom": "17. Palais présidentiel, siège du gouvernement provisoire",
+     "lieu": "Palais Staline",
+     "notes": "PNJ : Alexandre Sysoyev (Salaam).\nLiens : forces russes, quartier Musorova, mosquée Al Cairo.\nPreuves : des anges de Hassan et de Khalid chez les musulmans ; de très forts soupçons d'anges chez les Russes et de démons dans leur mafia.\n\nUn palais de verre et de marbre, construit pour impressionner, aujourd'hui entouré de murs anti-explosion et de filets anti-drones. Gardé par la Garde nationale, rempli de miliciens, de contractuels et de gardes du corps. Contrôles très sévères, entrée presque impossible sans autorisation. C'est le siège du gouvernement provisoire, et le QG des anges musulmans. Salaam, à l'affût de tout envoyé occidental, peut offrir un appui et des moyens énormes à des PJ subtils.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-salaam-alexandre-borisovitch-sysoyev-17",
+       "nom": "Salaam (Alexandre Borisovitch Sysoyev)",
+       "source": "Ange de Hassan, grade 3 (palais présidentiel)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 5,
+        "pe": 9,
+        "vo": 12,
+        "pr": 13,
+        "foi": 13
+       },
+       "def": 9,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 30,
+       "seuilsFix": [
+        5,
+        11,
+        16,
+        22
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 6
+        },
+        {
+         "n": "Déphasage",
+         "r": 6
+        },
+        {
+         "n": "Détection du mal",
+         "r": 12
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 13
+        },
+        {
+         "n": "Psychométrie",
+         "r": 10
+        },
+        {
+         "n": "Régénération",
+         "r": 6
+        },
+        {
+         "n": "Télépathie",
+         "r": 12
+        },
+        {
+         "n": "Tolérance",
+         "r": 13
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 13
+        }
+       ],
+       "talents": "Baratin 7, Culture générale 5 (islam 9), Défense 4+, Discussion 9, Médecine 4, Séduction 3+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Tchétchène de 59 ans, diplomate né, au cœur du gouvernement provisoire. Il dirige tous les anges musulmans de Tchétchénie et rêve de réconcilier chrétiens et musulmans : c'est lui qui a envoyé l'émissaire au Paradis. Il ignore la mission des PJ, mais guette tout signe d'activité angélique et joue cartes sur table avec ceux qu'il soupçonne."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc18",
+     "nom": "18. Moscou",
+     "lieu": "Moscou – grands restaurants, gratte-ciel stalinien de Strachnoff",
+     "notes": "Avec des preuves des agissements démoniaques et la piste de Strachnoff, les PJ partent pour Moscou. Le voyage est calme ou mouvementé, selon votre sadisme. Moscou en 2026, ce sont des caméras de reconnaissance faciale à chaque station de métro : des faux papiers médiocres n'y tiennent pas une journée.\n\nStrachnoff fréquente la jet-set des affaires, de la politique et de la défense, et les grands restaurants, toujours flanqué de gardes du corps monstrueux. Il peut accorder une entrevue sur une excuse en béton. L'aide de Lewenski est précieuse. Curieux, il ne soupçonne pas la présence d'anges et se croit à l'abri de simples humains.\n\nAdaptez-vous aux idées des joueurs, sévère mais juste. Le coffre de son appartement contient de la drogue, de l'argent, des dossiers mafieux et des documents démoniaques signés de Trads : des preuves décisives.\n\nTôt ou tard, les PJ accusent Strachnoff d'être un démon. Passez à la scène finale.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-sergei-vladimirovitch-lewenski-18",
+       "nom": "Sergeï Vladimirovitch Lewenski",
+       "source": "Représentant de Nisroch, chef de la mafia russe locale",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 5,
+        "vo": 5,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Revolver gros calibre",
+         "att": 5,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 5,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3+, Combat 1 (couteaux 2+), Corps à corps 1+, Culture générale 1+ (religion catholique 3), Défense 2, Discrétion 1+, Discussion 3, Enquête 2+, Fouille 3, Savoir occulte 1+ (satanisme 2), Tir 1+ (armes de poing 2+), Torture 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Polonais de 36 ans, enfant des rues de Gdansk. Tient le Vedeno, une quarantaine d'établissements rue Pabody et une dizaine à Kalinine : toutes les bandes russes lui reversent leur part, en liquide ou en USDT. Guerre totale contre Alkhazurov, qu'il s'est juré de crucifier lui-même (il le sait démon). Catholique superstitieux, il a vendu son âme à Strachnoff et le regrette amèrement : il prie seul, ivre, devant des icônes."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-nisroch-nickolai-strachnoff-18",
+       "nom": "Nisroch (Nickolaï Strachnoff)",
+       "source": "Prince-démon « à la retraite », oligarque moscovite",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Aucune caractéristique dans le livre",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le plus récemment promu des princes-démons. Il s'ennuyait : il vit en humain en Russie depuis des années, a laissé son empire infernal à Trads et ne répond plus aux convocations du Conseil. Fortune bâtie sur les privatisations des années 1990, conglomérat défense-médias-énergie, société militaire privée Volkhov, retour au trafic de drogue : « le cruel ». Marié depuis 1996 à Loubiana, père de famille. Hors combat : c'est un prince-démon."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc19",
+     "nom": "19. C'est la scène finale !",
+     "lieu": "Moscou, face à Nisroch",
+     "notes": "Nisroch réagit d'abord en humain, au point d'en paraître schizophrène. Menacé, ou témoin de pouvoirs angéliques, il redevient prince-démon. Il se dit retraité : un humble homme d'affaires, marié, père de famille, qui ne fait pas plus de mal qu'un grand patron. Il veut la paix, et il offre les preuves que les PJ cherchent en échange de sa tranquillité. Peu d'anges acceptent, mais face à un prince-démon surarmé et bien gardé, on réfléchit. Jouez la négociation surréaliste, façon film de parrain, autour d'un samovar dans un penthouse.\n\n| Issue | Conséquences | PA |\n|---|---|---|\n| Laissé en paix, sans preuve | Défaite totale. Nisroch continue de faire le Mal à grande échelle. | −4 à −6 |\n| Laissé en paix, avec preuves | Défaite mineure ou victoire mineure, selon la qualité des preuves. | −1 à −3 ou +1 à +3 |\n| Tué | Il lui faudra des années pour revenir, et ses empires terrestre et démoniaque tombent en déliquescence. | +4 à +6 avec preuves, sinon +1 à +3 |\n| Forcé de rentrer en Enfer | Il revient furieux sur la scène du Mal et de la drogue. | +1 à +6 selon les preuves |\n| Les PJ perdent | Pas de preuves, et Nisroch furieux sort de sa réserve. | −1 à −6 |\n\nPour la suite. Dans la suite officielle, Nisroch revient sur le devant de la scène en ajoutant son empire terrestre à son empire démoniaque.\n\nLes fiches des PNJ sont dans le fichier « Notre peuple vaincra 2026 – PNJ ».",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-nisroch-nickolai-strachnoff-19",
+       "nom": "Nisroch (Nickolaï Strachnoff)",
+       "source": "Prince-démon « à la retraite », oligarque moscovite",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Aucune caractéristique dans le livre",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le plus récemment promu des princes-démons. Il s'ennuyait : il vit en humain en Russie depuis des années, a laissé son empire infernal à Trads et ne répond plus aux convocations du Conseil. Fortune bâtie sur les privatisations des années 1990, conglomérat défense-médias-énergie, société militaire privée Volkhov, retour au trafic de drogue : « le cruel ». Marié depuis 1996 à Loubiana, père de famille. Hors combat : c'est un prince-démon."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "mv2-notre-peuple-vaincra-2026-sc20",
+     "nom": "Autres PNJ du scénario",
+     "lieu": "",
+     "notes": "PNJ du fichier des personnages qui ne sont cités dans aucune scène en particulier (rencontres, renforts, figurants).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-soldats-russes-20",
+       "nom": "Soldats russes",
+       "source": "Soldats russes typiques (FSB, forces spéciales, Garde nationale)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 5,
+        "pe": 5,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "Fusil-mitrailleur",
+         "att": 6,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 4,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        },
+        {
+         "n": "Lance-roquettes antichar",
+         "att": 6,
+         "prec": -7,
+         "puis": 13,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Combat 1 (couteaux 2), Corps à corps 2, Fouille 3, Savoir militaire 1 (armée russe 2), Tir 1 (armes automatiques 3)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Troupes d'élite dures et impitoyables. Méprisent les milices loyalistes, respectent les combattants indépendantistes. Opérateurs de drones et brouilleurs dans chaque section."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-miliciens-loyalistes-20",
+       "nom": "Miliciens loyalistes",
+       "source": "Milices du gouvernement provisoire",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 5,
+        "vo": 4,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Revolver petit calibre",
+         "att": 6,
+         "prec": -2,
+         "puis": 3,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 4,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 3, Combat 1 (couteaux 2), Corps à corps 2, Défense 2, Savoir militaire 1 (armée russe 1+), Tir 1 (armes de poing 3)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pauvres types venus chercher un salaire et trois repas par jour : mauvais combattants, policiers médiocres, corrompus, prompts à déserter ou à changer de camp."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-mafieux-russes-20",
+       "nom": "Mafieux russes",
+       "source": "Hommes de main de Lewenski",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 5,
+        "vo": 5,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 3,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Revolver gros calibre",
+         "att": 5,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 5,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 2+, Combat 1 (couteaux 2+), Corps à corps 1+, Défense 1+, Discrétion 2, Enquête 1+, Fouille 3, Tir 1+ (armes de poing 2+), Torture 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Mélange de vieux gangsters et d'anciens des services : ni honneur ni principes, la violence et la torture sont banales. Ils n'hésitent pas à supprimer une famille entière."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-mafieux-tchetchenes-20",
+       "nom": "Mafieux tchétchènes",
+       "source": "Gardes du corps et hommes de main d'Alkhazurov",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 5,
+        "vo": 5,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Fusil-mitrailleur",
+         "att": 6,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 5,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Baratin 2, Combat 1 (couteaux 2+), Corps à corps 2, Défense 2, Discrétion 1+, Fouille 3, Tir 1 (armes automatiques 3), Torture 2+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Réputés les pires ordures de la région : la torture est leur mode de négociation. Les gardes d'Alkhazurov sont camés et instables."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-volontaires-djihadistes-20",
+       "nom": "Volontaires djihadistes",
+       "source": "Combattants étrangers typiques",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 5,
+        "pe": 6,
+        "vo": 4,
+        "pr": 4,
+        "foi": 5
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "armes": [
+        {
+         "n": "Fusil-mitrailleur",
+         "att": 7,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 6,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        },
+        {
+         "n": "Lance-roquettes antichar",
+         "att": 7,
+         "prec": -7,
+         "puis": 13,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Combat 1 (couteaux 3), Corps à corps 2, Défense 2+, Discrétion 3, Fouille 2, Survie 1+ (montagne 4+), Tir 1 (armes automatiques 3+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Fanatiques venus d'Asie centrale, du Moyen-Orient ou d'Europe, ou Tchétchènes endoctrinés en ligne. Élite des troupes indépendantistes, ils méprisent tous ceux qui ne pensent pas comme eux. Relations tendues avec les combattants locaux et la population."
+      },
+      {
+       "id": "mv2-notre-peuple-vaincra-2026-combattants-independantistes-20",
+       "nom": "Combattants indépendantistes",
+       "source": "Combattants tchétchènes typiques",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 5,
+        "ag": 5,
+        "pe": 6,
+        "vo": 5,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 5,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        3,
+        7,
+        10,
+        14
+       ],
+       "armes": [
+        {
+         "n": "Fusil-mitrailleur",
+         "att": 7,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        },
+        {
+         "n": "Couteau",
+         "att": 6,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        },
+        {
+         "n": "Lance-roquettes antichar",
+         "att": 7,
+         "prec": -7,
+         "puis": 13,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Combat 1 (couteaux 3), Corps à corps 2, Défense 2+, Discrétion 2+, Savoir militaire 1 (armée russe 1+), Survie 1 (montagne 4+), Tir 1 (armes automatiques 3+)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Héritiers de siècles de résistance, maîtres de la guérilla de montagne, désormais experts en drones bricolés. Opiniâtres, ils tiennent tête aux Russes jusqu'en ville. Peu pratiquants : la religion n'est pas leur moteur."
+      }
+     ],
+     "live": null,
+     "choix": []
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

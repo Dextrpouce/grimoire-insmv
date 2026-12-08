@@ -1,0 +1,2972 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "pa6-clint-eastwood-2026",
+   "nom": "Petites Apocalypses 2026 – La douloureuse absence de Clint Eastwood",
+   "resume": "Bifrons veut une armée de familiers améliorés. Ses démons collectent des cerveaux de psis, ceux de Caym volent des gorilles, et la greffe donne des gorilles morts, ranimés par l'âme d'un damné, qui ont gardé les pouvoirs des psis. Ozgur Phalange, grade 3 de Bifrons, les teste sur le terrain.\n\nLa comptabilité des gorilles. Chaque cerveau récolté à l'étape 1 (au moins quatre, puisque Sébastien meurt quoi qu'il arrive) et chaque gorille livré à l'étape 2 (sept enlevés, un s'échappe) déterminent combien de gorilles psioniques-zombies-cyborgs affrontent les PJ à l'étape 3, six au maximum. Les PJ ne peuvent ni démanteler toute l'organisation à l'étape 1 ni retrouver les gorilles à l'étape 2 : il en faut pour la suite.\n\nCommanditaires : les squatteurs pour l'étape 1 (avec l'argent du père de Pierre), puis Jordi pour les étapes 2 et 3.\n\nRécompenses : le livre n'en donne pas. Suggestion : un salaire DTC à chaque étape, modulé selon les squatteurs sauvés, les démons éliminés et les attentats évités.\n\nPour des anges ou des démons. INS : l'adaptation est quasi impossible, sauf pour une équipe de démons ravie de saboter les projets de ses collègues. Variante lourde : remplacer Bifrons par un renégat de Jean. Les gorilles ne sont alors plus zombies, et il faut admettre une vraie greffe de cerveau réussie (à la limite du grotesque). MV : le père de Pierre Milon est un soldat de Dieu qui, pour protéger son fils, obtient l'envoi d'une équipe d'anges d'un grade 3 qui lui doit un service. Pour les étapes 2 et 3, la même équipe travaille pour Jordi, moins méfiant que dans la version DTC puisqu'il emploie alors des anges. Dans tous les cas, ajustez la puissance des adversaires.",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « Petites Apocalypses – La douloureuse absence de Clint Eastwood ».\n\nScénario en trois étapes pour des agents de la troisième Force employés par la DTC d'Hercule, transposé en 2026. Des psis d'un squat de Montreuil sont décapités par un dentiste fou, démon de Bifrons. Les gorilles du zoo de Vincennes disparaissent, et un Front de libération des gorilles revendique l'affaire en vidéo. Puis des gorilles psioniques-zombies-cyborgs braquent des banques et abattent un avion de ligne, jusqu'à l'assaut final dans une usine de pâte à tartiner.\n\nAmbiance. Kitsch et grand-guignol assumés, beaucoup de bagarre. Tout se joue dans l'excès : le dentiste fou, le FLG, les gorilles psioniques-zombies-cyborgs. Chaque étape mêle un peu d'enquête et une grosse baston.\n\nStructure. Les trois étapes sont liées par l'histoire et par des indices : un détail de chez Mortau repéré à l'étape 1 réapparaît dans la vidéo de l'étape 2, et la voisine sert aux deux. Intercalez d'autres scénarios entre elles pour que les liens ne soient pas trop évidents.\n\nCE QUI SE PASSE VRAIMENT\nBifrons veut une armée de familiers améliorés. Ses démons collectent des cerveaux de psis, ceux de Caym volent des gorilles, et la greffe donne des gorilles morts, ranimés par l'âme d'un damné, qui ont gardé les pouvoirs des psis. Ozgur Phalange, grade 3 de Bifrons, les teste sur le terrain.\n\nLa comptabilité des gorilles. Chaque cerveau récolté à l'étape 1 (au moins quatre, puisque Sébastien meurt quoi qu'il arrive) et chaque gorille livré à l'étape 2 (sept enlevés, un s'échappe) déterminent combien de gorilles psioniques-zombies-cyborgs affrontent les PJ à l'étape 3, six au maximum. Les PJ ne peuvent ni démanteler toute l'organisation à l'étape 1 ni retrouver les gorilles à l'étape 2 : il en faut pour la suite.\n\nCommanditaires : les squatteurs pour l'étape 1 (avec l'argent du père de Pierre), puis Jordi pour les étapes 2 et 3.\n\nRécompenses : le livre n'en donne pas. Suggestion : un salaire DTC à chaque étape, modulé selon les squatteurs sauvés, les démons éliminés et les attentats évités.\n\nPour des anges ou des démons. INS : l'adaptation est quasi impossible, sauf pour une équipe de démons ravie de saboter les projets de ses collègues. Variante lourde : remplacer Bifrons par un renégat de Jean. Les gorilles ne sont alors plus zombies, et il faut admettre une vraie greffe de cerveau réussie (à la limite du grotesque). MV : le père de Pierre Milon est un soldat de Dieu qui, pour protéger son fils, obtient l'envoi d'une équipe d'anges d'un grade 3 qui lui doit un service. Pour les étapes 2 et 3, la même équipe travaille pour Jordi, moins méfiant que dans la version DTC puisqu'il emploie alors des anges. Dans tous les cas, ajustez la puissance des adversaires.",
+   "scenes": [
+    {
+     "id": "pa6-clint-eastwood-2026-sc1",
+     "nom": "1. Le squat de Montreuil",
+     "lieu": "Immeuble « squatté » près d'un grand parc, Montreuil",
+     "notes": "Un immeuble « squatté » près d'un grand parc, à Montreuil. Trois squatteurs ont disparu en quelques jours (Georges-Antoine, Alicia, Alister) en laissant leurs affaires. Pendant que Pierre et Lucas s'en inquiètent, Sébastien, en sortant la poubelle, trébuche sur un corps décapité à demi caché sous un arbuste : Georges-Antoine, mort depuis quelques jours.\n\nLucas impose le silence. Pas de police : les jeunes psis craignent l'expulsion et tiennent à leur discrétion. Il propose la DTC, et Pierre soutire une grosse somme à son père sous un prétexte bidon.\n\nLa mission d'Hercule : trouver l'assassin, récupérer la tête avant quiconque, retrouver Alicia et Alister (entiers si possible) et, à la demande de Lucas, protéger Pierre.\n\nInterrogatoires : peu productifs (portraits croisés, langues de vipère, comptes à régler sur le groupe de discussion du squat). La dispute violente entre Georges-Antoine et Alicia, la veille de sa disparition, rend Alicia suspecte tant qu'on n'a pas trouvé son corps. Lucas est le plus utile, et révèle que l'immeuble appartient au père de Pierre.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "pa6-clint-eastwood-2026-hercule-1",
+       "nom": "Hercule",
+       "source": "Patron de la DTC, héros païen",
+       "type": "paien",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nReçoit Pierre et Lucas (étape 1) puis Jordi (étape 2) et confie les missions aux PJ. Peut transmettre les messages interceptés à l'étape 3 si le MJ le préfère. Ses services peuvent identifier Mortau d'après la photo d'Aurélie.\nPas de caractéristiques."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-pierre-milon-1",
+       "nom": "Pierre Milon",
+       "source": "Psi, « leader » du squat de Montreuil",
+       "type": "psi",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\n24 ans, grand et maigre, cheveux châtains en brosse, sourires trop larges, regard fuyant, un peu faux-jeton. Étudiant en psycho, psi assez doué. L'immeuble appartient en secret à son père, très riche (et non psi), qui paie la DTC. Lucas demande qu'on le protège en priorité : sans lui, plus de squat.\nPas de caractéristiques."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-lucas-dupre-1",
+       "nom": "Lucas Dupré",
+       "source": "Psi, meilleur ami de Pierre, vrai ciment du squat",
+       "type": "psi",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nIvoirien, 1,95 m, cheveux très courts, regard doux ; étudiant en médecine (5e année). Réfléchi, diplomate, apaise les conflits, soigne les bobos. Rationnel et coopératif : c'est l'interlocuteur le plus utile aux PJ (il sait que l'immeuble est à Pierre). Il propose la DTC et se porte volontaire comme appât pour un « plan chèvre ». Avant-dernier sur la liste : sa survie dépend des PJ.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "pa6-clint-eastwood-2026-sc2",
+     "nom": "2. La découverte des cadavres",
+     "lieu": "Jardin du squat, puis ancienne fabrique désaffectée sur le chemin du métro",
+     "notes": "| Victime | Ce qu'on trouve |\n|---|---|\n| Georges-Antoine | Vêtu, aucune autre blessure, mort le soir de la dispute. Trop peu de sang sous le buisson : il a été tué ailleurs. Tête tranchée proprement. |\n| Le lieu du meurtre | Près d'une petite mare artificielle cachée par la verdure, loin de la maison (il aimait y traîner). Traces de lutte, sang sous un grand arbre et, en cherchant très bien, un éclat de lame de scalpel. Les tueurs l'attendaient et ont agi vite, en silence. Le scalpel servait à ne pas abîmer la tête, qui devait rester utilisable. |\n| Alister | Décapité de la même façon, coincé à trois mètres dans le feuillage d'un arbre (sang au pied et sur le tronc : il a fallu être costaud). Ses affaires de travail dans un buisson : il a été pris au départ, tôt le matin. |\n| Alicia | Aucune trace au squat. Il faut suivre son trajet vers HEC (Aurélie le connaît) : elle coupait par une fabrique désaffectée pour rejoindre le métro. Sang près d'un bâtiment, corps à l'intérieur, même mode opératoire, pas d'autre indice. |\n\nReste à décider quoi faire des corps, avec les squatteurs et la DTC.",
+     "combat": false,
+     "npcs": [],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "pa6-clint-eastwood-2026-sc3",
+     "nom": "3. Gare à vos têtes !",
+     "lieu": "Montreuil : rues et parcs entre le squat et la maison du dentiste",
+     "notes": "En coulisses : quatre démons de Bifrons (Mortau, Polo, Martinez, Mabel) doivent rapporter 5 à 10 cerveaux de psis, conservés en cuves (fluide, sang artificiel, oxygénateur) pour être greffés plus tard. Ils en ont trois. Ils n'opèrent plus dans le jardin du squat : ils suivent leurs cibles et les décapitent, toujours à deux, dans un coin discret près de chez Mortau, qui habite non loin, car le prélèvement doit être rapide.\n\nLe planning (à dérouler selon les progrès des PJ ; Sébastien doit mourir, pour garantir au moins quatre gorilles) :\n1. Sébastien, attiré par une annonce en ligne pour tailler la haie d'une maison inoccupée, y est tué. Le corps est laissé sur place.\n2. Alonzo, suivi vers son lycée par Mabel et Martinez, se téléporte au dernier moment. Il donne une description de Martinez, a aperçu Mabel et une grande lame, et a senti une odeur de clou de girofle.\n3. Arnold : son corps est retrouvé dans une poubelle si les PJ piétinent.\n4. Firmin, attiré dans un parc par Mabel qui joue la femme en détresse, tombe sur Mortau (en blouse, si vous voulez aider). Écœuré par ses dents, Mortau renonce et s'enfuit avec Mabel.\n5. Aurélie peut photographier Mortau et Martinez avec son téléphone avant d'être tuée. La DTC identifie le dentiste.\n6. Puis Lucas et Pierre. Si tous y passent, le squat se disperse et les meurtres cessent.\n\nDéductions : les meurtres sont tous situés entre le squat et la maison du dentiste. Girofle + lame + dents = un dentiste. Une recherche de cabinets dentaires du secteur sur une carte en ligne donne une ou deux adresses, dont celle de Mortau.\n\nDès qu'ils se sentent repérés, les démons préviennent leurs chefs, qui déplacent les cerveaux chez un démon de Caym à Sceaux (puis les cages). Comptez les cerveaux récoltés : c'est le nombre de gorilles de l'étape 3.\n\nAlonzo est un allié des PJ, pas un adversaire.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "pa6-clint-eastwood-2026-dr-alain-mortau-le-dentiste-fou-3",
+       "nom": "Dr Alain Mortau, le dentiste fou",
+       "source": "Démon de Bifrons, grade 2, chef de la bande",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 6,
+        "pe": 8,
+        "vo": 10,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 26,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Scalpel, fraise, instruments divers",
+         "att": 10,
+         "prec": 0,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Décharge électrique (portée moyenne)",
+         "att": 10,
+         "prec": 0,
+         "puis": 7,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ électrique",
+         "r": 8
+        },
+        {
+         "n": "Champ magnétique",
+         "r": 12
+        },
+        {
+         "n": "Décharge électrique",
+         "r": 8
+        },
+        {
+         "n": "Immunité contre l'électricité",
+         "r": 0
+        },
+        {
+         "n": "Rebond",
+         "r": 8
+        }
+       ],
+       "talents": "Baratin 1, Combat 3 (scalpel, fraise et instruments divers 6), Défense 6, Discrétion 3, Médecine 2, Métier : dentiste 2, Sixième sens 3, Survie 2 (bizutage 4), Torture 7",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le cliché du dentiste sadique à pousser au maximum : blouse blanche tachée, voix suraiguë ridicule, petites lunettes rondes, cheveux châtains frisés, lèvres minces et sourire sardonique ; 1,80 m, très baraqué. Mauvais praticien, peu de clientèle. Maison de brique et de silex à Montreuil (cabinet au rez-de-chaussée, appartements à l'étage, « laboratoire » à la cave). Amateur de vin. Le livre écrit son nom Mortau ou Morteau."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-polo-jarmish-3",
+       "nom": "Polo Jarmish",
+       "source": "Démon de Bifrons, grade 1",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 10,
+        "pe": 4,
+        "vo": 2,
+        "pr": 6,
+        "foi": 8
+       },
+       "def": 14,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 13,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Machin qui fait boum (portée longue, pénétration importante)",
+         "att": 8,
+         "prec": 0,
+         "puis": 4,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Déphasage",
+         "r": 4
+        },
+        {
+         "n": "Illusions",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        }
+       ],
+       "talents": "Acrobatie 8, Corps à corps 5, Défense 7, Discrétion 8, Tir 3 (armes d'épaule 6)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Belles moustaches noires et vraie tête de malfrat. Spécialiste de la filature discrète."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-alexandre-martinez-3",
+       "nom": "Alexandre Martinez",
+       "source": "Démon de Bifrons, grade 0",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 8,
+        "pe": 6,
+        "vo": 4,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 9,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Jet d'acide (portée très courte, pénétration importante)",
+         "att": 6,
+         "prec": 0,
+         "puis": 6,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Adhérence",
+         "r": 2
+        },
+        {
+         "n": "Détection des ennemis",
+         "r": 2
+        },
+        {
+         "n": "Jet d'acide",
+         "r": 4
+        }
+       ],
+       "talents": "Acrobatie 4, Aisance sociale 3, Baratin 3, Conduite 5, Corps à corps 4, Défense 4, Discrétion 5, Enquête 3, Fouille 4, Informatique 4, Intrusion 5",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Tête de grenouille aux gros yeux globuleux : Alonzo peut en donner une description précise après l'agression ratée, et Aurélie peut le photographier."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-mabel-otruc-3",
+       "nom": "Mabel Otruc",
+       "source": "Démon de Bifrons, grade 1, secrétaire (et maîtresse) de Mortau",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 8,
+        "pe": 2,
+        "vo": 6,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 15,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 20,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Ongles d'acier",
+         "att": 18,
+         "prec": 0,
+         "puis": 7,
+         "melee": true
+        },
+        {
+         "n": "Ongles d'acier (combo)",
+         "att": 18,
+         "prec": 0,
+         "puis": 10,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Augmentation de Force",
+         "r": 8
+        },
+        {
+         "n": "Forme de combat",
+         "r": 8
+        },
+        {
+         "n": "Graisse",
+         "r": 8
+        },
+        {
+         "n": "Membre exotique : ongles d'acier",
+         "r": 0
+        }
+       ],
+       "talents": "Athlétisme 6, Conduite 6, Corps à corps 8+, Défense 7+, Intimidation 5, Médecine 2, Séduction 1+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Faux air de Cruella ; trop maigre et habillée trop jeune pour son âge. Sert d'appât (elle fait signe à Firmin de venir l'aider). Ses bas servent de cagoules aux deux plaisantins du FLG."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-gorille-de-caym-3",
+       "nom": "Gorille de Caym",
+       "source": "Démon de Caym, grade 1 (la dizaine de sbires de Lucien)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 4,
+        "foi": 5
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 2,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Crocs (portée lutte, 1 PP)",
+         "att": 14,
+         "prec": 0,
+         "puis": 6,
+         "melee": true
+        },
+        {
+         "n": "Ongles d'acier (2 PP)",
+         "att": 14,
+         "prec": 0,
+         "puis": 7,
+         "melee": true
+        },
+        {
+         "n": "Fusil à fléchettes tranquillisantes",
+         "att": 10,
+         "prec": -1,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 4
+        },
+        {
+         "n": "Membre exotique : crocs",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique : ongles d'acier",
+         "r": 0
+        },
+        {
+         "n": "Transformation",
+         "r": 8
+        }
+       ],
+       "talents": "Athlétisme 5, Conduite 4, Corps à corps 6, Défense 6, Tir 3 (armes d'épaule 5)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Démons-braconniers urbains qui prennent forme de gorille pour l'enlèvement. Valeurs identiques au « Gorille de Caym » du bestiaire de l'appli."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-pierre-milon-3",
+       "nom": "Pierre Milon",
+       "source": "Psi, « leader » du squat de Montreuil",
+       "type": "psi",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\n24 ans, grand et maigre, cheveux châtains en brosse, sourires trop larges, regard fuyant, un peu faux-jeton. Étudiant en psycho, psi assez doué. L'immeuble appartient en secret à son père, très riche (et non psi), qui paie la DTC. Lucas demande qu'on le protège en priorité : sans lui, plus de squat.\nPas de caractéristiques."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-lucas-dupre-3",
+       "nom": "Lucas Dupré",
+       "source": "Psi, meilleur ami de Pierre, vrai ciment du squat",
+       "type": "psi",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nIvoirien, 1,95 m, cheveux très courts, regard doux ; étudiant en médecine (5e année). Réfléchi, diplomate, apaise les conflits, soigne les bobos. Rationnel et coopératif : c'est l'interlocuteur le plus utile aux PJ (il sait que l'immeuble est à Pierre). Il propose la DTC et se porte volontaire comme appât pour un « plan chèvre ». Avant-dernier sur la liste : sa survie dépend des PJ.\nPas de caractéristiques."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-alonzo-gracco-3",
+       "nom": "Alonzo Gracco",
+       "source": "Psi téléporteur, prof d'espagnol",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Téléportation",
+         "r": 8
+        }
+       ],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Brun, barbu, lunettes, teint mat, très colérique. Attaqué par Mabel et Martinez sur le chemin du lycée, il se téléporte au squat in extremis. Il décrit précisément Martinez, reconnaîtrait Mabel, a entrevu une grande lame… et a senti une odeur de clou de girofle (l'odeur des cabinets dentaires)."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "pa6-clint-eastwood-2026-sc3-ch1",
+       "q": "Les PJ tendent-ils un piège (le plan chèvre, Lucas se porte volontaire) ?",
+       "opts": [
+        {
+         "t": "Oui, et il réussit",
+         "suite": "Deux des quatre démons (le binôme envoyé) sont tués ou capturés. Les deux autres se replient chez Mortau et l'alerte est donnée : les cerveaux partent pour Sceaux."
+        },
+        {
+         "t": "Oui, mais il rate",
+         "suite": "L'appât (souvent Lucas) risque sa tête. Les démons, méfiants, accélèrent le déménagement."
+        },
+        {
+         "t": "Non",
+         "suite": "Les meurtres continuent selon le planning jusqu'à ce que les PJ remontent jusqu'au dentiste."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "pa6-clint-eastwood-2026-sc4",
+     "nom": "4. Chez le docteur Mortau",
+     "lieu": "Maison de brique et de silex du Dr Mortau, Montreuil (cabinet, étage, cave-laboratoire)",
+     "notes": "Une maison de brique et de silex, à Montreuil. Au rez-de-chaussée, un cabinet dentaire à l'ancienne, une salle d'attente, un secrétariat, une cuisine. À l'étage, les appartements. Une porte mène à la cave : néons, humidité, crasse, matériel chirurgical (voire de bûcheron), cuves de liquide épais et bouillonnant reliées à des tuyaux, table d'opération, sang partout, bocaux d'expériences, une bonne cave à vin, du matériel vidéo et deux grandes cages vides au fond. Une ambiance de film gore grotesque.\n\nBagarre : les démons restants sont là, éventuellement avec deux ou trois démons de Caym venus aider, ou arrivent pendant la fouille. Un ou deux peuvent s'échapper, ce qui désigne les PJ comme fauteurs de troubles pour la suite.\n\nÀ placer absolument pour l'étape 2 :\n• un détail caractéristique de la maison (une cloche fêlée voisine qui rate un « dong », une pendule ou un vase d'une laideur mémorable…) qui réapparaîtra dans la vidéo du FLG ;\n• Madame Delabarre à sa fenêtre : les PJ se sentent épiés jusqu'à découvrir que ce n'est que la voisine.\n\nReste à régler le sort des corps et des démons capturés, avec les squatteurs et la DTC.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "pa6-clint-eastwood-2026-gorille-de-caym-4",
+       "nom": "Gorille de Caym",
+       "source": "Démon de Caym, grade 1 (la dizaine de sbires de Lucien)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 4,
+        "foi": 5
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 2,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Crocs (portée lutte, 1 PP)",
+         "att": 14,
+         "prec": 0,
+         "puis": 6,
+         "melee": true
+        },
+        {
+         "n": "Ongles d'acier (2 PP)",
+         "att": 14,
+         "prec": 0,
+         "puis": 7,
+         "melee": true
+        },
+        {
+         "n": "Fusil à fléchettes tranquillisantes",
+         "att": 10,
+         "prec": -1,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 4
+        },
+        {
+         "n": "Membre exotique : crocs",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique : ongles d'acier",
+         "r": 0
+        },
+        {
+         "n": "Transformation",
+         "r": 8
+        }
+       ],
+       "talents": "Athlétisme 5, Conduite 4, Corps à corps 6, Défense 6, Tir 3 (armes d'épaule 5)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Démons-braconniers urbains qui prennent forme de gorille pour l'enlèvement. Valeurs identiques au « Gorille de Caym » du bestiaire de l'appli."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-madame-delabarre-4",
+       "nom": "Madame Delabarre",
+       "source": "Vieille voisine de Mortau, à Montreuil",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nPasse ses journées à sa fenêtre du premier étage à espionner le voisinage ; désagréable mais précieuse. Aime la camomille et les sonates de Chopin, déteste qu'on salisse son parquet. Les PJ doivent sentir qu'on les observe dès l'étape 1.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "pa6-clint-eastwood-2026-sc4-ch1",
+       "q": "Qu'advient-il du docteur Mortau ?",
+       "opts": [
+        {
+         "t": "Tué ou capturé",
+         "suite": "Un autre démon aussi « doué » le remplace pour les greffes. Les PJ ont arrêté le carnage."
+        },
+        {
+         "t": "En fuite",
+         "suite": "Il pratiquera lui-même les greffes à Sceaux et pourra y être retrouvé à la fin de l'étape 2."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "pa6-clint-eastwood-2026-sc5",
+     "nom": "5. Jordi à la DTC",
+     "lieu": "Locaux de la DTC, Paris (quelque temps après l'étape 1)",
+     "notes": "À jouer après un autre scénario, ou en parallèle. Les sept gorilles du zoo de Vincennes ont disparu dans la nuit il y a quelques jours : affaire très médiatisée, ni trace ni témoin officiel. Nouveauté : plusieurs chaînes ont reçu une vidéo de revendication du Front de libération des gorilles, qui tourne déjà en boucle sur les réseaux.\n\nJordi, archange des animaux, veut des extérieurs. Il s'inquiète du sort des bêtes et craint que certains de ses anges soient derrière le FLG. Il engage la DTC.\n\nEn coulisses, la nuit de l'enlèvement : une dizaine de démons de Caym armés de fusils franchissent le mur, se changent en gorilles, forcent la cage, endorment les vrais gorilles aux fléchettes et les emmènent en camion. L'alarme se déclenche trop tard. Le dernier de la file a vu Henri dans un fourré et lui a fait « chut ». Direction Sceaux, chez Lucien Darfin, où attendent des cages (dont celles de Mortau). En route, un gorille mal endormi s'échappe à Sceaux : il en reste six.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "pa6-clint-eastwood-2026-dr-alain-mortau-le-dentiste-fou-5",
+       "nom": "Dr Alain Mortau, le dentiste fou",
+       "source": "Démon de Bifrons, grade 2, chef de la bande",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 6,
+        "pe": 8,
+        "vo": 10,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 26,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Scalpel, fraise, instruments divers",
+         "att": 10,
+         "prec": 0,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Décharge électrique (portée moyenne)",
+         "att": 10,
+         "prec": 0,
+         "puis": 7,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ électrique",
+         "r": 8
+        },
+        {
+         "n": "Champ magnétique",
+         "r": 12
+        },
+        {
+         "n": "Décharge électrique",
+         "r": 8
+        },
+        {
+         "n": "Immunité contre l'électricité",
+         "r": 0
+        },
+        {
+         "n": "Rebond",
+         "r": 8
+        }
+       ],
+       "talents": "Baratin 1, Combat 3 (scalpel, fraise et instruments divers 6), Défense 6, Discrétion 3, Médecine 2, Métier : dentiste 2, Sixième sens 3, Survie 2 (bizutage 4), Torture 7",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le cliché du dentiste sadique à pousser au maximum : blouse blanche tachée, voix suraiguë ridicule, petites lunettes rondes, cheveux châtains frisés, lèvres minces et sourire sardonique ; 1,80 m, très baraqué. Mauvais praticien, peu de clientèle. Maison de brique et de silex à Montreuil (cabinet au rez-de-chaussée, appartements à l'étage, « laboratoire » à la cave). Amateur de vin. Le livre écrit son nom Mortau ou Morteau."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-lucien-darfin-5",
+       "nom": "Lucien Darfin",
+       "source": "Démon de Caym, grade 2, chef de l'enlèvement",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 4,
+        "vo": 10,
+        "pr": 8,
+        "foi": 8
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 31,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Griffes",
+         "att": 14,
+         "prec": 0,
+         "puis": 8,
+         "melee": true
+        },
+        {
+         "n": "« Fusil à éléphant » (portée moyenne)",
+         "att": 10,
+         "prec": 0,
+         "puis": 8,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Absorption de violence",
+         "r": 8
+        },
+        {
+         "n": "Détection du bien",
+         "r": 8
+        },
+        {
+         "n": "Esquive acrobatique",
+         "r": 8
+        },
+        {
+         "n": "Membre exotique : griffes",
+         "r": 0
+        },
+        {
+         "n": "Poison",
+         "r": 12
+        },
+        {
+         "n": "Transformation",
+         "r": 12
+        },
+        {
+         "n": "Vitesse",
+         "r": 8
+        }
+       ],
+       "talents": "Baratin 5, Corps à corps 7, Défense 6, Discussion 6, Médecine 4, Survie 7, Tir 4 (armes d'épaule 7)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La soixantaine, taille moyenne, cheveux et yeux gris ; commerçant retraité, propriétaire de la maison de Sceaux. Cruel, ambitieux, violent et tyrannique avec ses hommes : il a déjà exécuté ceux qui « dérapaient ». La vidéo du FLG le met hors de lui."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-gorille-de-caym-5",
+       "nom": "Gorille de Caym",
+       "source": "Démon de Caym, grade 1 (la dizaine de sbires de Lucien)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 4,
+        "foi": 5
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 2,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Crocs (portée lutte, 1 PP)",
+         "att": 14,
+         "prec": 0,
+         "puis": 6,
+         "melee": true
+        },
+        {
+         "n": "Ongles d'acier (2 PP)",
+         "att": 14,
+         "prec": 0,
+         "puis": 7,
+         "melee": true
+        },
+        {
+         "n": "Fusil à fléchettes tranquillisantes",
+         "att": 10,
+         "prec": -1,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 4
+        },
+        {
+         "n": "Membre exotique : crocs",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique : ongles d'acier",
+         "r": 0
+        },
+        {
+         "n": "Transformation",
+         "r": 8
+        }
+       ],
+       "talents": "Athlétisme 5, Conduite 4, Corps à corps 6, Défense 6, Tir 3 (armes d'épaule 5)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Démons-braconniers urbains qui prennent forme de gorille pour l'enlèvement. Valeurs identiques au « Gorille de Caym » du bestiaire de l'appli."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-jordi-5",
+       "nom": "Jordi",
+       "source": "Archange des animaux, commanditaire de l'étape 2",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nInquiet pour les gorilles et surtout de voir la main de ses propres anges derrière le FLG : il préfère engager la DTC plutôt que ses troupes ou d'autres anges, par fierté. Une fois convaincu que ses anges sont innocents, il détache l'un d'eux auprès des PJ et exige qu'on élimine les démons responsables. À l'étape 3, il (ou son ange) transmet les messages chiffrés interceptés et décryptés ; ses anges peuvent servir de cavalerie à l'usine.\nPas de caractéristiques."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-l-ange-de-jordi-5",
+       "nom": "L'ange de Jordi",
+       "source": "Ange détaché auprès des PJ (étapes 2-3)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nAccompagne et assiste les PJ dans leurs recherches ; porteur possible de les messages interceptés. À créer selon la puissance du groupe.\nPas de caractéristiques."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-henri-5",
+       "nom": "Henri",
+       "source": "SDF alcoolique, témoin de l'enlèvement",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nDormait dans un fourré près de la cage. Il raconte avoir vu une bande de gorilles armés de fusils venir « libérer » les pensionnaires ; le dernier lui a fait signe de se taire. Il a entendu ensuite un gros moteur (camion). Personne ne l'a cru. Son témoignage oriente vers des démons de Caym (transformation animale).\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "pa6-clint-eastwood-2026-sc6",
+     "nom": "6. L'enquête du zoo",
+     "lieu": "Zoo de Vincennes, associations, marchés de gros",
+     "notes": "• Armand, le gardien de nuit : il n'a rien vu, mais mentionne Henri, à qui il fait confiance.\n• Henri : il décrit la scène devant la cage (des gorilles armés, le « chut », un moteur de camion). Personne ne l'a cru. Pour qui sait que les démons de Caym prennent forme animale, la piste est claire.\n• SPA, WWF, militants animalistes : des rencontres hautes en couleur, mais de fausses pistes.\n• Les idées farfelues (grossistes en bananes, Rungis…) méritent récompense : elles peuvent mener à l'adresse de Sceaux, mais les PJ arriveront après le départ des gorilles.\n• Le gorille évadé est retrouvé à Sceaux peu après (dans le parc de la ville, ou en train de saccager le lycée Lakanal, en vidéo sur tous les téléphones). C'est un indice que l'affaire se passe à Sceaux, sans plus.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "pa6-clint-eastwood-2026-gorille-de-caym-6",
+       "nom": "Gorille de Caym",
+       "source": "Démon de Caym, grade 1 (la dizaine de sbires de Lucien)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 4,
+        "foi": 5
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 2,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Crocs (portée lutte, 1 PP)",
+         "att": 14,
+         "prec": 0,
+         "puis": 6,
+         "melee": true
+        },
+        {
+         "n": "Ongles d'acier (2 PP)",
+         "att": 14,
+         "prec": 0,
+         "puis": 7,
+         "melee": true
+        },
+        {
+         "n": "Fusil à fléchettes tranquillisantes",
+         "att": 10,
+         "prec": -1,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 4
+        },
+        {
+         "n": "Membre exotique : crocs",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique : ongles d'acier",
+         "r": 0
+        },
+        {
+         "n": "Transformation",
+         "r": 8
+        }
+       ],
+       "talents": "Athlétisme 5, Conduite 4, Corps à corps 6, Défense 6, Tir 3 (armes d'épaule 5)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Démons-braconniers urbains qui prennent forme de gorille pour l'enlèvement. Valeurs identiques au « Gorille de Caym » du bestiaire de l'appli."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-armand-6",
+       "nom": "Armand",
+       "source": "Gardien de nuit du zoo de Vincennes",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nQuinze ans de maison, fait sa sieste après ses rondes, laisse quelques sans-abri dormir dans le zoo. N'a rien vu, rien entendu. Ne néglige aucune piste et fait confiance à Henri : c'est par lui que les PJ entendent parler du témoin.\nPas de caractéristiques."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-henri-6",
+       "nom": "Henri",
+       "source": "SDF alcoolique, témoin de l'enlèvement",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nDormait dans un fourré près de la cage. Il raconte avoir vu une bande de gorilles armés de fusils venir « libérer » les pensionnaires ; le dernier lui a fait signe de se taire. Il a entendu ensuite un gros moteur (camion). Personne ne l'a cru. Son témoignage oriente vers des démons de Caym (transformation animale).\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "pa6-clint-eastwood-2026-sc7",
+     "nom": "7. La vidéo du FLG et la voisine",
+     "lieu": "Maison de Mortau à Montreuil ; repaire de Sceaux (en coulisses)",
+     "notes": "En coulisses : venus chercher les cages chez Mortau, les démons de Caym trouvent son matériel vidéo. Anthony et Christian, cagoulés avec des bas de Mabel, improvisent une revendication grandiloquente (libération de tous les gorilles, monument à Dian Fossey). Tout le monde rit, et ils l'envoient aux chaînes et la postent en ligne. Lucien, furieux de ce manque de professionnalisme, les houspille : la dissension s'installe.\n\nPistes :\n• La vidéo : on y entend ou on y voit le détail caractéristique de chez Mortau placé à l'étape 1. Les PJ doivent avoir l'impression de l'avoir repéré eux-mêmes. Ils ont aussi vu les cages dans la cave.\n• Chez Mortau : les cages ont disparu, le matériel vidéo est en place (la vidéo a été tournée ici).\n• Madame Delabarre : elle a vu des hommes patibulaires charger des cages dans un gros camion. Avec de la politesse, une infusion bue et un parquet respecté, elle donne l'immatriculation, qui mène à Sceaux.\n• Le délateur : l'un des deux plaisantins, viré de l'affaire (ou en fuite après que Lucien a exécuté son complice pour « dérapage »), se venge en livrant l'adresse à la DTC, sans rien dire du but de l'opération.\n\nDes cerveaux de psis et des gorilles : les joueurs devraient commencer à comprendre.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "pa6-clint-eastwood-2026-dr-alain-mortau-le-dentiste-fou-7",
+       "nom": "Dr Alain Mortau, le dentiste fou",
+       "source": "Démon de Bifrons, grade 2, chef de la bande",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 6,
+        "pe": 8,
+        "vo": 10,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 26,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Scalpel, fraise, instruments divers",
+         "att": 10,
+         "prec": 0,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Décharge électrique (portée moyenne)",
+         "att": 10,
+         "prec": 0,
+         "puis": 7,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ électrique",
+         "r": 8
+        },
+        {
+         "n": "Champ magnétique",
+         "r": 12
+        },
+        {
+         "n": "Décharge électrique",
+         "r": 8
+        },
+        {
+         "n": "Immunité contre l'électricité",
+         "r": 0
+        },
+        {
+         "n": "Rebond",
+         "r": 8
+        }
+       ],
+       "talents": "Baratin 1, Combat 3 (scalpel, fraise et instruments divers 6), Défense 6, Discrétion 3, Médecine 2, Métier : dentiste 2, Sixième sens 3, Survie 2 (bizutage 4), Torture 7",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le cliché du dentiste sadique à pousser au maximum : blouse blanche tachée, voix suraiguë ridicule, petites lunettes rondes, cheveux châtains frisés, lèvres minces et sourire sardonique ; 1,80 m, très baraqué. Mauvais praticien, peu de clientèle. Maison de brique et de silex à Montreuil (cabinet au rez-de-chaussée, appartements à l'étage, « laboratoire » à la cave). Amateur de vin. Le livre écrit son nom Mortau ou Morteau."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-mabel-otruc-7",
+       "nom": "Mabel Otruc",
+       "source": "Démon de Bifrons, grade 1, secrétaire (et maîtresse) de Mortau",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 8,
+        "pe": 2,
+        "vo": 6,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 15,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 20,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Ongles d'acier",
+         "att": 18,
+         "prec": 0,
+         "puis": 7,
+         "melee": true
+        },
+        {
+         "n": "Ongles d'acier (combo)",
+         "att": 18,
+         "prec": 0,
+         "puis": 10,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Augmentation de Force",
+         "r": 8
+        },
+        {
+         "n": "Forme de combat",
+         "r": 8
+        },
+        {
+         "n": "Graisse",
+         "r": 8
+        },
+        {
+         "n": "Membre exotique : ongles d'acier",
+         "r": 0
+        }
+       ],
+       "talents": "Athlétisme 6, Conduite 6, Corps à corps 8+, Défense 7+, Intimidation 5, Médecine 2, Séduction 1+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Faux air de Cruella ; trop maigre et habillée trop jeune pour son âge. Sert d'appât (elle fait signe à Firmin de venir l'aider). Ses bas servent de cagoules aux deux plaisantins du FLG."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-lucien-darfin-7",
+       "nom": "Lucien Darfin",
+       "source": "Démon de Caym, grade 2, chef de l'enlèvement",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 4,
+        "vo": 10,
+        "pr": 8,
+        "foi": 8
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 31,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Griffes",
+         "att": 14,
+         "prec": 0,
+         "puis": 8,
+         "melee": true
+        },
+        {
+         "n": "« Fusil à éléphant » (portée moyenne)",
+         "att": 10,
+         "prec": 0,
+         "puis": 8,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Absorption de violence",
+         "r": 8
+        },
+        {
+         "n": "Détection du bien",
+         "r": 8
+        },
+        {
+         "n": "Esquive acrobatique",
+         "r": 8
+        },
+        {
+         "n": "Membre exotique : griffes",
+         "r": 0
+        },
+        {
+         "n": "Poison",
+         "r": 12
+        },
+        {
+         "n": "Transformation",
+         "r": 12
+        },
+        {
+         "n": "Vitesse",
+         "r": 8
+        }
+       ],
+       "talents": "Baratin 5, Corps à corps 7, Défense 6, Discussion 6, Médecine 4, Survie 7, Tir 4 (armes d'épaule 7)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La soixantaine, taille moyenne, cheveux et yeux gris ; commerçant retraité, propriétaire de la maison de Sceaux. Cruel, ambitieux, violent et tyrannique avec ses hommes : il a déjà exécuté ceux qui « dérapaient ». La vidéo du FLG le met hors de lui."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-anthony-jussy-7",
+       "nom": "Anthony Jussy",
+       "source": "Démon de Caym, grade 0, plaisantin du FLG",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 8,
+        "vo": 4,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 10,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 10,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Esquive acrobatique",
+         "r": 4
+        },
+        {
+         "n": "Transformation",
+         "r": 4
+        }
+       ],
+       "talents": "Baratin 4, Corps à corps 5, Défense 5, Discrétion 4, Hobby : art Caym 4, Humour 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petit, blond, une cicatrice en travers de la joue (l'attribution de la description à l'un ou l'autre est libre)."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-christian-fannot-7",
+       "nom": "Christian Fannot",
+       "source": "Démon de Caym, grade 0, plaisantin du FLG",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 6,
+        "pe": 8,
+        "vo": 4,
+        "pr": 6,
+        "foi": 6
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 10,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 10,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Esquive acrobatique",
+         "r": 4
+        },
+        {
+         "n": "Transformation",
+         "r": 4
+        }
+       ],
+       "talents": "Baratin 4, Corps à corps 5, Défense 5, Discrétion 4, Hobby : art Caym 4, Humour 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Taille moyenne, roux en brosse, zozote ; il court vite (ce qui peut lui sauver la vie). Bon candidat pour le délateur."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-gorille-de-caym-7",
+       "nom": "Gorille de Caym",
+       "source": "Démon de Caym, grade 1 (la dizaine de sbires de Lucien)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 4,
+        "foi": 5
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 2,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Crocs (portée lutte, 1 PP)",
+         "att": 14,
+         "prec": 0,
+         "puis": 6,
+         "melee": true
+        },
+        {
+         "n": "Ongles d'acier (2 PP)",
+         "att": 14,
+         "prec": 0,
+         "puis": 7,
+         "melee": true
+        },
+        {
+         "n": "Fusil à fléchettes tranquillisantes",
+         "att": 10,
+         "prec": -1,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 4
+        },
+        {
+         "n": "Membre exotique : crocs",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique : ongles d'acier",
+         "r": 0
+        },
+        {
+         "n": "Transformation",
+         "r": 8
+        }
+       ],
+       "talents": "Athlétisme 5, Conduite 4, Corps à corps 6, Défense 6, Tir 3 (armes d'épaule 5)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Démons-braconniers urbains qui prennent forme de gorille pour l'enlèvement. Valeurs identiques au « Gorille de Caym » du bestiaire de l'appli."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-madame-delabarre-7",
+       "nom": "Madame Delabarre",
+       "source": "Vieille voisine de Mortau, à Montreuil",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nPasse ses journées à sa fenêtre du premier étage à espionner le voisinage ; désagréable mais précieuse. Aime la camomille et les sonates de Chopin, déteste qu'on salisse son parquet. Les PJ doivent sentir qu'on les observe dès l'étape 1.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "pa6-clint-eastwood-2026-sc7-ch1",
+       "q": "Lucien exécute-t-il l'un des plaisantins du FLG ?",
+       "opts": [
+        {
+         "t": "Oui",
+         "suite": "L'autre (le roux, qui court vite) s'enfuit et dénonce la bande à la DTC."
+        },
+        {
+         "t": "Non, il est seulement viré",
+         "suite": "Rancunier, il livre quand même l'adresse de Sceaux à la DTC."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "pa6-clint-eastwood-2026-sc8",
+     "nom": "8. Bagarre à Sceaux",
+     "lieu": "Propriété de Lucien Darfin, Sceaux",
+     "notes": "Si les PJ trouvent la propriété de Lucien Darfin, les gorilles en sont déjà partis, greffés. Restent des démons de Caym qui rangent et effacent les traces (et peut-être des survivants de l'étape 1, Mortau compris) : grosse bagarre.\n\nSur place : des cages vides, des bacs à cerveaux vides (sauf des cerveaux en surplus) et les cerveaux des gorilles dans un ou deux seaux. Aucun indice vers l'étape 3.\n\nFin de l'étape : la mission (retrouver les gorilles) n'est pas finie. Hercule donne une autre mission aux PJ en attendant une piste. S'ils n'ont pas trouvé Sceaux, tant pis : les gorilles feront bientôt parler d'eux.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "pa6-clint-eastwood-2026-dr-alain-mortau-le-dentiste-fou-8",
+       "nom": "Dr Alain Mortau, le dentiste fou",
+       "source": "Démon de Bifrons, grade 2, chef de la bande",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 6,
+        "pe": 8,
+        "vo": 10,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 26,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Scalpel, fraise, instruments divers",
+         "att": 10,
+         "prec": 0,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Décharge électrique (portée moyenne)",
+         "att": 10,
+         "prec": 0,
+         "puis": 7,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ électrique",
+         "r": 8
+        },
+        {
+         "n": "Champ magnétique",
+         "r": 12
+        },
+        {
+         "n": "Décharge électrique",
+         "r": 8
+        },
+        {
+         "n": "Immunité contre l'électricité",
+         "r": 0
+        },
+        {
+         "n": "Rebond",
+         "r": 8
+        }
+       ],
+       "talents": "Baratin 1, Combat 3 (scalpel, fraise et instruments divers 6), Défense 6, Discrétion 3, Médecine 2, Métier : dentiste 2, Sixième sens 3, Survie 2 (bizutage 4), Torture 7",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le cliché du dentiste sadique à pousser au maximum : blouse blanche tachée, voix suraiguë ridicule, petites lunettes rondes, cheveux châtains frisés, lèvres minces et sourire sardonique ; 1,80 m, très baraqué. Mauvais praticien, peu de clientèle. Maison de brique et de silex à Montreuil (cabinet au rez-de-chaussée, appartements à l'étage, « laboratoire » à la cave). Amateur de vin. Le livre écrit son nom Mortau ou Morteau."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-lucien-darfin-8",
+       "nom": "Lucien Darfin",
+       "source": "Démon de Caym, grade 2, chef de l'enlèvement",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 4,
+        "vo": 10,
+        "pr": 8,
+        "foi": 8
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 31,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Griffes",
+         "att": 14,
+         "prec": 0,
+         "puis": 8,
+         "melee": true
+        },
+        {
+         "n": "« Fusil à éléphant » (portée moyenne)",
+         "att": 10,
+         "prec": 0,
+         "puis": 8,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Absorption de violence",
+         "r": 8
+        },
+        {
+         "n": "Détection du bien",
+         "r": 8
+        },
+        {
+         "n": "Esquive acrobatique",
+         "r": 8
+        },
+        {
+         "n": "Membre exotique : griffes",
+         "r": 0
+        },
+        {
+         "n": "Poison",
+         "r": 12
+        },
+        {
+         "n": "Transformation",
+         "r": 12
+        },
+        {
+         "n": "Vitesse",
+         "r": 8
+        }
+       ],
+       "talents": "Baratin 5, Corps à corps 7, Défense 6, Discussion 6, Médecine 4, Survie 7, Tir 4 (armes d'épaule 7)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La soixantaine, taille moyenne, cheveux et yeux gris ; commerçant retraité, propriétaire de la maison de Sceaux. Cruel, ambitieux, violent et tyrannique avec ses hommes : il a déjà exécuté ceux qui « dérapaient ». La vidéo du FLG le met hors de lui."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-gorille-de-caym-8",
+       "nom": "Gorille de Caym",
+       "source": "Démon de Caym, grade 1 (la dizaine de sbires de Lucien)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 6,
+        "pe": 6,
+        "vo": 6,
+        "pr": 4,
+        "foi": 5
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 2,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Crocs (portée lutte, 1 PP)",
+         "att": 14,
+         "prec": 0,
+         "puis": 6,
+         "melee": true
+        },
+        {
+         "n": "Ongles d'acier (2 PP)",
+         "att": 14,
+         "prec": 0,
+         "puis": 7,
+         "melee": true
+        },
+        {
+         "n": "Fusil à fléchettes tranquillisantes",
+         "att": 10,
+         "prec": -1,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 4
+        },
+        {
+         "n": "Membre exotique : crocs",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique : ongles d'acier",
+         "r": 0
+        },
+        {
+         "n": "Transformation",
+         "r": 8
+        }
+       ],
+       "talents": "Athlétisme 5, Conduite 4, Corps à corps 6, Défense 6, Tir 3 (armes d'épaule 5)",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Démons-braconniers urbains qui prennent forme de gorille pour l'enlèvement. Valeurs identiques au « Gorille de Caym » du bestiaire de l'appli."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-hercule-8",
+       "nom": "Hercule",
+       "source": "Patron de la DTC, héros païen",
+       "type": "paien",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nReçoit Pierre et Lucas (étape 1) puis Jordi (étape 2) et confie les missions aux PJ. Peut transmettre les messages interceptés à l'étape 3 si le MJ le préfère. Ses services peuvent identifier Mortau d'après la photo d'Aurélie.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "pa6-clint-eastwood-2026-sc8-ch1",
+       "q": "Les PJ ont-ils établi que les anges de Jordi sont innocents ?",
+       "opts": [
+        {
+         "t": "Oui",
+         "suite": "Jordi demande l'élimination des démons et affecte un ange aux PJ. C'est lui qui apportera les messages interceptés."
+        },
+        {
+         "t": "Non",
+         "suite": "Jordi maintient sa demande d'enquête. Hercule, ou Jordi en personne, transmettra l'information plus tard."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "pa6-clint-eastwood-2026-sc9",
+     "nom": "9. Les gorilles frappent",
+     "lieu": "Selon le MJ : tour Eiffel (14 juillet, 31 décembre), centrale, barrage… ou là où sont les PJ",
+     "notes": "Retour en arrière : avant la descente des PJ à Sceaux, Mortau (ou un démon aussi doué) a greffé les cerveaux sur les gorilles, qui meurent dans l'opération comme prévu. Les pouvoirs survivent. Bifrons y loge l'âme d'un damné méritant : ce sont des familiers améliorés, des gorilles psioniques-zombies-cyborgs aux écrous et plaques sur le crâne, rebaptisés Bart, Homère, Marge, Lisa, Maggie et Milouze (autant qu'il reste de cerveaux et de gorilles). Plus faibles qu'une équipe d'anges ou de démons équivalente, mais redoutables.\n\nOzgur Phalange, grade 3 de Bifrons, les teste pour son prince. Si l'essai réussit, Bifrons veut une armée. Vapula fournit les gadgets (grenades anti-sécurité, brouilleurs, etc.).\n1. Casses de banques, de nuit, dans toute la France, sans témoins, jusqu'au siège de la Banque de France. L'argent financera les explosifs.\n2. Le crash d'un avion de ligne : en jet-packs et combinaisons XXXXL, les gorilles se posent sur l'appareil en vol et détruisent les moteurs. Énorme bilan. Les rares survivants parlent de gorilles. Bifrons recycle le FLG pour signer les attentats (on croira à des hommes déguisés) et pour ramener la DTC sur l'affaire.\n\nLes PJ, sans piste, suivent l'actualité. Le crash et la revendication font le lien avec la vidéo de l'étape 2.\n\nL'information providentielle (l'ange de Jordi, Jordi ou Hercule) : des messages chiffrés interceptés par un service de renseignement et décryptés, sans adresse physique, échangés entre Ozgur et un autre démon de Bifrons. En substance : une liste d'idées (un barrage, des centrales nucléaires, des avions, la tour Eiffel, la prise d'otage du patron d'une enseigne de chasse et pêche), les banques pour commencer, et le souhait du chef de tester les gorilles contre des anges et contre l'équipe d'Hercule. Trop de cibles possibles pour tout surveiller.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "pa6-clint-eastwood-2026-dr-alain-mortau-le-dentiste-fou-9",
+       "nom": "Dr Alain Mortau, le dentiste fou",
+       "source": "Démon de Bifrons, grade 2, chef de la bande",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 6,
+        "pe": 8,
+        "vo": 10,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 12,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 26,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Scalpel, fraise, instruments divers",
+         "att": 10,
+         "prec": 0,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Décharge électrique (portée moyenne)",
+         "att": 10,
+         "prec": 0,
+         "puis": 7,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ électrique",
+         "r": 8
+        },
+        {
+         "n": "Champ magnétique",
+         "r": 12
+        },
+        {
+         "n": "Décharge électrique",
+         "r": 8
+        },
+        {
+         "n": "Immunité contre l'électricité",
+         "r": 0
+        },
+        {
+         "n": "Rebond",
+         "r": 8
+        }
+       ],
+       "talents": "Baratin 1, Combat 3 (scalpel, fraise et instruments divers 6), Défense 6, Discrétion 3, Médecine 2, Métier : dentiste 2, Sixième sens 3, Survie 2 (bizutage 4), Torture 7",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Le cliché du dentiste sadique à pousser au maximum : blouse blanche tachée, voix suraiguë ridicule, petites lunettes rondes, cheveux châtains frisés, lèvres minces et sourire sardonique ; 1,80 m, très baraqué. Mauvais praticien, peu de clientèle. Maison de brique et de silex à Montreuil (cabinet au rez-de-chaussée, appartements à l'étage, « laboratoire » à la cave). Amateur de vin. Le livre écrit son nom Mortau ou Morteau."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-bart-9",
+       "nom": "Bart",
+       "source": "Gorille psionique-zombie-cyborg",
+       "type": "familier",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 10,
+        "pe": 8,
+        "vo": 4,
+        "pr": 6,
+        "foi": 4
+       },
+       "def": 9,
+       "prot": 2,
+       "pfFix": 7,
+       "pp": 15,
+       "seuilsFix": [
+        6,
+        13,
+        19,
+        26
+       ],
+       "armes": [
+        {
+         "n": "Poings (non létal)",
+         "att": 8,
+         "prec": 0,
+         "puis": 5,
+         "melee": true
+        },
+        {
+         "n": "Télékinésie (portée moyenne, 1 PP)",
+         "att": 4,
+         "prec": 0,
+         "puis": 4,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Champ de force",
+         "r": 8
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Télékinésie",
+         "r": 6
+        }
+       ],
+       "talents": "Acrobatie 3, Athlétisme 4, Corps à corps 4+, Défense 4+, Discrétion 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Psioniques : Champ de force*, Invisibilité, Télékinésie. Poings précision +0, puissance +0 (61/RU+4/M+5) ; Télékinésie 43/RU+2/M+4. 2 points de protection naturelle. Mêmes valeurs que le « Gorille psionique-zombie-cyborg » du bestiaire."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-homere-9",
+       "nom": "Homère",
+       "source": "Gorille psionique-zombie-cyborg",
+       "type": "familier",
+       "qty": 1,
+       "car": {
+        "fo": 14,
+        "ag": 8,
+        "pe": 6,
+        "vo": 4,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 8,
+       "prot": 3,
+       "pfFix": 9,
+       "pp": 15,
+       "seuilsFix": [
+        8,
+        17,
+        25,
+        34
+       ],
+       "armes": [
+        {
+         "n": "Poings",
+         "att": 8,
+         "prec": 0,
+         "puis": 7,
+         "melee": true
+        },
+        {
+         "n": "Grandes cornes (3 PP)",
+         "att": 8,
+         "prec": 0,
+         "puis": 11,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Membre exotique : grandes cornes",
+         "r": 0
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Onde de choc",
+         "r": 8
+        }
+       ],
+       "talents": "Athlétisme 5, Corps à corps 4, Défense 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Psioniques : Armure corporelle (pierre), Onde de choc. Poings 55/RU+4/M+7, grandes cornes 55/RU+4/M+11. 3 points de protection naturelle."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-marge-9",
+       "nom": "Marge",
+       "source": "Gorille psionique-zombie-cyborg",
+       "type": "familier",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 6,
+        "pe": 8,
+        "vo": 6,
+        "pr": 4,
+        "foi": 6
+       },
+       "def": 9,
+       "prot": 2,
+       "pfFix": 9,
+       "pp": 15,
+       "seuilsFix": [
+        7,
+        15,
+        22,
+        30
+       ],
+       "armes": [
+        {
+         "n": "Poings",
+         "att": 8,
+         "prec": 0,
+         "puis": 6,
+         "melee": true
+        },
+        {
+         "n": "Jet de flammes (2 PP)",
+         "att": 12,
+         "prec": 0,
+         "puis": 6,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Immunité contre le feu",
+         "r": 0
+        },
+        {
+         "n": "Jet de flammes",
+         "r": 8
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Tourbillon de feu",
+         "r": 4
+        },
+        {
+         "n": "Vol",
+         "r": 6
+        }
+       ],
+       "talents": "Acrobatie 2, Athlétisme 4, Corps à corps 4+, Défense 4+, Kama-sutra 3, Séduction 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Psioniques : Immunité contre le feu*, Jet de flammes*, Tourbillon de feu*. Poings 61/RU+4/M+6, jet de flammes 65/RU+6/M+6. 2 points de protection naturelle."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-lisa-9",
+       "nom": "Lisa",
+       "source": "Gorille psionique-zombie-cyborg",
+       "type": "familier",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 10,
+        "vo": 8,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 9,
+       "prot": 2,
+       "pfFix": 8,
+       "pp": 15,
+       "seuilsFix": [
+        5,
+        11,
+        16,
+        22
+       ],
+       "armes": [
+        {
+         "n": "Poings",
+         "att": 8,
+         "prec": 0,
+         "puis": 4,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Élastique",
+         "r": 8
+        },
+        {
+         "n": "Étouffement",
+         "r": 4
+        },
+        {
+         "n": "Régénération",
+         "r": 8
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Acrobatie 3, Athlétisme 3, Corps à corps 4+, Défense 4+, Science 3, Technique 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Psioniques : Élastique*, Étouffement*. Poings 61/RU+4/M+4. 2 points de protection naturelle."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-maggie-9",
+       "nom": "Maggie",
+       "source": "Gorille psionique-zombie-cyborg",
+       "type": "familier",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 10,
+        "pe": 8,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 9,
+       "prot": 3,
+       "pfFix": 8,
+       "pp": 13,
+       "seuilsFix": [
+        7,
+        15,
+        22,
+        30
+       ],
+       "armes": [
+        {
+         "n": "Rapière",
+         "att": 10,
+         "prec": 0,
+         "puis": 7,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Forme de combat",
+         "r": 4
+        },
+        {
+         "n": "Membre exotique : queue barbelée",
+         "r": 0
+        },
+        {
+         "n": "Obscurité",
+         "r": 8
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Téléportation",
+         "r": 4
+        }
+       ],
+       "talents": "Acrobatie 3, Athlétisme 4, Combat 2+ (épées 4+), Corps à corps 3+, Défense 4+, Discrétion 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Psioniques : Obscurité, Téléportation. Rapière 63/RU+5/M+7. Queue barbelée sans profil dans le livre (coup de poing ajouté au niveau de Corps à corps). 3 points de protection naturelle."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-milouze-9",
+       "nom": "Milouze",
+       "source": "Gorille psionique-zombie-cyborg",
+       "type": "familier",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 8,
+        "pe": 6,
+        "vo": 10,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 9,
+       "prot": 2,
+       "pfFix": 10,
+       "pp": 15,
+       "seuilsFix": [
+        6,
+        13,
+        19,
+        26
+       ],
+       "armes": [
+        {
+         "n": "Poings",
+         "att": 6,
+         "prec": 0,
+         "puis": 5,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Charme",
+         "r": 8
+        },
+        {
+         "n": "Paralysie",
+         "r": 4
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        },
+        {
+         "n": "Télépathie",
+         "r": 8
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 4
+        }
+       ],
+       "talents": "Acrobatie 3, Athlétisme 3, Corps à corps 3, Défense 4+, Discrétion 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Psioniques : Charme*, Paralysie*, Télépathie*. Poings 46/RU+3/M+5. 2 points de protection naturelle."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-ozgur-phalange-9",
+       "nom": "Ozgur Phalange",
+       "source": "Démon de Bifrons, grade 3, exécutant du plan sur Terre",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 8,
+        "pe": 6,
+        "vo": 10,
+        "pr": 8,
+        "foi": 10
+       },
+       "def": 14,
+       "prot": 0,
+       "pfFix": 10,
+       "pp": 41,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Crosse maudite majeure",
+         "att": 22,
+         "prec": 0,
+         "puis": 9,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Adhérence",
+         "r": 8
+        },
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 12
+        },
+        {
+         "n": "Boomerang",
+         "r": 8
+        },
+        {
+         "n": "Éventration",
+         "r": 12
+        },
+        {
+         "n": "Immunité contre le froid",
+         "r": 0
+        },
+        {
+         "n": "Jeûne",
+         "r": 0
+        },
+        {
+         "n": "Nécrose",
+         "r": 12
+        },
+        {
+         "n": "Régénération",
+         "r": 12
+        },
+        {
+         "n": "Résurrection macabre",
+         "r": 14
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 8
+        }
+       ],
+       "talents": "Baratin 6, Combat 5 (contondantes 9), Défense 7, Discussion 4, Médecine 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La cinquantaine, grand, bronzé aux UV, yeux bleus, sourire de séducteur carnassier. Visiteur médical, coureur de jupons. Grade 3 récent, perfectionniste, il veut faire ses preuves auprès de Bifrons et recycle l'idée du FLG pour signer les attentats."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-hercule-9",
+       "nom": "Hercule",
+       "source": "Patron de la DTC, héros païen",
+       "type": "paien",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nReçoit Pierre et Lucas (étape 1) puis Jordi (étape 2) et confie les missions aux PJ. Peut transmettre les messages interceptés à l'étape 3 si le MJ le préfère. Ses services peuvent identifier Mortau d'après la photo d'Aurélie.\nPas de caractéristiques."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-jordi-9",
+       "nom": "Jordi",
+       "source": "Archange des animaux, commanditaire de l'étape 2",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nInquiet pour les gorilles et surtout de voir la main de ses propres anges derrière le FLG : il préfère engager la DTC plutôt que ses troupes ou d'autres anges, par fierté. Une fois convaincu que ses anges sont innocents, il détache l'un d'eux auprès des PJ et exige qu'on élimine les démons responsables. À l'étape 3, il (ou son ange) transmet les messages chiffrés interceptés et décryptés ; ses anges peuvent servir de cavalerie à l'usine.\nPas de caractéristiques."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-l-ange-de-jordi-9",
+       "nom": "L'ange de Jordi",
+       "source": "Ange détaché auprès des PJ (étapes 2-3)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nAccompagne et assiste les PJ dans leurs recherches ; porteur possible de les messages interceptés. À créer selon la puissance du groupe.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "pa6-clint-eastwood-2026-sc10",
+     "nom": "10. Affrontement avec les gorilles",
+     "lieu": "Sites visés par les gorilles (centrale, lieux sensibles)",
+     "notes": "Choisissez les méfaits suivants et faites monter la pression sans dépasser les bornes : une attaque de centrale doit échouer. Si les PJ alertent les autorités, les sites sensibles sont renforcés, mais il faut le faire discrètement.\n\nGrosse bagarre : n'alignez que les gorilles qui existent, selon les cerveaux récoltés à l'étape 1. Décrivez les pouvoirs psioniques (marqués *) comme des réminiscences des squatteurs, avec quelques souvenirs : un gorille qui fredonne la chanson préférée d'Alicia, un autre qui récite un vers d'Arnold.\n\nPour la suite : un gorille peut avouer où se cachent ses maîtres, ou une étiquette avec l'adresse de l'usine Patachoco est collée sous un sac à dos.",
+     "combat": false,
+     "npcs": [],
+     "live": null,
+     "choix": [
+      {
+       "id": "pa6-clint-eastwood-2026-sc10-ch1",
+       "q": "Où les PJ affrontent-ils les gorilles ?",
+       "opts": [
+        {
+         "t": "Les gorilles attaquent les PJ",
+         "suite": "Combat sur le terrain des PJ. Bifrons teste ses créatures contre la DTC."
+        },
+        {
+         "t": "Sur un site visé, deviné par les PJ",
+         "suite": "Vous y placez les gorilles. L'attentat est déjoué si les PJ gagnent."
+        },
+        {
+         "t": "À la tour Eiffel",
+         "suite": "Combat spectaculaire lors d'une date symbolique (14 juillet, Nouvel An)."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "pa6-clint-eastwood-2026-sc11",
+     "nom": "11. Assaut à l'usine Patachoco",
+     "lieu": "Annexe « désaffectée » d'une usine de pâte à tartiner chocolat-noisette, grande banlieue parisienne",
+     "notes": "L'annexe « désaffectée » d'une usine de pâte à tartiner chocolat-noisette, en grande banlieue parisienne. Le patron de l'usine, un démon, la prête aux démons de Bifrons et aux gorilles. Une partie de l'usine tourne normalement. Le site est petit, la planque facile à trouver. Les démons, prévenus du fiasco des gorilles, ne fuient pas : Bifrons ne leur pardonnerait pas de ne pas avoir essayé d'éliminer les PJ.\n\nDécor à exploiter : glissades sur les noisettes, cuve de lait bouillant, bassin de chocolat fondu où noyer un adversaire…\n\nAdversaires : Ozgur et ses trois acolytes (Lili, Valéry, Marcel), plus les gorilles survivants s'il en reste. Si le combat tourne mal pour les PJ, des anges de Jordi arrivent en renfort.\n\nLes fiches des PNJ sont dans le fichier « Petites Apocalypses 6 – La douloureuse absence de Clint Eastwood 2026 – PNJ ».",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "pa6-clint-eastwood-2026-ozgur-phalange-11",
+       "nom": "Ozgur Phalange",
+       "source": "Démon de Bifrons, grade 3, exécutant du plan sur Terre",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 8,
+        "pe": 6,
+        "vo": 10,
+        "pr": 8,
+        "foi": 10
+       },
+       "def": 14,
+       "prot": 0,
+       "pfFix": 10,
+       "pp": 41,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Crosse maudite majeure",
+         "att": 22,
+         "prec": 0,
+         "puis": 9,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Adhérence",
+         "r": 8
+        },
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 12
+        },
+        {
+         "n": "Boomerang",
+         "r": 8
+        },
+        {
+         "n": "Éventration",
+         "r": 12
+        },
+        {
+         "n": "Immunité contre le froid",
+         "r": 0
+        },
+        {
+         "n": "Jeûne",
+         "r": 0
+        },
+        {
+         "n": "Nécrose",
+         "r": 12
+        },
+        {
+         "n": "Régénération",
+         "r": 12
+        },
+        {
+         "n": "Résurrection macabre",
+         "r": 14
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 8
+        }
+       ],
+       "talents": "Baratin 6, Combat 5 (contondantes 9), Défense 7, Discussion 4, Médecine 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "La cinquantaine, grand, bronzé aux UV, yeux bleus, sourire de séducteur carnassier. Visiteur médical, coureur de jupons. Grade 3 récent, perfectionniste, il veut faire ses preuves auprès de Bifrons et recycle l'idée du FLG pour signer les attentats."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-lili-delanoix-11",
+       "nom": "Lili Delanoix",
+       "source": "Démon de Furfur, grade 2, acolyte d'Ozgur",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 10,
+        "ag": 6,
+        "pe": 4,
+        "vo": 6,
+        "pr": 8,
+        "foi": 10
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 8,
+       "pp": 29,
+       "seuilsFix": [
+        7,
+        14,
+        21,
+        28
+       ],
+       "armes": [
+        {
+         "n": "Poings (arts martiaux)",
+         "att": 12,
+         "prec": 0,
+         "puis": 6,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Arts martiaux",
+         "r": 12
+        },
+        {
+         "n": "Hurlement démoniaque",
+         "r": 6
+        },
+        {
+         "n": "Lecture d'aura",
+         "r": 6
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 6
+        },
+        {
+         "n": "Suicide",
+         "r": 12
+        },
+        {
+         "n": "Téléportation",
+         "r": 12
+        }
+       ],
+       "talents": "Baratin 6, Corps à corps 5, Défense 5, Discrétion 4, Intrusion 3, Séduction 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Grande bringue blonde décolorée aux dents en avant. Poings : précision +3, puissance +1 (66/RU+6/M+6)."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-valery-lepers-11",
+       "nom": "Valéry Lepers",
+       "source": "Démon de Vapula, grade 2, inventeur",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 2,
+        "pe": 6,
+        "vo": 12,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 9,
+       "pp": 40,
+       "seuilsFix": [
+        5,
+        10,
+        15,
+        20
+       ],
+       "armes": [
+        {
+         "n": "Emberlificoteur (boule de laine)",
+         "att": 2,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Absorption de volonté",
+         "r": 12
+        },
+        {
+         "n": "Augmentation de Volonté",
+         "r": 12
+        },
+        {
+         "n": "Esprits multiples",
+         "r": 4
+        },
+        {
+         "n": "Invention",
+         "r": 12
+        },
+        {
+         "n": "Parasite intellectuel",
+         "r": 4
+        },
+        {
+         "n": "Volonté supra-normale",
+         "r": 12
+        }
+       ],
+       "talents": "Corps à corps 2, Défense 2, Médecine 5, Science 7, Technique 7, Tir 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Immense dadais dégarni, myope comme une taupe. Fournisseur des gadgets des gorilles (grenades anti-sécurité, jet-packs…)."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-marcel-segur-11",
+       "nom": "Marcel Ségur",
+       "source": "Démon de Bifrons, grade 2, acolyte d'Ozgur",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 8,
+        "pe": 8,
+        "vo": 2,
+        "pr": 2,
+        "foi": 12
+       },
+       "def": 10,
+       "prot": 0,
+       "pfFix": 7,
+       "pp": 26,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Hache de bataille rouillée",
+         "att": 14,
+         "prec": 0,
+         "puis": 9,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Arme exaltée",
+         "r": 12
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 12
+        },
+        {
+         "n": "Douleur",
+         "r": 8
+        },
+        {
+         "n": "Peur",
+         "r": 8
+        },
+        {
+         "n": "Résurrection macabre",
+         "r": 12
+        },
+        {
+         "n": "Ténèbres sataniques",
+         "r": 8
+        }
+       ],
+       "talents": "Combat 4 (haches 7), Défense 5, Torture 6",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Large d'épaules, cheveux gris, mâchoire carrée, tape fort. Hache : 66/RU+7/M+9 (et risque de tétanos). Peut aussi être le démon de Bifrons qui échange les mails avec Ozgur (au choix du MJ)."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-jordi-11",
+       "nom": "Jordi",
+       "source": "Archange des animaux, commanditaire de l'étape 2",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nInquiet pour les gorilles et surtout de voir la main de ses propres anges derrière le FLG : il préfère engager la DTC plutôt que ses troupes ou d'autres anges, par fierté. Une fois convaincu que ses anges sont innocents, il détache l'un d'eux auprès des PJ et exige qu'on élimine les démons responsables. À l'étape 3, il (ou son ange) transmet les messages chiffrés interceptés et décryptés ; ses anges peuvent servir de cavalerie à l'usine.\nPas de caractéristiques."
+      },
+      {
+       "id": "pa6-clint-eastwood-2026-l-ange-de-jordi-11",
+       "nom": "L'ange de Jordi",
+       "source": "Ange détaché auprès des PJ (étapes 2-3)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nAccompagne et assiste les PJ dans leurs recherches ; porteur possible de les messages interceptés. À créer selon la puissance du groupe.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "pa6-clint-eastwood-2026-sc11-ch1",
+       "q": "Comment se termine l'assaut ?",
+       "opts": [
+        {
+         "t": "Victoire des PJ",
+         "suite": "Ozgur et ses acolytes sont éliminés. Bifrons renonce (pour l'instant) à son armée de gorilles. Jordi et la DTC sont satisfaits."
+        },
+        {
+         "t": "Les PJ sont en difficulté",
+         "suite": "La cavalerie arrive, des anges de Jordi interviennent pour les sauver."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "pa6-clint-eastwood-2026-sc12",
+     "nom": "Autres PNJ du scénario",
+     "lieu": "",
+     "notes": "PNJ du fichier des personnages qui ne sont cités dans aucune scène en particulier (rencontres, renforts, figurants).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "pa6-clint-eastwood-2026-les-autres-squatteurs-12",
+       "nom": "Les autres squatteurs",
+       "source": "Une vingtaine de jeunes psis aisés (une dizaine à demeure)",
+       "type": "psi",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nVictimes déjà décapitées : Georges-Antoine Delapierre (punk provocateur, disputé avec Alicia la veille), Alicia Latour (étudiante à HEC), Alister Mock (menuisier roux, apprécié).\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": []
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

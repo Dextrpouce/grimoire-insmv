@@ -1,0 +1,1369 @@
+{
+ "format": "insmv-scenario",
+ "version": 1,
+ "scenarios": [
+  {
+   "id": "fire-and-ice-2-quatre-fragments-2026",
+   "nom": "Fire and Ice 2026 (scénario 2) – Quatre fragments d'une chronologie du hasard",
+   "resume": "Fire and Ice, campagne « Nihil ex nihilo », scénario 2, pour In Nomine Satanis, transposé en 2026. Un interlude en quatre missions courtes pour les démons du Centre de Tri. Modulable : ajoutez d'autres dossiers à volonté.\n\nAmbiance. Le service après-vente de l'Enfer. Un vieux paranoïaque, une mission ignoble, une balade sous Paris et un cargo fantôme à Dunkerque. Le ton passe du burlesque au sordide d'un dossier à l'autre : c'est voulu. Le but est de faire oublier la disparition d'Izmet pendant que la campagne se met en place.",
+   "notes": "Édition 2026 (scénario remis au goût du jour), d'après « Fire and Ice (scénario 2) – Quatre fragments d'une chronologie du hasard ».\n\nFire and Ice, campagne « Nihil ex nihilo », scénario 2, pour In Nomine Satanis, transposé en 2026. Un interlude en quatre missions courtes pour les démons du Centre de Tri. Modulable : ajoutez d'autres dossiers à volonté.\n\nAmbiance. Le service après-vente de l'Enfer. Un vieux paranoïaque, une mission ignoble, une balade sous Paris et un cargo fantôme à Dunkerque. Le ton passe du burlesque au sordide d'un dossier à l'autre : c'est voulu. Le but est de faire oublier la disparition d'Izmet pendant que la campagne se met en place.\n\nEN COULISSES : BELETH ET LA BÊTE\nSecret du MJ, à ne pas révéler aux joueurs.\n\nDans un château d'Allemagne, le docteur Theobaldy, sorcier, a orchestré des semaines d'invocations pour « Monsieur H. » (Hornet) et « Monsieur B. » (Bifrons). La phase suivante consistait à évacuer les séides invoqués et à effacer toute trace, hommes de main compris. Bifrons a massacré tout le monde, Theobaldy inclus. Ce sont ces séides que les PJ retrouveront à Dunkerque.\n\nYolande était Andrealphus. Dans son ventre grandit Damien, un rejeton deux fois démoniaque. Elle se terre dans un hôtel de banlieue sordide à dévorer des steaks commandés en livraison. Damien rêve, erre dans la Marche des rêves et y rencontre Beleth. Leur longue discussion fait basculer le Grand Jeu. Beleth part ensuite à la recherche des PJ, que Damien a vus à travers les yeux d'Andrealphus.\n\nEn jeu : pendant les missions, à chaque nuit de sommeil, chaque démon fait un test de Volonté facile. Ceux qui réussissent se souviennent qu'un personnage de leur rêve (Zozo le lapin marrant, Torghul, Marcel le serveur de La Tour d'Argent…) leur a signalé qu'un type les cherche. Avec une marge de 6 ou plus, ils en ont une description vague : un grand gars sinistre, avec deux grandes ailes noires. Un démon de Beleth n'est pas concerné. Beleth retrouve les PJ assez vite : la suite au scénario suivant.",
+   "scenes": [
+    {
+     "id": "fire-and-ice-2-quatre-fragments-2026-sc1",
+     "nom": "1. Baby-sitting blues : l'équipe d'intervention",
+     "lieu": "Centre de Tri, Paris – dix jours après l'affaire Izmet",
+     "notes": "Dix jours après l'affaire Izmet, Aurélie convoque les PJ pour le lendemain. Ils deviennent « l'équipe d'intervention » du Centre de Tri, chargée des Missions d'Intervention : une sorte de service après-vente démoniaque où les démons affiliés envoient leurs demandes. Le Centre a reçu une imprimante, un cadeau de Mammon. Gilbert la regarde avec méfiance.\n\n• Horaires : 8 h-14 h, du lundi au vendredi, hors jours fériés, jusqu'à épuisement de la pile. L'après-midi reste libre pour les couvertures.\n• Accès à la salle de pause et à la machine à café en grains, soutien amical des démons du Centre. Gilbert est très attentif et peut donner un coup de main musclé.\n• Quatre dossiers, dans des pochettes cartonnées : la lettre du demandeur et un mot de Monsieur Fabien. Pas de date butoir.",
+     "combat": false,
+     "npcs": [],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-2-quatre-fragments-2026-sc2",
+     "nom": "2. Burlesque de boulevard : Conrad Sechepine",
+     "lieu": "HLM près de la place d'Italie, puis le quartier",
+     "notes": "Dossier 1. Une lettre truffée de « poil au… », signée Conrad Sechepine, vieux gradé de Kobal mis au placard depuis vingt ans. Le mot de Monsieur Fabien : « Rester poli. Inutile de le croire. »\n\nL'appartement, dans une barre HLM près de la place d'Italie, est un QG d'espionnage des années 1950 : une longue-vue à chaque fenêtre, des magnétophones à bandes, une radio dans la salle de bain, des câbles et des micros chromés, un tableau noir couvert de plans, et une odeur de moisi. Sechepine refuse les smartphones (« ils écoutent tout ») mais possède une antenne satellite pointée vers l'immeuble d'en face. Il ouvre en peignoir et fait le salut militaire. Il exige d'abord qu'on lui fasse le ménage (un frigo plein de produits périmés) et les courses au drive du Lidl. Si les PJ refusent, il boude quelques heures.\n\nSes trois « enquêtes de voisinage » :\n\n• Le boucher, Benjamin Sachs, serait un chef de guerre viking : photos floues au téléobjectif, « viande d'élan séchée ». Faux : c'est un simple humain. L'homme sur la photo est Justin Topère, un instituteur militant. Sachs n'a jamais mis les pieds en Scandinavie et va à la messe à Noël et à Pâques.\n• Les trois Roumaines qui mendient : la vieille serait un ange de Dominique, les jeunes des soldats de Dieu (signe de croix, « Que justice soit faite ! » lancé à un policier). Elles sont difficiles à interroger : sans papiers, exploitées par un chef mafieux, elles feignent de ne pas comprendre. Faux : la vieille est négative à Détection du Mal.\n• Le voisin du dessus : voir la scène suivante.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-conrad-sechepine-2",
+       "nom": "Conrad Sechepine",
+       "source": "Démon de Kobal, grade 2, en préretraite",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 8,
+        "vo": 8,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 7,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 21,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 9,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Gag absurde",
+         "r": 8
+        },
+        {
+         "n": "Cauchemar",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Polymorphie",
+         "r": 4
+        },
+        {
+         "n": "Vol",
+         "r": 6
+        }
+       ],
+       "talents": "Corps à corps 4+, Défense 3+, Technique 2 (électronique 4), Calembours foireux poil aux pneus 3, Deviens toi aussi un petit espion en seulement trois leçons 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Quadragénaire aux cheveux noirs ternes, barbe mal taillée, énormes lunettes bricolées hérissées de fils, toujours en peignoir éponge. QG d'espionnage des années 1950 dans une barre HLM près de la place d'Italie. Star démoniaque parisienne des années 1970, mis au placard par Kobal après une mission ratée pour Scox. Ne sort plus de chez lui, refuse les smartphones, fait ses courses au drive."
+      },
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-les-trois-roumaines-2",
+       "nom": "Les trois Roumaines",
+       "source": "Mendiantes du quartier (suspectes de Sechepine)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 2,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Mendicité agressive, vol à la roulotte, faire semblant de ne pas comprendre le français",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Une vieille femme édentée et deux jeunes filles, sans papiers, exploitées par un chef de famille mafieux qui garde leurs documents. Ni anges ni soldats de Dieu : la vieille est négative à Détection du Mal et tomberait d'une seule claque."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-2-quatre-fragments-2026-sc3",
+     "nom": "3. Barnabé is back : le voisin du cinquième",
+     "lieu": "Appartement de Gabriel Leminor, cinquième étage",
+     "notes": "Sechepine jure que son voisin, Gabriel Leminor, installé comme demandeur d'emploi, est un ange de Laurent. Il l'a vu sortir avec un objet long et rigide sous son manteau (une épée !) et a senti une aura hostile. Il ne l'a pas revu depuis trois semaines.\n\nSur le palier, test de Perception difficile pour entendre plusieurs voix. Avec une marge de 6 ou plus, elles parlent arabe. Dès qu'on sonne ou qu'on entre de force, silence : l'appartement est vide.\n\nLa fouille. Aucune cachette possible. Le départ date un peu : armoire presque vide, frigo vide, ordinateur portable laissé, formaté. Un tapis de prière, un Coran en arabe, des photos d'identité (un trentenaire aux cheveux très blonds en queue de cheval, yeux gris très clair, teint hâlé, sourire crispé), des photocopies de passeports et des calques de tampons : de faux papiers. Le disque a été effacé il y a trois semaines, mais le compte Google est resté connecté sur une vieille tablette : sites arabophones, réservations de train, itinéraires routiers vers le Sud.\n\nSechepine, blasé, réclame un rapport circonstancié et propose aux PJ de loger chez lui pour l'aider.\n\nLa vérité. Pour une fois, Sechepine a raison. Leminor est l'archange Gabriel en personne, revenu en France depuis un an et demi pour retrouver son frère déchu, avec son épée de feu. Il a quitté Paris depuis plusieurs semaines et laissé trois djinns (les voix), qui l'ont prévenu de l'intrusion. Il ne reviendra pas de sitôt.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-conrad-sechepine-3",
+       "nom": "Conrad Sechepine",
+       "source": "Démon de Kobal, grade 2, en préretraite",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 8,
+        "vo": 8,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 7,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 21,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 9,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Gag absurde",
+         "r": 8
+        },
+        {
+         "n": "Cauchemar",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Polymorphie",
+         "r": 4
+        },
+        {
+         "n": "Vol",
+         "r": 6
+        }
+       ],
+       "talents": "Corps à corps 4+, Défense 3+, Technique 2 (électronique 4), Calembours foireux poil aux pneus 3, Deviens toi aussi un petit espion en seulement trois leçons 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Quadragénaire aux cheveux noirs ternes, barbe mal taillée, énormes lunettes bricolées hérissées de fils, toujours en peignoir éponge. QG d'espionnage des années 1950 dans une barre HLM près de la place d'Italie. Star démoniaque parisienne des années 1970, mis au placard par Kobal après une mission ratée pour Scox. Ne sort plus de chez lui, refuse les smartphones, fait ses courses au drive."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-sc3-ch1",
+       "q": "Les PJ font-ils remonter l'information ?",
+       "opts": [
+        {
+         "t": "Oui, à Monsieur Fabien",
+         "suite": "Il monte un dossier confié à Aurélie pour l'Enfer… qui n'arrivera mystérieusement jamais à destination."
+        },
+        {
+         "t": "Non, ils classent l'affaire",
+         "suite": "Rien d'immédiat. Gabriel reste hors de portée, prévenu par ses djinns."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-2-quatre-fragments-2026-sc4",
+     "nom": "4. Bruit blanc : la famille Poniatowsky",
+     "lieu": "Centre de Tri, puis pavillon de Neuilly",
+     "notes": "Dossier 2, le plus sombre. L'équivalent démoniaque d'une « mission de facho ». Jean-Daniel Poniatowsky, démon de Scox de grade 2, psychiatre de plateau télé et auteur d'un podcast à succès sur la santé mentale, veut que l'équipe élimine la famille de son corps d'accueil (sa femme Françoise et leurs trois enfants) pendant qu'il sera en tournée de conférences, loin de Paris. Le tout maquillé en accident, cambriolage ou incendie. Il fournit renseignements, clés et codes de l'alarme.\n\nLes victimes sont une famille ordinaire et attachante. Ne les rendez pas antipathiques. Il n'y a aucune difficulté technique : tout l'enjeu est moral.\n\nAprès coup, Poniatowsky invite les PJ au restaurant (gibier en sauce), plein d'entrain. Mais chaque nuit, il voit le petit dernier lui demander en pleurant pourquoi il a fait mal à sa maman.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-jean-daniel-poniatowsky-4",
+       "nom": "Jean-Daniel Poniatowsky",
+       "source": "Démon de Scox, grade 2, psychiatre médiatique",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nPsychiatre de plateau télé sous un nom d'emprunt, auteur d'un podcast à succès sur la santé mentale et de livres de développement personnel. Incarné depuis deux ans, il trouve que la famille de son corps d'accueil l'entrave. Après la mission, il invite les PJ au restaurant, jovial, mais il est hanté chaque nuit par le plus petit de ses enfants.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-famille-poniatowsky-4",
+       "nom": "Famille Poniatowsky",
+       "source": "Françoise (37 ans), Muriel (8), Clotilde (6), Benjamin (3)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nGentille famille bourgeoise, pavillon de Neuilly, deux vieux labradors, groupe WhatsApp des parents d'élèves. Humains ordinaires sans aucune capacité de résistance. Ne les rendez pas antipathiques.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-sc4-ch1",
+       "q": "Que font les PJ du dossier ?",
+       "opts": [
+        {
+         "t": "Ils exécutent la mission",
+         "suite": "+1 PA s'ils le font sans râler. Repas avec Poniatowsky, et un souvenir pesant à réutiliser plus tard dans la campagne, quand des choix graves se présenteront."
+        },
+        {
+         "t": "Ils enterrent le dossier",
+         "suite": "Quelques semaines plus tard, toute la famille meurt dans un carambolage sur l'autoroute (18 morts, 46 blessés graves)."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-2-quatre-fragments-2026-sc5",
+     "nom": "5. Une bien belle balade : chez Deprofundis",
+     "lieu": "Sous-sols de Paris, depuis la station Louvre",
+     "notes": "Dossier 3, détendu. Un mot de Monsieur Fabien rappelle qu'il faut ravitailler Deprofundis, serviteur de Gaziel, tous les cinq ans. Une liste d'une trentaine d'articles : les cinq albums les plus écoutés en streaming, sur CD, trois litres de thé à la menthe, cinq volumes de la Pléiade, dix batteries externes et un panneau solaire pliant (« pour l'électricité, ils m'ont dit que c'était l'avenir »), un Jungle Speed, six jeux de cordes de guitare folk, une flûte à bec alto, un tapis de bain…\n\nGilbert peut les accompagner (il est ravi) ou leur fournir un plan détaillé mais complexe. Prévoir lampes frontales, casques de spéléo, baudriers et cordes. Le GPS ne sert à rien sous terre.\n\nL'itinéraire : le local d'entretien de la station de métro Louvre (en évitant les agents en gilet orange qui jouent à la belote), une échelle, des galeries bétonnées, une lourde trappe (Force très difficile sans pied-de-biche), des échelons jusqu'aux égouts, une demi-heure de traversée (rencontres au choix : égoutiers, rats affamés, une valise de billets, des anges de Daniel, des guérilleros de la Terre Creuse, l'anaconda du U-Boat Crew, un groupe de cataphiles qui filment pour YouTube), une porte blindée intacte depuis la Libération, d'anciennes carrières de la Résistance (un squelette avec un Luger), des puits masqués par des planches pourries (10 à 15 m de chute).\n\nLe gardien. Un homme assis dans une galerie demande qui va là. Un grondement monte. Il faut vite se présenter comme démons (aura, mot de passe…), sinon la galerie s'effondre.\n\nLe repaire. Une centaine de grottes humides, en partie immergées (Anaérobiose requise). La grotte principale est meublée à l'ancienne : acajou, armure, tentures, lampes à pétrole. Deprofundis et ses trois zombies, cultivés et charmants, sont enchantés. Démonstration de séisme sous Paris : les sismographes de l'Institut de physique du globe enregistreront « une activité anormale ». La remontée prend deux à trois heures, en suivant le plan à l'envers.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-deprofundis-5",
+       "nom": "Deprofundis",
+       "source": "Démon de Gaziel, grade 3",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 6,
+        "pe": 4,
+        "vo": 10,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 9,
+       "prot": 0,
+       "pfFix": 11,
+       "pp": 28,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Violoncelle maudit mineur (non-létal)",
+         "att": 9,
+         "prec": -1,
+         "puis": 4,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Séisme",
+         "r": 10
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        },
+        {
+         "n": "Couche de glace",
+         "r": 4
+        },
+        {
+         "n": "Détection du danger",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 4
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        },
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Jeûne",
+         "r": 0
+        },
+        {
+         "n": "Immunité contre les maladies et les poisons",
+         "r": 0
+        }
+       ],
+       "talents": "Combat 2+ (armes improvisées 4+), Défense 4+, Savoir militaire 2 (tactique 4), Hobby (violoncelle) 4, Jeu 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarné en 1886 dans un garçon boucher : petit, carré, très musclé, peau grisâtre. Habits d'époque pour les visiteurs (sinon nu), accent de titi parisien. Il vit depuis plus d'un siècle sous Paris avec trois zombies cultivés. Mission permanente : provoquer de petits séismes sous la capitale. Naïf et chaleureux, il demande des nouvelles du monde d'en haut et n'en croit pas un mot."
+      },
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-zombies-de-deprofundis-5",
+       "nom": "Zombies de Deprofundis",
+       "source": "Compagnons morts-vivants de Deprofundis",
+       "type": "mortvivant",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 4,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Jeûne",
+         "r": 0
+        },
+        {
+         "n": "Immunité contre les maladies et les poisons",
+         "r": 0
+        }
+       ],
+       "talents": "Russe (Dostoïevski dans le texte) 3, Musique (un instrument chacun) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Un siècle de vie commune avec Deprofundis leur a donné un QI remarquable : ils citent Dostoïevski en russe, jouent chacun d'un instrument et ont un accent parisien à couper au couteau. L'un d'eux garde l'accès au repaire."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-sc5-ch1",
+       "q": "Face au gardien ?",
+       "opts": [
+        {
+         "t": "Ils se présentent vite comme démons",
+         "suite": "Conduits au repaire, accueil chaleureux. +1 PA s'ils deviennent potes avec Deprofundis."
+        },
+        {
+         "t": "Ils hésitent ou se montrent hostiles",
+         "suite": "Le grondement s'amplifie. La galerie s'effondre s'ils ne déguerpissent pas."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-2-quatre-fragments-2026-sc6",
+     "nom": "6. Bafouille baveuse : direction Dunkerque",
+     "lieu": "Centre de Tri, puis Dunkerque",
+     "notes": "Dossier 4. Un mot au crayon gras sur du papier toilette, signé Heterodosk, démon de Malphas. Il est retenu sur Terre par un sorcier, avec trois autres prisonniers dont deux anges, en route vers Dunkerque. L'enveloppe, non timbrée, est adressée « au responsable des chaudières du Centre de Tri ». Tachée de boue, elle a été jetée d'un train et postée par un passant. Elle est arrivée il y a quinze jours.\n\nSur demande, Monsieur Fabien, Gilbert ou Aurélie font un briefing sur la sorcellerie : invocation, lien, vrai nom… Une Psychométrie sur l'enveloppe raconte sa chute du train et son trajet par un champ de maïs de la Beauce.\n\nDunkerque. Une ville reconstruite à la va-vite après-guerre, des complexes pétrochimiques, et les chantiers géants des usines de batteries de la « vallée de la batterie ». Le centre est désert le samedi soir, un hôtel abandonné a ses ouvertures murées. Enquête de terrain (bars, presse locale, groupes Facebook du coin, interrogatoires) :\n\n• un cambriolage sur un chantier de gigafactory ;\n• un pyromane qui s'en prend aux animaux ;\n• l'expulsion des squatters de l'hôtel désaffecté ;\n• des marins lituaniens bloqués au port depuis que leur armateur a fait faillite et les a abandonnés.\n\nSeule la dernière piste est la bonne. Laissez les PJ errer un peu.\n\nContexte du MJ. Hornet a compris que Bifrons perd ses pouvoirs, et c'est lui qui en profite. Avec les vrais noms fournis par Bifrons et une trentaine de sorciers européens de la Rose, il invoque anges et démons pour les interroger sur la situation au Paradis et en Enfer, puis les parque dans des planques. Il compte bien profiter de la guerre qui menace la Cour démoniaque.",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-heterodosk-6",
+       "nom": "Heterodosk",
+       "source": "Démon de Malphas, grade 0 (prisonnier)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 6,
+        "foi": 4
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 9,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Discorde",
+         "r": 4
+        },
+        {
+         "n": "Polymorphie",
+         "r": 2
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 2
+        }
+       ],
+       "talents": "Baratin 3, Défense 3, Corps à corps 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarné dans une jeune fille frêle, presque diaphane. Seul prisonnier à avoir résisté au contrôle : il joue la comédie et fait profil bas. Auteur de la lettre au Centre de Tri. Libéré avant la fin du combat, il sème la zizanie entre les sorciers avec Discorde. Ensuite, il demande aux PJ de le tuer (retour en Enfer), ainsi que ses trois compagnons."
+      }
+     ],
+     "live": null,
+     "choix": []
+    },
+    {
+     "id": "fire-and-ice-2-quatre-fragments-2026-sc7",
+     "nom": "7. Boum boum boum boum : le *Bijelo Dugme*",
+     "lieu": "Cargo lituanien en rade de Dunkerque",
+     "notes": "Un petit cargo mixte, vide depuis quatre mois, au mouillage en rade de Dunkerque. Le propriétaire a filé avec la caisse. La Rose paie les anciens marins comme geôliers. Son AIS (le transpondeur de position) est coupé depuis des semaines, ce qui intrigue un passionné de suivi de navires sur Internet.\n\nObservation à la jumelle ou au drone : activité permanente, rondes jour et nuit. Tous les deux jours, un canot amène quatre marins en ville (courses, bars à matelots). Ils sont à cuisiner pour obtenir le nom de « Mister H. », un plan grossier et les forces en présence.\n\nForces à bord :\n\n• Une petite dizaine de marins lituaniens, guetteurs relayés toutes les trois heures par deux. Aux heures sombres, souvent un seul est en état.\n• Quatre sorciers de la Rose (Barbara, Sven, Ulrike, Thomson), en poste depuis des mois, à la discipline relâchée.\n• Fish et Chips, démons de Caym liés, qui tournent en requins blancs autour de la coque.\n• Tomo, Tommy, Lobo et Lobby, des zombies spéciaux, qui arrivent 3 ou 4 tours après le début du combat.\n• Les prisonniers, à fond de cale, entravés et affamés : Kisskool, Brad et Lumpen, traumatisés par la torture en Forêt-Noire, et Heterodosk, encore lucide et prêt à se battre (Discorde contre les sorciers).\n\nLe cargo est assez loin du port pour une grosse bataille discrète. Tout tuer marche (les séides retournent d'où ils viennent), mais l'idéal est de garder vivants les prisonniers et un ou plusieurs sorciers.\n\nCe que disent les survivants : incarnation forcée, tortures dans une résidence de montagne, transport en train. De nombreux sorciers, des zombies, et « Monsieur H. » et « Monsieur B. » à la tête de l'organisation. Les sorciers donnent les coordonnées de la base de torture (un relais et un château en Allemagne, abandonnés). Ils savent que Monsieur H. est Hornet (ils le cachent ou monnaient l'info) et que Monsieur B. est son très bon ami… qui lui ressemble beaucoup.\n\nFish et Chips (1d6 au moment de l'attaque)\n• 1-3 : les deux requins sont en mer et harcèlent toute embarcation qui approche.\n• 4-5 : un seul requin. L'autre est à bord et revient au rappel de Sven.\n• 6 : tous deux sont dans leur cabine à récupérer leurs PP. Ils accourent dès que Sven les rappelle.",
+     "combat": true,
+     "npcs": [
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-barbara-7",
+       "nom": "Barbara",
+       "source": "Sorcière de la Rose",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 4,
+        "vo": 8,
+        "pr": 2,
+        "foi": 5
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Couteau de cuisine",
+         "att": 4,
+         "prec": 0,
+         "puis": 0,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Tir 3, Combat 2, Défense 2, Haute sorcellerie 4, Demande à un démon 5, Demande à un ange 5, Contrôle d'un démon 4, Basse sorcellerie 3. Sorts : Protection, Vrai nom, Lecture d'aura",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Bourgeoise anglaise, robe rosâtre, chapeau ridicule, maquillée à outrance, fragile comme une porcelaine. Experte pour jouer les victimes et pousser des cris de souris."
+      },
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-sven-7",
+       "nom": "Sven",
+       "source": "Sorcier de la Rose",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 4,
+        "vo": 8,
+        "pr": 2,
+        "foi": 5
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Grenade défensive (×3)",
+         "att": 6,
+         "prec": -4,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Tir 3, Combat 2, Défense 2, Haute sorcellerie 4, Demande à un démon 5, Demande à un ange 5, Contrôle d'un démon 4, Basse sorcellerie 3. Sorts : Protection, Vrai nom, Lecture d'aura",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Petit Néerlandais au visage sadique, yeux fous, gestes nerveux : il se frotte les mains et ricane. Il contrôle les deux démons de Caym, Fish et Chips, et leur parle en néerlandais. Trois grenades."
+      },
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-ulrike-7",
+       "nom": "Ulrike",
+       "source": "Sorcière de la Rose",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 4,
+        "vo": 8,
+        "pr": 2,
+        "foi": 5
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Kalachnikov « Titine »",
+         "att": 6,
+         "prec": -2,
+         "puis": 5,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Tir 3, Combat 2, Défense 2, Haute sorcellerie 4, Demande à un démon 5, Demande à un ange 5, Contrôle d'un démon 4, Basse sorcellerie 3. Sorts : Protection, Vrai nom, Lecture d'aura",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Jeune Allemande très grande, cheveux roux mi-longs, qui se met en retrait et se déprécie pour paraître faible. Moins bonne sorcière, mais la plus dangereuse au combat. Vieille kalachnikov rouillée."
+      },
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-thomson-7",
+       "nom": "Thomson",
+       "source": "Sorcier de la Rose, chef des geôliers",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 2,
+        "ag": 2,
+        "pe": 4,
+        "vo": 8,
+        "pr": 2,
+        "foi": 5
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 5,
+       "pp": 0,
+       "seuilsFix": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "armes": [
+        {
+         "n": "Canne à pommeau",
+         "att": 4,
+         "prec": 0,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Tir 3, Combat 2, Défense 2, Haute sorcellerie 4, Demande à un démon 5, Demande à un ange 5, Contrôle d'un démon 4, Basse sorcellerie 3. Sorts : Protection, Vrai nom, Lecture d'aura",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Vieux sorcier de famille : costume noir, tête de corbeau, canne à pommeau. Le plus savant et le moins impressionnable. Il négocie âprement chaque renseignement : il préfère mourir que trahir… mais il préfère vivre que mourir. Il sait que Mister H. est Hornet."
+      },
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-fish-et-chips-7",
+       "nom": "Fish et Chips",
+       "source": "Démons de Caym, grade 1, liés par les sorciers",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 8,
+        "pe": 6,
+        "vo": 4,
+        "pr": 2,
+        "foi": 6
+       },
+       "def": 9,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 11,
+       "seuilsFix": [
+        6,
+        12,
+        18,
+        24
+       ],
+       "armes": [
+        {
+         "n": "Morsure (forme de requin)",
+         "att": 9,
+         "prec": 3,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Transformation",
+         "r": 6
+        },
+        {
+         "n": "Poison",
+         "r": 2
+        },
+        {
+         "n": "Membre exotique : crocs",
+         "r": 0
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        },
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        }
+       ],
+       "talents": "Corps à corps 4+, Athlétisme 3, Défense 4+",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Contrôlés par Sven, ils rôdent autour de la coque sous forme de requins blancs et suivent les embarcations qui approchent. Ils ne peuvent pas garder la forme en permanence. Ils reviennent à toute vitesse au rappel de leur sorcier."
+      },
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-tomo-tommy-lobo-et-lobby-7",
+       "nom": "Tomo, Tommy, Lobo et Lobby",
+       "source": "Zombies spéciaux fournis par Hornet et Bifrons",
+       "type": "mortvivant",
+       "qty": 1,
+       "car": {
+        "fo": 8,
+        "ag": 6,
+        "pe": 6,
+        "vo": 4,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 6,
+       "seuilsFix": [
+        5,
+        11,
+        16,
+        22
+       ],
+       "armes": [
+        {
+         "n": "Hachoir maudit mineur (inadapté à la parade)",
+         "att": 6,
+         "prec": 0,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Griffes",
+         "att": 8,
+         "prec": 0,
+         "puis": 4,
+         "melee": true
+        },
+        {
+         "n": "Crocs",
+         "att": 8,
+         "prec": 3,
+         "puis": 1,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Membre exotique : griffes",
+         "r": 0
+        },
+        {
+         "n": "Membre exotique : crocs",
+         "r": 0
+        },
+        {
+         "n": "Régénération",
+         "r": 4
+        }
+       ],
+       "talents": "Corps à corps 4, Combat 3, Athlétisme 2, Défense 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Grands, costauds, très laids, un peu pourris (vermisseaux dans le nez), peu bavards. Survêtements, deux portent des hauts-de-forme. Parqués dans des cabines loin des marins, ils arrivent 3 ou 4 tours après le début de la bagarre."
+      },
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-heterodosk-7",
+       "nom": "Heterodosk",
+       "source": "Démon de Malphas, grade 0 (prisonnier)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 6,
+        "vo": 8,
+        "pr": 6,
+        "foi": 4
+       },
+       "def": 6,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 9,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Discorde",
+         "r": 4
+        },
+        {
+         "n": "Polymorphie",
+         "r": 2
+        },
+        {
+         "n": "Lire les pensées",
+         "r": 2
+        }
+       ],
+       "talents": "Baratin 3, Défense 3, Corps à corps 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarné dans une jeune fille frêle, presque diaphane. Seul prisonnier à avoir résisté au contrôle : il joue la comédie et fait profil bas. Auteur de la lettre au Centre de Tri. Libéré avant la fin du combat, il sème la zizanie entre les sorciers avec Discorde. Ensuite, il demande aux PJ de le tuer (retour en Enfer), ainsi que ses trois compagnons."
+      },
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-kisskool-7",
+       "nom": "Kisskool",
+       "source": "Démon de Haagenti (prisonnier traumatisé)",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nIncarné dans un petit garçon. Il ne dit plus qu'un mot, « maison », sur tous les tons et dans toutes les langues ; il se balance et bave. Trop à la masse pour combattre.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-brad-7",
+       "nom": "Brad",
+       "source": "Ange de Janus (prisonnier traumatisé)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nIncarné dans une vieille dame. Débite d'une voix monocorde des phrases sans queue ni tête. Trop à la masse pour combattre.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-lumpen-7",
+       "nom": "Lumpen",
+       "source": "Ange de Marc (prisonnier traumatisé)",
+       "type": "ange",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nIncarné dans un ado gothique. Paraît lucide, jusqu'à ce qu'il hurle et frappe le sol de ses poings en invoquant Dieu. Trop à la masse pour combattre.\nPas de caractéristiques."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-sc7-ch1",
+       "q": "Comment les PJ abordent-ils le cargo ?",
+       "opts": [
+        {
+         "t": "Ils cuisinent d'abord les marins du canot",
+         "suite": "Plan grossier, nom de Mister H. et effectifs connus. L'assaut est mieux préparé."
+        },
+        {
+         "t": "Assaut direct",
+         "suite": "Aucun renseignement préalable. Les guetteurs donnent l'alerte selon leur état d'ébriété."
+        }
+       ],
+       "entry": null
+      },
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-sc7-ch2",
+       "q": "Qui reste vivant ?",
+       "opts": [
+        {
+         "t": "Sorciers et prisonniers capturés",
+         "suite": "+1 PA si on les fait parler. Le plan de Hornet est en partie révélé."
+        },
+        {
+         "t": "Seulement les prisonniers",
+         "suite": "Témoignages sur l'incarnation forcée et les tortures, mais aucun nom précis."
+        },
+        {
+         "t": "Personne",
+         "suite": "Les séides retournent d'où ils viennent. Aucune information."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-2-quatre-fragments-2026-sc8",
+     "nom": "8. Bravo les blaireaux ! : le bilan",
+     "lieu": "Centre de Tri, Paris",
+     "notes": "Les PJ décident de faire remonter, ou non, les informations, et du sort des prisonniers. Le conseil de Monsieur Fabien : tuer les démons (retour en Enfer) et garder les anges pour les interroger. Il refuse de les héberger au Centre : aux PJ de trouver une planque s'ils les gardent. S'ils ont laissé du désordre sur le cargo, mieux vaut quitter Dunkerque vite. Les drones des douanes survolent la rade dès le lendemain.\n\nEnsuite, une semaine de congés loin du Centre.\n\n| Situation | PA |\n|---|---|\n| Restés en bons termes avec Sechepine | +1 |\n| Ont exécuté sans râler toute la famille Poniatowsky | +1 |\n| Sont devenus potes avec Deprofundis | +1 |\n| Ont fait parler les sorciers de la Rose ou leurs prisonniers | +1 |\n\nLes fiches des PNJ sont dans le fichier « Fire and Ice 02 – Quatre fragments d'une chronologie du hasard 2026 – PNJ ».",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-conrad-sechepine-8",
+       "nom": "Conrad Sechepine",
+       "source": "Démon de Kobal, grade 2, en préretraite",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 6,
+        "pe": 8,
+        "vo": 8,
+        "pr": 4,
+        "foi": 8
+       },
+       "def": 7,
+       "prot": 0,
+       "pfFix": 6,
+       "pp": 21,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 9,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Gag absurde",
+         "r": 8
+        },
+        {
+         "n": "Cauchemar",
+         "r": 4
+        },
+        {
+         "n": "Invisibilité",
+         "r": 4
+        },
+        {
+         "n": "Sommeil",
+         "r": 4
+        },
+        {
+         "n": "Polymorphie",
+         "r": 4
+        },
+        {
+         "n": "Vol",
+         "r": 6
+        }
+       ],
+       "talents": "Corps à corps 4+, Défense 3+, Technique 2 (électronique 4), Calembours foireux poil aux pneus 3, Deviens toi aussi un petit espion en seulement trois leçons 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Quadragénaire aux cheveux noirs ternes, barbe mal taillée, énormes lunettes bricolées hérissées de fils, toujours en peignoir éponge. QG d'espionnage des années 1950 dans une barre HLM près de la place d'Italie. Star démoniaque parisienne des années 1970, mis au placard par Kobal après une mission ratée pour Scox. Ne sort plus de chez lui, refuse les smartphones, fait ses courses au drive."
+      },
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-jean-daniel-poniatowsky-8",
+       "nom": "Jean-Daniel Poniatowsky",
+       "source": "Démon de Scox, grade 2, psychiatre médiatique",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nPsychiatre de plateau télé sous un nom d'emprunt, auteur d'un podcast à succès sur la santé mentale et de livres de développement personnel. Incarné depuis deux ans, il trouve que la famille de son corps d'accueil l'entrave. Après la mission, il invite les PJ au restaurant, jovial, mais il est hanté chaque nuit par le plus petit de ses enfants.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-famille-poniatowsky-8",
+       "nom": "Famille Poniatowsky",
+       "source": "Françoise (37 ans), Muriel (8), Clotilde (6), Benjamin (3)",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 4,
+        "ag": 4,
+        "pe": 4,
+        "vo": 4,
+        "pr": 4,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 0,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Pas de caractéristiques dans le scénario (personnage sans combat).\nGentille famille bourgeoise, pavillon de Neuilly, deux vieux labradors, groupe WhatsApp des parents d'élèves. Humains ordinaires sans aucune capacité de résistance. Ne les rendez pas antipathiques.\nPas de caractéristiques."
+      },
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-deprofundis-8",
+       "nom": "Deprofundis",
+       "source": "Démon de Gaziel, grade 3",
+       "type": "demon",
+       "qty": 1,
+       "car": {
+        "fo": 12,
+        "ag": 6,
+        "pe": 4,
+        "vo": 10,
+        "pr": 4,
+        "foi": 10
+       },
+       "def": 9,
+       "prot": 0,
+       "pfFix": 11,
+       "pp": 28,
+       "seuilsFix": [
+        8,
+        16,
+        24,
+        32
+       ],
+       "armes": [
+        {
+         "n": "Violoncelle maudit mineur (non-létal)",
+         "att": 9,
+         "prec": -1,
+         "puis": 4,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Séisme",
+         "r": 10
+        },
+        {
+         "n": "Armure corporelle",
+         "r": 8
+        },
+        {
+         "n": "Corps gazeux",
+         "r": 0
+        },
+        {
+         "n": "Couche de glace",
+         "r": 4
+        },
+        {
+         "n": "Détection du danger",
+         "r": 4
+        },
+        {
+         "n": "Peur",
+         "r": 4
+        },
+        {
+         "n": "Vitesse",
+         "r": 2
+        },
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Jeûne",
+         "r": 0
+        },
+        {
+         "n": "Immunité contre les maladies et les poisons",
+         "r": 0
+        }
+       ],
+       "talents": "Combat 2+ (armes improvisées 4+), Défense 4+, Savoir militaire 2 (tactique 4), Hobby (violoncelle) 4, Jeu 4",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Incarné en 1886 dans un garçon boucher : petit, carré, très musclé, peau grisâtre. Habits d'époque pour les visiteurs (sinon nu), accent de titi parisien. Il vit depuis plus d'un siècle sous Paris avec trois zombies cultivés. Mission permanente : provoquer de petits séismes sous la capitale. Naïf et chaleureux, il demande des nouvelles du monde d'en haut et n'en croit pas un mot."
+      },
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-zombies-de-deprofundis-8",
+       "nom": "Zombies de Deprofundis",
+       "source": "Compagnons morts-vivants de Deprofundis",
+       "type": "mortvivant",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 4,
+        "vo": 6,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 2,
+       "prot": 0,
+       "pfFix": null,
+       "pp": 4,
+       "seuilsFix": null,
+       "armes": [
+        {
+         "n": "Coup de poing",
+         "att": 4,
+         "prec": 0,
+         "puis": -3,
+         "melee": true
+        }
+       ],
+       "pouvoirs": [
+        {
+         "n": "Anaérobiose",
+         "r": 0
+        },
+        {
+         "n": "Jeûne",
+         "r": 0
+        },
+        {
+         "n": "Immunité contre les maladies et les poisons",
+         "r": 0
+        }
+       ],
+       "talents": "Russe (Dostoïevski dans le texte) 3, Musique (un instrument chacun) 3",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Un siècle de vie commune avec Deprofundis leur a donné un QI remarquable : ils citent Dostoïevski en russe, jouent chacun d'un instrument et ont un accent parisien à couper au couteau. L'un d'eux garde l'accès au repaire."
+      }
+     ],
+     "live": null,
+     "choix": [
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-sc8-ch1",
+       "q": "Que font les PJ des prisonniers ?",
+       "opts": [
+        {
+         "t": "Ils suivent le conseil de Fabien",
+         "suite": "Démons renvoyés en Enfer, anges gardés pour information, dans une planque hors du Centre."
+        },
+        {
+         "t": "Ils les tuent tous",
+         "suite": "Conforme à la demande d'Heterodosk. Aucune source d'information conservée."
+        },
+        {
+         "t": "Ils les gardent tous",
+         "suite": "Planque à organiser, anges et démons traumatisés à surveiller."
+        }
+       ],
+       "entry": null
+      }
+     ]
+    },
+    {
+     "id": "fire-and-ice-2-quatre-fragments-2026-sc9",
+     "nom": "Autres PNJ du scénario",
+     "lieu": "",
+     "notes": "PNJ du fichier des personnages qui ne sont cités dans aucune scène en particulier (rencontres, renforts, figurants).",
+     "combat": false,
+     "npcs": [
+      {
+       "id": "fire-and-ice-2-quatre-fragments-2026-marins-lituaniens-alojzy-ludwig-jaroslaw-9",
+       "nom": "Marins lituaniens (Alojzy, Ludwig, Jaroslaw, Wojciech…)",
+       "source": "Équipage abandonné du Bijelo Dugme, geôliers pour la Rose",
+       "type": "humain",
+       "qty": 1,
+       "car": {
+        "fo": 6,
+        "ag": 4,
+        "pe": 4,
+        "vo": 2,
+        "pr": 2,
+        "foi": 4
+       },
+       "def": 4,
+       "prot": 0,
+       "pfFix": 4,
+       "pp": 0,
+       "seuilsFix": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "armes": [
+        {
+         "n": "Makarov 9 mm",
+         "att": 4,
+         "prec": -2,
+         "puis": 3,
+         "melee": true
+        },
+        {
+         "n": "Uzi (deux marins seulement)",
+         "att": 4,
+         "prec": -2,
+         "puis": 4,
+         "melee": false
+        }
+       ],
+       "pouvoirs": [],
+       "talents": "Monter la garde 3, Corps à corps 3, Tir 2, Défense 2",
+       "esquive": false,
+       "volonte": false,
+       "notes": "Une petite dizaine, du mousse à peine majeur au vieux briscard. Alcool fort, échecs, bagarres. Déprimés après quatre mois au mouillage, ils sautent sur la moindre occasion de cogner. Les plus sobres hésitent face à une opposition trop forte et se doutent que leurs patrons ne sont pas de simples affréteurs."
+      }
+     ],
+     "live": null,
+     "choix": []
+    }
+   ],
+   "createdAt": 1796515200000,
+   "updatedAt": 1796515200000
+  }
+ ],
+ "bestiaire": [],
+ "memoire": []
+}

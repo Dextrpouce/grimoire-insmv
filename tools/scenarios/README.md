@@ -6,6 +6,7 @@ Les fichiers de `scenarios/` (format `insmv-scenario`, importables dans le modul
 |---|---|
 | `gen-<scénario>.mjs` | Générateur d'un scénario : `node tools/scenarios/gen-<scénario>.mjs . scenarios/<scénario>.json` |
 | `fix-centre-de-tri.mjs` | Remet les fiches officielles de Monsieur Fabien, Gilbert et Aurélie (Fire and Ice, p. 24-26) dans les scénarios Fire and Ice. **À relancer après avoir régénéré un scénario Fire and Ice 5 à 9** : `node tools/scenarios/fix-centre-de-tri.mjs .` |
+| `gen-2026.mjs` | Produit les éditions 2026 (`scenarios/2026-*.json`) à partir du dossier `Scénarios 2026/` (non versionné) : scènes (sections numérotées), choix (blocs « Choix : »), PNJ du fichier « – PNJ » placés dans les scènes qui les citent. Lieux : ceux des scènes d'origine, corrigés par `lieux-2026.json`. `node tools/scenarios/gen-2026.mjs .` |
 | `build-index.mjs` | Reconstruit `js/data/scenarios-livres.js`, l'index de la bibliothèque des scénarios affichée dans l'appli : `node tools/scenarios/build-index.mjs .` |
 | `test-import.mjs` | Importe un fichier avec le code de l'appli et lance un combat : `node tools/scenarios/test-import.mjs . scenarios/<scénario>.json` |
 | `test-all.mjs` | Importe tous les fichiers ensemble (ids en double, stats, pouvoirs inconnus, combats) : `node tools/scenarios/test-all.mjs .` |
