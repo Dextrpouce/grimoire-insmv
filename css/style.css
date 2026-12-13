@@ -222,6 +222,15 @@ dialog::backdrop { background: rgba(0, 0, 0, .7); }
 .budget .cats div.bad { background: rgba(224, 38, 46, .35); }
 .budget .warn { font-size: 12.5px; color: #ffd27a; margin-top: 5px; }
 .budget.prog { background: #2a2008; border-color: var(--gold); color: #ffeab0; }
+/* Conseiller de l'administration (mode PA) */
+.card.adv { border-left: 4px solid var(--gold); }
+.adv-row .cost { font-size: 12.5px; color: var(--ink-soft); white-space: nowrap; }
+.adv-row.target, .adv-row.blocked { opacity: .6; }
+.btn.gold { background: var(--gold); color: #241900; border-color: #9b7a2a; }
+.adv-tag { flex: none; font-size: 11px; font-family: var(--font-title); letter-spacing: .04em; text-transform: uppercase; padding: 2px 6px; border-radius: 5px; background: var(--card2); color: var(--ink-soft); min-width: 5.6em; text-align: center; }
+.adv-tag.offert { background: #f4e3b0; color: #6a4b00; } .adv-tag.grade { background: #ece0f3; color: #5a2577; }
+.adv-tag.superieur { background: #d9e2f2; color: #213e72; } .adv-tag.rendement { background: #d8efdf; color: #1f5a33; }
+.adv-note { font-size: 12.5px; margin-top: 6px; padding: 5px 8px; border-radius: 8px; background: var(--card2); }
 @media (max-width: 640px) {
   .budget { position: static; }
   .budget .bt { font-size: 15px; }

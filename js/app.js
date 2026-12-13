@@ -152,7 +152,7 @@ const BTN_ICON = {
   'fx-off': 'stop', 'go-sac': 'bag', 'weapon-add': 'plus', 'armor-add': 'plus', 'sac-add': 'plus', toggle: 'eye',
   'weapon-hand': (b) => (/main/i.test(b.textContent) ? 'hand' : 'box'), 'armor-toggle': (b) => (/port/i.test(b.textContent) ? 'shield' : 'box'),
   'add-multi': 'plus', 'add-lang': 'plus', 'add-exo': 'plus', 'lim-add': 'plus', 'pa-gain': 'star', 'crea-done': 'check', 'crea-cancel': 'x',
-  'hier-rules': 'book', 'hier-reward': 'gift', 'hier-invoke': 'wing', 'hier-blame': 'warn', 'hier-avert': 'warn', help: 'help',
+  'adv-buy': 'star', 'adv-plan': 'list', 'hier-rules': 'book', 'hier-reward': 'gift', 'hier-invoke': 'wing', 'hier-blame': 'warn', 'hier-avert': 'warn', help: 'help',
   'table-share': 'send', 'table-push': 'send', 'table-stop': 'x', sync: 'cloud', new: 'plus', import: 'upload', go: 'die',
   // maître de jeu
   'mj-enter': 'crown', 'mj-create': 'plus', 'mj-add': 'plus', 'mj-copy': 'copy', 'mj-close': 'refresh', 'mj-retry': 'refresh', 'mj-kick': 'x',
@@ -267,7 +267,7 @@ function render() {
     ${ui.mode === 'crea' ? '<span class="mode-btn crea">Création</span>' : `<button class="mode-btn ${ui.mode}" data-act="mode">${icon(MODES[ui.mode].icon)}${MODES[ui.mode].label}</button>`}
     <button class="ibtn" data-act="menu" title="Menu">${icon('dots')}</button>
   </header>
-  <main>${renderBudget(c)}${renderTab(c)}</main>
+  <main>${renderBudget(c)}${renderAdvisor(c)}${renderTab(c)}</main>
   <nav class="tabs">${TABS.map(([k, l, ic]) => `<button class="${ui.tab === k ? 'on' : ''}" data-tab="${k}">${icon(ic)}${l}</button>`).join('')}</nav>`;
   if (ui.tab === 'journal' && ui.jSearch) filterJournal();
 }
@@ -305,6 +305,51 @@ function renderBudget(c) {
       <div class="small">Boutons dorés : coût en PA. Limites du grade ${c.grade || 0} : caracs ${L(R.gradeMax(c).car)}, talents ${L(R.gradeMax(c).tal)}, pouvoirs ${L(R.gradeMax(c).pow)}, ${R.gradeMax(c).pp} PP.</div></div>`;
   }
   return '';
+}
+
+// ================= Conseiller de l'administration (mode PA) =================
+const ADV_TAG = { offert: ['★', 'Offert'], grade: ['▲', 'Grade'], superieur: ['✦', 'Supérieur'], rendement: ['⚖', 'Rendement'] };
+function renderAdvisor(c) {
+  if (ui.mode !== 'prog' || ui.tab !== 'fiche' && ui.tab !== 'pouvoirs') return '';
+  const focus = c.paFocus || 'equilibre';
+  const a = R.advise(c, { focus });
+  const av = R.paAvail(c);
+  const closed = ui.advClosed;
+  const tagH = (t) => `<span class="adv-tag ${t}">${ADV_TAG[t][0]} ${ADV_TAG[t][1]}</span>`;
+  const row = (x, mode = 'buy') => `<div class="trow adv-row ${mode}">${tagH(x.tag)}<div class="tn"><b>${esc(x.label)}</b>${x.why ? `<br><small>${esc(x.why)}</small>` : ''}
+      ${mode === 'target' ? `<br><small class="muted">il manque ${x.cost - av} PA</small>` : mode === 'blocked' ? `<br><small class="muted">bloqué par le plafond du grade ${c.grade || 0}</small>` : ''}</div>
+      <span class="cost">${x.free ? 'offert' : x.cost + ' PA'}</span>${mode === 'buy' ? `<button class="btn sm gold" data-act="adv-buy" data-k="${x.kind}" data-key="${esc(String(x.key))}">Acheter</button>` : ''}</div>`;
+  const top = a.buy.slice(0, 5);
+  const plan = av > 0 && a.buy.length ? R.advisePlan(c, av, { focus }) : null;
+  return `<section class="card adv">
+    <h2>Conseils de l'administration <span class="tag">${av} PA disponibles</span><button class="ibtn" style="width:30px;height:30px" data-act="adv-toggle" title="${closed ? 'Afficher' : 'Replier'}">${icon(closed ? 'eye' : 'x')}</button></h2>
+    ${closed ? '' : `
+    <div class="row" style="margin-bottom:6px"><label class="small muted" for="adv-focus">Orientation</label>
+      <select id="adv-focus" class="inp" style="max-width:160px">${Object.entries(R.ADV_FOCUS).map(([k, n]) => `<option value="${k}" ${k === focus ? 'selected' : ''}>${n}</option>`).join('')}</select>
+      <span class="spacer"></span>${a.reserve?.room > 0 && a.reserve.room < av ? `<button class="btn sm" data-act="adv-plan" data-v="${a.reserve.room}">Plan pour ${a.reserve.room} PA (réserve gardée)</button>` : ''}
+      ${plan?.steps.length > 1 ? `<button class="btn sm" data-act="adv-plan" data-v="${av}">Plan pour ${av} PA</button>` : ''}</div>
+    ${top.length ? top.map((x) => row(x)).join('') : `<p class="small muted">${av > 0 ? 'Aucun achat possible dans les limites du grade.' : 'Aucun PA à dépenser pour l\'instant : c\'est le MJ qui les distribue après chaque mission.'}</p>`}
+    ${a.target ? row(a.target, 'target') : ''}
+    ${a.blocked.map((x) => row(x, 'blocked')).join('')}
+    ${a.reserve ? `<div class="adv-note">⚠ <b>Réserve</b> : ${esc(a.reserve.txt)}</div>` : ''}
+    ${a.goals ? `<div class="adv-note muted">Grade ${a.goals.next} : ${esc(a.goals.txt)}</div>` : ''}
+    <p class="small muted" style="margin:6px 0 0">Suggestions calculées d'après le supérieur, le grade et les effets réels de chaque achat. Rien n'est obligatoire : chaque achat s'annule depuis l'historique du carnet.</p>`}
+  </section>`;
+}
+function advPlanDialog(c, budget) {
+  const focus = c.paFocus || 'equilibre'; const av = Math.min(R.paAvail(c), budget || Infinity);
+  const plan = R.advisePlan(c, av, { focus });
+  if (!plan.steps.length) return toast('Aucun achat possible');
+  dialog(`Plan pour ${av} PA`, `<p class="small muted" style="margin-top:0">Orientation : ${R.ADV_FOCUS[focus]}. Le meilleur achat est choisi, puis tout est recalculé avant le suivant.</p>
+    ${plan.steps.map((st, i) => `<div class="trow small"><span class="muted">${i + 1}.</span><span class="adv-tag ${st.tag}">${ADV_TAG[st.tag][0]}</span><div class="tn">${esc(st.label)}</div><b>${st.cost ? st.cost + ' PA' : 'offert'}</b></div>`).join('')}
+    <p class="small">Total : <b>${plan.spent} PA</b>${plan.left ? `, il reste ${plan.left} PA` : ''}.</p>`,
+  `<button class="btn" data-dact="close">Annuler</button><button class="btn pri" id="adv-plan-go">Tout acheter</button>`);
+  dlg.querySelector('#adv-plan-go').onclick = () => {
+    let n = 0;
+    for (const st of plan.steps) { if (!buy(st.kind, st.key, { silent: true })) break; n++; }
+    closeDlg(); commit();
+    toast(n === plan.steps.length ? `${n} achat(s) effectué(s)` : `${n} achat(s) sur ${plan.steps.length} : le plan a changé en cours de route`);
+  };
 }
 
 function renderTab(c) {
@@ -685,7 +730,7 @@ function invokeDialog(c) {
   const sup = R.supByName(c.superieur); const h = SUP_HIER[sup?.n]; if (!h?.invKey) return;
   if (c.chance) return toast('L\'invocation se fait avec la Foi : impossible avec la Chance');
   const av = (+c.pa.total || 0) - (+c.pa.spent || 0); const g = +c.grade || 0;
-  const paMod = av < -10 ? -8 : av <= 0 ? -4 : av <= 10 ? -2 : av <= 20 ? 0 : av <= 30 ? 1 : 2;
+  const paMod = R.invocPaMod(av);
   const SIT = [['futile', 'Demande futile', -3], ['vie', 'Situation de vie ou de mort', 1], ['adv', 'Supérieur du camp adverse présent', 1],
     ['ennemi', 'Ennemi personnel du supérieur présent', 2], ['terre', 'Le supérieur est sur terre (et +2 à la MR)', -1], ['retry', 'Deuxième essai dans l\'heure', -4]];
   const LAST = [['', 'Jamais / plus d\'un an', 1], ['1', 'Moins d\'un mois', -4], ['6', 'Entre un et six mois', -2], ['12', 'Entre sept et douze mois', 0]];
@@ -1118,48 +1163,15 @@ function freeRoll() {
 }
 
 // ================= Progression (dépense de PA) =================
-function progQuote(c, kind, key, sub) {
-  const av = (+c.pa.total || 0) - (+c.pa.spent || 0);
-  const gm = R.gradeMax(c);
-  const mk = (cost, ok, free = false) => ({ cost, ok: ok && (free || cost <= av), label: free ? 'offert' : cost + ' PA' });
-  if (kind === 'car') return mk(2, c.car[key] < gm.car);
-  if (kind === 'pp') return mk(1, R.ppMax(c) < (gm.pp || 15));
-  if (kind === 'tal' || kind === 'spe') {
-    const t = c.tal[key] || {};
-    const base = R.talentBase(c, key);
-    const L2 = kind === 'tal' ? base + (+t.r || 0) : base + (+t.sr || 0);
-    let ok = L2 < gm.tal;
-    if (kind === 'tal' && t.spe && (+t.r || 0) >= (+t.sr || 0)) ok = false; // général ≤ spécialité
-    const sec = R.talentCat(c, key) === 's';
-    if (sec && c.secCredit > 0) return mk(0, ok, true);
-    return mk(1, ok);
-  }
-  if (kind === 'multi') { const m = c.multi[key]; return c.secCredit > 0 ? mk(0, 2 + m.r < gm.tal, true) : mk(1, 2 + m.r < gm.tal); }
-  if (kind === 'pow') { const p = c.pouvoirs[key]; const u = R.powerUnitCost(c, R.powerDef(p.n)); return mk(u, p.r < gm.pow); }
-  return null;
-}
-function buy(kind, key, sub) {
+function progQuote(c, kind, key) { return R.progQuote(c, kind, key); }
+function buy(kind, key, { silent = false } = {}) {
   const c = C();
-  const q = progQuote(c, kind, key, sub);
-  if (!q || !q.ok) return;
-  const entry = { t: Date.now(), cost: q.cost, kind, key, credit: 0 };
-  if (kind === 'car') { c.car[key]++; entry.label = `${R.caracName(c, key)} → ${L(c.car[key])}`; }
-  else if (kind === 'pp') { c.ppBonus = (+c.ppBonus || 0) + 1; c.ppCur = (c.ppCur ?? R.ppMax(c) - 1) + 1; entry.label = `+1 PP (${R.ppMax(c)})`; }
-  else if (kind === 'tal' || kind === 'spe' || kind === 'multi') {
-    let sec;
-    if (kind === 'multi') { c.multi[key].r++; sec = true; entry.label = `${c.multi[key].t} (${c.multi[key].label}) → ${L(2 + c.multi[key].r)}`; }
-    else {
-      const t = (c.tal[key] ||= { r: 0 });
-      if (kind === 'tal') t.r = (+t.r || 0) + 1; else t.sr = (+t.sr || 0) + 1;
-      sec = R.talentCat(c, key) === 's';
-      entry.label = kind === 'tal' ? `${key} → ${L(R.talentLevel(c, key))}` : `${key} (${t.spe}) → ${L(R.talentSpe(c, key))}`;
-    }
-    if (sec) { if (q.cost === 0) { c.secCredit--; entry.credit = -1; } else { c.secCredit = (c.secCredit || 0) + 1; entry.credit = 1; } }
-    else { c.secCredit = (c.secCredit || 0) + 1; entry.credit = 1; }
-  } else if (kind === 'pow') { c.pouvoirs[key].r++; entry.label = `${c.pouvoirs[key].n} → ${L(c.pouvoirs[key].r)}`; }
-  c.pa.spent = (+c.pa.spent || 0) + q.cost;
-  c.pa.log.push(entry);
-  commit();
+  const q = R.progQuote(c, kind, key);
+  if (!q || !q.ok) return false;
+  const entry = R.applyBuy(c, kind, key, q);
+  c.pa.log.push({ t: Date.now(), cost: q.cost, ...entry });
+  if (!silent) commit();
+  return true;
 }
 function undoPA() {
   const c = C(); const e = c.pa.log.pop(); if (!e) return;
@@ -4210,6 +4222,9 @@ document.addEventListener('click', async (e) => {
       return commit();
     }
     case 'pa-undo': return undoPA();
+    case 'adv-buy': return buy(b.dataset.k, ['multi', 'pow'].includes(b.dataset.k) ? +key : key);
+    case 'adv-toggle': ui.advClosed = !ui.advClosed; return render();
+    case 'adv-plan': return advPlanDialog(c, +b.dataset.v);
     case 'hier-invoke': return invokeDialog(c);
     case 'hier-rules': return hierRulesDialog(c);
     case 'hier-reward': {
@@ -4318,6 +4333,7 @@ document.addEventListener('change', (e) => {
   if (el.dataset.jf || el.dataset.jt || el.dataset.js || el.dataset.jm) return journalChange(el);
   if (el.id === 'mj-note') { table.setNote(el.dataset.key, el.value); return; }
   if (el.id === 'memo-pj' || el.id === 'memo-scen') { ui.memoF[el.id.slice(5)] = el.value; return render(); }
+  if (el.id === 'adv-focus') { const c = C(); c.paFocus = el.value; return commit(); }
   if (el.id === 'alea-camp') { ui.aleaCamp = el.value; return render(); }
   if (el.id === 'mj-camp') { table.setCamp(el.value); ui.aleaCamp = undefined; return render(); }
   if (el.id === 'alea-sup') { ui.aleaSup = el.value; return render(); }

@@ -601,6 +601,226 @@ export function gradeMax(c) {
   return { car: t.max.car, tal: t.max.tal, pow: t.max.pow, pp: t.max.pp };
 }
 
+export const paAvail = (c) => (+c.pa?.total || 0) - (+c.pa?.spent || 0);
+
+// Devis d'un achat en PA : { cost, ok, free, capped (bloqué par le plafond du grade), label }
+export function progQuote(c, kind, key) {
+  const av = paAvail(c);
+  const gm = gradeMax(c);
+  const mk = (cost, under, free = false) => ({ cost, ok: under && (free || cost <= av), free, capped: !under, label: free ? 'offert' : cost + ' PA' });
+  if (kind === 'car') return mk(2, c.car[key] < gm.car);
+  if (kind === 'pp') return mk(1, ppMax(c) < (gm.pp || 15));
+  if (kind === 'tal' || kind === 'spe') {
+    const t = c.tal[key] || {};
+    const base = talentBase(c, key);
+    const L2 = kind === 'tal' ? base + (+t.r || 0) : base + (+t.sr || 0);
+    let ok = L2 < gm.tal;
+    if (kind === 'tal' && t.spe && (+t.r || 0) >= (+t.sr || 0)) ok = false; // général ≤ spécialité
+    const sec = talentCat(c, key) === 's';
+    if (sec && c.secCredit > 0) return mk(0, ok, true);
+    return mk(1, ok);
+  }
+  if (kind === 'multi') { const m = c.multi[key]; return c.secCredit > 0 ? mk(0, 2 + m.r < gm.tal, true) : mk(1, 2 + m.r < gm.tal); }
+  if (kind === 'pow') { const p = c.pouvoirs[key]; const u = powerUnitCost(c, powerDef(p.n)); return mk(u, p.r < gm.pow); }
+  return null;
+}
+
+// Applique un achat (sans contrôle) ; renvoie l'entrée d'historique (sans t ni cost)
+export function applyBuy(c, kind, key, q) {
+  const entry = { kind, key, credit: 0 };
+  if (kind === 'car') { c.car[key]++; entry.label = `${caracName(c, key)} → ${lvl(c.car[key])}`; }
+  else if (kind === 'pp') { c.ppBonus = (+c.ppBonus || 0) + 1; c.ppCur = (c.ppCur ?? ppMax(c) - 1) + 1; entry.label = `+1 PP (${ppMax(c)})`; }
+  else if (kind === 'tal' || kind === 'spe' || kind === 'multi') {
+    let sec;
+    if (kind === 'multi') { c.multi[key].r++; sec = true; entry.label = `${c.multi[key].t} (${c.multi[key].label}) → ${lvl(2 + c.multi[key].r)}`; }
+    else {
+      const t = (c.tal[key] ||= { r: 0 });
+      if (kind === 'tal') t.r = (+t.r || 0) + 1; else t.sr = (+t.sr || 0) + 1;
+      sec = talentCat(c, key) === 's';
+      entry.label = kind === 'tal' ? `${key} → ${lvl(talentLevel(c, key))}` : `${key} (${t.spe}) → ${lvl(talentSpe(c, key))}`;
+    }
+    if (sec) { if (q.cost === 0) { c.secCredit--; entry.credit = -1; } else { c.secCredit = (c.secCredit || 0) + 1; entry.credit = 1; } }
+    else { c.secCredit = (c.secCredit || 0) + 1; entry.credit = 1; }
+  } else if (kind === 'pow') { c.pouvoirs[key].r++; entry.label = `${c.pouvoirs[key].n} → ${lvl(c.pouvoirs[key].r)}`; }
+  c.pa.spent = (+c.pa.spent || 0) + q.cost;
+  return entry;
+}
+
+// ================= Conseiller de l'administration =================
+// Note chaque achat possible (intérêt ÷ coût) selon : rang offert, conditions du grade suivant,
+// talents et pouvoirs du supérieur, effets réels (talents qui montent, PP, PF, seuils), orientation du joueur.
+export const ADV_FOCUS = {
+  equilibre: 'Équilibré', grade: 'Grade', combat: 'Combat', enquete: 'Enquête', social: 'Social', pouvoirs: 'Pouvoirs',
+};
+const FOCUS_TAL = {
+  combat: ['Combat', 'Corps à corps', 'Défense', 'Tir', 'Athlétisme', 'Acrobatie', 'Intimidation', 'Savoir militaire', 'Médecine', 'Survie'],
+  enquete: ['Enquête', 'Fouille', 'Discrétion', 'Intrusion', 'Informatique', 'Savoir criminel', 'Savoir d\'espion', 'Savoir occulte', 'Sixième sens', 'Culture générale', 'Science', 'Technique', 'Pickpocket'],
+  social: ['Baratin', 'Discussion', 'Séduction', 'Aisance sociale', 'Art', 'Hypnotisme', 'Humour', 'Kama sutra', 'Jeu'],
+};
+const FOCUS_CAR = { fo: 'combat', ag: 'combat', pe: 'enquete', pr: 'social', vo: 'pouvoirs', foi: 'pouvoirs' };
+// Seuils du modificateur d'invocation selon les PA disponibles
+export const invocPaMod = (av) => (av < -10 ? -8 : av <= 0 ? -4 : av <= 10 ? -2 : av <= 20 ? 0 : av <= 30 ? 1 : 2);
+
+// Talents cités par le supérieur : { p: Set (principaux), s: Set (secondaires) }
+function supTalents(sup) {
+  const names = (str) => new Set(String(str || '').replace(/\([^)]*\)/g, '').split(',')
+    .map((x) => x.trim().replace(/\s*[+-]?\d.*$/, '').trim()).filter((n) => talentDef(n)));
+  return { p: names(sup?.tp), s: names(sup?.ts) };
+}
+
+// Conditions du grade suivant qu'un achat peut faire progresser (anges et démons)
+export function gradeGoals(c) {
+  if (!['ange', 'demon'].includes(c.type)) return null;
+  const g = +c.grade || 0;
+  if (g >= 3) return null;
+  const next = g + 1;
+  const req = next === 2 ? { foi: 6, pp: 21 } : next === 3 ? { foi: 10, pp: 31 } : {};
+  return { next, req, txt: GRADES[next].txt };
+}
+
+function candidates(c, supT, focus) {
+  const out = CARACS.map((k) => ['car', k.k]);
+  if (!typeOf(c).nopp) out.push(['pp', 'pp']);
+  const tals = new Set([...Object.keys(c.tal).filter((n) => +c.tal[n].r || c.tal[n].spe), ...supT.p, ...supT.s,
+    ...(FOCUS_TAL[focus] || []).filter((n) => talentDef(n)?.inne)]);
+  for (const n of tals) {
+    const d = talentDef(n); if (!d || d.kind === 'm' || d.kind === 'lang') continue;
+    if (d.cat === 'psi' && c.type !== 'psi') continue;
+    out.push(['tal', n]);
+    if (d.kind === 's' && c.tal[n]?.spe) out.push(['spe', n]);
+  }
+  c.multi.forEach((m, i) => out.push(['multi', i]));
+  c.pouvoirs.forEach((p, i) => { const d = powerDef(p.n); if (d && !p.free && +p.r > 0 && !isInvariable(d)) out.push(['pow', i]); });
+  return out;
+}
+
+// Niveau utile de chaque talent (max général / spécialité)
+const talLevels = (c) => Object.fromEntries(TALENTS.filter((t) => t.kind !== 'm' && t.kind !== 'lang')
+  .map((t) => [t.n, Math.max(talentLevel(c, t.n), talentSpe(c, t.n) ?? 0)]));
+
+export function advise(c, opts = {}) {
+  const focus = opts.focus || 'equilibre';
+  const sup = supByName(c.superieur);
+  const supT = supTalents(sup);
+  const goals = gradeGoals(c);
+  const av = paAvail(c);
+  const ownTal = (n) => +c.tal[n]?.r || c.tal[n]?.spe;
+  const weight = (n) => (ownTal(n) ? 1 : supT.p.has(n) || supT.s.has(n) ? 0.7 : talentDef(n)?.inne && talentDef(n)?.cat === 'p' ? 0.3 : 0.1);
+  const fmul = (cat) => (focus !== 'equilibre' && focus === cat ? 2 : 1);
+  const talCat = (n) => (talentDef(n)?.cat === 'psi' ? 'pouvoirs' : Object.keys(FOCUS_TAL).find((k) => FOCUS_TAL[k].includes(n)));
+  const before = { tl: talLevels(c), pp: ppMax(c), an: annexes(c) };
+  const items = [];
+  for (const [kind, key] of candidates(c, supT, focus)) {
+    const q = progQuote(c, kind, key);
+    if (!q) continue;
+    const sim = JSON.parse(JSON.stringify(c));
+    applyBuy(sim, kind, key, q);
+    const after = { tl: talLevels(sim), pp: ppMax(sim), an: annexes(sim) };
+    let v = 0; const why = []; let tag = 'rendement';
+    const cat = kind === 'car' ? FOCUS_CAR[key] : kind === 'pp' || kind === 'pow' ? 'pouvoirs' : kind === 'multi' ? null : talCat(key);
+    // Talent acheté
+    if (kind === 'tal' || kind === 'spe') {
+      const L0 = kind === 'tal' ? talentLevel(c, key) : talentSpe(c, key);
+      const L1 = kind === 'tal' ? talentLevel(sim, key) : talentSpe(sim, key);
+      const cross = lvlInt(L1) > lvlInt(L0);
+      v += (cross ? 3 : 1.2) * Math.max(weight(key), 0.5);
+      if (cross) why.push(`passe au niveau ${lvlInt(L1)}`);
+      if (supT.p.has(key)) { v += 1.5; tag = 'superieur'; why.push(`talent principal de ${sup.n}`); }
+      else if (supT.s.has(key)) { v += 0.8; tag = 'superieur'; why.push(`talent secondaire de ${sup.n}`); }
+    }
+    if (kind === 'multi') { const m = c.multi[key]; v += lvlInt(2 + m.r + 1) > lvlInt(2 + m.r) ? 2 : 0.8; }
+    // Effets d'une caractéristique sur les autres talents
+    if (kind === 'car') {
+      const up = Object.keys(before.tl).filter((n) => lvlInt(after.tl[n]) > lvlInt(before.tl[n]) && weight(n) >= 0.3);
+      v += up.reduce((s, n) => s + 1.5 * weight(n), 0);
+      if (up.length) why.push(`monte ${up.length > 3 ? up.length + ' talents' : up.join(', ')}`);
+      v += 0.4; // base de la carac elle-même (tests de carac)
+    }
+    if (kind === 'pow') {
+      const p = c.pouvoirs[key]; const d = powerDef(p.n);
+      v += lvlInt(p.r + 1) > lvlInt(p.r) ? 3 : 1.2;
+      if (d?.a?.sup?.[c.superieur] != null || (sup?.pw || '').includes(p.n)) { v += 1; tag = 'superieur'; why.push(`pouvoir de ${sup.n}`); }
+      if (lvlInt(p.r + 1) > lvlInt(p.r)) why.push(`passe au niveau ${lvlInt(p.r + 1)}`);
+    }
+    const dpp = after.pp - before.pp;
+    if (dpp > 0) { v += 1.5 * dpp * fmul('pouvoirs'); why.push(`+${dpp} PP`); }
+    const dpf = after.an.pf - before.an.pf; const dbl = after.an.bl - before.an.bl;
+    if (dpf > 0) { v += dpf; why.push(`+${dpf} PF`); }
+    if (dbl > 0) { v += 1.5 * dbl; why.push('seuils de blessure plus hauts'); }
+    // Conditions du grade suivant
+    if (goals) {
+      const gm = focus === 'grade' ? 2 : 1;
+      if (goals.req.foi && kind === 'car' && key === 'foi' && c.car.foi < goals.req.foi) {
+        v += 5 * gm; tag = 'grade'; why.unshift(`condition du grade ${goals.next} : Foi ${lvl(goals.req.foi)} (il manque ${goals.req.foi - c.car.foi} rang${goals.req.foi - c.car.foi > 1 ? 's' : ''})`);
+      }
+      if (goals.req.pp && dpp > 0 && before.pp < goals.req.pp) {
+        v += 1 * Math.min(dpp, goals.req.pp - before.pp) * gm; tag = 'grade';
+        why.push(`vers les ${goals.req.pp - 1}+ PP du grade ${goals.next} (${after.pp}/${goals.req.pp})`);
+      }
+    }
+    v *= cat ? fmul(cat) : 1;
+    if (kind === 'car' && !why.length) why.push('aucun talent ni PP ne monte (seulement un « + »)');
+    if (q.free) { tag = 'offert'; why.unshift('rang secondaire offert en attente'); }
+    v *= 0.6 ** (opts.repeat?.[kind + ':' + key] || 0); // rendement décroissant dans un plan
+    const score = q.free ? v * 10 + 100 : v / Math.max(1, q.cost);
+    items.push({ kind, key, cost: q.cost, ok: q.ok, capped: q.capped, free: q.free, score, tag, why: why.join(' ; '), label: buyLabel(c, kind, key) });
+  }
+  items.sort((a, b) => b.score - a.score);
+  // un seul rang offert à la fois : on ne garde que le meilleur
+  const buy = items.filter((x) => x.ok).filter((x, i, l) => !x.free || l.findIndex((y) => y.free) === i);
+  const target = items.find((x) => !x.ok && !x.capped && x.score >= (buy[0]?.score || 0));
+  const blocked = items.filter((x) => x.capped && x.score >= 3).slice(0, 2);
+  return { items, buy, target, blocked, goals, reserve: reserveNote(c, av, buy.find((x) => x.cost), goals, focus) };
+}
+
+function buyLabel(c, kind, key) {
+  if (kind === 'car') return `${caracName(c, key)} → ${lvl(c.car[key] + 1)}`;
+  if (kind === 'pp') return `+1 PP (${ppMax(c) + 1})`;
+  if (kind === 'tal') return `${key} → ${lvl(talentLevel(c, key) + 1)}`;
+  if (kind === 'spe') return `${key} (${c.tal[key].spe}) → ${lvl(talentSpe(c, key) + 1)}`;
+  if (kind === 'multi') return `${c.multi[key].t} (${c.multi[key].label}) → ${lvl(2 + c.multi[key].r + 1)}`;
+  if (kind === 'pow') return `${c.pouvoirs[key].n} → ${lvl(c.pouvoirs[key].r + 1)}`;
+  return kind;
+}
+
+const sgnTxt = (n) => (n > 0 ? '+' + n : n < 0 ? '–' + -n : '0');
+// Épargne : l'invocation dépend des PA disponibles, et une demande de récompense peut être refusée sous 0
+function reserveNote(c, av, top, goals, focus) {
+  if (!typeOf(c).sup) return null;
+  const cost = top?.cost || 0;
+  // Grades 2 et 3 : il faut garder plus de 10 (ou 20) PA pendant un an (ou cinq ans)
+  const floor = goals?.next === 2 ? 10 : goals?.next === 3 ? 20 : null;
+  if (floor != null) {
+    const dur = goals.next === 2 ? 'un an' : 'cinq ans';
+    if (av <= floor) return focus !== 'grade' ? null : { room: 0, grade: true, txt: `Le grade ${goals.next} demande plus de ${floor} PA pendant ${dur} : chaque dépense t'en éloigne.` };
+    const r = av - floor - 1;
+    return { room: r, grade: true, txt: `Le grade ${goals.next} demande plus de ${floor} PA pendant ${dur} : ${r ? `pour les garder, dépense au plus ${r} PA` : 'tu es juste au-dessus, ne dépense plus rien'}.` };
+  }
+  const s = [30, 20, 10, 0].find((x) => av > x);
+  if (s == null) return null;
+  const room = av - s - 1; // PA dépensables sans changer de palier
+  if (cost > room) {
+    return { room, txt: `${room ? `Au-delà de ${room} PA dépensé${room > 1 ? 's' : ''}` : 'Dès le premier PA dépensé'}, le modificateur d'invocation passe de ${sgnTxt(invocPaMod(av))} à ${sgnTxt(invocPaMod(s))}${s === 0 ? ' et une demande de récompense peut être refusée' : ''}.` };
+  }
+  return null;
+}
+
+// Plan d'achat pour un budget : prend le meilleur achat, recalcule, recommence
+export function advisePlan(c, budget, opts = {}) {
+  const sim = JSON.parse(JSON.stringify(c));
+  const steps = []; let left = budget; const repeat = {};
+  for (let i = 0; i < 40; i++) {
+    const a = advise(sim, { ...opts, repeat });
+    const pick = a.buy.find((x) => x.cost <= left);
+    if (!pick) break;
+    const q = progQuote(sim, pick.kind, pick.key);
+    steps.push({ kind: pick.kind, key: pick.key, cost: q.cost, label: pick.label, tag: pick.tag });
+    applyBuy(sim, pick.kind, pick.key, q);
+    left -= q.cost; repeat[pick.kind + ':' + pick.key] = (repeat[pick.kind + ':' + pick.key] || 0) + 1;
+  }
+  return { steps, spent: budget - left, left };
+}
+
 export function upgradeCharacter(c) {
   c.tal ||= {}; c.multi ||= []; c.langues ||= []; c.pouvoirs ||= []; c.blessures ||= []; c.limitations ||= [];
   c.armes ||= []; c.armures ||= []; c.pa ||= { total: 0, spent: 0, log: [] }; c.identite ||= {}; c.gradeDom ||= {};

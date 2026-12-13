@@ -29,7 +29,7 @@ export const MANUEL_JOUEUR = [
     <p>Le bouton à côté du dé, en haut, change le mode de la fiche :</p>
     <ul>
       <li><b>Jeu</b> : tout est verrouillé ; <b>toucher une valeur lance un test</b>.</li>
-      <li><b>PA</b> : dépenser les points d'administration gagnés en partie (caractéristique 2 PA/rang, talent 1 PA, pouvoir selon son coût, PP 1 PA), dans les limites du grade.</li>
+      <li><b>PA</b> : dépenser les points d'administration gagnés en partie (caractéristique 2 PA/rang, talent 1 PA, pouvoir selon son coût, PP 1 PA), dans les limites du grade. La carte « Conseils de l'administration » suggère les meilleurs achats (rang offert, conditions du grade suivant, talents du supérieur, rendement) et peut proposer un plan pour tout le budget.</li>
       <li><b>Libre</b> : corriger ou recopier un personnage existant, sans coût.</li>
     </ul>
     <p>Les valeurs annexes (PF, PP, seuils de blessure) sont calculées automatiquement.</p>` },
