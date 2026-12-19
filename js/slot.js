@@ -57,7 +57,7 @@ export const sfx = {
   unlock: () => { audio(); },
   // La manette : grincement puis ressort
   pull() { tone(320, 0.18, { type: 'sawtooth', vol: 0.05, to: 90 }); knock(500, 0.08, 0.3, 0.16); knock(1400, 0.05, 0.15, 0.22); },
-  tick() { knock(2600 + Math.random() * 600, 0.02, 0.08); },
+  tick(vol = 0.08) { knock(2600 + Math.random() * 600, 0.02, vol); },
   // Un rouleau se bloque
   stop(i = 0) { knock(650 - i * 80, 0.1, 0.45); tone(196 - i * 20, 0.08, { type: 'square', vol: 0.05 }); },
   win() { tone(1318, 0.14, { vol: 0.12 }); tone(1760, 0.25, { vol: 0.12, when: 0.12 }); },
@@ -79,7 +79,16 @@ const TAGS = {
   neutre: ['Grand Casino de l\'Apocalypse', 'Ni Dieu ni maître, juste des cerises', 'Faites vos jeux, rien ne va plus', 'Interdit aux moins de 6 666 ans'],
 };
 export const tagline = (camp) => { const t = TAGS[camp] || TAGS.neutre; return t[Math.floor(Math.random() * t.length)]; };
-const H = 64; // hauteur d'une case du rouleau (px), reprise en CSS
+// Rouleaux : vrais tambours en 3D CSS (12 faces, chaque chiffre deux fois, ordre mélangé et propre à chaque rouleau)
+const N = 12, STEP = 360 / N, FACE_H = 40; // hauteur d'une face (px), reprise en CSS
+const RAD = FACE_H / 2 / Math.tan(Math.PI / N); // rayon du tambour pour que les faces se touchent
+const ORDERS = [[1, 4, 2, 6, 3, 5, 1, 3, 6, 2, 5, 4], [2, 5, 1, 3, 6, 4, 2, 6, 4, 1, 5, 3], [3, 1, 5, 2, 4, 6, 3, 6, 1, 4, 2, 5]];
+// Face qui montre v sur le rouleau i (toujours la même : la machine redessinée après le tirage ne bouge pas)
+const faceOf = (i, v) => Math.max(0, ORDERS[i % 3].indexOf(v));
+// L'angle croît : la face k est devant quand angle = k * STEP ; les chiffres défilent vers le bas
+const cylPose = (a) => `translateZ(${(-RAD).toFixed(2)}px) rotateX(${(-a).toFixed(2)}deg)`;
+// Rouleaux qui s'illuminent à l'arrêt
+const HITS = { angel: [0, 1, 2], devil: [0, 1, 2], triple: [0, 1, 2], double: [0, 1] };
 const REEL_CLS = ['', 'd2', 'u'];
 // Effet du tirage : bandeau et classe de la machine
 export function outcome(res, camp) {
@@ -98,37 +107,64 @@ export function outcome(res, camp) {
 }
 // dice : valeurs finales (null = machine au repos) ; spin : rouleaux prêts à tourner ; n : nombre de rouleaux
 export function machine({ dice = null, n = 3, spin = false, tag = '', fx = null, lever = 'data-ract="go"', cls = REEL_CLS }) {
+  const hits = !spin && fx?.kind ? HITS[fx.kind] || [] : [];
   const reels = Array.from({ length: n }, (_, i) => {
     const v = dice ? dice[i] : null;
-    const strip = spin ? [...Array.from({ length: 12 + i * 6 }, () => 1 + Math.floor(Math.random() * 6)), v] : [v ?? '?'];
-    return `<div class="reel ${cls[i] ?? ''}"><div class="strip" data-len="${strip.length - 1}">${strip.map((x) => `<b>${x}</b>`).join('')}</div></div>`;
+    // En attente de tourner : on part d'une face au hasard ; au repos sans tirage : position quelconque
+    const k = spin ? Math.floor(Math.random() * N) : v ? faceOf(i, v) : (i * 5) % N;
+    const target = v ? faceOf(i, v) : k;
+    const faces = ORDERS[i % 3].map((x, j) => `<div class="face${j === target && hits.includes(i) ? ' hit' : ''}" style="transform:rotateX(${j * STEP}deg) translateZ(${RAD.toFixed(2)}px)"><span>${x}</span></div>`).join('');
+    return `<div class="reel ${cls[i] ?? ''}" style="filter:url(#slot-vb${i})"><div class="persp"><div class="cyl" data-from="${k}" data-to="${target}" style="transform:${cylPose(k * STEP)}">${faces}</div></div><div class="shade"></div><div class="glass"></div></div>`;
   }).join('');
   const bulbs = '<i></i>'.repeat(14);
-  return `<div class="slot ${spin ? 'spinning' : ''} ${fx?.cls || ''}">
+  // Flou vertical de vitesse, un filtre par rouleau (réglé à chaque image pendant la rotation)
+  const blur = `<svg class="slot-defs" width="0" height="0" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<filter id="slot-vb${i}" x="0" y="-20%" width="100%" height="140%"><feGaussianBlur stdDeviation="0 0"/></filter>`).join('')}</svg>`;
+  return `<div class="slot ${spin ? 'spinning' : ''} ${fx?.cls || ''}">${blur}
     <div class="bulbs">${bulbs}</div>
     <div class="slot-sign">${esc(tag)}</div>
-    <div class="slot-body"><div class="slot-reels">${reels}<div class="payline"></div></div>
+    <div class="slot-body"><div class="slot-reels">${reels}<div class="payline"><i></i></div></div>
       ${lever ? `<button class="slot-lever ${spin ? 'pulled' : ''}" ${lever} aria-label="Tirer la manette" title="Tirer la manette"><span class="arm"><i></i></span><span class="hub"></span></button>` : ''}</div>
     <div class="slot-banner">${spin ? '· · ·' : fx?.banner || '&nbsp;'}</div>
     <div class="bulbs">${bulbs}</div>
   </div>`;
 }
+const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 // Fait tourner les rouleaux de la machine affichée dans root, puis appelle done()
+// Chaque tambour : petit recul (la manette), rotation qui ralentit, dépasse un peu et revient au cran ; un tic par chiffre qui passe la ligne
 export function spin(root, done) {
-  const strips = [...(root?.querySelectorAll('.slot .strip') || [])];
-  if (!strips.length) { done(); return; }
-  const ticker = setInterval(() => sfx.tick(), 75);
-  let left = strips.length;
-  strips.forEach((st, i) => {
-    const dur = 650 + i * 420;
-    st.style.transform = 'translateY(0)';
-    void st.offsetHeight; // applique la position de départ avant la transition
-    st.style.transition = `transform ${dur}ms cubic-bezier(.15,.6,.25,1.12)`;
-    st.style.transform = `translateY(-${+st.dataset.len * H}px)`;
-    setTimeout(() => {
-      st.parentElement.classList.add('stopped'); sfx.stop(i);
-      if (--left === 0) { clearInterval(ticker); setTimeout(done, 220); }
-    }, dur);
+  const cyls = [...(root?.querySelectorAll('.slot .cyl') || [])];
+  if (!cyls.length) { done(); return; }
+  let left = cyls.length;
+  cyls.forEach((cyl, i) => {
+    const blur = root.querySelector(`#slot-vb${i} feGaussianBlur`);
+    const from = +cyl.dataset.from * STEP;
+    const base = +cyl.dataset.to * STEP;
+    const turns = 2 + i; // les rouleaux de droite tournent plus longtemps
+    const to = base + 360 * Math.ceil((from + turns * 360 - base) / 360);
+    const delay = 250 + i * 60, wind = 120, dur = 800 + i * 380, over = 9, settle = 240;
+    const end = wind + dur + settle;
+    const t0 = performance.now() + delay;
+    let lastFace = Math.round(from / STEP), lastA = from, stopped = false;
+    const frame = (now) => {
+      if (!cyl.isConnected) return; // fenêtre fermée ou redessinée
+      const t = now - t0; let a;
+      if (t < 0) { requestAnimationFrame(frame); return; }
+      if (t < wind) a = from - 7 * Math.sin((t / wind) * Math.PI / 2);
+      else if (t < wind + dur) a = from - 7 + (to + over - from + 7) * easeOutCubic((t - wind) / dur);
+      else if (t < end) {
+        if (!stopped) { stopped = true; sfx.stop(i); }
+        const p = (t - wind - dur) / settle; a = to + over * Math.cos(p * Math.PI / 2) * (1 - p);
+      } else a = to;
+      cyl.style.transform = cylPose(a);
+      const vel = Math.abs(a - lastA); lastA = a;
+      blur?.setAttribute('stdDeviation', `0 ${Math.min(5, Math.max(0, (vel - 3) * 0.35)).toFixed(2)}`);
+      const f = Math.round(a / STEP);
+      if (f !== lastFace && !stopped) { lastFace = f; if (vel < 40) sfx.tick(0.05 + Math.min(vel, 20) * 0.003); }
+      if (t < end) { requestAnimationFrame(frame); return; }
+      blur?.setAttribute('stdDeviation', '0 0');
+      if (--left === 0) setTimeout(done, 150);
+    };
+    requestAnimationFrame(frame);
   });
 }
 // Bouquet final : son et pluie de symboles selon le tirage

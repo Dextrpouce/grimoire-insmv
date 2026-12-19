@@ -348,17 +348,41 @@ table.npcs small { font-family: var(--font-body, inherit); font-size: 11.5px; wh
 @keyframes bulb { 0% { opacity: 1; } 50% { opacity: .25; box-shadow: none; } }
 .slot-sign { text-align: center; font-family: var(--font-type); font-size: 12px; color: #ffe8a8; letter-spacing: .04em; margin: 2px 0 6px; text-shadow: 0 0 6px #ff9f1a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .slot-body { display: flex; align-items: center; gap: 8px; }
-.slot-reels { position: relative; flex: 1; display: flex; gap: 6px; justify-content: center; padding: 6px; border-radius: 10px; background: #0d0d10; border: 2px solid #8a6d22; box-shadow: inset 0 6px 12px rgba(0, 0, 0, .8); }
-.slot .reel { position: relative; width: 64px; height: 64px; overflow: hidden; border-radius: 8px; background: linear-gradient(180deg, #bbb, #fff 30%, #fff 70%, #bbb); box-shadow: inset 0 8px 10px rgba(0, 0, 0, .35), inset 0 -8px 10px rgba(0, 0, 0, .35); }
-.slot .strip { will-change: transform; }
-.slot .strip b { display: grid; place-items: center; height: 64px; font-family: var(--font-title); font-size: 38px; font-weight: 700; color: var(--red); }
-.slot .reel.d2 .strip b { color: var(--blue); }
-.slot .reel.u .strip b { color: #111; }
-.slot.spinning .reel:not(.stopped) .strip b { filter: blur(1.5px); }
-.slot .reel.stopped { animation: clunk .22s ease-out; }
-@keyframes clunk { 0% { transform: translateY(-4px); } 60% { transform: translateY(2px); } 100% { transform: none; } }
-.payline { position: absolute; left: 2px; right: 2px; top: 50%; height: 2px; background: rgba(255, 40, 40, .55); pointer-events: none; }
-.slot-lever { position: relative; width: 34px; height: 124px; border: 0; background: none; cursor: pointer; padding: 0; flex: none; perspective: 180px; }
+.slot-defs { position: absolute; width: 0; height: 0; }
+.slot-reels { position: relative; flex: 1; display: flex; gap: 7px; justify-content: center; padding: 8px 10px; border-radius: 10px; background: linear-gradient(180deg, #1a1a1f, #050507); border: 2px solid #8a6d22; box-shadow: inset 0 6px 12px rgba(0, 0, 0, .8); }
+/* Rouleau : fenêtre au cadre chromé sur un tambour 3D ; on voit le chiffre gagnant et, à moitié, ses voisins */
+.slot .reel { position: relative; width: 74px; height: 90px; border-radius: 9px; overflow: hidden;
+  background: #111; box-shadow: 0 0 0 2px #6b5418, 0 0 0 3px #e8cf86, 0 2px 6px 3px rgba(0, 0, 0, .7); }
+.slot .persp { position: absolute; inset: 0; perspective: 330px; }
+.slot .cyl { position: absolute; left: 0; right: 0; top: 50%; height: 0; transform-style: preserve-3d; will-change: transform; }
+.slot .face { position: absolute; left: 0; right: 0; top: -20px; height: 40px; display: grid; place-items: center;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: linear-gradient(180deg, #e9e2cf, #fffaf0 30%, #fffaf0 70%, #e2d9c1); border-top: 1px solid rgba(90, 60, 20, .25);
+  font: 700 33px/1 var(--font-title); color: var(--red); }
+.slot .reel.d2 .face { color: var(--blue); }
+.slot .reel.u .face { color: #151515; }
+.slot .face span { display: block; transform: translateY(1px); text-shadow: 0 1px 0 rgba(255, 255, 255, .9), 0 -1px 0 rgba(0, 0, 0, .15); }
+/* Chiffres gagnants (double, triple, jackpots) qui s'illuminent */
+.slot .face.hit span { animation: hit .9s ease-in-out 3; }
+@keyframes hit { 50% { text-shadow: 0 0 10px #ffd76a, 0 0 22px #ff9f1a; transform: translateY(1px) scale(1.12); } }
+/* Ombre du tambour (sombre en haut et en bas, reflet au milieu) et vitre en biais */
+.slot .shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,.55) 16%, rgba(0,0,0,.12) 34%, rgba(255,255,255,0) 42%, rgba(255,255,255,.12) 48%, rgba(255,255,255,0) 56%, rgba(0,0,0,.12) 66%, rgba(0,0,0,.55) 84%, rgba(0,0,0,.92) 100%); }
+.slot .glass { position: absolute; inset: 0; pointer-events: none; border-radius: 9px;
+  background: linear-gradient(118deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.06) 22%, rgba(255,255,255,0) 34%, rgba(255,255,255,0) 78%, rgba(255,255,255,.07) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), inset 0 10px 14px -8px rgba(0, 0, 0, .9), inset 0 -10px 14px -8px rgba(0, 0, 0, .9); }
+/* Ligne de gain : flèches dorées de part et d'autre, qui clignotent pendant la rotation */
+.payline { position: absolute; left: 0; right: 0; top: 50%; height: 0; pointer-events: none; }
+.payline::before, .payline::after { content: ''; position: absolute; top: -7px; border: 7px solid transparent; filter: drop-shadow(0 0 3px #ff9f1a); }
+.payline::before { left: -1px; border-left: 9px solid #ffd76a; border-right: 0; }
+.payline::after { right: -1px; border-right: 9px solid #ffd76a; border-left: 0; }
+.payline i { position: absolute; left: 12px; right: 12px; top: -1px; height: 2px; background: rgba(255, 60, 40, .35); }
+.slot.spinning .payline::before, .slot.spinning .payline::after { animation: blink .25s steps(1) infinite; }
+/* Manette sortie de la caisse, fixée sur le flanc droit par une platine (la machine laisse sa place à droite) */
+.slot:has(.slot-lever) { max-width: 304px; margin-right: max(34px, calc((100% - 304px) / 2)); }
+.slot-lever { position: absolute; left: calc(100% - 1px); top: 50%; margin-top: -62px; width: 34px; height: 124px; border: 0; background: none; cursor: pointer; padding: 0; perspective: 180px; }
+.slot-lever::before { content: ''; position: absolute; left: -3px; top: 46px; width: 12px; height: 32px; border-radius: 0 5px 5px 0;
+  background: linear-gradient(90deg, #6b5418, #e8cf86 45%, #8a6d22); box-shadow: 1px 2px 4px rgba(0, 0, 0, .6); }
 /* Pivot fixé sur le flanc de la caisse */
 .slot-lever .hub { position: absolute; left: 4px; top: 52px; width: 26px; height: 20px; border-radius: 6px; background: linear-gradient(180deg, #4a3810, #1d1504); border: 2px solid var(--gold); box-shadow: 0 2px 4px rgba(0, 0, 0, .6); }
 .slot-lever .hub::after { content: ''; position: absolute; left: 7px; top: 2px; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff2c0, #8a6d22); }
@@ -378,8 +402,8 @@ table.npcs small { font-family: var(--font-body, inherit); font-size: 11.5px; wh
   90% { transform: rotateX(-6deg); }
   100% { transform: rotateX(0); }
 }
-.slot-banner { position: relative; text-align: center; font-family: var(--font-title); font-size: 22px; letter-spacing: .12em; color: #ffd76a; min-height: 30px; margin-top: -10px; text-shadow: 0 0 8px #ff9f1a; }
-.slot-banner small { display: block; font-size: 11px; letter-spacing: .05em; color: #ffe8a8; text-shadow: none; margin-top: -2px; }
+.slot-banner { position: relative; text-align: center; font-family: var(--font-title); font-size: 22px; letter-spacing: .12em; color: #ffd76a; min-height: 34px; line-height: 34px; margin: 8px 0 4px; text-shadow: 0 0 8px #ff9f1a; }
+.slot-banner small { display: block; font-size: 11px; line-height: 1.3; letter-spacing: .05em; color: #ffe8a8; text-shadow: none; margin-top: -2px; }
 .slot.fx-lose .slot-banner { color: #8d8990; text-shadow: none; }
 .slot.fx-win .slot-banner { color: #8ff0b0; text-shadow: 0 0 8px #2f7a46; }
 .slot.fx-double .slot-banner, .slot.fx-triple .slot-banner { animation: blink .3s steps(1) 6; }
