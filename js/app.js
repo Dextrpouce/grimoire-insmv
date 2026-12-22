@@ -9,6 +9,8 @@ import { QUICK_PP } from './data/pnjrapides.js';
 import { SCENARIOS_LIVRES } from './data/scenarios-livres.js';
 import { HIERARCHIE, SUP_HIER } from './data/hierarchie.js';
 import { TABLES_MJ } from './data/tables-mj.js';
+import { CARAC_INFO, caracChiffres } from './data/caracs.js';
+import { TALENT_FICHE } from './data/talents.js';
 import * as slot from './slot.js';
 import { applyJournalOp, logJournal, emptyJournal, jUid } from './journal.js';
 import { docImg } from './docstore.js';
@@ -277,7 +279,7 @@ function render() {
     ${ui.mode === 'crea' ? '<span class="mode-btn crea">Création</span>' : `<button class="mode-btn ${ui.mode}" data-act="mode">${icon(MODES[ui.mode].icon)}${MODES[ui.mode].label}</button>`}
     <button class="ibtn" data-act="menu" title="Menu">${icon('dots')}</button>
   </header>
-  <main>${renderBudget(c)}${couvert(c) ? '' : renderAdvisor(c)}${renderTab(c)}</main>
+  <main class="large">${renderBudget(c)}${couvert(c) ? '' : renderAdvisor(c)}${renderTab(c)}</main>
   <nav class="tabs">${TABS.map(([k, l, ic]) => `<button class="${ui.tab === k ? 'on' : ''}" data-tab="${k}">${icon(ic)}${l}</button>`).join('')}</nav>`;
   if (ui.tab === 'journal' && ui.jSearch) filterJournal();
 }
@@ -377,6 +379,14 @@ function renderTab(c) {
   }
 }
 
+// Deux colonnes sur tablette : cartes données dans l'ordre du téléphone (une colonne), droite = rangs des cartes de la colonne de droite
+function cols2(cartes, droite) {
+  const col = (d) => `<div class="col">${cartes.map((h, i) => (droite.includes(i) === d && h.trim() ? `<div style="order:${i}">${h}</div>` : '')).join('')}</div>`;
+  return `<div class="cols">${col(false)}${col(true)}</div>`;
+}
+// Rappel de règles replié sous un bouton
+const rappel = (key, html) => `<button class="rappel" data-act="toggle" data-key="r-${key}" aria-expanded="${!!ui.open['r-' + key]}">Rappel des règles<i class="rt-chev ${ui.open['r-' + key] ? 'open' : ''}">⌄</i></button>${ui.open['r-' + key] ? `<p class="small muted" style="margin:2px 0 0">${html}</p>` : ''}`;
+
 // ================= Fiche =================
 function pmButtons(kind, key, sub = '') {
   const c = C();
@@ -396,7 +406,8 @@ function renderFiche(c) {
   const caracs = R.CARACS.map((k) => {
     const name = R.caracName(c, k.k);
     const inner = `<div class="ab">${k.k === 'foi' && c.chance ? 'Ch' : k.ab}</div><div class="v">${L(c.car[k.k])}</div><div class="n">${name}</div>`;
-    return `<div>${ui.mode === 'normal' ? `<button class="carac" data-act="roll-car" data-key="${k.k}">${inner}</button>` : `<div class="carac">${inner}</div>`}
+    return `<div class="carac-w">${ui.mode === 'normal' ? `<button class="carac" data-act="roll-car" data-key="${k.k}">${inner}</button>` : `<div class="carac">${inner}</div>`}
+      <button class="carac-i" data-act="carac-info" data-key="${k.k}" aria-label="${name} : ce que dit le livre">i</button>
       ${ui.mode !== 'normal' ? `<div style="text-align:center;margin-top:4px">${pmButtons('car', k.k)}</div>` : ''}</div>`;
   }).join('');
   const ppm = R.ppMax(c);
@@ -414,6 +425,8 @@ function renderFiche(c) {
   ${renderTalents(c)}`;
 }
 
+// Bouton « i » d'un talent : ouvre sa fiche du livre (i = numéro du hobby ou métier)
+const talInfoBtn = (name, i = '') => `<button class="tal-i" data-act="tal-info" data-key="${esc(name)}" data-i="${i}" aria-label="${esc(name)} : ce que dit le livre">i</button>`;
 function talentRow(c, name) {
   const d = R.talentDef(name);
   const t = c.tal[name] || {};
@@ -427,8 +440,7 @@ function talentRow(c, name) {
   const click = ui.mode === 'normal' ? `class="trow click" data-act="roll-tal" data-key="${esc(name)}"` : 'class="trow"';
   const speBtns = d && d.kind === 's' && t.spe && ui.mode !== 'normal' ? `<span class="small muted">spé.</span>${pmButtons('spe', name)}` : '';
   return `<div ${click}>
-    <div class="tn">${esc(name)} ${speHtml}${novice ? '<span class="novice">novice</span>' : ''}
-      <br><small>${d?.car ? R.caracName(c, d.car) : 'aucune'} · ${d?.inne ? 'inné' : 'acquis'}${d?.cat === 'e' || d?.cat === 'psi' ? (cat === 's' ? ' · secondaire pour ce supérieur' : ' · exotique') : ''}</small></div>
+    <div class="tn">${esc(name)}${talInfoBtn(name)} ${speHtml}${novice ? '<span class="novice">novice</span>' : ''} <small>${d?.car ? R.caracName(c, d.car) : 'aucune'} · ${d?.inne ? 'inné' : 'acquis'}${d?.cat === 'e' || d?.cat === 'psi' ? (cat === 's' ? ' · secondaire pour ce supérieur' : ' · exotique') : ''}</small></div>
     ${speBtns}
     <div class="tl ${+t.r ? '' : 'base'}">${L(lvlG)}</div>
     ${ui.mode !== 'normal' ? pmButtons('tal', name) : ''}
@@ -440,7 +452,7 @@ function renderTalents(c) {
   const filt = (list) => (ui.talFilter === 'acquis' ? list.filter((t) => +c.tal[t.n]?.r || c.tal[t.n]?.spe) : list);
   const exo = R.TALENTS.filter((t) => (t.cat === 'e' || t.cat === 'psi') && (c.tal[t.n] || (t.cat === 'psi' && c.type === 'psi')));
   const multi = c.multi.map((m, i) => `<div class="trow ${ui.mode === 'normal' ? 'click' : ''}" ${ui.mode === 'normal' ? `data-act="roll-multi" data-i="${i}"` : ''}>
-      <div class="tn">${esc(m.t)} <button class="spe" data-act="multi-edit" data-i="${i}">${esc(m.label || '?')}</button></div>
+      <div class="tn">${esc(m.t)}${talInfoBtn(m.t, i)} <button class="spe" data-act="multi-edit" data-i="${i}">${esc(m.label || '?')}</button></div>
       <div class="tl">${L(2 + (+m.r || 0))}</div>
       ${isEdit() ? `<span class="pm"><button data-act="dec" data-k="multi" data-key="${i}">–</button><button class="plus" data-act="inc" data-k="multi" data-key="${i}">+</button></span>` : ''}
       ${isProg() ? pmButtons('multi', i) : ''}
@@ -448,12 +460,12 @@ function renderTalents(c) {
   return `
   <section class="card">
     <h2>Talents <span class="tag"><span class="seg"><button class="${ui.talFilter === 'tous' ? 'on' : ''}" data-act="talf" data-v="tous">Tous</button><button class="${ui.talFilter === 'acquis' ? 'on' : ''}" data-act="talf" data-v="acquis">Développés</button></span></span></h2>
-    <div class="cols2">
+    <div class="cols2 tal">
       <h3>Principaux</h3>${filt(shown('p')).map((t) => talentRow(c, t.n)).join('')}
       <h3>Secondaires</h3>${filt(shown('s')).map((t) => talentRow(c, t.n)).join('')}
       ${exo.length ? `<h3>Exotiques</h3>${exo.map((t) => talentRow(c, t.n)).join('')}` : ''}
       <h3>Hobbies et métiers</h3>${multi || '<div class="empty">Aucun</div>'}
-      <h3>Langues</h3>
+      <h3>Langues${talInfoBtn('Langues')}</h3>
       <div class="row">${c.langues.map((l, i) => `<span class="pill light">${esc(l)}${isEdit() ? ` <button class="spe" data-act="lang-del" data-i="${i}">×</button>` : ''}</span>`).join('') || '<span class="empty">Langue maternelle uniquement</span>'}</div>
     </div>
     ${isEdit() || isProg() ? `<div class="row" style="margin-top:10px">
@@ -461,7 +473,7 @@ function renderTalents(c) {
       <button class="btn sm" data-act="add-multi" data-v="Hobby">${icon('plus')} Hobby</button>
       <button class="btn sm" data-act="add-multi" data-v="Métier">${icon('plus')} Métier</button>
       <button class="btn sm" data-act="add-lang">${icon('plus')} Langue</button></div>` : ''}
-    <p class="small muted" style="margin-bottom:0">Niveau de base = moitié de la caractéristique associée (1 si aucune). Un talent acquis au niveau de base ne permet que des tâches simples (« novice »). Le niveau général d'un talent spécifique ne peut dépasser celui de sa spécialité.</p>
+    ${rappel('tal', `Niveau de base = moitié de la caractéristique associée (1 si aucune). Un talent acquis au niveau de base ne permet que des tâches simples (« novice »). Le niveau général d'un talent spécifique ne peut dépasser celui de sa spécialité.`)}
   </section>`;
 }
 
@@ -478,16 +490,21 @@ function renderCombat(c) {
   const malus = R.woundMalus(c);
   const prot = c.armures.filter((x) => x.portee !== false && !/bouclier/i.test(x.n + x.q)).reduce((s, x) => s + (+x.p || 0), 0);
   const fo = R.lvlInt(c.car.fo);
-  const inHand = c.armes.map((w, i) => ({ w, i })).filter(({ w }) => w.main !== false);
-  const weapons = inHand.map(({ w, i }) => {
+  const inHand = c.armes.map((w, i) => ({ w, i })).filter(({ w }) => w.main !== false && !isBare(w));
+  const weaponRow = (w, attrs, note = '') => {
     const tl = weaponLevel(c, w); const wf = weaponFx(c, w); const fo = effFo(c);
     return `<div class="trow">
-      <div class="tn"><b>${esc(w.n)}</b><br><small>${esc(w.talent)}${w.spe ? ' (' + esc(w.spe) + ')' : ''} ${L(tl)} · précision ${sgn((+w.prec || 0) + wf.prec)} · puissance ${sgn((+w.puis || 0) + wf.puis)}${w.melee ? ` + Force ${fo}` : ''}${w.q ? ' · ' + esc(w.q) : ''}</small>
-        ${fxLine([...wf.list.map((f) => `${esc(f.n)} : ${[f.prec ? `précision +${f.prec}` : '', f.puis ? `puissance +${f.puis}` : ''].filter(Boolean).join(', ')}`), ...wf.force.map((f) => `${esc(f.n)} : Force +${f.force} rang(s)`)])}</div>
-      <button class="btn sm pri" data-act="attack" data-i="${i}">Attaquer</button>
+      <div class="tn"><b>${esc(w.n)}</b><br><small>${esc(w.talent)}${w.spe ? ' (' + esc(w.spe) + ')' : ''} ${L(tl)} · précision ${sgn((+w.prec || 0) + wf.prec)} · puissance ${sgn((+w.puis || 0) + wf.puis)}${w.melee ? ` + Force ${fo}` : ''}${w.q ? ' · ' + esc(w.q) : ''}${note ? `<br><i>${note}</i>` : ''}</small>
+        ${fxLine([...colFx(c).map((f) => `${esc(f.n)} : ${esc(f.txt)}`), ...wf.list.map((f) => `${esc(f.n)} : ${[f.prec ? `précision +${f.prec}` : '', f.puis ? `puissance +${f.puis}` : ''].filter(Boolean).join(', ')}`), ...wf.force.map((f) => `${esc(f.n)} : Force +${f.force} rang(s)`)])}</div>
+      <button class="btn sm pri" ${attrs}>Attaquer</button>
     </div>`;
-  }).join('');
-  const stowed = c.armes.length - inHand.length;
+  };
+  const weapons = inHand.map(({ w, i }) => weaponRow(w, `data-act="attack" data-i="${i}"`)).join('');
+  // Corps à corps (table 20) : toujours disponible, dans un tiroir ; ouvert d'office sans arme en main ou pendant une lutte
+  const lutte = hasFx(c, 'Lutte'); const nuesOpen = ui.open.nues ?? (!inHand.length || lutte);
+  const nues = bareFor(c).map((n) => weaponRow(bareWeapon(n), `data-act="attack-nu" data-key="${esc(n)}"`,
+    BARE_NOTE[n] || (lutte && n !== 'Lutte' ? 'pas pendant une lutte' : ''))).join('');
+  const stowed = c.armes.filter((w) => w.main === false && !isBare(w)).length;
   const worn = c.armures.filter((x) => x.portee !== false);
   const combatPows = c.pouvoirs.map((p, i) => ({ p, i })).filter(({ p }) => isCombatPower(p.n));
   const fx = activeFx(c);
@@ -497,12 +514,12 @@ function renderCombat(c) {
       ${etats.map((e) => `<span class="pill" style="background:var(--red)">${esc(e)}</span>`).join(' ')}
       ${fx.map((f) => { const i = c.pouvoirs.findIndex((x) => x.n === f.n); const d = R.powerDef(f.n) || {};
         return `<div class="fx-row"><div class="tn"><b>✦ ${esc(f.n)}</b><br><small>${esc(fxText(f))}${d.act ? ` · <span class="muted">${esc(d.act)}</span>` : ''}</small></div>
-          ${f.once ? '' : `<button class="btn sm" data-act="pow-use" data-i="${i}" title="Repayer le coût pour prolonger">Renouveler</button>`}
+          ${f.once || f.tal ? '' : `<button class="btn sm" data-act="pow-use" data-i="${i}" title="Repayer le coût pour prolonger">Renouveler</button>`}
           <button class="btn sm ghost" data-act="fx-off" data-key="${esc(f.n)}">Arrêter</button></div>`; }).join('')}
     </div>` : '';
   const dfx = defFx(c); const supM = fx.find((f) => f.n === 'Supériorité martiale');
   const pfx = protFx(c);
-  return `
+  return cols2([`
   <section class="card">
     <h2>État <span class="tag">${malus ? `malus des blessures ouvertes ${malus} col.` : 'aucun malus'}</span></h2>
     ${fxCard}
@@ -513,59 +530,56 @@ function renderCombat(c) {
       ${t.nopp ? '' : `<button class="btn sm" data-act="pp-1">+1 PP (6 h sans pouvoir)</button><button class="btn sm" data-act="pp-full">PP au maximum</button><button class="btn sm" data-act="pp-to-pf">1 PP → 1 PF</button>`}
     </div>
     <p class="small muted" style="margin:8px 0 0">${t.camp === 'neutre' && c.chance ? 'Un humain à 0 PF est assommé (coma si blessures ouvertes) ; il récupère 1 PF par heure de repos.' : 'À 0 PF, l\'ange ou le démon est étourdi (il garde ses facultés mentales) ; à –5, assommé. Récupère 1 PF par minute.'}${R.supByName(vue(c).superieur)?.rec ? ' Récupération des PP : ' + esc(R.supByName(vue(c).superieur).rec) + '.' : ''}</p>
-  </section>
-
+  </section>`, `
   <section class="card">
     <h2>Blessures</h2>
     <div class="seuils"><div>BL<b>${a.bl}</b></div><div>BG<b>${a.bg}</b></div><div>BF<b>${a.bf}</b></div><div>MS<b>${a.ms}</b></div></div>
     <div style="margin-top:8px">${c.blessures.map((b, i) => `<div class="wound">
       <span class="g ${b.g}">${b.g}</span>
-      <div class="tn" style="flex:1">${R.BLESSURES[b.g].n} ${b.note ? '<small class="muted">' + esc(b.note) + '</small>' : ''}<br><small class="muted">${b.ouverte ? `Ouverte${R.BLESSURES[b.g].malus ? ' · ' + R.BLESSURES[b.g].malus + ' col.' : ''} · hémorragie ${b.g === 'BL' ? 'rare' : '1 chance sur 6'}` : 'Refermée'}</small></div>
-      ${b.ouverte && t.camp !== 'neutre' || (b.ouverte && ['paien', 'renegat_a', 'renegat_d'].includes(c.type)) ? `<button class="btn sm" data-act="close-med" data-i="${i}">Médecine</button>${t.nopp ? '' : `<button class="btn sm" data-act="close-pp" data-i="${i}">${R.GUERISON[b.g][1]} PP</button>`}` : ''}
+      <div class="tn">${R.BLESSURES[b.g].n} ${b.note ? '<small class="muted">' + esc(b.note) + '</small>' : ''}<br><small class="muted">${b.ouverte ? `Ouverte${R.BLESSURES[b.g].malus ? ' · ' + R.BLESSURES[b.g].malus + ' col.' : ''} · hémorragie ${b.g === 'BL' ? 'rare' : '1 chance sur 6'}` : 'Refermée'}</small></div>
+      ${b.ouverte && canSelfHeal(c) ? `<button class="btn sm" data-act="close-med" data-i="${i}">Médecine</button>${t.nopp ? '' : `<button class="btn sm" data-act="close-pp" data-i="${i}">${R.GUERISON[b.g][1]} PP</button>`}` : ''}
       ${b.ouverte ? `<button class="btn sm" data-act="wound-close" data-i="${i}">Fermer</button>` : ''}
       <button class="ibtn" style="width:32px;height:32px" data-act="wound-del" data-i="${i}" title="Guérie">${icon('x')}</button>
     </div>`).join('') || '<div class="empty">Aucune blessure</div>'}</div>
     <div class="row" style="margin-top:8px"><button class="btn pri" data-act="hit">${icon('heart')} Encaisser un coup</button><button class="btn" data-act="wound-add">Ajouter une blessure</button></div>
-    <p class="small muted" style="margin-bottom:0">Perte de PF : BL 1, BG 2, BF 4, MS 12 (ou la mort ; une créature surnaturelle survit sur un test standard de Force). Refermer une blessure : 1 minute et un test de Médecine (BL facile, BG difficile, BF très difficile, MS incroyable) ou 1 seconde et 1/2/4/12 PP.</p>
-  </section>
-
+    ${rappel('bless', `Perte de PF : BL 1, BG 2, BF 4, MS 12 (ou la mort ; une créature surnaturelle survit sur un test standard de Force). Refermer une blessure : 1 minute et un test de Médecine (BL facile, BG difficile, BF très difficile, MS incroyable) ou 1 seconde et 1/2/4/12 PP.`)}
+  </section>`, `
   <section class="card">
     <h2>Attaques <span class="tag">Défense ${L(R.talentLevel(c, 'Défense'))}</span></h2>
-    ${weapons || `<div class="empty">${c.armes.length ? 'Aucune arme en main' : 'Aucune arme'}</div>`}
+    ${weapons || `<div class="empty">${stowed ? 'Aucune arme en main' : 'Aucune arme'}</div>`}
+    <button class="tiroir" data-act="nues" data-v="${nuesOpen ? '' : '1'}" aria-expanded="${!!nuesOpen}"><b>Corps à corps</b> <small>coups, morsure, lutte… · ${L(R.talentLevel(c, 'Corps à corps'))}</small><i class="rt-chev ${nuesOpen ? 'open' : ''}">⌄</i></button>
+    ${nuesOpen ? nues + (bareFor(c).length < bareNames().length ? '<p class="small muted" style="margin:6px 0 0">Poing américain, bottes ferrées ou casque : ajoute-les à l’équipement du Sac pour débloquer leurs attaques.</p>' : '') : ''}
     <div class="row" style="margin-top:8px">
       <button class="btn pri" data-act="defense">Se défendre</button>
       ${fxLine([...dfx.map((f) => `${esc(f.n)} : Défense ${sgn(f.v)}${f.once ? ' (prochain jet)' : ''}`), ...(supM ? [`Supériorité martiale : adversaires −${half(R.lvlInt(c.pouvoirs.find((x) => x.n === supM.n).r))} col. pour t’attaquer`] : [])])}
       <span class="spacer"></span>
       <button class="btn sm ghost" data-act="go-sac">${icon('bag')} ${stowed ? `${stowed} arme(s) rangée(s) · ` : ''}Gérer dans le Sac</button>
     </div>
-    <p class="small muted" style="margin-bottom:0">Attaque et défense : test résisté. Si la défense réussit, sa MR est retranchée à celle de l'attaquant ; le coup porte si la MR finale est positive ou nulle. <b>Niveau de dommage</b> = MR finale + puissance de l'arme (+ Force au contact) – protection.</p>
-  </section>
-
+    ${rappel('att', `Attaque et défense : test résisté. Si la défense réussit, sa MR est retranchée à celle de l'attaquant ; le coup porte si la MR finale est positive ou nulle. <b>Niveau de dommage</b> = MR finale + puissance de l'arme (+ Force au contact) – protection.`)}
+  </section>`, renderCombatTalents(c), `
   <section class="card">
     <h2>Protection <span class="tag">${prot}${pfx.length ? ` + ${pfx.reduce((t2, f) => t2 + f.prot, 0)} (pouvoirs)` : ''}</span></h2>
     ${worn.length ? `<div class="small">${worn.map((x) => `<b>${esc(x.n)}</b> ${x.p}${x.q ? ` <span class="muted">(${esc(x.q)})</span>` : ''}`).join('<br>')}</div>` : (pfx.length ? '' : '<div class="empty">Aucune armure portée</div>')}
     ${fxLine(pfx.map((f) => `${esc(f.n)} : +${f.prot} contre les attaques ${esc(f.vs)}${f.note ? ' · ' + esc(f.note) : ''}`))}
     <p class="small muted" style="margin:6px 0 0">Couverture partielle : ignorée sur un double ou un triple de l'attaquant ; importante : sur un triple.</p>
     <div class="row" style="margin-top:6px"><span class="spacer"></span><button class="btn sm ghost" data-act="go-sac">${icon('bag')} Armures dans le Sac</button></div>
-  </section>
-
+  </section>`, `
   ${combatPows.length ? `<section class="card">
     <h2>Pouvoirs de combat ${t.nopp ? '' : `<span class="tag">${c.ppCur} / ${ppm} PP</span>`}</h2>
     ${combatPows.map(({ p, i }) => {
       const d = R.powerDef(p.n) || {}; const par = d.parent ? R.powerDef(d.parent) : null; const pp = ppCostOf(d.act || par?.act);
       const inv = (d.a && d.a.inv) || !p.r; const q = d.q || par?.q;
-      return `<div class="trow"><div class="tn"><b>${esc(p.n)}</b>${inv ? '' : ` <span class="muted">${L(p.r)}</span>`}<br><small>${esc(d.s || par?.s || '')}${q && q !== '—' ? ' · ' + esc(q) : ''}</small></div>
+      return `<div class="trow pow-cb"><div class="tn"><b>${esc(p.n)}</b>${inv ? '' : ` <span class="muted">${L(p.r)}</span>`}<br><small>${esc(d.s || par?.s || '')}${q && q !== '—' ? ' · ' + esc(q) : ''}</small></div>
         ${!t.nopp && pp ? `<button class="btn sm pri" data-act="pow-use" data-i="${i}" title="Dépense les PP (et lance le test si le pouvoir en demande un)">Activer · ${pp} PP</button>` : ''}
         ${inv ? '' : `<button class="btn sm" data-act="pow-roll" data-i="${i}" title="Lance le test sans dépenser de PP">Test</button>`}</div>`;
     }).join('')}
     <p class="small muted" style="margin-bottom:0">Tous les pouvoirs, avec leur description, sont dans l'onglet Pouvoirs.</p>
-  </section>` : ''}
-
+  </section>` : ''}`, `
   <section class="card">
-    <h2>Modificateurs</h2>
-    <table class="ref">${R.MODIFS_ATTAQUE.map(([a2, b]) => `<tr><td>${a2}</td><td>${b}</td></tr>`).join('')}</table>
-    <p class="small muted" style="margin-bottom:0">Main gauche (Ag 3) : +1 Combat, +1 Défense, –1 puissance. Deux armes (Fo 3) : +1 Combat, +1 puissance, –1 Défense. Arme à deux mains tenue à une main (Fo 4) : –1 puissance. Talent inférieur à 2 : une attaque tous les deux tours.</p>
-  </section>`;
+    <h2><button class="h2-btn" data-act="toggle" data-key="modifs" aria-expanded="${!!ui.open.modifs}">Modificateurs<i class="rt-chev ${ui.open.modifs ? 'open' : ''}">⌄</i></button></h2>
+    ${ui.open.modifs ? `<table class="ref">${R.MODIFS_ATTAQUE.map(([a2, b]) => `<tr><td>${a2}</td><td>${b}</td></tr>`).join('')}</table>
+    <p class="small muted" style="margin-bottom:0">Main gauche (Ag 3) : +1 Combat, +1 Défense, –1 puissance. Deux armes (Fo 3) : +1 Combat, +1 puissance, –1 Défense. Arme à deux mains tenue à une main (Fo 4) : –1 puissance. Talent inférieur à 2 : une attaque tous les deux tours.</p>` : ''}
+  </section>`], [2, 3, 5]);
 }
 // ---- Effets actifs des pouvoirs (texte des pouvoirs, livre de règles chap. 3) ----
 // n = niveau du pouvoir (sans les « + »). prot : protection contre « vs » ; force : rangs de Force ;
@@ -592,10 +606,18 @@ const POW_FX = {
   'Juste-lame': (n) => ({ note: `+${n + 3} puissance contre les forces du mal (épées)` }),
   'Esquive acrobatique': (n) => ({ def: 2 * n + 3, once: true, note: 'même contre une attaque normalement imparable' }),
 };
+// Effets laissés par un talent (p. 37-38 et 48) : col = colonnes à la prochaine attaque
+const TAL_FX = {
+  'Humour': { col: 2, once: true },
+  'Intimidation': { note: 'l’adversaire intimidé a −4 colonnes à sa prochaine attaque contre toi : préviens le MJ' },
+  'Lutte': { note: 'agrippés l’un à l’autre : ni arme de contact ni arme à feu, les pouvoirs restent libres ; Corps à corps remplace la Défense entre vous' },
+  'Adversaire immobilisé': { note: 'jusqu’à la fin du prochain tour : il ne peut pas agir, et sa Défense est divisée par deux contre tes alliés' },
+};
 const SCOPE_TXT = { all: 'toutes les armes', contact: 'armes de contact', mains: 'mains nues' };
 // Effets en cours du personnage : pouvoirs activés qui ont un effet connu
 function activeFx(c) {
   return (c.effets || []).map((e) => {
+    if (e.tal) return TAL_FX[e.n] ? { n: e.n, tal: true, ...TAL_FX[e.n] } : null;
     const p = c.pouvoirs.find((x) => x.n === e.n); const f = POW_FX[e.n];
     return p && f ? { n: e.n, ...f(R.lvlInt(p.r)) } : null;
   }).filter(Boolean);
@@ -609,11 +631,105 @@ function weaponFx(c, w) {
   return { prec: list.reduce((t, f) => t + (f.prec || 0), 0), puis: list.reduce((t, f) => t + (f.puis || 0), 0), list, force };
 }
 const defFx = (c) => activeFx(c).filter((f) => f.def).map((f) => ({ n: f.n, v: f.def, once: !!f.once }));
+const colFx = (c) => activeFx(c).filter((f) => f.col).map((f) => ({ n: f.n, v: f.col, once: !!f.once, txt: `${sgn(f.col)} colonnes (cette attaque)` }));
 const protFx = (c) => activeFx(c).filter((f) => f.prot);
 function fxText(f) {
   return [f.prot ? `protection +${f.prot} (${f.vs})` : '', f.force ? `Force +${f.force} rang(s)` : '',
     f.def ? `Défense ${sgn(f.def)} col.${f.once ? ' au prochain jet' : ''}` : '', f.prec ? `précision +${f.prec}` : '',
-    f.puis ? `puissance +${f.puis} (${SCOPE_TXT[f.scope]})` : '', f.note || ''].filter(Boolean).join(' · ');
+    f.puis ? `puissance +${f.puis} (${SCOPE_TXT[f.scope]})` : '', f.col ? `+${f.col} colonnes à la prochaine attaque` : '', f.note || ''].filter(Boolean).join(' · ');
+}
+// ---- Talents utiles en combat (livre de base p. 37-48) ----
+const hasFx = (c, n) => (c.effets || []).some((e) => e.n === n);
+const canSelfHeal = (c) => R.typeOf(c).camp !== 'neutre' || ['paien', 'renegat_a', 'renegat_d'].includes(c.type);
+const TAL_COMBAT = {
+  Humour: 'Résisté par la Volonté. Avant le combat : surprise. Pendant : +2 colonnes sur une attaque, une fois par combat.',
+  Intimidation: 'Avec une attaque impressionnante et réussie. Résisté par la Volonté : l’adversaire a −4 à sa prochaine attaque contre toi.',
+  'Médecine': 'Connaître la gravité d’une blessure, soigner un blessé, refermer ses propres blessures en une minute (créatures surnaturelles).',
+  'Corps à corps': 'Lutte : une attaque réussie agrippe l’adversaire, les deux mains libres de préférence. Pendant la lutte, une attaque de lutte réussie permet aussi de se libérer.',
+  'Discrétion': 'Tendre une embuscade : opposé à la Perception des victimes, avec le niveau du moins discret du groupe.',
+  Acrobatie: 'Se rétablir quand on est projeté, pour ne pas se blesser en retombant.',
+  'Athlétisme': 'Poursuivre ou fuir. Agir en même temps : −1 à −4 colonnes selon le MJ.',
+};
+function renderCombatTalents(c) {
+  const lutte = hasFx(c, 'Lutte'); const immo = hasFx(c, 'Adversaire immobilisé');
+  const btn = (k, label, cls = '') => `<button class="btn sm ${cls}" data-act="tal-cb" data-key="${k}">${label}</button>`;
+  const open = c.blessures.map((b, i) => ({ b, i })).filter(({ b }) => b.ouverte);
+  const rows = [
+    c.tal.Humour ? ['Humour', c.humourCb ? 'bonus déjà utilisé' : '',
+      (c.humourCb ? '' : btn('humour', 'Déconcentrer', 'pri')) + btn('peur', 'Contre la peur')] : null,
+    ['Intimidation', '', btn('intimider', 'Intimider', 'pri')],
+    ['Médecine', '',
+      (canSelfHeal(c) ? open.map(({ b, i }) => `<button class="btn sm pri" data-act="close-med" data-i="${i}">Refermer ${b.g}</button>`).join('') : '') + btn('diag', 'Diagnostiquer') + btn('soigner', 'Soigner quelqu’un')],
+    ['Corps à corps', lutte ? 'lutte en cours' : '',
+      lutte ? btn('lutte', 'Lutter / se libérer', 'pri') + btn('tomber', 'Faire tomber') + btn('deplacer', 'Déplacer') + btn('immobiliser', 'Immobiliser') + btn('mordre', 'Mordre') + (immo ? btn('etrangler', 'Étrangler') : '')
+        : btn('lutte', 'Agripper', 'pri') + btn('agrippe', 'On m’agrippe')],
+    ['Discrétion', '', btn('embuscade', 'Embuscade')],
+    ['Acrobatie', '', btn('retablir', 'Se rétablir')],
+    ['Athlétisme', '', btn('poursuite', 'Poursuite')],
+  ].filter(Boolean);
+  const reset = c.humourCb || (c.effets || []).some((e) => e.tal);
+  return `<section class="card">
+    <h2>Talents en combat ${reset ? '<span class="tag"><button class="btn sm" data-act="tal-cb" data-key="nouveau">Nouveau combat</button></span>' : ''}</h2>
+    ${rows.map(([n, txt, bs]) => { const d = R.talentDef(n);
+      return `<div class="trow tal-cb"><div class="tn"><b>${n}</b>${talInfoBtn(n)} <span class="muted">${L(R.talentLevel(c, n))}</span>${!d.inne && !(+c.tal[n]?.r) ? '<span class="novice">novice</span>' : ''}${txt ? ` <small>${txt}</small>` : ''}</div>
+        <div class="row">${bs}</div></div>`; }).join('')}
+  </section>`;
+}
+// Attaque à mains nues de la table du livre, comme une arme de Corps à corps
+const bareNames = () => R.ARMES.find(([g]) => g === 'Mains nues')[1].map(([n]) => n);
+// Attaques de la table 20 qui demandent un objet : proposées s'il est dans l'équipement du Sac (ou sur l'armure portée)
+const BARE_GEAR = {
+  'Coup de poing (poing américain)': ['Poing américain', /poings? americain/],
+  'Coup de pied (botte ferrée)': ['Bottes ferrées', /bottes? ferree/],
+  'Coup de boule (casque)': ['Casque', /casque(?! audio)|heaume/],
+};
+const hasGear = (c, re) => (c.sac || []).some((x) => (x.nb ?? 1) > 0 && re.test(norm(x.n))) || (c.armures || []).some((x) => x.portee !== false && re.test(norm(x.n)));
+const bareFor = (c) => bareNames().filter((n) => !BARE_GEAR[n] || hasGear(c, BARE_GEAR[n][1]));
+const BARE_NOTE = { Morsure: 'après avoir agrippé l’adversaire', 'Étranglement': 'sur un adversaire immobilisé' };
+// Anciennes fiches : ces attaques pouvaient être ajoutées comme des armes ; elles ne sont plus montrées avec elles
+const isBare = (w) => w.talent === 'Corps à corps' && bareNames().includes(w.n);
+function bareWeapon(n) {
+  const [, prec, puis, q] = R.ARMES.find(([g]) => g === 'Mains nues')[1].find(([x]) => x === n);
+  return { n, talent: 'Corps à corps', melee: true, prec, puis, q };
+}
+// Jets de ces talents. Le bouton « talfx » du résultat active l'effet une fois que la cible n'a pas résisté
+function combatTalent(c, k) {
+  const lvl = (n) => R.talentLevel(c, n);
+  const fxBtn = (n, label) => `<br><button class="btn sm pri" style="margin-top:8px" data-ract="talfx" data-v="${esc(n)}">${label}</button>`;
+  const resist = (res) => `La cible teste sa Volonté : elle résiste si elle réussit avec une MR supérieure à <b>${res.mr}</b>.`;
+  const hint = 'Test résisté : la cible fait ensuite un test de Volonté, à comparer à ta MR.';
+  const force = c.car.fo + fxForce(c);
+  const mains = (n, extra) => attackRoll(c, bareWeapon(n), undefined, extra);
+  switch (k) {
+    case 'humour': return openRoll({ label: 'Humour', r: lvl('Humour'), kind: 'resiste', hint,
+      after: (res) => `${resist(res)}<br>Avant le combat, elle est prise par surprise. Pendant le combat :${fxBtn('Humour', 'Elle craque : +2 à ma prochaine attaque')}` });
+    case 'peur': return openRoll({ label: 'Humour : dédramatiser', r: lvl('Humour'), after: () => 'La tension retombe : nouveau test de résistance contre la peur.' });
+    case 'intimider': return openRoll({ label: 'Intimidation', r: lvl('Intimidation'), kind: 'resiste', hint,
+      after: (res) => `${resist(res)}${fxBtn('Intimidation', 'Elle est intimidée')}` });
+    case 'diag': return openRoll({ label: 'Médecine : diagnostiquer', r: lvl('Médecine'), after: () => 'Tu connais la gravité de la blessure, et une éventuelle hémorragie.' });
+    case 'soigner': return openRoll({ label: 'Médecine : soigner', r: lvl('Médecine'),
+      after: () => 'Soins adéquats. Pour un humain de Force 2, la blessure se referme en 2 jours (BL), 1 semaine (BG), 1 mois (BF) ; moitié moins par niveau de Force en plus, le double par niveau en moins.' });
+    case 'lutte': return mains('Lutte', () => (hasFx(c, 'Lutte')
+      ? '<br><button class="btn sm" style="margin-top:8px" data-ract="talfx" data-v="">Le coup porte : je me libère</button>' : fxBtn('Lutte', 'Le coup porte : adversaire agrippé')));
+    case 'mordre': return mains('Morsure');
+    case 'etrangler': return mains('Étranglement');
+    case 'agrippe': return talentFx(c, 'Lutte');
+    case 'tomber': return openRoll({ label: 'Faire tomber : Agilité', r: c.car.ag, opp: true, after: () => 'L’adversaire tombe.' });
+    case 'deplacer': return openRoll({ label: 'Déplacer : Force', r: force, opp: true, after: () => 'Tu déplaces l’adversaire.' });
+    case 'immobiliser': return openRoll({ label: 'Immobiliser : Force', r: force, opp: true, after: () => `Au prochain tour, il ne peut pas agir. Tu peux l’étrangler ou le projeter.${fxBtn('Adversaire immobilisé', 'Adversaire immobilisé')}` });
+    case 'embuscade': return openRoll({ label: 'Embuscade : Discrétion', r: lvl('Discrétion'), opp: true,
+      after: () => 'Embuscade réussie : un tour gratuit. Au deuxième tour, seules les victimes qui réussissent un test d’Agilité Difficile peuvent agir.' });
+    case 'retablir': return openRoll({ label: 'Se rétablir : Acrobatie', r: lvl('Acrobatie'), after: () => 'Tu retombes sans te blesser.' });
+    case 'poursuite': return openRoll({ label: 'Poursuite : Athlétisme', r: lvl('Athlétisme') });
+    case 'nouveau': c.effets = (c.effets || []).filter((e) => !e.tal); delete c.humourCb; return commit();
+  }
+}
+// Active l'effet d'un talent (n vide : fin de la lutte)
+function talentFx(c, n) {
+  c.effets = (c.effets || []).filter((e) => (n ? e.n !== n : !['Lutte', 'Adversaire immobilisé'].includes(e.n)));
+  if (n) c.effets.push({ n, tal: true, at: Date.now() });
+  if (n === 'Humour') c.humourCb = true;
+  commit(); toast(n ? `${n} : effet actif` : 'Lutte terminée');
 }
 // Une ligne « ✦ effet » dans une carte
 const fxLine = (items) => (items.length ? `<div class="fx-line">${items.map((x) => `<span>✦ ${x}</span>`).join('')}</div>` : '');
@@ -630,7 +746,7 @@ function renderSac(c) {
   c.sac ||= [];
   const fo = R.lvlInt(c.car.fo);
   const prot = c.armures.filter((x) => x.portee !== false && !/bouclier/i.test(x.n + x.q)).reduce((t, x) => t + (+x.p || 0), 0);
-  const weapons = c.armes.map((w, i) => `<div class="trow ${w.main === false ? 'stowed' : ''}">
+  const weapons = c.armes.map((w, i) => isBare(w) ? '' : `<div class="trow ${w.main === false ? 'stowed' : ''}">
       <div class="tn"><b>${esc(w.n)}</b><br><small>${esc(w.talent)}${w.spe ? ' (' + esc(w.spe) + ')' : ''} ${L(weaponLevel(c, w))} · précision ${sgn(+w.prec || 0)} · puissance ${sgn(+w.puis || 0)}${w.melee ? ` + Force ${fo}` : ''}${w.q ? ' · ' + esc(w.q) : ''}</small></div>
       <button class="btn sm ${w.main === false ? '' : 'dark'}" data-act="weapon-hand" data-i="${i}" title="Les armes en main apparaissent dans l'onglet Combat">${w.main === false ? 'Rangée' : 'En main'}</button>
       <button class="ibtn" style="width:32px;height:32px" data-act="weapon-del" data-i="${i}" title="Retirer">${icon('trash')}</button>
@@ -642,28 +758,29 @@ function renderSac(c) {
       <input class="inp" value="${esc(it.n)}" data-sac="${i}" aria-label="Objet">
       <span class="stepper"><button data-act="sac-nb" data-i="${i}" data-v="-1">–</button><b>${it.nb ?? 1}</b><button data-act="sac-nb" data-i="${i}" data-v="1">+</button></span>
       <button class="ibtn" style="width:32px;height:32px" data-act="sac-del" data-i="${i}" title="Retirer">${icon('trash')}</button></div>`).join('');
-  return `
+  return cols2([`
   <section class="card">
-    <h2>Armes <span class="tag">${c.armes.filter((w) => w.main !== false).length} en main</span></h2>
+    <h2>Armes <span class="tag">${c.armes.filter((w) => w.main !== false && !isBare(w)).length} en main</span></h2>
     ${weapons || '<div class="empty">Aucune arme</div>'}
     <div class="row" style="margin-top:8px"><button class="btn" data-act="weapon-add">${icon('plus')} Arme</button></div>
     <p class="small muted" style="margin-bottom:0">Les armes <b>en main</b> sont proposées dans l'onglet Combat pour attaquer ; les autres restent rangées ici.</p>
-  </section>
+  </section>`, `
   <section class="card">
     <h2>Armures et boucliers <span class="tag">protection portée : ${prot}</span></h2>
     ${armors || '<div class="empty">Aucune</div>'}
     <div class="row" style="margin-top:8px"><button class="btn" data-act="armor-add">${icon('plus')} Armure ou bouclier</button></div>
     <p class="small muted" style="margin-bottom:0">Les protections <b>portées</b> sont retirées des dégâts dans l'onglet Combat. Force minimale non atteinte : −2 colonnes à toutes les actions physiques.</p>
-  </section>
+  </section>`, `
   <section class="card">
     <h2>Équipement</h2>
     ${items || '<div class="empty">Sac vide</div>'}
     <div class="row" style="margin-top:8px"><input class="inp" id="sac-new" placeholder="Téléphone, crucifix, lampe torche…" style="flex:1;min-width:160px"><button class="btn" data-act="sac-add">${icon('plus')} Ajouter</button></div>
-  </section>
+    ${Object.values(BARE_GEAR).some(([, re]) => !hasGear(c, re)) ? `<div class="row" style="margin-top:8px"><span class="small muted">Pour le corps à corps :</span>${Object.values(BARE_GEAR).filter(([, re]) => !hasGear(c, re)).map(([n]) => `<button class="btn sm" data-act="sac-gear" data-v="${n}">${icon('plus')} ${n}</button>`).join('')}</div>` : ''}
+  </section>`, `
   <section class="card">
     <h2>Possessions</h2>
     <div class="grid" data-form="id">${F.area('possessions', 'Biens, planques, contacts, ressources', c.possessions)}</div>
-  </section>`;
+  </section>`], [2, 3]);
 }
 function weaponLevel(c, w) {
   if (w.talent === 'Combat' || w.talent === 'Tir') {
@@ -707,15 +824,15 @@ function renderPouvoirs(c) {
   return `
   <section class="card">
     <h2>Pouvoirs ${t.nopp ? '' : `<span class="tag">${c.ppCur ?? R.ppMax(c)} / ${R.ppMax(c)} PP</span>`}</h2>
-    ${list || '<div class="empty">Aucun pouvoir</div>'}
+    ${list ? `<div class="lst">${list}</div>` : '<div class="empty">Aucun pouvoir</div>'}
     ${isEdit() || isProg() ? `<div class="row"><button class="btn" data-act="pow-add">${icon('plus')} ${c.type === 'paien' ? 'Ajouter une rune ou un pouvoir' : 'Ajouter un pouvoir'}</button></div>` : ''}
-    <p class="small muted" style="margin-bottom:0">Pouvoir activé : une seconde de concentration. Constant : se renouvelle en repayant le coût. Les PP se récupèrent à raison de 1 toutes les 6 heures sans utiliser de pouvoir.${c.type === 'psi' ? ' Psionique : un test du talent associé est nécessaire avant chaque utilisation.' : ''}</p>
+    ${rappel('pow', `Pouvoir activé : une seconde de concentration. Constant : se renouvelle en repayant le coût. Les PP se récupèrent à raison de 1 toutes les 6 heures sans utiliser de pouvoir.${c.type === 'psi' ? ' Psionique : un test du talent associé est nécessaire avant chaque utilisation.' : ''}`)}
   </section>
   ${t.sup && !couvert(c) ? `<section class="card">
     <h2>Pouvoirs de grade <span class="tag">grade ${c.grade || 0}</span></h2>
-    ${doms.length ? doms.map((dm) => { const k = dm.replace('*', ''); const v = +c.gradeDom[k] || 0; return `<div class="trow"><div class="tn">${esc(k)}${dm.includes('*') ? ' <small class="muted">(grade 2+, accord du MJ)</small>' : ''}<br><small class="muted">${esc(R.GRADE_POUVOIRS.slice(1, v + 1).join(' · ') || 'non développé')}</small></div>
-      <div class="tl">${v}</div>${ui.mode !== 'normal' ? `<span class="pm"><button data-act="dom" data-key="${esc(k)}" data-v="-1">–</button><button class="plus" data-act="dom" data-key="${esc(k)}" data-v="1">+</button></span>` : ''}</div>`; }).join('') : '<div class="empty">Choisis un supérieur dans le carnet.</div>'}
-    <p class="small muted" style="margin-bottom:0">Gratuits, sans PP. À chaque grade : deux niveaux dans un domaine ou un niveau dans deux domaines. 1 détection, 2 création mineure (tentation/sermon), 3 perception, 4 création majeure (ruine/vertu), 5 connaissance, 6 contrôle.</p>
+    ${doms.length ? '<div class="lst">' + doms.map((dm) => { const k = dm.replace('*', ''); const v = +c.gradeDom[k] || 0; return `<div class="trow"><div class="tn">${esc(k)}${dm.includes('*') ? ' <small class="muted">(grade 2+, accord du MJ)</small>' : ''}<br><small class="muted">${esc(R.GRADE_POUVOIRS.slice(1, v + 1).join(' · ') || 'non développé')}</small></div>
+      <div class="tl">${v}</div>${ui.mode !== 'normal' ? `<span class="pm"><button data-act="dom" data-key="${esc(k)}" data-v="-1">–</button><button class="plus" data-act="dom" data-key="${esc(k)}" data-v="1">+</button></span>` : ''}</div>`; }).join('') + '</div>' : '<div class="empty">Choisis un supérieur dans le carnet.</div>'}
+    ${rappel('grade', `Gratuits, sans PP. À chaque grade : deux niveaux dans un domaine ou un niveau dans deux domaines. 1 détection, 2 création mineure (tentation/sermon), 3 perception, 4 création majeure (ruine/vertu), 5 connaissance, 6 contrôle.`)}
   </section>` : ''}
   ${c.type === 'paien' ? `<section class="card"><h2>Héros païens</h2>${Object.entries(R.PANTHEONS).map(([k, v]) => `<p><b>${k}</b> : <span class="small">${esc(v)}</span></p>`).join('')}
     <h3>Runes vikings</h3><table class="ref">${R.RUNES.map(([n, pa, d]) => `<tr><td><b>${n}</b></td><td>${pa} PA</td><td class="small">${esc(d)}</td></tr>`).join('')}</table></section>` : ''}`;
@@ -855,8 +972,8 @@ function renderVie(c) {
   return `${Q ? `<section class="card">
     <h2>${campIco(camp)} Questionnaire de vie privée <span class="tag">${done}/${qs.length}</span></h2>
     <p class="small muted" style="margin-top:0">Ce que fait ton ${camp === 'ange' ? 'ange' : 'démon'} quand il n’est pas en mission. Choisis une réponse par question (touche-la de nouveau pour l’enlever). <i>${esc(Q.ref)}</i></p>
-    ${qs.map(([x, v, i]) => `<div class="vie-q${x.dep ? ' sub' : ''}"><div class="vie-h">${esc(x.q)}</div>
-      ${x.opts.map((o) => `<button class="choice vie-o${v === o.k ? ' on' : ''}" data-act="vie-pick" data-key="${camp}-${i}" data-v="${o.k}"><span><b>${o.k}.</b> ${esc(o.t)}</span></button>`).join('')}</div>`).join('')}
+    <div class="lst">${qs.map(([x, v, i], j) => `${x.dep && j ? '' : `${j ? '</div>' : ''}<div>`}<div class="vie-q${x.dep ? ' sub' : ''}"><div class="vie-h">${esc(x.q)}</div>
+      ${x.opts.map((o) => `<button class="choice vie-o${v === o.k ? ' on' : ''}" data-act="vie-pick" data-key="${camp}-${i}" data-v="${o.k}"><span><b>${o.k}.</b> ${esc(o.t)}</span></button>`).join('')}</div>`).join('')}${qs.length ? '</div>' : ''}</div>
   </section>` : `<section class="card"><h2>Questionnaire de vie privée</h2><p class="small muted" style="margin:0">Le livre en propose un pour les anges et un pour les démons. Pour ton personnage, raconte sa vie privée dans le background ci-dessous.</p></section>`}
   <section class="card"><h2>Background</h2>
     <div class="grid" data-form="vie"><div class="field full"><label>Histoire du personnage, avant et depuis son incarnation</label>
@@ -889,7 +1006,7 @@ function renderCarnet(c) {
   const locked = ui.mode === 'normal';
   const supOpts = [['', '— aucun —'], ...R.SUPERIEURS.filter((s) => s.camp === t.camp || t.camp === 'neutre').map((s) => [s.n, s.n + ' — ' + s.titre + (s.src === 'dudule' ? ' (Dudule)' : s.src === 'maison' ? ' (maison)' : '')])];
   const av = (+c.pa.total || 0) - (+c.pa.spent || 0);
-  return `
+  return cols2([`
   <section class="card">
     <h2>Identité</h2>
     <div class="id-wrap">
@@ -903,7 +1020,7 @@ function renderCarnet(c) {
       </div>
       ${portraitBox(c)}
     </div>
-  </section>
+  </section>`, `
   ${cv ? couvCard(c) : `<section class="card">
     <h2>${t.camp === 'ange' ? 'Hiérarchie céleste' : t.camp === 'demon' ? 'Hiérarchie infernale' : 'Nature'}</h2>
     <div class="grid g2" data-form="id">
@@ -926,7 +1043,7 @@ function renderCarnet(c) {
     ${t.sup ? `<p class="small muted">${esc(R.GRADES[c.grade || 0].txt)}</p>` : ''}
     ${t.note ? `<p class="small muted">${esc(t.note)}</p>` : ''}
     ${couvForm(c)}
-  </section>`}
+  </section>`}`, `
   ${t.sup || t.camp !== 'neutre' || true ? `<section class="card">
     <h2>Points d'administration <span class="tag">${av} disponibles</span></h2>
     <div class="annexes"><span class="pill">Gagnés <b>${c.pa.total || 0}</b></span><span class="pill light">Dépensés <b>${c.pa.spent || 0}</b></span></div>
@@ -937,20 +1054,54 @@ function renderCarnet(c) {
     }).join('')}` : ''}
     ${t.sup ? `<div class="row" style="margin-top:8px"><button class="btn sm" data-act="hier-reward">Récompense de l'administration (d66)</button></div>` : ''}
     <p class="small muted" style="margin-bottom:0">L'administration ne communique jamais le total de PA : c'est le MJ qui les distribue. Passer en mode « PA » (bouton en haut) pour les dépenser.</p>
-  </section>` : ''}
-  ${renderTableCard(c)}
+  </section>` : ''}`, renderTableCard(c), `
   <section class="card">
     <h2>Limitations</h2>
     ${c.limitations.map((l, i) => `<div class="trow"><div class="tn"><span class="badge ${l.k === 'Blâme' ? 'no' : ''}">${esc(l.k)}</span> ${esc(l.txt)}</div><button class="ibtn" style="width:30px;height:30px" data-act="lim-del" data-i="${i}">${icon('x')}</button></div>`).join('') || '<div class="empty">Aucune</div>'}
     <div class="row" style="margin-top:8px"><select class="inp" id="lim-k" style="max-width:150px"><option>Avertissement</option><option>Blâme</option><option>Mesure disciplinaire</option></select><input class="inp" id="lim-txt" style="flex:1;min-width:140px" placeholder="Description"><button class="btn" data-act="lim-add">Ajouter</button></div>
     ${t.sup ? `<div class="row" style="margin-top:8px"><button class="btn sm" data-act="hier-avert">Tirer un avertissement (d66)</button>${sup && SUP_HIER[sup.n]?.blames ? `<button class="btn sm" data-act="hier-blame">Tirer un blâme de ${esc(sup.n)} (d6)</button>` : ''}</div>
     <p class="small muted" style="margin-bottom:0">Avertissement dès que le total de PA tombe à –5 (retiré quand il remonte à 0) ; blâme infligé par le supérieur pour une grosse faute, jusqu'à ce que le personnage fasse amende honorable.</p>` : ''}
-  </section>
+  </section>`, `
   <section class="card">
     <h2>Notes</h2>
     <div class="grid" data-form="id">${F.area('notes', 'Notes', c.notes)}</div>
     <p class="small muted" style="margin-bottom:0">Possessions, armes, armures et équipement : onglet <b data-act="go-sac" style="cursor:pointer;text-decoration:underline">Sac</b>.</p>
-  </section>`;
+  </section>`], [1, 4]);
+}
+
+// Fiche d'une caractéristique (livre de base p. 31-35) : bouton « i » de la fiche (r = rang du personnage) et Biblio
+function caracFiche(k, r = null) {
+  const I = CARAC_INFO[k]; const n = r == null ? null : R.lvlInt(r);
+  const cur = n == null ? null : Math.min(n, I.niv.at(-1)[0]);
+  const chiffres = n == null ? [] : caracChiffres(k, n);
+  const tbl = (t) => `<h3>${esc(t.t)}</h3><div class="md-tw"><table class="ref"><tr>${t.h.map((x) => `<th>${esc(x)}</th>`).join('')}</tr>${t.l.map((l) => `<tr>${l.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>${t.note ? `<p class="small muted">${esc(t.note)}</p>` : ''}`;
+  return `<div class="carac-f"><p>${esc(I.d)}</p>
+    ${chiffres.length ? `<h3>Au niveau ${L(r)}</h3><table class="ref">${chiffres.map(([a, b]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td></tr>`).join('')}</table>` : ''}
+    <h3>Les niveaux</h3><table class="ref">${I.niv.map(([v, t]) => `<tr class="${v === cur ? 'cur' : ''}"><td><b>${v}</b></td><td>${esc(t)}</td></tr>`).join('')}</table>
+    ${I.apps ? `<h3>Applications</h3>${I.apps.map(([a, b]) => `<p class="small"><b>${esc(a)}.</b> ${esc(b)}</p>`).join('')}` : ''}
+    ${(I.tables || []).map(tbl).join('')}
+    <p class="small muted">Livre de base, p. ${I.page} (résumé).</p></div>`;
+}
+
+// Fiche d'un talent (livre de base p. 36-39) : bouton « i » de la fiche et Biblio
+// levels : [[libellé, rang]] du personnage, avec les seuils de réussite par difficulté
+const TAL_KIND = { g: 'générique', s: 'spécifique', m: 'multiple', lang: 'multiple' };
+const TAL_CAT = { p: 'principal', s: 'secondaire', e: 'exotique', psi: 'psionique' };
+function talentFiche(c, name, levels = null) {
+  const t = R.talentDef(name); const I = TALENT_FICHE[name];
+  const psi = t.cat === 'psi';
+  const difs = R.DIFFICULTES.filter((x) => x.s != null);
+  const carac = t.car ? (t.car === 'foi' ? 'Foi / Chance' : R.CARACS.find((k) => k.k === t.car).n) : 'aucune caractéristique';
+  const p = (a, b) => `<p class="small"><b>${esc(a)}.</b> ${esc(b)}</p>`;
+  return `<div class="carac-f"><p class="small muted">${carac} · ${t.inne ? 'inné' : 'acquis'} · ${TAL_CAT[t.cat]} · ${TAL_KIND[t.kind]}</p>
+    <p>${esc(psi ? 'Talent des psioniques : il sert à utiliser les pouvoirs de sa famille.' : I.d)}</p>
+    ${levels?.length ? `<h3>Tes chances</h3><div class="md-tw"><table class="ref"><tr><th>Difficulté</th>${levels.map(([l, r]) => `<th>${esc(l)} ${L(r)}</th>`).join('')}</tr>${difs.map((x) => `<tr><td>${x.n}</td>${levels.map(([, r]) => `<td>${R.seuilStandard(r, x.s).seuil ?? '—'}</td>`).join('')}</tr>`).join('')}</table></div><p class="small muted">Seuil à ne pas dépasser avec les deux premiers dés, hors blessures et modificateurs.</p>` : ''}
+    ${psi ? p('Pouvoirs', R.PSI_POUVOIRS[name].join(', ')) + p('Utiliser un pouvoir', 'Test de ce talent : Difficile, Facile au calme, Très difficile en combat. En cas d\'échec : –1 PF.') + p('Limite', 'Le niveau d\'un pouvoir ne peut pas dépasser celui de son talent.') : ''}
+    ${(I?.u || []).map(([a, b]) => p(a, b)).join('')}
+    ${I?.spe ? p('Exemples de spécialités', I.spe.join(', ')) : ''}
+    ${I?.sup ? p('Secondaire pour', I.sup.join(', ')) : ''}
+    ${t.kind === 'lang' ? '' : p(t.inne ? 'Inné' : 'Acquis', t.inne ? 'Utilisable normalement même sans l\'avoir développé, au niveau de base.' : 'Sans l\'avoir développé, on ne réussit que des tâches simples (« novice »).')}
+    <p class="small muted">${psi ? 'Les Petites Apocalypses' : `Livre de base, p. ${I.p}`} (résumé).</p></div>`;
 }
 
 // ================= Bibliothèque =================
@@ -959,12 +1110,12 @@ function renderCarnet(c) {
 const supMaj = (s) => (s.maj ? `<div class="maj2026"><b>Mise à jour 2026</b>${s.maj.terrains ? ` <span class="muted">· ${esc(s.maj.terrains)}</span>` : ''}<p>${esc(s.maj.txt)}</p></div>` : '');
 const supFiche = (s) => `${s.prof ? `<b>Profil</b> : ${esc(s.prof)}\n` : ''}${s.c ? `<b>Caractéristiques</b> : ${R.CARACS.map((k, i) => k.ab + ' ' + (s.c[i] ? sgn(s.c[i]) : '—')).join(', ')}\n` : ''}${s.tp ? `<b>Talents principaux</b> : ${esc(s.tp)}\n<b>Talents secondaires</b> : ${esc(s.ts)}\n` : ''}${s.pw ? `<b>Pouvoirs</b> : ${esc(s.pw)}${s.pp ? ', +' + s.pp + ' PP' : ''}\n` : ''}${s.rec ? `<b>Récupération</b> : ${esc(s.rec)}\n` : ''}${s.promo ? `<b>Promotion</b> : ${esc(s.promo)}\n` : ''}${s.dom ? `<b>Domaines</b> : ${esc(s.dom)}` : ''}`;
 function renderBiblio(c) {
-  const tabs = [['pouvoirs', 'Pouvoirs'], ['sup', 'Supérieurs'], ['talents', 'Talents'], ['armes', 'Armes'], ['regles', 'Règles']];
+  const tabs = [['pouvoirs', 'Pouvoirs'], ['sup', 'Supérieurs'], ['caracs', 'Caracs'], ['talents', 'Talents'], ['armes', 'Armes'], ['regles', 'Règles']];
   let body = '';
   const q = norm(ui.q);
   if (ui.biblio === 'pouvoirs') {
     const list = R.POUVOIRS.filter((p) => !q || norm(p.n + ' ' + p.d).includes(q)).filter((p) => !ui.onlyAccess || R.powerAccessible(c, p));
-    body = `<div class="row" style="margin-bottom:8px"><label class="small"><input type="checkbox" data-act="only-access" ${ui.onlyAccess ? 'checked' : ''}> Seulement ceux accessibles à ${esc(c.nom || 'ce personnage')}</label><span class="spacer"></span><span class="small muted">${list.length} pouvoirs</span></div>` +
+    body = `<div class="row" style="margin-bottom:8px"><label class="small"><input type="checkbox" data-act="only-access" ${ui.onlyAccess ? 'checked' : ''}> Seulement ceux accessibles à ${esc(c.nom || 'ce personnage')}</label><span class="spacer"></span><span class="small muted">${list.length} pouvoirs</span></div><div class="lst">` +
       list.slice(0, 150).map((p) => {
         const par = p.parent ? R.powerDef(p.parent) : null;
         const open = ui.open['b' + p.n];
@@ -973,27 +1124,33 @@ function renderBiblio(c) {
           <div class="meta"><span class="badge ${p.nat}">${p.nat}</span>${esc(p.act)} · <i>${esc(accessTxt(p))}</i>${p.q && p.q !== '—' ? ' · ' + esc(p.q) : ''}</div>
           ${powSum(p, par)}
           ${open ? `<div class="desc">${esc(p.d || (par ? 'Voir ' + par.n + ' : ' + par.d : ''))}${p.var ? '\n\n' + esc(p.var) : ''}</div>` : ''}</div>`;
-      }).join('');
+      }).join('') + '</div>';
   } else if (ui.biblio === 'sup') {
     const list = R.SUPERIEURS.filter((s) => !q || norm(s.n + ' ' + s.titre + ' ' + (s.dom || '')).includes(q))
       .sort((a, b) => a.n.localeCompare(b.n, 'fr', { sensitivity: 'base' }));
-    body = ['ange', 'demon'].map((camp) => `<h3>${camp === 'ange' ? 'Archanges' : 'Princes-démons'}</h3>` + list.filter((s) => s.camp === camp).map((s) => {
+    body = ['ange', 'demon'].map((camp) => `<h3>${camp === 'ange' ? 'Archanges' : 'Princes-démons'}</h3><div class="lst">` + list.filter((s) => s.camp === camp).map((s) => {
       const open = ui.open['s' + s.n];
       return `<div class="pow"><div class="ph"><div class="pn">${esc(s.n)} <small class="muted">${esc(s.titre)}</small></div>${s.src === 'dudule' ? '<span class="badge">Bible à Dudule</span>' : s.src === 'maison' ? '<span class="badge">Création maison</span>' : ''}<button class="btn sm ghost" data-act="toggle" data-key="s${esc(s.n)}">${open ? '–' : '+'}</button></div>
         ${s.desc ? `<p class="supdesc ${open ? '' : 'clamp'}" data-act="toggle" data-key="s${esc(s.n)}">${esc(s.desc)}</p>` : ''}
         ${open ? `${supMaj(s)}<div class="desc small">${supFiche(s)}</div>` : ''}</div>`;
-    }).join('')).join('');
+    }).join('') + '</div>').join('');
+  } else if (ui.biblio === 'caracs') {
+    body = '<div class="lst">' + R.CARACS.map((k) => {
+      const open = ui.open['c' + k.k];
+      return `<div class="pow"><div class="ph"><div class="pn">${k.k === 'foi' ? 'Foi / Chance' : k.n}</div><button class="btn sm ghost" data-act="toggle" data-key="c${k.k}">${open ? '–' : '+'}</button></div>
+        ${open ? caracFiche(k.k) : `<p class="small" style="margin:4px 0 0">${esc(CARAC_INFO[k.k].d)}</p>`}</div>`;
+    }).join('') + '</div>';
   } else if (ui.biblio === 'talents') {
-    body = ['p', 's', 'e', 'psi'].map((cat) => `<h3>${{ p: 'Principaux', s: 'Secondaires', e: 'Exotiques', psi: 'Psioniques' }[cat]}</h3>` + R.TALENTS.filter((t) => t.cat === cat && (!q || norm(t.n).includes(q))).map((t) =>
-      `<div class="trow"><div class="tn"><b>${t.n}</b> <small class="muted">${t.car ? R.caracName(c, t.car) : 'aucune'} · ${t.inne ? 'inné' : 'acquis'} · ${{ g: 'générique', s: 'spécifique', m: 'multiple', lang: 'multiple' }[t.kind]}</small><br><small>${esc(R.TALENT_INFO[t.n] || (cat === 'psi' ? R.PSI_POUVOIRS[t.n].join(', ') : ''))}</small></div></div>`).join('')).join('');
+    body = ['p', 's', 'e', 'psi'].map((cat) => `<h3>${{ p: 'Principaux', s: 'Secondaires', e: 'Exotiques', psi: 'Psioniques' }[cat]}</h3><div class="lst">` + R.TALENTS.filter((t) => t.cat === cat && (!q || norm(t.n).includes(q))).map((t) =>
+      `<div class="trow"><div class="tn"><b>${t.n}</b> <small class="muted">${t.car ? R.caracName(c, t.car) : 'aucune'} · ${t.inne ? 'inné' : 'acquis'} · ${{ g: 'générique', s: 'spécifique', m: 'multiple', lang: 'multiple' }[t.kind]}</small><br><small>${esc(R.TALENT_INFO[t.n] || (cat === 'psi' ? R.PSI_POUVOIRS[t.n].join(', ') : ''))}</small>${ui.open['tal' + t.n] ? talentFiche(c, t.n) : ''}</div><button class="btn sm ghost" data-act="toggle" data-key="tal${esc(t.n)}" aria-label="Détails : ${esc(t.n)}">${ui.open['tal' + t.n] ? '–' : '+'}</button></div>`).join('') + '</div>').join('');
   } else if (ui.biblio === 'armes') {
-    body = R.ARMES.map(([g, list]) => `<h3>${g}</h3><table class="ref"><tr><th>Arme</th><th>Préc.</th><th>Puiss.</th><th>Qualités</th></tr>${list.map(([n, p, pu, qq]) => `<tr><td>${n}</td><td>${sgn(p)}</td><td>${sgn(pu)}</td><td class="small">${esc(qq)}</td></tr>`).join('')}</table>`).join('') +
+    body = R.ARMES.map(([g, list]) => `<h3>${g === 'Mains nues' ? 'Attaques au corps à corps' : g}</h3><table class="ref"><tr><th>Arme</th><th>Préc.</th><th>Puiss.</th><th>Qualités</th></tr>${list.map(([n, p, pu, qq]) => `<tr><td>${n}</td><td>${sgn(p)}</td><td>${sgn(pu)}</td><td class="small">${esc(qq)}</td></tr>`).join('')}</table>`).join('') +
       `<h3>Armures et boucliers</h3><table class="ref"><tr><th>Protection</th><th></th><th>Force min.</th><th>Qualités</th></tr>${R.ARMURES.map(([n, p, f, qq]) => `<tr><td>${n}</td><td>${p}</td><td>${f || '—'}</td><td class="small">${esc(qq)}</td></tr>`).join('')}</table>`;
   } else {
     body = renderRegles();
   }
   return `<div class="search"><div class="seg">${tabs.map(([k, l]) => `<button class="${ui.biblio === k ? 'on' : ''}" data-act="btab" data-v="${k}">${l}</button>`).join('')}</div>
-    ${ui.biblio !== 'regles' && ui.biblio !== 'armes' ? `<input class="inp" id="bq" style="margin-top:8px" placeholder="Rechercher…" value="${esc(ui.q)}">` : ''}</div>
+    ${!['regles', 'armes', 'caracs'].includes(ui.biblio) ? `<input class="inp" id="bq" style="margin-top:8px" placeholder="Rechercher…" value="${esc(ui.q)}">` : ''}</div>
     <section class="card">${body}</section>`;
 }
 // Le pouvoir s'achète-t-il en PA ? (non pour les pouvoirs de mage urbain et ceux propres à un PNJ)
@@ -1053,7 +1210,7 @@ function renderRegles() {
 // ================= Lanceur de dés =================
 let rollState = null;
 // Attaque et défense : test résisté (livre de règles p. 42) — ni jet opposé ni difficulté, seulement des colonnes
-const COMBAT_KINDS = ['attaque', 'defense'];
+const COMBAT_KINDS = ['attaque', 'defense', 'resiste'];
 // Situations d'attaque du livre (p. 42) : décalages de colonnes à cocher
 const SIT = {
   charge: { n: 'Charge', v: -2 }, chargeA: { n: 'Charge (arme adaptée)', v: 2 },
@@ -1072,8 +1229,8 @@ const NOBODY = { type: 'humain', car: { fo: 4, ag: 4, pe: 4, vo: 4, pr: 4, foi: 
 function openRoll(opts) {
   const c = C();
   rollState = {
-    label: opts.label, r: opts.r ?? 4, levels: opts.levels || null, shift: 0, diff: 'difficile', risk: 0, prec: opts.prec || 0,
-    opp: false, oppR: 4, wound: opts.wound !== false, result: null, after: opts.after || null, free: !!opts.free, kind: opts.kind || 'test',
+    label: opts.label, r: opts.r ?? 4, levels: opts.levels || null, shift: 0, diff: 'difficile', risk: 0, prec: opts.prec || 0, hint: opts.hint || '',
+    opp: !!opts.opp, oppR: 4, wound: opts.wound !== false, result: null, after: opts.after || null, free: !!opts.free, kind: opts.kind || 'test',
     char: opts.char || null, sit: [], sits: opts.sits || Object.keys(SIT),
     fx: opts.fx || [], // effets de pouvoirs appliqués d'office (v : colonnes ; la précision est déjà dans prec)
   };
@@ -1123,10 +1280,10 @@ function showRoll() {
   <div class="dlg-b rt">
     ${lvlSel}
     <div class="rt-row"><span>Niveau</span>${s.free ? stepper('r', L(s.r)) : `<b class="rt-lvl">${L(s.r)}</b>`}</div>
-    ${combat ? `<div class="small muted">${s.kind === 'attaque' ? 'Test résisté : le défenseur fait ensuite son jet de Défense, sa MR est retranchée.' : 'Test résisté : ta MR de Défense est retranchée à celle de l’attaquant.'}</div>`
+    ${combat ? `<div class="small muted">${s.hint ? esc(s.hint) : s.kind === 'attaque' ? 'Test résisté : le défenseur fait ensuite son jet de Défense, sa MR est retranchée.' : 'Test résisté : ta MR de Défense est retranchée à celle de l’attaquant.'}</div>`
       : `<div class="rt-row"><span>Jet opposé</span>${toggle('opp', s.opp)}</div>
     ${s.opp ? `<div class="rt-row"><span>Niveau adverse</span>${stepper('oppR', L(s.oppR))}</div>` : `<div class="rt-lab">Difficulté</div>${diffCtl}`}`}
-    ${s.fx.length ? `<div class="rt-lab">Pouvoirs actifs</div>${fxLine(s.fx.map((f) => `${esc(f.n)} : ${esc(f.txt || sgn(f.v))}`))}` : ''}
+    ${s.fx.length ? `<div class="rt-lab">Effets actifs</div>${fxLine(s.fx.map((f) => `${esc(f.n)} : ${esc(f.txt || sgn(f.v))}`))}` : ''}
     ${s.kind === 'attaque' ? `<div class="rt-lab">Situation</div><div class="rt-chips">${Object.entries(SIT).filter(([k]) => s.sits.includes(k)).map(([k, x]) => `<button class="${s.sit.includes(k) ? 'on' : ''}" data-ract="sit" data-v="${k}">${esc(x.n)} <b>${sgn(x.v)}</b></button>`).join('')}</div>` : ''}
     <button class="rt-row rt-adj" data-ract="adj"><span>Ajustements</span><span class="muted">${esc(adjSum)} <i class="rt-chev ${s.adjOpen ? 'open' : ''}">⌄</i></span></button>
     ${s.adjOpen ? `<div class="rt-adjb">
@@ -1332,7 +1489,7 @@ function addPowerDialog() {
 function weaponDialog() {
   const c = C();
   const items = [];
-  for (const [g, list] of R.ARMES) for (const [n, prec, puis, q] of list) items.push({ label: n, sub: `${g} · préc. ${sgn(prec)} · puiss. ${sgn(puis)}${q ? ' · ' + q : ''}`, g, n, prec, puis, q });
+  for (const [g, list] of R.ARMES) if (g !== 'Mains nues') for (const [n, prec, puis, q] of list) items.push({ label: n, sub: `${g} · préc. ${sgn(prec)} · puiss. ${sgn(puis)}${q ? ' · ' + q : ''}`, g, n, prec, puis, q });
   for (const p of c.pouvoirs) { const d = R.powerDef(p.n); if (d && /attaque physique/.test(d.q || '')) { const m = d.q.match(/précision ([+\-–]\d)/); items.unshift({ label: p.n + ' (pouvoir)', sub: d.q, pouvoir: p.n, prec: m ? +m[1].replace('–', '-') : 0, puis: 0, q: d.q }); } }
   items.push({ label: 'Arme personnalisée…', custom: true });
   chooseList('Ajouter une arme', items, async (it) => {
@@ -1344,8 +1501,8 @@ function weaponDialog() {
       w = { n: it.label, talent: 'Tir', pouvoir: it.pouvoir, prec: it.prec, puis: 0, melee: false, q: it.q + ' (puissance = niveau + X)' };
     } else {
       const melee = R.MELEE_GROUPS.includes(it.g);
-      const talent = it.g === 'Mains nues' ? 'Corps à corps' : melee ? 'Combat' : 'Tir';
-      const spe = talent === 'Corps à corps' ? '' : (it.g === 'Armes improvisées' ? 'armes improvisées' : it.g.toLowerCase());
+      const talent = melee ? 'Combat' : 'Tir';
+      const spe = it.g.toLowerCase();
       w = { n: it.n, talent, spe, prec: it.prec, puis: it.puis, melee, q: it.q };
     }
     c.armes.push(w); commit();
@@ -1837,7 +1994,7 @@ function printSheet() {
   <p><b>Talents</b> (autres au niveau de base) : ${esc(tal)}${c.multi.length ? ', ' + c.multi.map((m) => `${m.t} (${m.label}) ${L(2 + m.r)}`).join(', ') : ''}</p>
   <p><b>Langues</b> : ${esc(c.langues.join(', ') || '—')}</p>
   <p><b>Pouvoirs</b> : ${esc(c.pouvoirs.filter((p) => !couvert(c) || p.n !== infiltre(c).pouvoir).map((p) => p.n + (p.r ? ' ' + L(p.r) : '')).join(', '))}</p>
-  <p><b>Armes</b> : ${esc(c.armes.map((x) => `${x.n} (préc. ${sgn(x.prec)}, puiss. ${sgn(x.puis)})`).join(', ') || '—')}</p>
+  <p><b>Armes</b> : ${esc(c.armes.filter((x) => !isBare(x)).map((x) => `${x.n} (préc. ${sgn(x.prec)}, puiss. ${sgn(x.puis)})`).join(', ') || '—')}</p>
   ${(c.sac || []).length ? `<p><b>Équipement</b> : ${esc(c.sac.map((x) => (x.nb ?? 1) > 1 ? `${x.n} ×${x.nb}` : x.n).join(', '))}</p>` : ''}<p><b>Possessions</b> : ${esc(c.possessions)}</p>${vieAnswers(c).some(([, v]) => v) ? `<p><b>Vie privée</b> : ${esc(vieAnswers(c).filter(([, v]) => v).map(([x, v]) => `${x.q} : ${x.opts.find((o) => o.k === v)?.t || v}`).join(' ; '))}</p>` : ''}${c.vie?.bg ? `<p><b>Background</b> : ${esc(c.vie.bg)}</p>` : ''}<p><b>Notes</b> : ${esc(c.notes)}</p>
   <script>print()<\/script></body></html>`);
   w.document.close();
@@ -2339,7 +2496,7 @@ function renderMJFiche(x) {
     ${mjBar(c.pfCur ?? a.pf, a.pf, 'pf')}${ty.nopp ? '' : `<div style="margin-top:6px">${mjBar(c.ppCur ?? ppm, ppm)}</div>`}
     <div class="seuils" style="margin-top:8px"><div>BL<b>${a.bl}</b></div><div>BG<b>${a.bg}</b></div><div>BF<b>${a.bf}</b></div><div>MS<b>${a.ms}</b></div></div>
     <h3>Blessures</h3>
-    ${c.blessures.map((b) => `<div class="wound"><span class="g ${b.g}">${b.g}</span><div class="tn" style="flex:1">${R.BLESSURES[b.g].n} ${b.note ? '<small class="muted">' + esc(b.note) + '</small>' : ''}<br><small class="muted">${b.ouverte ? 'Ouverte' : 'Refermée'}</small></div></div>`).join('') || '<div class="empty">Aucune</div>'}
+    ${c.blessures.map((b) => `<div class="wound"><span class="g ${b.g}">${b.g}</span><div class="tn">${R.BLESSURES[b.g].n} ${b.note ? '<small class="muted">' + esc(b.note) + '</small>' : ''}<br><small class="muted">${b.ouverte ? 'Ouverte' : 'Refermée'}</small></div></div>`).join('') || '<div class="empty">Aucune</div>'}
   </section>
   <section class="card">
     <h2>Talents <span class="tag">toucher pour lancer</span></h2>
@@ -2365,8 +2522,11 @@ function renderMJFiche(x) {
   <section class="card">
     <h2>Combat</h2>
     ${roll('tal', 'Défense', 'Défense', L(R.talentLevel(c, 'Défense')))}
-    ${c.armes.map((w, i) => `<div class="trow"><div class="tn"><b>${esc(w.n)}</b><br><small>${esc(w.talent)}${w.spe ? ' (' + esc(w.spe) + ')' : ''} ${L(weaponLevel(c, w))} · préc. ${sgn(+w.prec || 0)} · puiss. ${sgn(+w.puis || 0)}</small></div>
+    ${c.armes.map((w, i) => isBare(w) ? '' : `<div class="trow"><div class="tn"><b>${esc(w.n)}</b><br><small>${esc(w.talent)}${w.spe ? ' (' + esc(w.spe) + ')' : ''} ${L(weaponLevel(c, w))} · préc. ${sgn(+w.prec || 0)} · puiss. ${sgn(+w.puis || 0)}</small></div>
       <button class="btn sm pri" data-act="mj-attack" data-id="${esc(x.id)}" data-key="${i}">Attaquer</button></div>`).join('') || '<div class="empty">Aucune arme</div>'}
+    <button class="tiroir" data-act="toggle" data-key="nuesMJ" aria-expanded="${!!ui.open.nuesMJ}"><b>Corps à corps</b> <small>coups, morsure, lutte… · ${L(R.talentLevel(c, 'Corps à corps'))}</small><i class="rt-chev ${ui.open.nuesMJ ? 'open' : ''}">⌄</i></button>
+    ${ui.open.nuesMJ ? bareFor(c).map(bareWeapon).map((w) => `<div class="trow"><div class="tn"><b>${esc(w.n)}</b><br><small>préc. ${sgn(w.prec)} · puiss. ${sgn(w.puis)}${w.q ? ' · ' + esc(w.q) : ''}</small></div>
+      <button class="btn sm pri" data-act="mj-attack" data-id="${esc(x.id)}" data-v="${esc(w.n)}">Attaquer</button></div>`).join('') : ''}
     ${c.armures.length ? `<div class="small" style="margin-top:6px">Protections : ${esc(c.armures.map((p) => `${p.n} ${p.p}${p.portee === false ? ' (rangée)' : ''}`).join(', '))}</div>` : ''}
   </section>
   ${c.limitations.length || c.possessions || c.notes ? `<section class="card"><h2>Carnet</h2>
@@ -3259,7 +3419,7 @@ function renderUnit(sc, u) {
     </div>
     <div class="annexes"><span class="pill light">BL <b>${st.bl}</b> BG <b>${st.bg}</b> BF <b>${st.bf}</b> MS <b>${st.ms}</b></span>${+n.prot ? `<span class="pill light">Prot. <b>${n.prot}</b></span>` : ''}
       ${malus ? `<span class="pill" style="background:var(--red)">malus <b>${malus}</b></span>` : ''}</div>
-    ${open.length ? `<div style="margin-top:6px">${open.map(({ b, i }) => `<div class="wound"><span class="g ${b.g}">${b.g}</span><div class="tn" style="flex:1">${R.BLESSURES[b.g].n}${b.note ? ' <small class="muted">' + esc(b.note) + '</small>' : ''}${b.ouverte ? '' : ' <small class="muted">(refermée)</small>'}</div>
+    ${open.length ? `<div style="margin-top:6px">${open.map(({ b, i }) => `<div class="wound"><span class="g ${b.g}">${b.g}</span><div class="tn">${R.BLESSURES[b.g].n}${b.note ? ' <small class="muted">' + esc(b.note) + '</small>' : ''}${b.ouverte ? '' : ' <small class="muted">(refermée)</small>'}</div>
       ${b.ouverte ? `<button class="btn sm" data-act="lv-wclose" ${at(`data-i="${i}"`)}>Refermer</button>` : ''}<button class="ibtn" style="width:32px;height:32px" data-act="lv-wdel" ${at(`data-i="${i}"`)}>${icon('x')}</button></div>`).join('')}</div>` : ''}
     ${n.pouvoirs.length ? `<div class="small" style="margin-top:8px">${n.pouvoirs.map((p, i) => {
       const d = R.powerDef(p.n) || {}; const par = d.parent ? R.powerDef(d.parent) : null; const cost = ppCostOf(d.act || par?.act);
@@ -3566,12 +3726,12 @@ async function scenAction(act, b) {
 }
 
 function mjCharById(id) { return table.characters().find((x) => x.id === id); }
-function attackRoll(c, w, char) {
+function attackRoll(c, w, char, extra) { // extra(res) : suite du résultat (lutte)
   const fo = effFo(c); const wf = weaponFx(c, w); const puis = (+w.puis || 0) + wf.puis;
   return openRoll({ label: 'Attaque : ' + w.n, r: weaponLevel(c, w), prec: (+w.prec || 0) + wf.prec, char, kind: 'attaque', sits: weaponSits(w),
-    fx: [...wf.list, ...wf.force].map((f) => ({ n: f.n, txt: [f.prec ? `précision +${f.prec}` : '', f.puis ? `puissance +${f.puis}` : '', f.force ? `Force +${f.force} rang(s)` : ''].filter(Boolean).join(', ') })), after: (res) => {
+    fx: [...colFx(c), ...[...wf.list, ...wf.force].map((f) => ({ n: f.n, txt: [f.prec ? `précision +${f.prec}` : '', f.puis ? `puissance +${f.puis}` : '', f.force ? `Force +${f.force} rang(s)` : ''].filter(Boolean).join(', ') }))], after: (res) => {
     const dmg = res.mr + puis + (w.melee ? fo : 0);
-    return `Dommages : <b style="font-size:20px;color:#fff">${dmg}</b> <span class="muted">(MR ${res.mr} + puissance ${sgn(puis)}${w.melee ? ' + Force ' + fo : ''})</span>${/multiple/i.test(w.q || '') ? '<br><small>Arme multiple : 2 coups sur un double, 3 sur un triple (+4 par coup supplémentaire)</small>' : ''}`;
+    return `Dommages : <b style="font-size:20px;color:#fff">${dmg}</b> <span class="muted">(MR ${res.mr} + puissance ${sgn(puis)}${w.melee ? ' + Force ' + fo : ''})</span>${/multiple/i.test(w.q || '') ? '<br><small>Arme multiple : 2 coups sur un double, 3 sur un triple (+4 par coup supplémentaire)</small>' : ''}${extra ? extra(res) : ''}`;
   } });
 }
 async function mjAction(act, b) {
@@ -3645,7 +3805,7 @@ async function mjAction(act, b) {
         const levels = T?.spe ? [['Général', R.talentLevel(c, key)], [T.spe, R.talentSpe(c, key)]] : null;
         return openRoll({ label: `${c.nom} — ${key}`, r: R.talentLevel(c, key), levels, char: c, kind: key === 'Défense' ? 'defense' : undefined });
       }
-      case 'mj-attack': { const x = mjCharById(b.dataset.id); if (x) return attackRoll(x.c, x.c.armes[+key], x.c); return; }
+      case 'mj-attack': { const x = mjCharById(b.dataset.id); if (x) return attackRoll(x.c, b.dataset.v ? bareWeapon(b.dataset.v) : x.c.armes[+key], x.c); return; }
       case 'mj-kick': {
         const x = mjCharById(key);
         if (!(await confirmDlg('Retirer', `Retirer la fiche de ${esc(x?.c.nom || '?')} de la table ? Le joueur pourra la partager à nouveau.`))) return;
@@ -4329,6 +4489,12 @@ document.addEventListener('click', async (e) => {
     case 'inc': return adjust(b.dataset.k, b.dataset.k === 'multi' ? +key : key, 1);
     case 'dec': return adjust(b.dataset.k, b.dataset.k === 'multi' ? +key : key, -1);
     case 'buy': return buy(b.dataset.k, ['multi', 'pow'].includes(b.dataset.k) ? +key : key, b.dataset.sub);
+    case 'carac-info': return dialog(`${R.caracName(c, key)} ${L(c.car[key])}`, caracFiche(key, c.car[key]));
+    case 'tal-info': {
+      const m = b.dataset.i !== '' ? c.multi[i] : null; const t = c.tal[key];
+      const levels = m ? [['Niveau', 2 + (+m.r || 0)]] : key === 'Langues' ? null : [['Général', R.talentLevel(c, key)], ...(t?.spe ? [[t.spe, R.talentSpe(c, key)]] : [])];
+      return dialog(esc(m?.label ? `${key} : ${m.label}` : key), (ui.tab === 'combat' && TAL_COMBAT[key] ? `<div class="tal-encb"><b>En combat.</b> ${esc(TAL_COMBAT[key])}</div>` : '') + talentFiche(c, key, levels));
+    }
     case 'roll-car': return openRoll({ label: R.caracName(c, key), r: c.car[key] });
     case 'roll-tal': {
       const t = c.tal[key];
@@ -4391,7 +4557,10 @@ document.addEventListener('click', async (e) => {
       return showRoll();
     }
     case 'attack': return attackRoll(c, c.armes[i]);
-    case 'defense': return openRoll({ label: 'Défense', r: R.talentLevel(c, 'Défense'), kind: 'defense', fx: defFx(c).map((f) => ({ ...f, txt: `Défense ${sgn(f.v)}${f.once ? ' (ce jet)' : ''}` })), after: (res) => `MR de défense <b>${res.mr}</b> à retrancher à celle de l'attaquant.` });
+    case 'nues': ui.open.nues = !!b.dataset.v; return render();
+    case 'attack-nu': return key === 'Lutte' ? combatTalent(c, 'lutte') : attackRoll(c, bareWeapon(key));
+    case 'tal-cb': return combatTalent(c, key);
+    case 'defense': return openRoll({ label: 'Défense', r: R.talentLevel(c, 'Défense'), levels: hasFx(c, 'Lutte') ? [['Défense', R.talentLevel(c, 'Défense')], ['Corps à corps (lutte)', R.talentLevel(c, 'Corps à corps')]] : null, kind: 'defense', fx: defFx(c).map((f) => ({ ...f, txt: `Défense ${sgn(f.v)}${f.once ? ' (ce jet)' : ''}` })), after: (res) => `MR de défense <b>${res.mr}</b> à retrancher à celle de l'attaquant.` });
     case 'weapon-add': return weaponDialog();
     case 'weapon-del': c.armes.splice(i, 1); return commit();
     case 'armor-add': return armorDialog();
@@ -4400,13 +4569,14 @@ document.addEventListener('click', async (e) => {
     case 'portrait-pick': return pickPortrait(!!b.dataset.cam);
     case 'vie-pick': { c.vie ||= {}; c.vie.q ||= {}; const k = b.dataset.key; c.vie.q[k] = c.vie.q[k] === b.dataset.v ? '' : b.dataset.v; return commit(); }
     case 'portrait-view': return portraitDialog();
-    case 'fx-off': c.effets = (c.effets || []).filter((e) => e.n !== key); return commit();
+    case 'fx-off': if (key === 'Lutte') return talentFx(c, ''); c.effets = (c.effets || []).filter((e) => e.n !== key); return commit();
     case 'weapon-hand': c.armes[i].main = c.armes[i].main === false; return commit();
     case 'go-sac': ui.tab = 'sac'; localStorage.setItem('insmv.tab', 'sac'); render(); return window.scrollTo(0, 0);
     case 'sac-add': {
       const n = document.getElementById('sac-new')?.value.trim(); if (!n) return toast('Nom de l’objet ?');
       (c.sac ||= []).push({ n, nb: 1 }); return commit();
     }
+    case 'sac-gear': (c.sac ||= []).push({ n: b.dataset.v, nb: 1 }); return commit();
     case 'sac-del': c.sac.splice(i, 1); return commit();
     case 'sac-nb': { const it = c.sac[i]; it.nb = Math.max(0, (it.nb ?? 1) + +b.dataset.v); return commit(); }
     // ---- pouvoirs ----
@@ -4484,6 +4654,7 @@ function handleDlgClick(e) {
     switch (r.dataset.ract) {
       case 'close': dlg.close(); rollState = null; return;
       case 'go': return doRoll();
+      case 'talfx': dlg.close(); rollState = null; return talentFx(C(), r.dataset.v);
       case 'r': s.r = Math.max(0, s.r + v); break;
       case 'lvl': s.r = v; break;
       case 'diff': s.diff = r.dataset.v; s.opp = false; break;

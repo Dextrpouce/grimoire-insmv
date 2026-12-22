@@ -78,12 +78,46 @@ main { padding: 12px 12px calc(var(--nav-h) + var(--safe-b) + 24px); max-width: 
 .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (min-width: 720px) { .g-md-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .g-md-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } .cols2 { columns: 2; column-gap: 18px; } }
 
+/* ---------- Colonnes sur tablette ---------- */
+main.large { max-width: 1240px; }
+.cols { display: flex; flex-direction: column; }
+.col { display: contents; }
+.lst { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 12px; align-items: start; }
+@media (min-width: 760px) {
+  .cols { flex-direction: row; gap: 12px; align-items: flex-start; }
+  .col { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; }
+  .lst { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) { .cols2.tal { columns: 3; } }
+.rappel { display: inline-flex; align-items: center; min-height: 36px; margin-top: 4px; padding: 0; border: 0; background: none; color: var(--ink-soft); font: inherit; font-size: 13px; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+.h2-btn { display: flex; align-items: center; justify-content: space-between; flex: 1; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: pointer; }
+.wound, .trow.pow-cb { flex-wrap: wrap; justify-content: flex-end; }
+.wound .g { flex: none; }
+.wound .tn { flex: 1 1 calc(100% - 100px); min-width: 0; }
+.trow.pow-cb .tn { flex: 1 1 230px; }
+@media (min-width: 1100px) { .wound .tn { flex-basis: 150px; } }
+.trow.tal-cb { flex-wrap: wrap; }
+.trow.tal-cb .tn { flex: 1 0 auto; max-width: 100%; }
+.tal-encb { margin-bottom: 10px; padding: 8px 10px; border-left: 3px solid var(--accent-hi); background: rgba(127, 127, 140, .16); border-radius: 6px; font-size: 14.5px; }
+
 /* ---------- Caractéristiques ---------- */
 .carac { background: var(--card2); border-radius: 10px; padding: 8px 6px 6px; text-align: center; border: 1px solid var(--line); position: relative; }
 .carac .ab { font-family: var(--font-title); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
 .carac .v { font-family: var(--font-title); font-size: 30px; line-height: 1.05; font-weight: 600; }
 .carac .n { font-size: 11.5px; color: var(--ink-soft); }
 button.carac { width: 100%; cursor: pointer; color: var(--ink); font: inherit; }
+.carac-w { position: relative; }
+.carac-i { position: absolute; top: 0; right: 0; width: 34px; height: 34px; padding: 0; border: 0; background: none; cursor: pointer; font: italic 700 13px/1 Georgia, serif; color: var(--ink-soft); display: grid; place-items: center; }
+.carac-i::before { content: ''; position: absolute; inset: 7px; border: 1px solid currentColor; border-radius: 50%; }
+.carac-i:hover, .tal-i:hover { color: var(--accent); }
+.tal-i { position: relative; width: 30px; height: 28px; margin: -5px 0; padding: 0; border: 0; background: none; cursor: pointer; font: italic 700 12px/1 Georgia, serif; text-transform: none; color: var(--ink-soft); display: inline-grid; place-items: center; vertical-align: middle; }
+.tal-i::before { content: ''; position: absolute; width: 18px; height: 18px; border: 1px solid currentColor; border-radius: 50%; }
+.tiroir { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; margin-top: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card2); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.tiroir small { flex: 1; color: var(--ink-soft); }
+.carac-f td { vertical-align: top; }
+.trow:has(.carac-f) { align-items: flex-start; }
+.trow .carac-f > p:first-child { display: none; } /* déjà affiché sur la ligne */
+.carac-f tr.cur td { background: color-mix(in srgb, var(--accent) 28%, transparent); }
 .annexes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .pill { display: inline-flex; align-items: baseline; gap: 5px; background: var(--ink); color: #fff; border-radius: 999px; padding: 3px 11px; font-size: 14px; }
 .pill b { font-family: var(--font-title); font-size: 16px; }
