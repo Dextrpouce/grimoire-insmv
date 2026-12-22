@@ -73,6 +73,7 @@ export const MANUEL_JOUEUR = [
       <li>Dans le <b>Carnet</b> de ton personnage, carte « Table de jeu », saisis le code et touche <b>Partager ma fiche</b>.</li>
       <li>Ta fiche apparaît chez le MJ et se met à jour toute seule pendant la partie.</li>
     </ol>
+    <p><b>Infiltré</b> 🤫 : si le MJ t'envoie un lien secret, ou si ton supérieur est Mathias ou Zanag, tu peux avoir une <b>couverture</b>. Ta fiche affiche alors un faux camp et un faux supérieur. L'œil dans le Carnet, carte Hiérarchie, montre ta vraie identité ; « Reprendre ma couverture » la cache de nouveau. Seul le MJ est prévenu.</p>
     <p><b>« Hors liste »</b> dans la carte « Table de jeu » : ton type de personnage ou ton supérieur n'est pas dans les choix du MJ. Rien n'est bloqué, parles-en avec lui.</p>
     <p class="small muted">Il faut être connecté (Google ou e-mail). Tu peux garder tes notes privées : elles ne sont alors pas envoyées au MJ.</p>` },
   { id: 'journal', titre: 'Journal de campagne', html: `
@@ -117,6 +118,7 @@ export const MANUEL_MJ = [
       <li>Carte <b>Création des personnages</b> › <b>Choisir ce qui est permis</b> : coche les types de personnages et les supérieurs de ta campagne, et laisse un mot aux joueurs. Au départ tout est permis ; tu peux changer d'avis plus tard, avec le même code.</li>
       <li>Donne le <b>code</b> à tes joueurs, ou envoie-leur le <b>lien d'invitation</b>. Ils touchent « Rejoindre une table avec un code » et créent leur personnage ; ceux qui en ont déjà un le partagent depuis leur Carnet.</li>
     </ol>
+    <p><b>Inviter un infiltré…</b> copie un lien secret pour un seul joueur : un ange de Mathias parmi les démons, ou un démon de Zanag parmi les anges. Il choisit sa couverture parmi les supérieurs permis à la table. Tu vois sa vraie fiche avec l'étiquette « 🤫 Infiltré » ; les règles de la table n'en disent rien. Évite de montrer ton écran MJ aux joueurs.</p>
     <p>Un personnage qui sort de tes choix n'est ni bloqué ni modifié : il porte l'étiquette <b>« Hors liste »</b>. Les membres de la table peuvent lire ces réglages : n'y mets pas de secret de scénario.</p>
     <p><b>Sur un autre appareil</b>, tes tables de MJ réapparaissent toutes seules dans le sélecteur une fois connecté avec le même compte. Sinon, saisis le code dans « Retrouver une table » (seulement avec le compte qui a créé la table).</p>` },
   { id: 'suivi', titre: 'Suivre les fiches en direct', html: `

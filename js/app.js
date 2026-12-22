@@ -242,18 +242,28 @@ const MODES = {
 const isEdit = () => ui.mode === 'libre' || ui.mode === 'crea';
 const isProg = () => ui.mode === 'prog';
 
+// ---- Infiltrés : un ange de Mathias passe pour un démon, un démon de Zanag pour un ange ----
+// c.couverture = { superieur } : le faux supérieur ; le vrai camp reste celui de la fiche (règles, dés, PA).
+const INFILTRES = { Mathias: { vrai: 'ange', faux: 'demon', pouvoir: 'Apparence démoniaque' }, Zanag: { vrai: 'demon', faux: 'ange', pouvoir: 'Apparence angélique' } };
+const infiltre = (c) => (INFILTRES[c?.superieur] && c.type === INFILTRES[c.superieur].vrai && c.couverture?.superieur ? INFILTRES[c.superieur] : null);
+// La fiche telle que la couverture la présente (type et supérieur)
+const faux = (c) => { const i = infiltre(c); return i ? { ...c, type: i.faux, tier: 0, superieur: c.couverture.superieur } : c; };
+// Couverture affichée ? Non pendant la création, ni quand le joueur a demandé sa vraie identité
+const couvert = (c) => !!infiltre(c) && ui.vrai !== c.id && c.creation !== 'crea';
+const vue = (c) => (couvert(c) ? faux(c) : c);
+
 // ================= Rendu principal =================
 function render() {
   renderLater = false;
   docWatch(); // documents montrés par le MJ (joueur à une table)
   if (ui.screen === 'mj') { document.body.className = 'camp-mj'; $app.innerHTML = renderMJ(); if (ui.jSearch) filterJournal(); hydrateDocImgs(); keepScenePinned(); return; }
   const c = C();
-  document.body.className = c ? 'camp-' + (R.typeOf(c).camp) : '';
+  document.body.className = c ? 'camp-' + (R.typeOf(vue(c)).camp) : '';
   if (!c) { $app.innerHTML = renderHome(); return; }
   if (c.creation === 'crea') ui.mode = 'crea';
   else if (ui.mode === 'crea') ui.mode = 'normal';
-  const t = R.typeOf(c);
-  const sup = R.supByName(c.superieur);
+  const t = R.typeOf(vue(c));
+  const sup = R.supByName(vue(c).superieur);
   const sub = [t.n + (t.tierName ? ' (' + t.tierName + ')' : ''), sup ? (t.camp === 'ange' ? 'de ' : 'de ') + sup.n : '', t.sup ? 'grade ' + (c.grade || 0) : ''].filter(Boolean).join(' · ');
   const st = store.status.state;
   $app.innerHTML = `
@@ -267,7 +277,7 @@ function render() {
     ${ui.mode === 'crea' ? '<span class="mode-btn crea">Création</span>' : `<button class="mode-btn ${ui.mode}" data-act="mode">${icon(MODES[ui.mode].icon)}${MODES[ui.mode].label}</button>`}
     <button class="ibtn" data-act="menu" title="Menu">${icon('dots')}</button>
   </header>
-  <main>${renderBudget(c)}${renderAdvisor(c)}${renderTab(c)}</main>
+  <main>${renderBudget(c)}${couvert(c) ? '' : renderAdvisor(c)}${renderTab(c)}</main>
   <nav class="tabs">${TABS.map(([k, l, ic]) => `<button class="${ui.tab === k ? 'on' : ''}" data-tab="${k}">${icon(ic)}${l}</button>`).join('')}</nav>`;
   if (ui.tab === 'journal' && ui.jSearch) filterJournal();
 }
@@ -502,7 +512,7 @@ function renderCombat(c) {
       <button class="btn sm" data-act="pf-full">PF au maximum</button>
       ${t.nopp ? '' : `<button class="btn sm" data-act="pp-1">+1 PP (6 h sans pouvoir)</button><button class="btn sm" data-act="pp-full">PP au maximum</button><button class="btn sm" data-act="pp-to-pf">1 PP → 1 PF</button>`}
     </div>
-    <p class="small muted" style="margin:8px 0 0">${t.camp === 'neutre' && c.chance ? 'Un humain à 0 PF est assommé (coma si blessures ouvertes) ; il récupère 1 PF par heure de repos.' : 'À 0 PF, l\'ange ou le démon est étourdi (il garde ses facultés mentales) ; à –5, assommé. Récupère 1 PF par minute.'}${R.supByName(c.superieur)?.rec ? ' Récupération des PP : ' + esc(R.supByName(c.superieur).rec) + '.' : ''}</p>
+    <p class="small muted" style="margin:8px 0 0">${t.camp === 'neutre' && c.chance ? 'Un humain à 0 PF est assommé (coma si blessures ouvertes) ; il récupère 1 PF par heure de repos.' : 'À 0 PF, l\'ange ou le démon est étourdi (il garde ses facultés mentales) ; à –5, assommé. Récupère 1 PF par minute.'}${R.supByName(vue(c).superieur)?.rec ? ' Récupération des PP : ' + esc(R.supByName(vue(c).superieur).rec) + '.' : ''}</p>
   </section>
 
   <section class="card">
@@ -671,6 +681,7 @@ const powSum = (d, par) => { const s = d?.s || par?.s; return s ? `<div class="p
 function renderPouvoirs(c) {
   const t = R.typeOf(c); const sup = R.supByName(c.superieur);
   const list = c.pouvoirs.map((p, i) => {
+    if (couvert(c) && p.n === infiltre(c).pouvoir) return '';
     const d = R.powerDef(p.n) || {}; const par = d.parent ? R.powerDef(d.parent) : null;
     const desc = d.d || par?.d || '';
     const pp = ppCostOf(d.act || par?.act);
@@ -700,7 +711,7 @@ function renderPouvoirs(c) {
     ${isEdit() || isProg() ? `<div class="row"><button class="btn" data-act="pow-add">${icon('plus')} ${c.type === 'paien' ? 'Ajouter une rune ou un pouvoir' : 'Ajouter un pouvoir'}</button></div>` : ''}
     <p class="small muted" style="margin-bottom:0">Pouvoir activé : une seconde de concentration. Constant : se renouvelle en repayant le coût. Les PP se récupèrent à raison de 1 toutes les 6 heures sans utiliser de pouvoir.${c.type === 'psi' ? ' Psionique : un test du talent associé est nécessaire avant chaque utilisation.' : ''}</p>
   </section>
-  ${t.sup ? `<section class="card">
+  ${t.sup && !couvert(c) ? `<section class="card">
     <h2>Pouvoirs de grade <span class="tag">grade ${c.grade || 0}</span></h2>
     ${doms.length ? doms.map((dm) => { const k = dm.replace('*', ''); const v = +c.gradeDom[k] || 0; return `<div class="trow"><div class="tn">${esc(k)}${dm.includes('*') ? ' <small class="muted">(grade 2+, accord du MJ)</small>' : ''}<br><small class="muted">${esc(R.GRADE_POUVOIRS.slice(1, v + 1).join(' · ') || 'non développé')}</small></div>
       <div class="tl">${v}</div>${ui.mode !== 'normal' ? `<span class="pm"><button data-act="dom" data-key="${esc(k)}" data-v="-1">–</button><button class="plus" data-act="dom" data-key="${esc(k)}" data-v="1">+</button></span>` : ''}</div>`; }).join('') : '<div class="empty">Choisis un supérieur dans le carnet.</div>'}
@@ -831,7 +842,7 @@ function portraitDialog() {
 }
 // ================= Vie privée =================
 // c.vie = { q: { 'ange-0': 'b', … }, bg: 'background' }
-const vieCamp = (c) => (R.TYPES[c.type]?.sup ? R.TYPES[c.type].camp : '');
+const vieCamp = (c) => { const t = R.TYPES[faux(c).type]; return t?.sup ? t.camp : ''; }; // un infiltré répond au questionnaire de sa couverture
 function vieAnswers(c) { // [question, réponse choisie] des questions qui s'appliquent
   const camp = vieCamp(c); const Q = VIE_Q[camp]; const a = c.vie?.q || {};
   if (!Q) return [];
@@ -853,8 +864,27 @@ function renderVie(c) {
     <p class="small muted" style="margin-bottom:0">Visible du MJ quand ta fiche est partagée avec une table.</p>
   </section>`;
 }
+// Carnet d'un infiltré sous couverture : la hiérarchie du faux camp, et un œil discret pour voir la vraie
+function couvCard(c) {
+  const f = faux(c); const sup = R.supByName(f.superieur); const demon = f.type === 'demon';
+  return `<section class="card">
+    <h2>${demon ? 'Hiérarchie infernale' : 'Hiérarchie céleste'} <span class="spacer"></span><button class="ibtn couv-eye" data-act="couv-off" title="Plus de détails" aria-label="Plus de détails">${icon('eye')}</button></h2>
+    <p style="margin-top:0">${esc(R.TYPES[f.type].n)} de <b>${esc(sup.n)}</b>, ${esc(sup.titre)} · grade ${c.grade || 0}</p>
+    ${sup.desc ? `<p class="supdesc">${esc(sup.desc)}</p>` : ''}${supMaj(sup)}
+    <div class="small">${sup.rec ? `<b>Récupération des PP</b> : ${esc(sup.rec)}<br>` : ''}${sup.promo ? `<b>Gagner des PA</b> : ${esc(sup.promo)}<br>` : ''}${sup.dom ? `<b>Domaines</b> : ${esc(sup.dom.replace(/\*/g, ' (grade 2+)'))}` : ''}</div>
+  </section>`;
+}
+const supsCamp = (camp, crea = null) => R.SUPERIEURS.filter((s) => s.camp === camp && supOk(crea, s.n)).sort((a, b) => a.n.localeCompare(b.n, 'fr', { sensitivity: 'base' }));
+function couvForm(c) {
+  const i = INFILTRES[c.superieur]; if (!i || c.type !== i.vrai) return '';
+  return `<div class="couv-form"><h3>Couverture</h3>
+    <div class="field"><label for="couv-sup">Je me fais passer pour ${i.faux === 'demon' ? 'un démon' : 'un ange'} de</label><select id="couv-sup"><option value="">— pas de couverture —</option>${supsCamp(i.faux).map((s) => `<option ${c.couverture?.superieur === s.n ? 'selected' : ''} value="${esc(s.n)}">${esc(s.n)} — ${esc(s.titre)}</option>`).join('')}</select></div>
+    ${infiltre(c) && c.creation !== 'crea' ? '<button class="btn pri" data-act="couv-on">Reprendre ma couverture</button>' : ''}
+    <p class="small muted">Sous couverture, ta fiche affiche ce faux camp et ce faux supérieur : couleurs, en-tête, Carnet, liste des personnages, impression. Pour revoir ta vraie identité, touche l'œil dans le Carnet, carte Hiérarchie. Seul ton MJ est prévenu.</p></div>`;
+}
 function renderCarnet(c) {
-  const t = R.typeOf(c); const sup = R.supByName(c.superieur);
+  const cv = couvert(c);
+  const t = R.typeOf(c); const sup = cv ? null : R.supByName(c.superieur);
   const id = c.identite;
   const locked = ui.mode === 'normal';
   const supOpts = [['', '— aucun —'], ...R.SUPERIEURS.filter((s) => s.camp === t.camp || t.camp === 'neutre').map((s) => [s.n, s.n + ' — ' + s.titre + (s.src === 'dudule' ? ' (Dudule)' : s.src === 'maison' ? ' (maison)' : '')])];
@@ -874,7 +904,7 @@ function renderCarnet(c) {
       ${portraitBox(c)}
     </div>
   </section>
-  <section class="card">
+  ${cv ? couvCard(c) : `<section class="card">
     <h2>${t.camp === 'ange' ? 'Hiérarchie céleste' : t.camp === 'demon' ? 'Hiérarchie infernale' : 'Nature'}</h2>
     <div class="grid g2" data-form="id">
       ${F.select('type', 'Type', c.type, Object.entries(R.TYPES).map(([k, v]) => [k, v.n]), '', locked ? 'disabled' : '')}
@@ -886,7 +916,7 @@ function renderCarnet(c) {
     </div>
     ${sup ? `<div style="margin-top:10px" class="small">
       <b>${esc(sup.n)}</b>, ${esc(sup.titre)}${sup.prof ? ` · profil courant : ${esc(sup.prof)}` : ''}<br>
-      ${sup.desc ? `<p class="supdesc">${esc(sup.desc)}</p>` : ''}
+      ${sup.desc ? `<p class="supdesc">${esc(sup.desc)}</p>` : ''}${supMaj(sup)}
       ${sup.rec ? `<b>Récupération des PP</b> : ${esc(sup.rec)}<br>` : ''}
       ${sup.promo ? `<b>Gagner des PA</b> : ${esc(sup.promo)}<br>` : ''}
       ${sup.dom ? `<b>Domaines</b> : ${esc(sup.dom.replace(/\*/g, ' (grade 2+)'))}<br>` : ''}
@@ -895,7 +925,8 @@ function renderCarnet(c) {
     </div>${t.sup ? hierBlock(c, sup) : ''}` : ''}
     ${t.sup ? `<p class="small muted">${esc(R.GRADES[c.grade || 0].txt)}</p>` : ''}
     ${t.note ? `<p class="small muted">${esc(t.note)}</p>` : ''}
-  </section>
+    ${couvForm(c)}
+  </section>`}
   ${t.sup || t.camp !== 'neutre' || true ? `<section class="card">
     <h2>Points d'administration <span class="tag">${av} disponibles</span></h2>
     <div class="annexes"><span class="pill">Gagnés <b>${c.pa.total || 0}</b></span><span class="pill light">Dépensés <b>${c.pa.spent || 0}</b></span></div>
@@ -924,6 +955,8 @@ function renderCarnet(c) {
 
 // ================= Bibliothèque =================
 // Fiche de règles d'un supérieur : Biblio et tiroirs du générateur
+// Note « Mise à jour 2026 » (création de la table, en plus du texte des livres)
+const supMaj = (s) => (s.maj ? `<div class="maj2026"><b>Mise à jour 2026</b>${s.maj.terrains ? ` <span class="muted">· ${esc(s.maj.terrains)}</span>` : ''}<p>${esc(s.maj.txt)}</p></div>` : '');
 const supFiche = (s) => `${s.prof ? `<b>Profil</b> : ${esc(s.prof)}\n` : ''}${s.c ? `<b>Caractéristiques</b> : ${R.CARACS.map((k, i) => k.ab + ' ' + (s.c[i] ? sgn(s.c[i]) : '—')).join(', ')}\n` : ''}${s.tp ? `<b>Talents principaux</b> : ${esc(s.tp)}\n<b>Talents secondaires</b> : ${esc(s.ts)}\n` : ''}${s.pw ? `<b>Pouvoirs</b> : ${esc(s.pw)}${s.pp ? ', +' + s.pp + ' PP' : ''}\n` : ''}${s.rec ? `<b>Récupération</b> : ${esc(s.rec)}\n` : ''}${s.promo ? `<b>Promotion</b> : ${esc(s.promo)}\n` : ''}${s.dom ? `<b>Domaines</b> : ${esc(s.dom)}` : ''}`;
 function renderBiblio(c) {
   const tabs = [['pouvoirs', 'Pouvoirs'], ['sup', 'Supérieurs'], ['talents', 'Talents'], ['armes', 'Armes'], ['regles', 'Règles']];
@@ -948,7 +981,7 @@ function renderBiblio(c) {
       const open = ui.open['s' + s.n];
       return `<div class="pow"><div class="ph"><div class="pn">${esc(s.n)} <small class="muted">${esc(s.titre)}</small></div>${s.src === 'dudule' ? '<span class="badge">Bible à Dudule</span>' : s.src === 'maison' ? '<span class="badge">Création maison</span>' : ''}<button class="btn sm ghost" data-act="toggle" data-key="s${esc(s.n)}">${open ? '–' : '+'}</button></div>
         ${s.desc ? `<p class="supdesc ${open ? '' : 'clamp'}" data-act="toggle" data-key="s${esc(s.n)}">${esc(s.desc)}</p>` : ''}
-        ${open ? `<div class="desc small">${supFiche(s)}</div>` : ''}</div>`;
+        ${open ? `${supMaj(s)}<div class="desc small">${supFiche(s)}</div>` : ''}</div>`;
     }).join('')).join('');
   } else if (ui.biblio === 'talents') {
     body = ['p', 's', 'e', 'psi'].map((cat) => `<h3>${{ p: 'Principaux', s: 'Secondaires', e: 'Exotiques', psi: 'Psioniques' }[cat]}</h3>` + R.TALENTS.filter((t) => t.cat === cat && (!q || norm(t.n).includes(q))).map((t) =>
@@ -1061,7 +1094,7 @@ function showRoll() {
   let out = '';
   const camp = R.typeOf(c).camp;
   if (slot.slotOn()) {
-    s.tag ||= slot.tagline(camp);
+    s.tag ||= slot.tagline(R.typeOf(vue(c)).camp);
     out = slot.machine({ dice: res?.dice, spin: !!s.spin, tag: s.tag, fx: s.spin ? null : slot.outcome(res, camp) });
   }
   if (res && !s.spin) {
@@ -1411,7 +1444,7 @@ function supDrawer(s, act) {
   }).join('');
   return `<div class="sup-dr"><details><summary><b>${esc(s.n)}</b>${s.src === 'dudule' ? ' <span class="badge">Dudule</span>' : s.src === 'maison' ? ' <span class="badge">Maison</span>' : ''}
       <small>${esc(s.titre)}${s.prof ? ' · profil : ' + esc(s.prof) : ''}</small>${s.pw ? `<small>Pouvoirs : ${esc(s.pw)}</small>` : ''}</summary>
-    <div class="sup-in">${s.desc ? `<p class="sup-txt">${esc(s.desc)}</p>` : ''}
+    <div class="sup-in">${s.desc ? `<p class="sup-txt">${esc(s.desc)}</p>` : ''}${supMaj(s)}
       <div class="sup-regles">${supFiche(s)}</div>
       ${s.avantage ? `<p>${esc(s.avantage)}</p>` : ''}${line('Talent exotique compté comme secondaire', esc((s.exo || []).join(', ')))}
       ${pows ? `<h4>Ses pouvoirs en bref</h4><ul>${pows}</ul>` : ''}
@@ -1423,24 +1456,29 @@ function supDrawer(s, act) {
       ${pick('Choisir ' + esc(s.n), 'sup-end')}</div></details>${pick('Choisir', 'sup-pick')}</div>`;
 }
 // table : code d'une table de jeu à rejoindre une fois le personnage créé (« Nouveau personnage dans cette table »)
-function startGenerator(tableId = null) {
-  const g = gen = { step: 'type', table: tableId, crea: tableId ? table.crea(tableId) : null };
+// infil : 'Mathias' ou 'Zanag' (lien secret du MJ) : le vrai camp et ce supérieur, plus une couverture à choisir
+function startGenerator(tableId = null, infil = '') {
+  const g = gen = { step: 'type', table: tableId, infil, crea: tableId ? table.crea(tableId) : null };
+  if (infil) g.crea = { types: [INFILTRES[infil].vrai], sup: [infil], mot: missionTxt(infil) };
   drawGen();
-  if (!tableId) return;
+  if (!tableId || infil) { if (infil) table.refreshCrea(tableId); return; }
   // Le MJ a pu changer ses règles depuis : on les relit sans faire attendre le joueur
   table.refreshCrea(tableId).then((crea) => {
     if (gen !== g || JSON.stringify(crea) === JSON.stringify(g.crea)) return;
     g.crea = crea; if (['type', 'method', 'profil', 'sup', 'supMesure'].includes(g.step)) drawGen();
   });
 }
+const missionTxt = (n) => (n === 'Mathias'
+  ? 'Mission secrète : tu es un ange de Mathias, infiltré parmi les démons. Les autres joueurs te croiront démon.'
+  : 'Mission secrète : tu es un démon de Zanag, infiltré parmi les anges. Les autres joueurs te croiront ange.');
 // ---- Règles de création d'une table : { types, sup, mot }, null = tout est permis ----
 const typeOk = (crea, k) => !crea?.types || crea.types.includes(k);
 const supOk = (crea, n) => !crea?.sup || crea.sup.includes(n);
 const supRapide = (s) => s.src === 'base' || (s.src === 'maison' && !!s.c); // a ses modificateurs de création rapide
 const aSuperieur = (k) => R.TYPES[k].sup || R.TYPES[k].camp !== 'neutre';   // types à qui l'on demande un supérieur
 // Ce qui, dans une fiche, sort des choix du MJ
-function horsListe(c, crea) {
-  const out = [];
+function horsListe(x, crea) {
+  const c = faux(x); const out = []; // un infiltré est jugé sur sa couverture : rien ne le trahit
   if (!typeOk(crea, c.type)) out.push(R.TYPES[c.type]?.n || c.type);
   if (c.superieur && !supOk(crea, c.superieur)) out.push(c.superieur);
   return out;
@@ -1513,6 +1551,7 @@ function drawGen() {
     title = 'Dernière touche';
     const c = g.c;
     body = `<div class="grid">${F.text('gnom', 'Nom du personnage', c.nom)}${F.text('gcorps', 'Corps d\'accueil / identité humaine', c.identite.corps)}</div>
+      ${g.infil ? `<div class="field" style="margin-top:10px"><label for="gcouv">Ta couverture : tu te fais passer pour ${INFILTRES[g.infil].faux === 'demon' ? 'un démon' : 'un ange'} de</label><select id="gcouv"><option value="">— à choisir —</option>${(() => { const f = INFILTRES[g.infil].faux; const l = supsCamp(f, table.crea(g.table)); return l.length ? l : supsCamp(f); })().map((s) => `<option value="${esc(s.n)}">${esc(s.n)} — ${esc(s.titre)}</option>`).join('')}</select></div>` : ''}
       ${g.method !== 'mesure' && c.creation !== 'crea' ? `<p class="small muted">Bilan : ${R.bilan(c).total} PA (référence : ${R.TYPES[c.type].pa} PA).</p>` : ''}
       ${['ange', 'demon'].includes(c.type) && g.method === 'mesure' ? `<label class="small"><input type="checkbox" id="gavert"> +5 PA en commençant avec un avertissement</label>` : ''}`;
     foot = `<button class="btn pri" data-g="finish">${icon('check')} ${g.method === 'rapide' ? 'Créer' : 'Créer et répartir les PA'}</button>`;
@@ -1568,6 +1607,10 @@ function genClick(e) {
   if (a === 'powOk') { applyRolledPowers(g); return go('nom'); }
   if (a === 'finish') {
     const c = g.c;
+    if (g.infil) {
+      const s = dlg.querySelector('#gcouv').value; if (!s) return toast('Choisis ta couverture');
+      c.couverture = { superieur: s };
+    }
     c.nom = dlg.querySelector('[name=gnom]').value.trim() || 'Sans nom';
     c.identite.corps = dlg.querySelector('[name=gcorps]').value.trim();
     const av = dlg.querySelector('#gavert');
@@ -1671,7 +1714,7 @@ function customCreate(g) {
 function charsDialog() {
   const list = store.list(); const tables = table.list();
   const inMJ = ui.screen === 'mj'; const cur = inMJ ? null : C();
-  const row = (c) => `<button class="choice ${c.id === cur?.id ? 'on' : ''}" data-dact="sel" data-id="${c.id}">${crest(c)}<span><b>${esc(c.nom || 'Sans nom')}</b><small>${esc(R.typeOf(c).n)}${c.superieur ? ' · ' + esc(c.superieur) : ''}</small></span></button>`;
+  const row = (c) => `<button class="choice ${c.id === cur?.id ? 'on' : ''}" data-dact="sel" data-id="${c.id}">${crest(c)}<span><b>${esc(c.nom || 'Sans nom')}</b><small>${esc(R.typeOf(vue(c)).n)}${vue(c).superieur ? ' · ' + esc(vue(c).superieur) : ''}</small></span></button>`;
   const blocks = tables.map((t) => {
     const chars = list.filter((c) => c.table === t.id); const active = inMJ && table.openId === t.id;
     return `<section class="pick-group ${active || chars.some((c) => c.id === cur?.id) ? 'active' : ''}">
@@ -1788,12 +1831,12 @@ function printSheet() {
   const w = window.open('', '_blank');
   const tal = Object.keys(c.tal).map((n) => `${n} ${L(R.talentLevel(c, n))}${c.tal[n].spe ? ` (${c.tal[n].spe} ${L(R.talentSpe(c, n))})` : ''}`).join(', ');
   w.document.write(`<html><head><meta charset="utf-8"><title>${esc(c.nom)}</title><style>body{font-family:Georgia,serif;max-width:800px;margin:20px auto;color:#111}h1{margin:0}td,th{border:1px solid #999;padding:4px 8px}table{border-collapse:collapse;margin:8px 0}</style></head><body>
-  <h1>${esc(c.nom)}</h1><p>${esc(R.typeOf(c).n)}${c.superieur ? ' de ' + esc(c.superieur) : ''} · grade ${c.grade || 0}</p>
+  <h1>${esc(c.nom)}</h1><p>${esc(R.typeOf(vue(c)).n)}${vue(c).superieur ? ' de ' + esc(vue(c).superieur) : ''} · grade ${c.grade || 0}</p>
   <table><tr>${R.CARACS.map((k) => `<th>${R.caracName(c, k.k)}</th>`).join('')}</tr><tr>${R.CARACS.map((k) => `<td>${L(c.car[k.k])}</td>`).join('')}</tr></table>
   <p><b>PF</b> ${a.pf} · <b>PP</b> ${R.ppMax(c)} · <b>BL</b> ${a.bl} / <b>BG</b> ${a.bg} / <b>BF</b> ${a.bf} / <b>MS</b> ${a.ms}</p>
   <p><b>Talents</b> (autres au niveau de base) : ${esc(tal)}${c.multi.length ? ', ' + c.multi.map((m) => `${m.t} (${m.label}) ${L(2 + m.r)}`).join(', ') : ''}</p>
   <p><b>Langues</b> : ${esc(c.langues.join(', ') || '—')}</p>
-  <p><b>Pouvoirs</b> : ${esc(c.pouvoirs.map((p) => p.n + (p.r ? ' ' + L(p.r) : '')).join(', '))}</p>
+  <p><b>Pouvoirs</b> : ${esc(c.pouvoirs.filter((p) => !couvert(c) || p.n !== infiltre(c).pouvoir).map((p) => p.n + (p.r ? ' ' + L(p.r) : '')).join(', '))}</p>
   <p><b>Armes</b> : ${esc(c.armes.map((x) => `${x.n} (préc. ${sgn(x.prec)}, puiss. ${sgn(x.puis)})`).join(', ') || '—')}</p>
   ${(c.sac || []).length ? `<p><b>Équipement</b> : ${esc(c.sac.map((x) => (x.nb ?? 1) > 1 ? `${x.n} ×${x.nb}` : x.n).join(', '))}</p>` : ''}<p><b>Possessions</b> : ${esc(c.possessions)}</p>${vieAnswers(c).some(([, v]) => v) ? `<p><b>Vie privée</b> : ${esc(vieAnswers(c).filter(([, v]) => v).map(([x, v]) => `${x.q} : ${x.opts.find((o) => o.k === v)?.t || v}`).join(' ; '))}</p>` : ''}${c.vie?.bg ? `<p><b>Background</b> : ${esc(c.vie.bg)}</p>` : ''}<p><b>Notes</b> : ${esc(c.notes)}</p>
   <script>print()<\/script></body></html>`);
@@ -1806,28 +1849,40 @@ function ago(t) {
   const m = Math.round((Date.now() - t) / 60000);
   return m < 1 ? 'à l\'instant' : m < 60 ? `il y a ${m} min` : m < 1440 ? `il y a ${Math.round(m / 60)} h` : 'le ' + new Date(t).toLocaleDateString('fr-FR');
 }
-const tableLink = (id) => `${location.origin}${location.pathname}?table=${encodeURIComponent(id)}`;
+const tableLink = (id, infil = '') => `${location.origin}${location.pathname}?table=${encodeURIComponent(id)}${infil ? '&infiltre=' + infil.toLowerCase() : ''}`;
+// Code saisi ou lien collé : { code, infil }
+function readInvite(txt) {
+  const p = new URLSearchParams(/[?&]table=/i.test(txt) ? txt.slice(txt.indexOf('?')) : '');
+  const inf = (p.get('infiltre') || '').toLowerCase();
+  return { code: p.get('table') || txt, infil: Object.keys(INFILTRES).find((k) => k.toLowerCase() === inf) || '' };
+}
 // Rejoindre une table avec le code du MJ (ou son lien d'invitation), sans avoir de personnage
-function joinDialog(code = '', msg = '') {
+function joinDialog(code = '', msg = '', infil = '') {
   dialog('Rejoindre une table', `<p class="small muted">Saisis le code donné par ton maître de jeu. Tu créeras ensuite ton personnage avec les choix prévus pour sa campagne. Il faut un compte (Google ou e-mail).</p>
-    <div class="field"><label for="join-code">Code de la table</label><input id="join-code" value="${esc(code)}" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em"></div>
+    <div class="field"><label for="join-code">Code de la table (ou lien d’invitation)</label><input id="join-code" value="${esc(code)}" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em"></div>
     ${msg ? `<p class="small" role="alert" style="color:#ff8a8f">${esc(msg)}</p>` : ''}`,
   '<button class="btn" data-dact="close">Annuler</button><button class="btn pri" id="join-ok">Rejoindre</button>');
   const inp = dlg.querySelector('#join-code'); const ok = dlg.querySelector('#join-ok');
   const go = async () => {
     const v = inp.value; ok.disabled = true; ok.textContent = 'Connexion…';
-    try { const t = await table.join(v); store.sync(); render(); joinedDialog(t); } catch (e) { joinDialog(v, errText(e)); }
+    const inv = readInvite(v); const inf = inv.infil || infil;
+    try { const t = await table.join(inv.code); store.sync(); render(); joinedDialog(t, inf); } catch (e) { joinDialog(inv.code, errText(e), inf); }
   };
   ok.onclick = go; inp.onkeydown = (e) => { if (e.key === 'Enter' && !ok.disabled) go(); };
   if (!code) inp.focus();
 }
-function joinedDialog(t) {
+function joinedDialog(t, infil = '') {
+  if (infil) {
+    return dialog(esc(t.name), `<div class="gen-table"><b>🤫 Pour toi seul</b><p>${esc(missionTxt(infil))}</p></div>${t.crea?.mot ? `<div class="gen-table"><b>Le mot du MJ</b><p>${esc(t.crea.mot)}</p></div>` : ''}
+      <button class="choice" data-dact="newinf" data-id="${esc(t.id)}" data-v="${infil}">${icon('plus')}<span><b>Créer mon infiltré</b><small>Tu choisiras aussi ta couverture. Seul le MJ connaîtra la vérité.</small></span></button>
+      <p class="small muted">Si tu préfères le faire plus tard, garde le lien du MJ : c'est lui qui ouvre cette création.</p>`, '<button class="btn" data-dact="close">Plus tard</button>');
+  }
   const libres = store.list().filter((c) => !c.table); const crea = t.crea;
   const types = crea?.types ? crea.types.map((k) => R.TYPES[k]?.n).filter(Boolean).join(', ') : '';
   dialog(esc(t.name), `<p>Tu as rejoint la table.</p>${crea?.mot ? `<div class="gen-table"><b>Le mot du MJ</b><p>${esc(crea.mot)}</p></div>` : ''}
     ${types ? `<p class="small muted">Personnages possibles : ${esc(types)}.</p>` : ''}
     <button class="choice" data-dact="newin" data-id="${esc(t.id)}">${icon('plus')}<span><b>Créer mon personnage</b><small>Il sera partagé avec le MJ à la fin de la création</small></span></button>
-    ${libres.length ? `<div class="list-h">Ou venir avec un personnage existant</div>${libres.map((c) => { const h = horsListe(c, crea); return `<button class="choice" data-dact="sharein" data-id="${esc(t.id)}" data-char="${esc(c.id)}">${crest(c)}<span><b>${esc(c.nom || 'Sans nom')}</b><small>${esc(R.typeOf(c).n)}${c.superieur ? ' · ' + esc(c.superieur) : ''}${h.length ? ' · hors des choix du MJ' : ''}</small></span></button>`; }).join('')}` : ''}`,
+    ${libres.length ? `<div class="list-h">Ou venir avec un personnage existant</div>${libres.map((c) => { const h = horsListe(c, crea); return `<button class="choice" data-dact="sharein" data-id="${esc(t.id)}" data-char="${esc(c.id)}">${crest(c)}<span><b>${esc(c.nom || 'Sans nom')}</b><small>${esc(R.typeOf(vue(c)).n)}${vue(c).superieur ? ' · ' + esc(vue(c).superieur) : ''}${h.length ? ' · hors des choix du MJ' : ''}</small></span></button>`; }).join('')}` : ''}`,
   '<button class="btn" data-dact="close">Plus tard</button>');
 }
 function tableStatus(c) { return c.tableErr ? 'Erreur : ' + c.tableErr : c.tableSent ? 'Dernier envoi ' + ago(c.tableSent) : 'Envoi en cours…'; }
@@ -2042,7 +2097,7 @@ function mjBar(cur, max, cls = '') {
 const CAMPS = [['demon', 'Démons (INS)'], ['ange', 'Anges (MV)'], ['tiers', 'Troisième Force (Petites Apocalypses)'], ['tous', 'Tous les camps']];
 const campLabel = (k) => CAMPS.find((x) => x[0] === k)?.[1] || '';
 const TIERS = ['psi', 'paien', 'fee', 'monstre'];
-const charCamp = (c) => (TIERS.includes(c.type) ? 'tiers' : ['ange', 'demon'].includes(R.TYPES[c.type]?.camp) ? R.TYPES[c.type].camp : '');
+const charCamp = (x) => { const c = faux(x); return (TIERS.includes(c.type) ? 'tiers' : ['ange', 'demon'].includes(R.TYPES[c.type]?.camp) ? R.TYPES[c.type].camp : ''); }; // un infiltré compte dans le camp de sa couverture
 // camp déduit des fiches partagées : tous les PJ du même camp
 function autoCamp() {
   const l = [...new Set(table.characters().map((x) => charCamp(x.c)).filter(Boolean))];
@@ -2163,7 +2218,8 @@ function renderMJTable() {
     ${body}`;
 }
 // ---- Création des personnages : ce que le MJ autorise à sa table ----
-const horsListeTag = (c) => { const h = horsListe(c, table.current?.state?.crea); return h.length ? ` <span class="badge no">Hors liste : ${esc(h.join(', '))}</span>` : ''; };
+const infilTag = (c) => (infiltre(c) ? ` <span class="badge k-secret">🤫 Infiltré : passe pour ${infiltre(c).faux === 'demon' ? 'un démon' : 'un ange'} de ${esc(c.couverture.superieur)}</span>` : '');
+const horsListeTag = (c) => { const h = horsListe(c, table.current?.state?.crea); return infilTag(c) + (h.length ? ` <span class="badge no">Hors liste : ${esc(h.join(', '))}</span>` : ''); };
 const CREA_CAMPS = [['ange', 'Archanges'], ['demon', 'Princes-démons']];
 const campDemande = (types, camp) => types.some((k) => R.TYPES[k]?.camp === camp && aSuperieur(k));
 function renderMJCrea(t) {
@@ -2176,7 +2232,19 @@ function renderMJCrea(t) {
   return `<section class="card crea-card"><h2>Création des personnages</h2>
     <p class="small"><b>Types</b> : ${crea?.types ? esc(types.map((k) => R.TYPES[k]?.n).filter(Boolean).join(', ')) : 'tous'}</p>${sups}
     ${crea?.mot ? `<p class="small" style="white-space:pre-line"><b>Mot aux joueurs</b> : ${esc(crea.mot)}</p>` : ''}
-    <div class="row"><button class="btn sm pri" data-act="mj-crea">Choisir ce qui est permis</button></div></section>`;
+    <div class="row"><button class="btn sm pri" data-act="mj-crea">Choisir ce qui est permis</button><button class="btn sm" data-act="mj-infil">Inviter un infiltré…</button></div></section>`;
+}
+// Lien secret pour un seul joueur : il crée un infiltré et sa couverture
+function infilDialog() {
+  const id = table.current?.id; if (!id) return;
+  dialog('Inviter un infiltré', `<p class="small muted">Envoie ce lien en privé à <b>un seul</b> joueur. Il créera un personnage de l'autre camp, avec une couverture : sa fiche affichera un faux camp et un faux supérieur, et toi seul verras « Infiltré » dans l'onglet Joueurs. Rien n'apparaît dans les règles de la table.</p>
+    ${Object.entries(INFILTRES).map(([n, i]) => `<button class="choice" data-inf="${n}">${icon('copy')}<span><b>${i.faux === 'demon' ? 'Un ange parmi les démons' : 'Un démon parmi les anges'}</b><small>Agent de ${n}${supRapide(R.supByName(n)) ? '' : ' (Bible à Dudule, sur mesure seulement)'} · copier son lien</small></span></button>`).join('')}
+    <p class="small muted">Un personnage de Mathias ou de Zanag déjà créé peut aussi prendre une couverture depuis son Carnet.</p><div id="inf-out"></div>`, '<button class="btn" data-dact="close">Fermer</button>');
+  dlg.querySelectorAll('[data-inf]').forEach((b) => { b.onclick = async () => {
+    const url = tableLink(id, b.dataset.inf);
+    try { await navigator.clipboard.writeText(url); toast(`Lien secret copié (agent de ${b.dataset.inf})`); }
+    catch { dlg.querySelector('#inf-out').innerHTML = `<input class="inp" readonly value="${esc(url)}">`; }
+  }; });
 }
 function creaDialog() {
   const crea = table.current?.state?.crea || null; const all = GTYPES.flatMap(([, l]) => l);
@@ -3564,6 +3632,7 @@ async function mjAction(act, b) {
         return;
       }
       case 'mj-crea': return creaDialog();
+      case 'mj-infil': return infilDialog();
       case 'mj-tab': ui.mjTab = b.dataset.v; render(); return window.scrollTo(0, 0);
       case 'mj-vie-note': return memoDialog(newEntry({ kind: 'choix', txt: 'Vie privée : ' + (VIE_HOOKS[key] || ''), pjs: (b.dataset.pjs || '').split('|').filter(Boolean) }));
       case 'mj-char': ui.mjChar = key; ui.mjTab = 'fiche'; render(); return window.scrollTo(0, 0);
@@ -4373,6 +4442,8 @@ document.addEventListener('click', async (e) => {
     case 'adv-toggle': ui.advClosed = !ui.advClosed; return render();
     case 'adv-plan': return advPlanDialog(c, +b.dataset.v);
     case 'hier-invoke': return invokeDialog(c);
+    case 'couv-off': ui.vrai = c.id; return render();
+    case 'couv-on': ui.vrai = null; toast('Couverture en place'); return render();
     case 'hier-rules': return hierRulesDialog(c);
     case 'hier-reward': {
       const d = d66(); const row = d66Row(HIERARCHIE.recompenses.table, d);
@@ -4442,6 +4513,7 @@ function handleDlgClick(e) {
     case 'mjhome': closeDlg(); if (store.configured && table.openId) table.close(); ui.mjSec = 'joueurs'; localStorage.setItem('insmv.mjsec', 'joueurs'); return enterMJ();
     case 'mjquit': closeDlg(); ui.screen = 'perso'; localStorage.setItem('insmv.screen', 'perso'); return render();
     case 'newin': closeDlg(); return startGenerator(d.dataset.id);
+    case 'newinf': closeDlg(); return startGenerator(d.dataset.id, d.dataset.v);
     case 'join': return joinDialog();
     case 'leave': table.leave(d.dataset.id); return charsDialog();
     case 'sharein': {
@@ -4491,6 +4563,7 @@ document.addEventListener('change', (e) => {
   if (el.id === 'memo-pj' || el.id === 'memo-scen') { ui.memoF[el.id.slice(5)] = el.value; return render(); }
   if (el.id === 'adv-focus') { const c = C(); c.paFocus = el.value; return commit(); }
   if (el.id === 'alea-camp') { ui.aleaCamp = el.value; return render(); }
+  if (el.id === 'couv-sup') { const c = C(); if (el.value) c.couverture = { superieur: el.value }; else delete c.couverture; ui.vrai = c.id; return commit(); }
   if (el.id === 'mj-camp') { table.setCamp(el.value); ui.aleaCamp = undefined; return render(); }
   if (el.id === 'alea-sup') { ui.aleaSup = el.value; return render(); }
   if (el.dataset.aleaMod) { (ui.aleaMod ||= {})[el.dataset.aleaMod] = el.value; return; }
@@ -4535,7 +4608,7 @@ if (store.configured) store.sync();
 if (store.configured && ui.screen === 'mj' && table.openId) store.connectedUser().then((u) => { if (u && table.openId && !table.current) table.open(table.openId); }).catch(() => {});
 // Lien d'invitation du MJ (…?table=CODE) : on ouvre « Rejoindre », puis on nettoie l'adresse
 {
-  const code = new URLSearchParams(location.search).get('table');
-  if (code) { history.replaceState(null, '', location.pathname + location.hash); if (store.configured) joinDialog(code); }
+  const { code, infil } = readInvite(location.search);
+  if (new URLSearchParams(location.search).get('table')) { history.replaceState(null, '', location.pathname + location.hash); if (store.configured) joinDialog(code, '', infil); }
 }
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});

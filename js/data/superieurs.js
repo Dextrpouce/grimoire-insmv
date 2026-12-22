@@ -1,4 +1,5 @@
 import { DESCRIPTIONS } from './descriptions.js';
+import { MAJ2026 } from './maj2026.js';
 // Supérieurs (livre de règles INS/MV 4e, pages 13 à 19 et chapitre 4)
 // c : modificateurs de caractéristiques en RANGS [Force, Agilité, Perception, Volonté, Présence, Foi] (création rapide)
 // tp / ts : talents principaux / secondaires (format du livre, rangs), pw : pouvoirs offerts, pp : PP bonus
@@ -311,6 +312,7 @@ export const SUPERIEURS = [
 for (const s of SUPERIEURS) {
   s.src ||= 'base';
   s.desc = DESCRIPTIONS[s.n] || '';
+  s.maj = MAJ2026[s.n]?.txt ? MAJ2026[s.n] : null;
   const r = REC[s.n];
   if (r) { s.rec ||= r[0]; s.promo ||= r[1]; }
 }
