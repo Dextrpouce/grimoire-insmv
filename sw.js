@@ -1,8 +1,8 @@
 // Service worker : l'appli fonctionne hors connexion.
-const CACHE = 'insmv-v101';
+const CACHE = 'insmv-v102';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
-  'js/app.js', 'js/rules.js', 'js/store.js', 'js/table.js', 'js/scenario.js', 'js/cloud.js', 'js/config.js', 'js/mjlock.js', 'js/manuel.js', 'js/slot.js', 'js/journal.js', 'js/docstore.js', 'js/adm.js', 'js/messages.js', 'js/recompenses.js', 'js/data/superieurs.js', 'js/data/descriptions.js', 'js/data/maj2026.js', 'js/data/pouvoirs.js', 'js/data/bestiaire.js', 'js/data/pnjrapides.js', 'js/data/scenarios-livres.js', 'js/data/hierarchie.js', 'js/data/tables-mj.js', 'js/data/caracs.js', 'js/data/talents.js',
+  'js/app.js', 'js/rules.js', 'js/store.js', 'js/table.js', 'js/scenario.js', 'js/cloud.js', 'js/config.js', 'js/mjlock.js', 'js/manuel.js', 'js/slot.js', 'js/journal.js', 'js/docstore.js', 'js/adm.js', 'js/messages.js', 'js/notif.js', 'js/recompenses.js', 'js/data/superieurs.js', 'js/data/descriptions.js', 'js/data/maj2026.js', 'js/data/pouvoirs.js', 'js/data/bestiaire.js', 'js/data/pnjrapides.js', 'js/data/scenarios-livres.js', 'js/data/hierarchie.js', 'js/data/tables-mj.js', 'js/data/caracs.js', 'js/data/talents.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon-64.png',
   'img/accueil.webp', 'img/ange.webp', 'img/demon.webp',
 ];
@@ -26,5 +26,13 @@ self.addEventListener('fetch', (e) => {
     if (!fallback) return network;
     const timeout = new Promise((resolve) => setTimeout(() => resolve(fallback), 3000));
     return Promise.race([network.catch(() => fallback), timeout]);
+  }));
+});
+// Notification du système touchée (notif.js) : l'appli revient devant et ouvre le bon échange
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window' }).then(async (l) => {
+    const c = l[0]; if (!c) return self.clients.openWindow('./');
+    await c.focus(); c.postMessage({ notif: e.notification.data });
   }));
 });

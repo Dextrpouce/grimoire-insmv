@@ -5,7 +5,7 @@
 //   (avant la v101 : le nom d'un supérieur ; ces échanges s'affichent comme un dossier « Anciens échanges »).
 //   sign : le supérieur écrit en personne ; rel : relance du joueur.
 // Le sort d'un message (perdu, délai, fuites) est secret : il reste dans le registre du MJ,
-// reg.msg = { [message]: { ok, mr, due, delai, fuites: [{ k, sup }], done } }, et reg.vu = { [perso]: { [who]: dernier message lu } }.
+// reg.msg = { [message]: { ok, mr, due, delai, fuites: [{ k, sup }], done, le (jour de la décision) } }, et reg.vu = { [perso]: { [who]: dernier message lu } }.
 import * as R from './rules.js';
 import { SUPERIEURS } from './data/superieurs.js';
 import { SUP_HIER } from './data/hierarchie.js';
@@ -167,5 +167,5 @@ export const say = (ids, who, txt, { sign = false, close = false } = {}) => (st,
 };
 export const ouvrir = (id, x) => (st, reg) => { creer(st, id, x); say([id], x.id, x.txt, x)(st, reg); };
 export const fermer = (id, did) => (st) => clore(st, id, did);
-export const fate = (msgId, res) => (st, reg) => { (reg.msg ||= {})[msgId] = res; prune(st, reg); };
+export const fate = (msgId, res) => (st, reg) => { (reg.msg ||= {})[msgId] = { ...res, le: st.adm.day }; prune(st, reg); };
 export const classer = (msgId) => (st, reg) => { if (reg.msg?.[msgId]) reg.msg[msgId].done = true; };

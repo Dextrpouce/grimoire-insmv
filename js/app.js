@@ -16,6 +16,7 @@ import { applyJournalOp, logJournal, emptyJournal, jUid } from './journal.js';
 import { docImg } from './docstore.js';
 import * as ADM from './adm.js';
 import * as MSG from './messages.js';
+import * as notif from './notif.js';
 import * as RW from './recompenses.js';
 
 // ---- Ordre de parution des livres (gamme INS/MV 4e, Siroz/Asmodée) ----
@@ -127,6 +128,7 @@ const ICONS = {
   upload: '<path d="M12 20V9"/><path d="M7 14l5-5 5 5"/><path d="M5 4h14"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
   back: '<path d="M15 6l-6 6 6 6"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
   next: '<path d="M5 6l6 6-6 6"/><path d="M12 6l6 6-6 6"/>',
   play: '<path d="M7 5l12 7-12 7z"/>',
   flag: '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
@@ -176,7 +178,7 @@ const BTN_ICON = {
   // menus et fenêtres
   'portrait-pick': (b) => (b.dataset.cam ? 'camera' : 'image'), 'portrait-change': 'image', 'portrait-del': 'trash',
   close: 'x', export1: 'download', exportAll: 'download', print: 'print', recrea: 'edit', mj: 'crown', cloud: 'cloud', slot: 'die',
-  sound: 'sound', delete: 'trash', mjhome: 'crown', mjquit: 'logout', logout: 'logout', cfgsave: 'save',
+  sound: 'sound', notif: 'bell', 'notif-vib': 'bell', 'notif-son': 'sound', 'notif-sys': 'bell', delete: 'trash', mjhome: 'crown', mjquit: 'logout', logout: 'logout', cfgsave: 'save',
 };
 const BTN_TXT = [[/^(annuler|non|fermer)\b/i, 'x'], [/^(oui|ok|valider|appliquer|enregistrer|terminer|confirmer|entrer)\b/i, 'check'],
   [/^(créer|ajouter|nouveau|nouvelle)\b/i, 'plus'], [/^(lancer|tirer|relancer)\b/i, 'die'], [/(supprim|retirer|effacer|oublier)/i, 'trash'],
@@ -262,10 +264,10 @@ function render() {
   renderLater = false;
   docWatch(); // documents montrés par le MJ (joueur à une table)
   if (ui.screen === 'perso') { const x = C(); jWatch(x?.table && store.configured ? x.table : null); } // journal et courrier de l'administration
-  if (ui.screen === 'mj') { document.body.className = 'camp-mj'; $app.innerHTML = renderMJ(); if (ui.jSearch) filterJournal(); hydrateDocImgs(); keepScenePinned(); chatEnd(); return; }
+  if (ui.screen === 'mj') { document.body.className = 'camp-mj'; $app.innerHTML = renderMJ(); if (ui.jSearch) filterJournal(); hydrateDocImgs(); keepScenePinned(); chatEnd(); notifPoll(); return; }
   const c = C();
   document.body.className = c ? 'camp-' + (R.typeOf(vue(c)).camp) : '';
-  if (!c) { $app.innerHTML = renderHome(); return; }
+  if (!c) { $app.innerHTML = renderHome(); notif.hide(); return; }
   if (c.creation === 'crea') ui.mode = 'crea';
   else if (ui.mode === 'crea') ui.mode = 'normal';
   if (ui.mode === 'prog' && admOn(c) && !c.secCredit) ui.mode = 'normal'; // plus de rang offert à placer
@@ -288,6 +290,7 @@ function render() {
   <nav class="tabs">${TABS.map(([k, l, ic]) => `<button class="${ui.tab === k ? 'on' : ''}" data-tab="${k}">${icon(ic)}${k === 'carnet' ? `<span class="marque">${siteOf(c).marque}</span>` : l}</button>`).join('')}</nav>`;
   if (ui.tab === 'journal' && ui.jSearch) filterJournal();
   chatEnd();
+  notifPoll();
 }
 
 function renderHome() {
@@ -1099,6 +1102,7 @@ function siteAccueil(c) {
   const last = admOn(c) ? c.adm.log?.at(-1) : null;
   const avis = [
     chatNew(c) && ['messages', 'Vous avez un message !', 'Lire'],
+    c.adm?.nv?.length && ['adm', 'L’administration vous a répondu.', 'Lire'],
     c.adm?.choix && admOn(c) && ['adm', 'Vous pouvez choisir votre récompense.', 'Choisir'],
     r && ['adm', `${ADM.REQ[r.type]} déposée le ${jj(r.day)} : en cours de traitement.`, 'Suivre'],
     c.secCredit && admOn(c) && ['adm', `${c.secCredit} rang${c.secCredit > 1 ? 's' : ''} de talent secondaire à placer.`, 'Placer'],
@@ -2066,6 +2070,7 @@ function menuDialog() {
     <button class="choice" data-dact="cloud"><span><b>Sauvegarde en ligne</b><small>${store.configured ? esc(store.status.message || 'Configurée') : 'Facultatif : synchronise entre appareils (Firebase gratuit)'}</small></span></button>
     <button class="choice" data-dact="slot"><span><b>Bandit manchot : ${slot.slotPref() ? 'activé' : 'coupé'}</b><small>Les dés du d666 tournent comme les rouleaux d'une machine à sous</small></span></button>
     <button class="choice" data-dact="sound"><span><b>Son des dés : ${slot.soundOn() ? 'activé' : 'coupé'}</b><small>Manette, rouleaux, gros lots du 111 et du 666</small></span></button>
+    ${store.configured ? '<button class="choice" data-dact="notif"><span><b>Notifications</b><small>Vibreur, son, affichage par le système</small></span></button>' : ''}
     ${c ? `<button class="choice" data-dact="delete" style="border-color:#5a1a1d"><span><b style="color:#ff8a8f">Supprimer ce personnage</b></span></button>` : ''}
     <p class="small muted">Données enregistrées sur l'appareil. Règles : In Nomine Satanis / Magna Veritas 4e édition (Siroz / Asmodée), Les Petites Apocalypses, La Bible à Dudule.</p>`);
 }
@@ -2283,6 +2288,7 @@ function renderMJ() {
     <button class="ibtn" data-act="chars" title="Personnages et tables">${icon('folder')}</button>
     <div class="who click" data-act="chars" title="Changer de table ou de personnage"><h1>👑 ${esc(tName || 'Maître de jeu')} <span class="caret">▾</span></h1><div class="sub">${esc(sub)}</div></div>
     ${mjLock.enabled ? `<button class="ibtn" data-act="mj-lock" title="Verrouiller le mode MJ sur cet appareil">${icon('x')}</button>` : ''}
+    ${store.configured ? `<button class="ibtn" data-act="notif" title="Notifications">${icon('bell')}</button>` : ''}
     <button class="ibtn" data-act="help" data-v="mj" title="Manuel du maître de jeu">${icon('help')}</button>
     <button class="ibtn" data-act="freeroll" title="Lancer les dés">${icon('die')}</button>
   </header>
@@ -3998,9 +4004,10 @@ async function tableAction(act, b, c) {
   } catch (e) { c.tableErr = errText(e); toast(errText(e)); render(); }
 }
 table.onChange(() => {
+  if (ui.screen === 'mj' && dlg.open) notifPoll(); // sonne ; le bandeau attend la fermeture de la fenêtre
   if (ui.screen !== 'mj' || dlg.open) return;
   const a = document.activeElement;
-  if (a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT') && $app.contains(a)) { renderLater = true; chatPatch(); return; } // ne pas interrompre une saisie
+  if (a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT') && $app.contains(a)) { renderLater = true; chatPatch(); notifPoll(); return; } // ne pas interrompre une saisie
   render();
 });
 
@@ -4017,7 +4024,7 @@ function jWatch(id) {
   store.connectedUser().then((u) => {
     if (jw.id !== id) return;
     if (!u) { jw.err = 'Non connecté'; jRefresh(); return; }
-    jw.stop = cloud.watchTable(id, (t) => { if (jw.id !== id) return; jw.state = t.state; jw.err = ''; const k = JSON.stringify(t.state.adm || null); if (k !== jw.adm) { jw.adm = k; admReceive(); chatPing(); if (ui.tab === 'carnet') jRefresh(); } if (ui.tab === 'journal') jRefresh(); }, (e) => { jw.err = errText(e); jRefresh(); });
+    jw.stop = cloud.watchTable(id, (t) => { if (jw.id !== id) return; jw.state = t.state; jw.err = ''; const k = JSON.stringify(t.state.adm || null); if (k !== jw.adm) { jw.adm = k; admReceive(); if (ui.tab === 'carnet') jRefresh(); if (ui.screen === 'perso') notifPoll(); } if (ui.tab === 'journal') jRefresh(); }, (e) => { jw.err = errText(e); jRefresh(); });
   }).catch((e) => { jw.err = errText(e); jRefresh(); });
 }
 function jRefresh() {
@@ -4628,6 +4635,86 @@ function renderDocsReceived() {
   return `<div class="docs-grid">${dw.list.map((d) => `<button class="doc-thumb" data-act="j-doc" data-id="${esc(d.id)}" data-search="${esc(norm(d.title + ' ' + d.text))}"><img src="${d.img}" alt=""><span>${esc(d.title || 'Document')}</span><small>${d.sn ? `S${d.sn} · ` : ''}${ago(d.at)}</small></button>`).join('')}</div>`;
 }
 
+// ================= Notifications (notif.js) =================
+// Ce qui attend le MJ ou le joueur. Un bandeau ne montre jamais le texte d'un message : un voisin peut voir l'écran.
+const lesServ = (sup) => 'les ' + MSG.service(sup).replace(/^S/, 's');
+function notifMJ() {
+  const t = table.current; const st = t?.state; const reg = table.reg; if (!st?.adm?.on || !reg) return null;
+  const vu = document.getElementById('chat-log') && mjChatX(); const out = [];
+  for (const x of admChars()) {
+    const nom = x.c.nom || 'Sans nom'; const ouvert = (who) => !!vu && vu.id === x.id && mjChatW(vu) === who;
+    for (const m of MSG.unread(st, x.id, 'contact', 'pj', reg.vu?.[x.id])) out.push({ id: 'm:' + m.id, k: 'msg', nom, titre: `${nom} écrit à son contact`, ouvert: ouvert('contact'), go: { mj: t.id, id: x.id, who: 'contact' } });
+    for (const d of MSG.dossiers(st, x.id)) {
+      if (d.close) continue;
+      const l = MSG.thread(st, x.id, d.id); const go = { mj: t.id, id: x.id, who: d.id };
+      l.forEach((m, i) => {
+        const e = MSG.etat(m, st, reg); const r = reg.msg?.[m.id];
+        if (e === 'atraiter') out.push({ id: 'm:' + m.id, k: 'msg', nom, ouvert: ouvert(d.id), go, ...(m.rel ? { titre: `${nom} relance ${lesServ(d.sup)}` } : i ? { titre: `${nom} répond à un service`, sub: MSG.service(d.sup) } : { titre: `${nom} ouvre un dossier`, sub: [MSG.service(d.sup), d.trait !== 'ordinaire' && MSG.TRAIT[d.trait].n.toLowerCase()].filter(Boolean).join(', ') }) });
+        else if (e === 'arrive' && r.le && r.due > r.le) out.push({ id: 'a:' + m.id, k: 'arr', nom, titre: 'Un dossier est arrivé : à toi de répondre', sub: `${nom}, ${MSG.service(d.sup)}`, ouvert: ouvert(d.id), go });
+      });
+    }
+  }
+  for (const r of admReqs()) {
+    const x = mjCharById(r.char); if (!x || reg.dec?.[r.id]) continue; const nom = x.c.nom || 'Sans nom';
+    out.push({ id: 'r:' + r.id, k: 'req', nom, titre: `${nom} ${{ exiger: 'exige une récompense', autre: 'dépose une requête' }[r.type] || 'demande une récompense'}`, go: { mj: t.id, req: true } });
+  }
+  return out;
+}
+function direMJ(l) {
+  if (l.length === 1) return l[0];
+  const tous = (k) => l.every((x) => x.k === k); const go = l.every((x) => x.go.who && x.go.who === l[0].go.who && x.go.id === l[0].go.id) ? l[0].go : { mj: l[0].go.mj, req: tous('req') };
+  return { titre: tous('arr') ? `${l.length} dossiers sont arrivés : à toi de répondre` : tous('msg') ? `${l.length} nouveaux messages` : tous('req') ? `${l.length} nouvelles demandes` : `${l.length} nouveautés à l’administration`, sub: [...new Set(l.map((x) => x.nom))].join(', '), go };
+}
+function notifPJ(c) {
+  if (!admOn(c) || !admSt(c)) return null;
+  const vu = document.getElementById('chat-log') ? chatCur(c) : null; const out = (c.adm.nv || []).map((id) => ({ id: 'd:' + id, k: 'adm', titre: 'L’administration vous a répondu', go: { pj: c.id, adm: true } }));
+  const add = (who, fn) => MSG.unread(jw.state, c.id, who, 'mj', c.adm.chatVu).forEach((m) => out.push({ id: 'm:' + m.id, k: 'msg', ouvert: vu === who, go: { pj: c.id, who }, ...fn(m) }));
+  add('contact', () => ({ titre: 'Votre contact vous écrit' }));
+  for (const d of chatDos(c)) add(d.id, (m) => (m.sign ? { titre: `${d.sup} vous écrit en personne`, fort: true } : { titre: `${MSG.service(d.sup)} : ${MSG.thread(jw.state, c.id, d.id).some((y) => y.from === 'pj') ? 'réponse reçue' : 'nouveau courrier'}` }));
+  return out;
+}
+function direPJ(l) {
+  if (l.length === 1) return l[0];
+  const f = l.find((x) => x.fort); if (f) return { ...f, sub: `et ${l.length - 1} autre${l.length > 2 ? 's' : ''} message${l.length > 2 ? 's' : ''}` };
+  const meme = l.every((x) => x.go.who === l[0].go.who && x.go.adm === l[0].go.adm);
+  return { titre: meme ? l[0].titre : `${l.length} nouveaux messages`, sub: meme ? `${l.length} messages` : '', go: meme ? l[0].go : { pj: l[0].go.pj } };
+}
+function notifPoll() {
+  const mj = ui.screen === 'mj'; const c = mj ? null : C(); const l = mj ? notifMJ() : c && notifPJ(c);
+  if (c && l && ui.tab === 'carnet' && ui.site === 'adm' && c.adm.nv?.length && !document.hidden && !dlg.open) { c.adm.nv = []; commit(false); return notifPoll(); } // page « Mes demandes » affichée : courrier lu
+  const b = document.querySelector(mj ? 'nav.tabs [data-v="joueurs"]' : 'nav.tabs [data-tab="carnet"]'); const n = !l ? 0 : mj ? admCount() : l.length;
+  b?.querySelector('.nav-n')?.remove();
+  if (b && n) b.insertAdjacentHTML('beforeend', `<b class="nav-n">${n > 99 ? '99+' : n}<span class="sr"> en attente</span></b>`);
+  if (l) notif.poll(mj ? `mj:${table.current.id}` : `pj:${c.id}`, l, mj ? direMJ : direPJ, !dlg.open); else if (!mj && !c?.table) notif.hide();
+}
+function notifGo(go) {
+  if (dlg.open) closeDlg();
+  if (go.mj) {
+    if (ui.screen !== 'mj' || table.openId !== go.mj) return; // la table a changé entre-temps
+    ui.mjSec = 'joueurs'; localStorage.setItem('insmv.mjsec', 'joueurs'); ui.mjTab = 'adm';
+    if (!go.req) { if (go.id) ui.mjChat = go.id; if (ui.mjChatWho !== (go.who || null)) { ui.chatForm = {}; ui.chatDraft = ''; } ui.mjChatWho = go.who || null; }
+    render(); document.getElementById(go.req ? 'req-card' : 'chat-card')?.scrollIntoView({ block: 'start' }); return;
+  }
+  const c = C(); if (ui.screen !== 'perso' || c?.id !== go.pj) return;
+  ui.tab = 'carnet'; localStorage.setItem('insmv.tab', 'carnet');
+  if (go.adm) {
+    const nv = c.adm.nv || []; const l = (c.adm.log || []).filter((m) => nv.includes(m.id)); c.adm.nv = []; commit(false);
+    ui.site = 'adm'; render(); window.scrollTo(0, 0); if (l.length) admMsgDialog(l); return;
+  }
+  if (ui.chatWho !== (go.who || null)) { ui.chatForm = {}; ui.chatDraft = ''; }
+  ui.site = 'messages'; ui.chatWho = go.who || null; render(); window.scrollTo(0, 0);
+}
+function notifDialog() {
+  const row = (k, titre, sous, ok = true) => `<button class="choice" data-dact="notif-${k}" ${ok ? '' : 'disabled'}><span><b>${titre} : ${ok ? (notif.get(k) ? 'activé' : 'coupé') : 'indisponible ici'}</b><small>${sous}</small></span></button>`;
+  dialog('Notifications', `<p class="small muted" style="margin-top:0">Un bandeau et un chiffre rouge signalent les nouveautés de l'administration. Ces réglages ne valent que pour cet appareil.</p>
+    ${row('vib', 'Vibreur', 'Téléphones Android seulement', notif.canVib())}
+    ${row('son', 'Son', 'Deux notes à chaque nouveauté')}
+    ${row('sys', 'Affichage par le système', notif.canSys() ? 'Quand l’appli est ouverte en arrière-plan. Jamais le texte du message.' : 'Sur iPhone et iPad, installe d’abord l’appli sur l’écran d’accueil', notif.canSys())}
+    <p class="small muted">Appli fermée ou téléphone en veille depuis un moment : rien n'arrive. Le bandeau t'attend au retour.</p>`);
+}
+notif.init(notifGo);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) notifPoll(); });
+
 // ================= Administration : PA secrets et demandes à la hiérarchie (adm.js) =================
 const admOn = (c) => !!c?.adm?.on;
 const admSt = (c) => (jw.id === c.table ? jw.state?.adm : null) || null; // administration de la table, vue du joueur
@@ -4640,18 +4727,15 @@ function admReceive() {
   const todo = store.list().filter((c) => c.table === id && c.creation !== 'crea' && (on(c) !== admOn(c) || (on(c) && ADM.unread(c, st).length)));
   if (!todo.length) return;
   if (!['synced', 'pending'].includes(store.status.state) || Date.now() - store.meta.lastSync > 120000) { store.sync(); return; } // la suite au retour de la synchro
-  let mine = [];
   for (const c of todo) {
     c.adm ||= { seen: [], log: [] }; c.adm.on = on(c);
     const got = on(c) ? ADM.receive(c, st) : [];
-    if (c === C()) mine = got;
+    if (got.length) c.adm.nv = [...(c.adm.nv || []), ...got.map((m) => m.id)].slice(-20); // pas encore lus : bandeau et pastille
     c.updatedAt = Date.now(); store.save();
     table.schedule(c, () => store.save());
   }
   if (ui.screen !== 'perso') return;
-  if (mine.length && !dlg.open) admMsgDialog(mine);
-  else if (mine.length) toast('✉ Message de l’administration (page Mes demandes)');
-  if (typingIn($app)) renderLater = true; else render();
+  if (typingIn($app)) { renderLater = true; notifPoll(); } else render();
 }
 const admMsg = (m) => `<div class="adm-msg ${m.ok === false || m.kind === 'sanction' || /Catastrophe|Échec/.test(m.verdict || '') ? 'no' : ''}"><div><b>${esc(m.titre)}</b>${m.verdict ? ` : <b>${esc(m.verdict)}</b>` : m.kind === 'reponse' ? ` <span class="badge ${m.ok ? 'ok' : 'no'}">${m.ok ? 'Acceptée' : 'Refusée'}</span>` : ''} <small>${esc(jj(m.day))}</small></div>
   ${m.q && m.q !== m.eff ? `<div class="small muted">${esc(m.q)}</div>` : ''}${m.txt ? `<div class="adm-txt">${esc(m.txt)}</div>` : ''}${m.eff ? `<div class="small"><b>→ ${esc(m.eff)}</b></div>` : ''}</div>`;
@@ -4854,13 +4938,6 @@ function chatPatch() {
   document.getElementById('chat-head').innerHTML = mj ? mjChatHead(x) : chatHead(x);
   chatEnd();
 }
-function chatPing() {
-  const c = C(); if (ui.screen !== 'perso' || !c?.adm || !admOn(c) || !admSt(c)) return;
-  const l = ['contact', ...chatDos(c).map((d) => d.id)].flatMap((w) => MSG.unread(jw.state, c.id, w, 'mj', c.adm.chatVu)); const id = l.map((m) => m.id).join();
-  if (!l.length || id === ui.chatPing) return;
-  ui.chatPing = id;
-  if (!document.getElementById('chat-log')) toast('✉ Vous avez un message ! (Ma messagerie)');
-}
 async function chatSend(b) {
   const ta = document.getElementById('chat-txt'); const txt = ta?.value.trim(); if (!txt) return toast('Écris ton message');
   const f = ui.chatForm ||= {}; const mj = ui.screen === 'mj'; let w; b.disabled = true;
@@ -4926,14 +5003,14 @@ function mjChatPied(x, w) {
 function mjChatCard() {
   const x = mjChatX(); if (!x) return '';
   const w = mjChatW(x); const st = table.current.state; const l = admChars();
-  if (w) return `<section class="card"><h2>Messagerie</h2><button class="btn sm" data-act="mj-chat-who">${icon('back')} Tous les messages</button><div class="chat">
+  if (w) return `<section class="card" id="chat-card"><h2>Messagerie</h2><button class="btn sm" data-act="mj-chat-who">${icon('back')} Tous les messages</button><div class="chat">
     ${w === 'new' ? `<div class="dos-h"><div><b>${esc(MSG.service(ui.chatForm.sup))} à ${esc(x.c.nom || 'Sans nom')}</b><small>Nouveau courrier</small></div></div>` : `<div id="chat-head">${mjChatHead(x)}</div>
     <div class="chat-l" id="chat-log" tabindex="0" aria-live="polite" aria-label="Échanges">${mjChatLog(x)}</div>`}
     <div class="chat-f">${mjChatPied(x, w)}</div></div></section>`;
   const ordre = ['atraiter', 'arrive', 'contact', 'route'];
   const q = l.flatMap((y) => MSG.file(st, table.reg, y.id).map((f) => ({ ...f, x: y }))).sort((a, b) => ordre.indexOf(a.e) - ordre.indexOf(b.e) || (a.due || '').localeCompare(b.due || '') || a.m.at - b.m.at);
   const at = (id, v) => `data-act="mj-chat-who" data-id="${esc(id)}" data-v="${esc(v)}"`;
-  return `<section class="card"><h2>Messagerie</h2>
+  return `<section class="card" id="chat-card"><h2>Messagerie</h2>
     ${q.map((f) => dosRow(at(f.x.id, f.who), `${esc(f.x.c.nom || 'Sans nom')} : ${f.d ? esc(f.d.objet) : 'message au contact'}`, esc(f.d ? [MSG.service(f.d.sup), f.d.trait !== 'ordinaire' && MSG.TRAIT[f.d.trait].n, f.m.rel && 'Relance', jj(f.m.day)].filter(Boolean).join(' · ') : f.m.txt), mjTag(f.e, f.due))).join('') || '<p class="muted">Rien à traiter.</p>'}
     <div class="dos-b"><h3>Tous les échanges</h3><button class="btn" data-act="mj-chat-new">${icon('plus')} Écrire à ${esc(x.c.nom || 'Sans nom')}</button></div>
     ${l.length > 1 ? `<div class="chat-w" role="group" aria-label="Personnages">${l.map((y) => `<button class="${y.id === x.id ? 'on' : ''}" aria-pressed="${y.id === x.id}" data-act="mj-chat-pj" data-id="${esc(y.id)}">${esc(y.c.nom || 'Sans nom')}${nbNew(MSG.attente(st, table.reg, y.id))}</button>`).join('')}</div>` : ''}
@@ -5023,7 +5100,7 @@ function renderAdm() {
   </section>
   ${al.length ? `<section class="card"><h2>À régler <span class="tag">${al.length}</span></h2>${al.map((a, i) => `<div class="trow"><div class="tn"><b>${esc(a.x.c.nom || 'Sans nom')}</b><br><small>${esc(a.txt)}</small></div>
       <button class="btn sm pri" data-act="mj-adm-alert" data-i="${i}">${{ avert: 'Avertir', lever: 'Lever', grade: 'Promouvoir' }[a.k]}</button></div>`).join('')}</section>` : ''}
-  <section class="card"><h2>Demandes <span class="tag">${reqs.length || 'aucune'}</span></h2>
+  <section class="card" id="req-card"><h2>Demandes <span class="tag">${reqs.length || 'aucune'}</span></h2>
     ${reqs.map((r) => { const d = table.reg.dec?.[r.id]; return `<div class="adm-msg"><div><b>${nom(r.char)}</b> · ${esc(ADM.REQ[r.type])} <small>${esc(jj(r.day))}</small></div>
       ${r.item ? `<div>${esc(r.item.name)}</div>` : ''}${r.txt ? `<div class="adm-txt">${esc(r.txt)}</div>` : ''}
       ${d ? `<div class="small"><span class="badge ${d.ok ? 'ok' : 'no'}">${d.ok ? 'Acceptée' : 'Refusée'}</span> ${d.ok && d.grant?.name ? esc(d.grant.name) + ' · ' : ''}${d.ok ? `${d.cost} PA · ` : ''}part le ${esc(jj(d.due))}</div>` : ''}
@@ -5206,6 +5283,7 @@ document.addEventListener('click', async (e) => {
     case 'import': return importFile();
     case 'chars': return charsDialog();
     case 'menu': return menuDialog();
+    case 'notif': return notifDialog();
     case 'freeroll': return freeRoll();
     case 'sync': return store.sync({ interactive: true });
     case 'help': return helpDialog(b.dataset.v);
@@ -5411,7 +5489,9 @@ function handleDlgClick(e) {
   }
   const d = e.target.closest('[data-dact]'); if (!d) return;
   const c = C();
+  if (d.dataset.dact.startsWith('notif-')) { notif.toggle(d.dataset.dact.slice(6)).then((m) => { notifDialog(); if (m) toast(m); }); return; }
   switch (d.dataset.dact) {
+    case 'notif': return notifDialog();
     case 'close': return closeDlg();
     case 'sel': store.select(d.dataset.id); closeDlg(); ui.mode = 'normal'; ui.screen = 'perso'; localStorage.setItem('insmv.screen', 'perso'); return render();
     case 'mjt': closeDlg(); return enterMJ({ table: d.dataset.id });
@@ -5452,7 +5532,7 @@ function handleDlgClick(e) {
     case 'mj': closeDlg(); return enterMJ();
   }
 }
-dlg.addEventListener('close', () => { if (!dlg.open) { rollState = null; renderIfLater(); } });
+dlg.addEventListener('close', () => { if (!dlg.open) { rollState = null; renderIfLater(); notifPoll(); } });
 document.addEventListener('submit', (e) => {
   const f = e.target.closest('[data-jform]'); if (!f) return;
   e.preventDefault(); journalSubmit(f);

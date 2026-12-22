@@ -997,3 +997,15 @@ dialog .adm-msg .badge { background: #fff; color: var(--ink-soft); } dialog .adm
 /* Nom du portail dans la barre d'onglets : garde ses majuscules, passe sur deux lignes au téléphone */
 nav.tabs .marque { text-transform: none; }
 .sub > .site-m { padding-bottom: 8px; }
+
+/* ---------- Notifications ---------- */
+#notif { position: fixed; left: 50%; top: calc(66px + env(safe-area-inset-top, 0px)); z-index: 45; display: flex; width: min(460px, calc(100vw - 20px)); transform: translate(-50%, -16px); opacity: 0; visibility: hidden; transition: transform .2s, opacity .2s; background: #fff; color: #16131a; border-radius: 8px; box-shadow: 0 10px 30px rgba(0, 0, 0, .55), inset 5px 0 0 var(--accent); }
+#notif.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+#notif button { border: 0; background: none; color: inherit; cursor: pointer; }
+.nf-t { flex: 1; min-width: 0; min-height: 56px; padding: 10px 6px 10px 18px; text-align: left; } .nf-t b { display: block; font-size: 16px; } .nf-t small { display: block; margin-top: 2px; font-size: 14px; opacity: .8; }
+.nf-x { flex: none; width: 48px; font-size: 17px; }
+#notif.fort { background: #16131a; color: #f6efe0; box-shadow: 0 10px 34px rgba(0, 0, 0, .7), 0 0 0 2px #c8102e; } #notif.fort b { color: #ffb3bd; font-size: 18px; }
+@media (prefers-reduced-motion: reduce) { #notif { transition: none; } }
+nav.tabs button { position: relative; }
+.nav-n { position: absolute; top: 5px; left: calc(50% + 7px); display: grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: #c8102e; color: #fff; box-shadow: 0 0 0 2px #070708; font-family: Barlow, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0; line-height: 1; }
+.nav-n .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

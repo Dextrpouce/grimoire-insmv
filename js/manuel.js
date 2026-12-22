@@ -93,6 +93,13 @@ export const MANUEL_JOUEUR = [
       <li>Parler à un supérieur en l'invoquant, ou passer un message à l'autre camp, se joue à la table.</li>
       <li>Sous couverture, les dossiers de ton vrai supérieur et de ton vrai camp sont cachés.</li>
     </ul>` },
+  { id: 'notif', titre: 'Notifications', html: `
+    <ul>
+      <li>Un <b>bandeau</b> en haut de l'écran signale un message de ton contact, d'un service ou de l'administration. Touche-le pour ouvrir l'échange. Il disparaît après 8 secondes, sauf si un supérieur t'écrit en personne.</li>
+      <li>Un <b>chiffre rouge</b> reste sur l'onglet de ton portail jusqu'à la lecture.</li>
+      <li>Menu ⋮ › <b>Notifications</b> : vibreur (Android), son, et affichage par le système quand l'appli est ouverte en arrière-plan. Le texte du message n'est jamais montré.</li>
+      <li>Appli fermée ou téléphone en veille depuis un moment : rien n'arrive, mais le bandeau t'attend au retour.</li>
+    </ul>` },
   { id: 'adm', titre: 'Administration : demander et exiger', html: `
     <p>Si ton MJ tient l'administration de la table, tu ne vois plus tes PA : la page <b>Mes demandes</b> les remplace dans le portail.</p>
     <ul>
@@ -171,6 +178,14 @@ export const MANUEL_MJ = [
       <li>À l'invocation, le modificateur dû aux PA s'applique sans être montré au joueur : le seuil reste caché.</li>
     </ul>
     <p class="small muted">Le mode Libre permet toujours à un joueur de corriger sa fiche. Tous les joueurs doivent avoir la dernière version de l'appli.</p>` },
+  { id: 'notif', titre: 'Notifications', html: `
+    <ul>
+      <li>Quand un joueur ouvre ou relance un dossier, écrit à son contact ou dépose une demande, un <b>bandeau</b> s'affiche 8 secondes, dans tous les onglets. Touche-le pour y aller. Il attend si une fenêtre est ouverte (un jet, par exemple).</li>
+      <li>Quand tu avances la date, il signale aussi les dossiers arrivés.</li>
+      <li>Le <b>chiffre rouge</b> de l'onglet Joueurs compte tout ce qui t'attend à l'administration.</li>
+      <li>La cloche, en haut, règle le vibreur (Android), le son et l'affichage par le système.</li>
+      <li>Appli fermée ou téléphone en veille depuis un moment : rien n'arrive, mais le bandeau t'attend au retour.</li>
+    </ul>` },
   { id: 'scenarios', titre: 'Scénarios et scènes', html: `
     <ul>
       <li>Onglet <b>Scénarios</b> : synopsis, secrets du MJ, scènes (lieu, déroulement) et combats préparés. Tout fonctionne <b>sans connexion</b> et reste sur ton appareil.</li>
