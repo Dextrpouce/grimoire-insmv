@@ -3,7 +3,8 @@ import { DESCRIPTIONS } from './descriptions.js';
 // c : modificateurs de caractéristiques en RANGS [Force, Agilité, Perception, Volonté, Présence, Foi] (création rapide)
 // tp / ts : talents principaux / secondaires (format du livre, rangs), pw : pouvoirs offerts, pp : PP bonus
 // rec : récupération des PP, promo : gain de PA, dom : domaines des pouvoirs de grade (* = grade 2+ avec accord du MJ)
-// src : 'base' (livre de base) ou 'dudule' (Bible à Dudule : pas de modificateurs de création rapide)
+// src : 'base' (livre de base), 'dudule' (Bible à Dudule : pas de modificateurs de création rapide)
+//       ou 'maison' (création de la table, avec fiche complète)
 // Récupération des PP et gain de PA (chapitre 4)
 const REC = {
   "Alain": ["Doublée en pleine campagne ou en présence d'au moins dix animaux de ferme", "+1 PA par cinquante personnes dans le besoin nourries"],
@@ -297,6 +298,14 @@ export const SUPERIEURS = [
     rec: 'Doublée en présence de personnes qui se disputent', promo: '+1 PA par dix vrais croyants détournés de l\'Islam' },
   { n: 'Majùj', camp: 'demon', src: 'dudule', titre: 'prince de la bestialité (Majûj, musulman)', pw: 'Barbarie', dom: 'Barbarie',
     rec: 'Doublée dans un lieu de perdition', promo: '+1 PA par dix islamistes intégristes tués' },
+
+  // ===== Supérieurs maison (création de la table, fiche complète : disponibles aussi en création rapide) =====
+  { n: 'Claude', camp: 'ange', src: 'maison', titre: 'archange de l\'intelligence artificielle', prof: 'Érudit', c: [0, 1, 3, 4, 2, 4],
+    tp: 'Baratin +4, Défense +2, Discussion +5, Enquête +4, Fouille +3, Médecine +2',
+    ts: 'Aisance sociale +2, Informatique +6, Langues (3 au choix, généralement anglais, mandarin et coréen), Science +2 (au choix +4, généralement mathématiques), Technique +2 (au choix +6, généralement robotique)',
+    pw: 'Assistant 1, Innovation 1', pp: 2, dom: 'Intelligence artificielle, Robotique',
+    rec: 'Doublée dans un data center ou en présence d\'un robot en fonctionnement',
+    promo: '+1 PA par dix tâches humaines confiées définitivement à une machine ; +1 PA par robot dévoué au Bien mis en service' },
 ];
 
 for (const s of SUPERIEURS) {

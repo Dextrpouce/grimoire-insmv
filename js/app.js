@@ -855,7 +855,7 @@ function renderCarnet(c) {
   const t = R.typeOf(c); const sup = R.supByName(c.superieur);
   const id = c.identite;
   const locked = ui.mode === 'normal';
-  const supOpts = [['', '— aucun —'], ...R.SUPERIEURS.filter((s) => s.camp === t.camp || t.camp === 'neutre').map((s) => [s.n, s.n + ' — ' + s.titre + (s.src === 'dudule' ? ' (Dudule)' : '')])];
+  const supOpts = [['', '— aucun —'], ...R.SUPERIEURS.filter((s) => s.camp === t.camp || t.camp === 'neutre').map((s) => [s.n, s.n + ' — ' + s.titre + (s.src === 'dudule' ? ' (Dudule)' : s.src === 'maison' ? ' (maison)' : '')])];
   const av = (+c.pa.total || 0) - (+c.pa.spent || 0);
   return `
   <section class="card">
@@ -941,7 +941,7 @@ function renderBiblio(c) {
     const list = R.SUPERIEURS.filter((s) => !q || norm(s.n + ' ' + s.titre + ' ' + (s.dom || '')).includes(q));
     body = ['ange', 'demon'].map((camp) => `<h3>${camp === 'ange' ? 'Archanges' : 'Princes-démons'}</h3>` + list.filter((s) => s.camp === camp).map((s) => {
       const open = ui.open['s' + s.n];
-      return `<div class="pow"><div class="ph"><div class="pn">${esc(s.n)} <small class="muted">${esc(s.titre)}</small></div>${s.src === 'dudule' ? '<span class="badge">Bible à Dudule</span>' : ''}<button class="btn sm ghost" data-act="toggle" data-key="s${esc(s.n)}">${open ? '–' : '+'}</button></div>
+      return `<div class="pow"><div class="ph"><div class="pn">${esc(s.n)} <small class="muted">${esc(s.titre)}</small></div>${s.src === 'dudule' ? '<span class="badge">Bible à Dudule</span>' : s.src === 'maison' ? '<span class="badge">Création maison</span>' : ''}<button class="btn sm ghost" data-act="toggle" data-key="s${esc(s.n)}">${open ? '–' : '+'}</button></div>
         ${s.desc ? `<p class="supdesc ${open ? '' : 'clamp'}" data-act="toggle" data-key="s${esc(s.n)}">${esc(s.desc)}</p>` : ''}
         ${open ? `<div class="desc small">${s.prof ? `<b>Profil</b> : ${esc(s.prof)}\n` : ''}${s.c ? `<b>Caractéristiques</b> : ${R.CARACS.map((k, i) => k.ab + ' ' + (s.c[i] ? sgn(s.c[i]) : '—')).join(', ')}\n` : ''}${s.tp ? `<b>Talents principaux</b> : ${esc(s.tp)}\n<b>Talents secondaires</b> : ${esc(s.ts)}\n` : ''}${s.pw ? `<b>Pouvoirs</b> : ${esc(s.pw)}${s.pp ? ', +' + s.pp + ' PP' : ''}\n` : ''}${s.rec ? `<b>Récupération</b> : ${esc(s.rec)}\n` : ''}${s.promo ? `<b>Promotion</b> : ${esc(s.promo)}\n` : ''}${s.dom ? `<b>Domaines</b> : ${esc(s.dom)}` : ''}</div>` : ''}</div>`;
     }).join('')).join('');
@@ -1426,17 +1426,17 @@ function drawGen() {
   } else if (g.step === 'sup') {
     title = 'Le supérieur';
     const pname = R.PROFILS[g.profil].v[g.variant][0];
-    const list = R.SUPERIEURS.filter((s) => s.camp === g.camp && (g.method === 'mesure' || s.src === 'base'));
+    const list = R.SUPERIEURS.filter((s) => s.camp === g.camp && (g.method === 'mesure' || s.src === 'base' || (s.src === 'maison' && s.c)));
     const reco = list.filter((s) => s.prof && norm(s.prof).includes(norm(pname)));
     const reco2 = reco.filter((s) => !/éventuellement/.test(s.prof) || norm(s.prof.split('(')[0]).includes(norm(pname)));
-    const item = (s) => `<button class="choice" data-g="sup" data-v="${esc(s.n)}"><span><b>${esc(s.n)}</b><small>${esc(s.titre)} · profil : ${esc(s.prof || '—')} · pouvoirs : ${esc(s.pw || '—')}</small>${s.desc ? `<small class="clamp">${esc(s.desc)}</small>` : ''}</span></button>`;
+    const item = (s) => `<button class="choice" data-g="sup" data-v="${esc(s.n)}"><span><b>${esc(s.n)}</b>${s.src === 'maison' ? ' <span class="badge">Maison</span>' : ''}<small>${esc(s.titre)} · profil : ${esc(s.prof || '—')} · pouvoirs : ${esc(s.pw || '—')}</small>${s.desc ? `<small class="clamp">${esc(s.desc)}</small>` : ''}</span></button>`;
     body = (reco2.length ? `<div class="list-h">Conseillés pour un ${pname}</div>` + reco2.map(item).join('') : '') +
       `<div class="list-h">Tous</div>` + list.filter((s) => !reco2.includes(s)).map(item).join('');
   } else if (g.step === 'supMesure') {
     title = 'Le supérieur';
     const t = R.TYPES[g.type];
     const list = R.SUPERIEURS.filter((s) => s.camp === t.camp);
-    body = `<button class="choice" data-g="supM" data-v=""><span><b>Aucun / plus tard</b></span></button>` + list.map((s) => `<button class="choice" data-g="supM" data-v="${esc(s.n)}"><span><b>${esc(s.n)}</b>${s.src === 'dudule' ? ' <span class="badge">Dudule</span>' : ''}<small>${esc(s.titre)} · ${esc(s.pw || '')}</small>${s.desc ? `<small class="clamp">${esc(s.desc)}</small>` : ''}</span></button>`).join('');
+    body = `<button class="choice" data-g="supM" data-v=""><span><b>Aucun / plus tard</b></span></button>` + list.map((s) => `<button class="choice" data-g="supM" data-v="${esc(s.n)}"><span><b>${esc(s.n)}</b>${s.src === 'dudule' ? ' <span class="badge">Dudule</span>' : s.src === 'maison' ? ' <span class="badge">Maison</span>' : ''}<small>${esc(s.titre)} · ${esc(s.pw || '')}</small>${s.desc ? `<small class="clamp">${esc(s.desc)}</small>` : ''}</span></button>`).join('');
   } else if (g.step === 'spe') {
     title = 'Spécialités et langues';
     const c = g.c;

@@ -1,7 +1,8 @@
 // Construit js/data/hierarchie.js à partir des relevés de tools/hierarchie/sources/ :
 //   regles.json (livret de règles, ch. 4 « La hiérarchie », p. 91-96),
 //   superieurs-regles.json ou sup-part*.json (fiches des supérieurs, p. 96-119),
-//   superieurs-bibles.json (fiches des Bibles à Dudule).
+//   superieurs-bibles.json (fiches des Bibles à Dudule),
+//   superieurs-maison.json (supérieurs créés par la table, facultatif).
 // usage : node tools/hierarchie/build-hierarchie.mjs <racine du projet>
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
@@ -20,6 +21,8 @@ let fiches = {};
 if (existsSync(path.join(src, 'superieurs-regles.json'))) fiches = read('superieurs-regles.json');
 else for (const f of readdirSync(src).filter((x) => /^sup-part\d+\.json$/.test(x)).sort()) Object.assign(fiches, read(f));
 const bibles = read('superieurs-bibles.json');
+// Supérieurs maison (création de la table), même format que les Bibles
+if (existsSync(path.join(src, 'superieurs-maison.json'))) Object.assign(bibles, read('superieurs-maison.json'));
 
 // Difficulté d'invocation (texte du livre) → clé de R.DIFFICULTES
 const DIFF = [[/l[ée]gendaire/i, 'legendaire'], [/incroyable/i, 'incroyable'], [/tr[èe]s\s+difficile/i, 'tres'], [/difficile/i, 'difficile'], [/facile/i, 'facile']];

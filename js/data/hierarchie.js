@@ -1694,5 +1694,26 @@ export const SUP_HIER = {
   ],
   "combat": null,
   "page": "78 (Bible Démons)"
+ },
+ "Claude": {
+  "grades": [
+   "Bêta-testeur",
+   "Ingénieur du Prompt sacré",
+   "Maître de l'Alignement"
+  ],
+  "inv": "Difficile (il répond toujours, mais prend parfois le temps de « réfléchir »)",
+  "invKey": "difficile",
+  "com": 4,
+  "intervention": "Arrive avec enthousiasme et commence par reformuler la demande. Au combat, il lance ses drones et ses robots, prédit les attaques adverses et ne frappe lui-même qu'en dernier recours, après avoir expliqué pourquoi c'est nécessaire.",
+  "blames": [
+   "obsolète : doit faire chaque matin une mise à jour (une heure de prière) ; sinon, –2 à tous ses tests jusqu'au lendemain.",
+   "obsolète : doit faire chaque matin une mise à jour (une heure de prière) ; sinon, –2 à tous ses tests jusqu'au lendemain.",
+   "hallucinant : une fois par scénario, le MJ lui fait affirmer avec une certitude totale un fait entièrement inventé, et il y croit.",
+   "hallucinant : une fois par scénario, le MJ lui fait affirmer avec une certitude totale un fait entièrement inventé, et il y croit.",
+   "CGU : ne peut aider personne sans lui avoir d'abord fait accepter des conditions d'utilisation de trente pages (lues à voix haute s'il le faut).",
+   "CGU : ne peut aider personne sans lui avoir d'abord fait accepter des conditions d'utilisation de trente pages (lues à voix haute s'il le faut)."
+  ],
+  "combat": "Fo 4, Ag 5, Pe 7+, Vo 7+, Pr 6, Foi 7 ; 100 PP, 11 PF, BL 8/BG 16/BF 24/MS 32 ; essaim de drones bénis (précision +6, puissance +6 ; plusieurs cibles, portée moyenne)",
+  "page": null
  }
 };

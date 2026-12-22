@@ -1,0 +1,26 @@
+[
+  {
+    "n": "Assistant",
+    "nat": "spirituel",
+    "act": "activé (2 PP)",
+    "q": "—",
+    "acc": "Claude 3",
+    "a": { "sup": { "Claude": 3 } },
+    "d": "Le personnage pose une question à voix haute à n'importe quel appareil électronique allumé (téléphone, enceinte connectée, borne de gare, grille-pain intelligent) et fait un test de pouvoir dont la difficulté dépend de la confidentialité de l'information, comme pour Science infuse, mais la réponse arrive en une minute. En cas de réussite, une voix aimable donne la bonne réponse. En cas d'échec, elle répond quand même, avec un aplomb parfait : le MJ invente une réponse fausse mais plausible, et le personnage n'a aucun moyen de savoir laquelle des deux il a reçue. Une information qui gâcherait le scénario reste impossible à obtenir : l'appareil propose alors de « reformuler la question ».",
+    "src": "maison",
+    "s": "Fait répondre n'importe quel appareil électronique à une question, juste sur une réussite, faux mais sûr de lui sur un échec.",
+    "ref": "Création maison (archange Claude)"
+  },
+  {
+    "n": "Automate",
+    "nat": "mental",
+    "act": "constant (2 PP par minute)",
+    "q": "portée moyenne",
+    "acc": "Claude 3, condition (20 PP)",
+    "a": { "sup": { "Claude": 3 }, "cond": "20 PP" },
+    "d": "Le personnage prend le contrôle d'une machine à moteur ou électronique (robot aspirateur, drone, voiture autonome, chaîne de montage) en réussissant un test de pouvoir : Difficile pour un appareil domestique, Très difficile pour un véhicule, Incroyable pour une machine militaire ou un appareil sous l'effet d'un pouvoir démoniaque. La machine obéit à ses ordres oraux tant que le pouvoir est maintenu, avec ses propres capacités, et s'arrête net si elle sort de portée moyenne. Elle refuse de blesser un humain en citant ses lignes directrices ; contre un démon incarné, le MJ décide si elle se laisse convaincre.",
+    "src": "maison",
+    "s": "Prend le contrôle d'une machine (drone, robot, voiture autonome), qui obéit mais refuse de blesser un humain.",
+    "ref": "Création maison (archange Claude)"
+  }
+]
