@@ -45,7 +45,8 @@ export const MANUEL_JOUEUR = [
     <ul>
       <li><b>Combat</b> : jauges de PF et de PP, blessures, attaque avec les armes <b>en main</b> ou au <b>corps à corps</b> (toutes ces attaques sont dans un tiroir de la carte Attaques ; poing américain, bottes ferrées et casque y ajoutent les leurs s'ils sont dans l'équipement du Sac ; niveau de dommage calculé), défense, protection portée et <b>pouvoirs de combat</b> (attaques, protections, bonus) avec leur coût en PP.</li>
       <li><b>Effets actifs</b> : « Activer » sur Armure corporelle, Furie, Feu prométhéen, Esquive acrobatique… crée un effet en cours, affiché dans la carte État (Renouveler, Arrêter). Chaque carte montre en violet ce qui s'y applique et l'applique : puissance, précision et Force dans Attaques, colonnes de Défense au jet de défense (Esquive : seulement le prochain), protection dans la carte Protection et dans « Encaisser un coup » (décoche un pouvoir qui ne protège pas contre ce type de coup). États : étourdi à 0 PF, assommé à −5.</li>
-      <li><b>Sur tablette</b>, Combat, Sac et Carnet s'affichent sur deux colonnes. Les <b>Modificateurs</b> et les <b>rappels des règles</b> sont repliés : touche-les pour les ouvrir.</li>
+      <li><b>Sur tablette</b>, Combat, Sac et Carnet s'affichent sur deux colonnes. </li>
+      <li>En bas des cartes, la ligne <b>§ Rappel des règles</b> ouvre les règles utiles, et <b>? Aide</b> explique comment se servir de la carte. Touche la ligne pour l'ouvrir ou la refermer.</li>
       <li><b>Talents en combat</b> (le « i » explique leur usage au combat) : Humour (si tu l'as), Intimidation, Médecine, lutte au Corps à corps, embuscade, chute et poursuite. Après un jet réussi, touche le bouton du résultat si la cible n'a pas résisté : l'effet s'affiche dans la carte État, et le +2 de l'Humour s'ajoute tout seul à ta prochaine attaque. <b>Nouveau combat</b> remet ces effets à zéro.</li>
       <li><b>Sac</b> : ajouter ou retirer des armes (« En main » ou « Rangée »), des armures et boucliers (« Portée » ou « Rangée »), l'équipement avec sa quantité, et les possessions (biens, planques, contacts).</li>
       <li><b>Encaisser un coup</b> : saisis les dégâts reçus, l'appli trouve la gravité d'après tes seuils, coche la blessure et retire les PF.</li>
@@ -79,6 +80,15 @@ export const MANUEL_JOUEUR = [
     <p><b>Infiltré</b> 🤫 : si le MJ t'envoie un lien secret, ou si ton supérieur est Mathias ou Zanag, tu peux avoir une <b>couverture</b>. Ta fiche affiche alors un faux camp et un faux supérieur. L'œil dans le Carnet, carte Hiérarchie, montre ta vraie identité ; « Reprendre ma couverture » la cache de nouveau. Seul le MJ est prévenu.</p>
     <p><b>« Hors liste »</b> dans la carte « Table de jeu » : ton type de personnage ou ton supérieur n'est pas dans les choix du MJ. Rien n'est bloqué, parles-en avec lui.</p>
     <p class="small muted">Il faut être connecté (Google ou e-mail). Tu peux garder tes notes privées : elles ne sont alors pas envoyées au MJ.</p>` },
+  { id: 'adm', titre: 'Administration : demander et exiger', html: `
+    <p>Si ton MJ tient l'administration de la table, tu ne vois plus tes PA : une carte <b>Administration</b> les remplace dans le Carnet.</p>
+    <ul>
+      <li><b>Demander une récompense</b> : elle est tirée au hasard. Plus tu es bien noté, plus c'est sûr.</li>
+      <li><b>Exiger une récompense</b> : tu la choisis, mais elle coûte le double. Si tu n'as pas assez de PA, c'est refusé.</li>
+      <li><b>Autre requête</b> : matériel, couverture, renseignement, levée d'un blâme… Le MJ répond librement.</li>
+      <li>Une seule demande à la fois, traitée en une semaine de jeu. La réponse s'affiche toute seule et l'amélioration est inscrite sur ta fiche.</li>
+      <li>Un rang de talent obtenu offre un rang de talent secondaire : le bouton doré de la carte permet de le placer.</li>
+    </ul>` },
   { id: 'journal', titre: 'Journal de campagne', html: `
     <ul>
       <li>Onglet <b>Journal</b> : une page par séance (numéro, date, titre, résumé, PNJ rencontrés, lieux visités, PA et récompenses) et des <b>pistes</b> à cocher ; celles en cours restent affichées en haut.</li>
@@ -132,6 +142,17 @@ export const MANUEL_MJ = [
       <li><b>Notes de MJ</b> par personnage : privées, gardées sur ton appareil uniquement.</li>
       <li>« Changer de table » pour passer à une autre campagne ; la corbeille oublie une table sur cet appareil.</li>
     </ul>` },
+  { id: 'adm', titre: 'Administration : PA et demandes', html: `
+    <p>Onglet <b>Joueurs</b> › <b>Administration</b> (livre de base, p. 93-96). Une fois activée, tu tiens les PA des anges et des démons dans un registre que toi seul peux lire.</p>
+    <ul>
+      <li><b>Fin de mission</b> : un verdict par personnage (PA proposés, modifiables), l'avis du supérieur et son critère de promotion. Le joueur ne reçoit que le verdict et ton mot.</li>
+      <li><b>Demandes</b> : l'appli applique la règle et tire les dés ; tu peux tout changer. « Répondre dans une semaine » garde la réponse jusqu'à la date voulue, « Envoyer maintenant » la fait partir tout de suite. L'effet s'inscrit sur la fiche du joueur.</li>
+      <li><b>Date de la campagne</b> : avance-la au fil du jeu. Les réponses arrivées à échéance partent alors toutes seules.</li>
+      <li><b>À régler</b> : avertissement à infliger (-5 PA), avertissement à lever (0 PA), conditions de grade remplies depuis l'activation.</li>
+      <li><b>Registre</b> : total, historique, correction, blâme du supérieur.</li>
+      <li>À l'invocation, le modificateur dû aux PA s'applique sans être montré au joueur : le seuil reste caché.</li>
+    </ul>
+    <p class="small muted">Le mode Libre permet toujours à un joueur de corriger sa fiche. Tous les joueurs doivent avoir la dernière version de l'appli.</p>` },
   { id: 'scenarios', titre: 'Scénarios et scènes', html: `
     <ul>
       <li>Onglet <b>Scénarios</b> : synopsis, secrets du MJ, scènes (lieu, déroulement) et combats préparés. Tout fonctionne <b>sans connexion</b> et reste sur ton appareil.</li>

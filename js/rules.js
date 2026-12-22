@@ -608,7 +608,8 @@ export function gradeMax(c) {
   return { car: t.max.car, tal: t.max.tal, pow: t.max.pow, pp: t.max.pp };
 }
 
-export const paAvail = (c) => (+c.pa?.total || 0) - (+c.pa?.spent || 0);
+// À une table où le MJ tient l'administration (adm.js), le joueur n'a plus de PA à dépenser lui-même
+export const paAvail = (c) => (c.adm?.on ? 0 : (+c.pa?.total || 0) - (+c.pa?.spent || 0));
 
 // Devis d'un achat en PA : { cost, ok, free, capped (bloqué par le plafond du grade), label }
 export function progQuote(c, kind, key) {

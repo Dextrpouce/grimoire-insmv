@@ -253,7 +253,7 @@ export const HIERARCHIE = {
   ],
   "notes": "Les joueurs n'apprennent que le degré de réussite (catastrophe, échec, passable, bien, très bien), jamais le gain exact ni leur total de PA ; le MJ tient une feuille de route.",
   "demander": "Demande à l'administration, traitée en une semaine ; récompense tirée sur la table d66. Acceptée d'office si PA positifs (sauf veto du supérieur direct) ; sinon le MJ lance secrètement 1d6 : refusée si le résultat est inférieur au nombre de PA négatifs.",
-  "exiger": "Demande d'une récompense précise, traitée en une semaine, acceptée seulement si le total de PA dépasse le double du coût habituel (ex. +1 Force coûte 2 PA, il faut au moins 4 PA) ; pas de jet de dé.",
+  "exiger": "Demande d'une récompense précise, traitée en une semaine, sans jet de dé. Elle coûte le double du coût habituel, et n'est acceptée que si le total de PA le permet (ex. +1 rang de Force coûte 2 PA d'habitude, 4 PA s'il est exigé : il faut au moins 4 PA).",
   "table": [
    {
     "d": "11-13",

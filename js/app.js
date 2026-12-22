@@ -14,6 +14,7 @@ import { TALENT_FICHE } from './data/talents.js';
 import * as slot from './slot.js';
 import { applyJournalOp, logJournal, emptyJournal, jUid } from './journal.js';
 import { docImg } from './docstore.js';
+import * as ADM from './adm.js';
 
 // ---- Ordre de parution des livres (gamme INS/MV 4e, Siroz/Asmodée) ----
 // Livre de base fév. 2003 · Écran avr. 2003 · Fire & Ice sept. et nov. 2003 · Jésus Reviens ! janv. 2004 ·
@@ -258,12 +259,14 @@ const vue = (c) => (couvert(c) ? faux(c) : c);
 function render() {
   renderLater = false;
   docWatch(); // documents montrés par le MJ (joueur à une table)
+  if (ui.screen === 'perso') { const x = C(); jWatch(x?.table && store.configured ? x.table : null); } // journal et courrier de l'administration
   if (ui.screen === 'mj') { document.body.className = 'camp-mj'; $app.innerHTML = renderMJ(); if (ui.jSearch) filterJournal(); hydrateDocImgs(); keepScenePinned(); return; }
   const c = C();
   document.body.className = c ? 'camp-' + (R.typeOf(vue(c)).camp) : '';
   if (!c) { $app.innerHTML = renderHome(); return; }
   if (c.creation === 'crea') ui.mode = 'crea';
   else if (ui.mode === 'crea') ui.mode = 'normal';
+  if (ui.mode === 'prog' && admOn(c) && !c.secCredit) ui.mode = 'normal'; // plus de rang offert à placer
   const t = R.typeOf(vue(c));
   const sup = R.supByName(vue(c).superieur);
   const sub = [t.n + (t.tierName ? ' (' + t.tierName + ')' : ''), sup ? (t.camp === 'ange' ? 'de ' : 'de ') + sup.n : '', t.sup ? 'grade ' + (c.grade || 0) : ''].filter(Boolean).join(' · ');
@@ -312,8 +315,12 @@ function renderBudget(c) {
       <div class="small hint" style="margin-top:4px">Talents : ${b.talP} rang(s) principal(aux), ${b.talS} secondaire(s) — 1 PA = 1 principal + 1 secondaire offert.${t.note ? ' ' + esc(t.note) : ''}</div>
       <div class="row end" style="margin-top:6px"><button class="btn sm" data-act="crea-cancel">Abandonner</button><button class="btn sm pri" data-act="crea-done">${icon('check')} Terminer la création</button></div></div>`;
   }
+  if (ui.mode === 'prog' && admOn(c)) {
+    return `<div class="budget prog"><div class="bt">Rangs offerts <span class="spacer"></span> <b>${c.secCredit || 0}</b></div>
+      <div class="small">Chaque rang de talent obtenu offre un rang de talent secondaire : place-le avec un bouton doré « offert », ou dans une langue.</div></div>`;
+  }
   if (ui.mode === 'prog') {
-    const av = (+c.pa.total || 0) - (+c.pa.spent || 0);
+    const av = R.paAvail(c);
     return `<div class="budget prog"><div class="bt">Progression <span class="spacer"></span> PA disponibles <b>${av}</b>
       ${c.secCredit ? `<span class="small">+ ${c.secCredit} rang(s) secondaire(s) offert(s)</span>` : ''}</div>
       <div class="small">Boutons dorés : coût en PA. Limites du grade ${c.grade || 0} : caracs ${L(R.gradeMax(c).car)}, talents ${L(R.gradeMax(c).tal)}, pouvoirs ${L(R.gradeMax(c).pow)}, ${R.gradeMax(c).pp} PP.</div></div>`;
@@ -324,7 +331,7 @@ function renderBudget(c) {
 // ================= Conseiller de l'administration (mode PA) =================
 const ADV_TAG = { offert: ['★', 'Offert'], grade: ['▲', 'Grade'], superieur: ['✦', 'Supérieur'], rendement: ['⚖', 'Rendement'] };
 function renderAdvisor(c) {
-  if (ui.mode !== 'prog' || ui.tab !== 'fiche' && ui.tab !== 'pouvoirs') return '';
+  if (ui.mode !== 'prog' || admOn(c) || ui.tab !== 'fiche' && ui.tab !== 'pouvoirs') return '';
   const focus = c.paFocus || 'equilibre';
   const a = R.advise(c, { focus });
   const av = R.paAvail(c);
@@ -347,7 +354,7 @@ function renderAdvisor(c) {
     ${a.blocked.map((x) => row(x, 'blocked')).join('')}
     ${a.reserve ? `<div class="adv-note">⚠ <b>Réserve</b> : ${esc(a.reserve.txt)}</div>` : ''}
     ${a.goals ? `<div class="adv-note muted">Grade ${a.goals.next} : ${esc(a.goals.txt)}</div>` : ''}
-    <p class="small muted" style="margin:6px 0 0">Suggestions calculées d'après le supérieur, le grade et les effets réels de chaque achat. Rien n'est obligatoire : chaque achat s'annule depuis l'historique du carnet.</p>`}
+    ${rappel('conseil', `Suggestions calculées d'après le supérieur, le grade et les effets réels de chaque achat. Rien n'est obligatoire : chaque achat s'annule depuis l'historique du carnet.`, 'Aide')}`}
   </section>`;
 }
 function advPlanDialog(c, budget) {
@@ -384,8 +391,11 @@ function cols2(cartes, droite) {
   const col = (d) => `<div class="col">${cartes.map((h, i) => (droite.includes(i) === d && h.trim() ? `<div style="order:${i}">${h}</div>` : '')).join('')}</div>`;
   return `<div class="cols">${col(false)}${col(true)}</div>`;
 }
-// Rappel de règles replié sous un bouton
-const rappel = (key, html) => `<button class="rappel" data-act="toggle" data-key="r-${key}" aria-expanded="${!!ui.open['r-' + key]}">Rappel des règles<i class="rt-chev ${ui.open['r-' + key] ? 'open' : ''}">⌄</i></button>${ui.open['r-' + key] ? `<p class="small muted" style="margin:2px 0 0">${html}</p>` : ''}`;
+// Texte de règles (« Rappel des règles ») ou d'explication (« Aide ») : toujours la même ligne repliée, en bas de la carte
+function rappel(key, html, titre = 'Rappel des règles') {
+  const on = !!ui.open['r-' + key];
+  return `<div class="rappel ${on ? 'on' : ''}"><button data-act="toggle" data-key="r-${key}" aria-expanded="${on}"><span class="rappel-i">${titre === 'Aide' ? '?' : '§'}</span>${titre}<i class="rt-chev ${on ? 'open' : ''}">⌄</i></button>${on ? `<div class="rappel-t">${html}</div>` : ''}</div>`;
+}
 
 // ================= Fiche =================
 function pmButtons(kind, key, sub = '') {
@@ -395,7 +405,7 @@ function pmButtons(kind, key, sub = '') {
   }
   if (isProg()) {
     const q = progQuote(c, kind, key, sub);
-    if (!q) return '';
+    if (!q || (admOn(c) && !q.free)) return '';
     return `<span class="pm"><span class="cost">${q.label}</span><button class="gold" ${q.ok ? '' : 'disabled'} data-act="buy" data-k="${kind}" data-key="${esc(key)}" data-sub="${sub}">+</button></span>`;
   }
   return '';
@@ -529,7 +539,7 @@ function renderCombat(c) {
       <button class="btn sm" data-act="pf-full">PF au maximum</button>
       ${t.nopp ? '' : `<button class="btn sm" data-act="pp-1">+1 PP (6 h sans pouvoir)</button><button class="btn sm" data-act="pp-full">PP au maximum</button><button class="btn sm" data-act="pp-to-pf">1 PP → 1 PF</button>`}
     </div>
-    <p class="small muted" style="margin:8px 0 0">${t.camp === 'neutre' && c.chance ? 'Un humain à 0 PF est assommé (coma si blessures ouvertes) ; il récupère 1 PF par heure de repos.' : 'À 0 PF, l\'ange ou le démon est étourdi (il garde ses facultés mentales) ; à –5, assommé. Récupère 1 PF par minute.'}${R.supByName(vue(c).superieur)?.rec ? ' Récupération des PP : ' + esc(R.supByName(vue(c).superieur).rec) + '.' : ''}</p>
+    ${rappel('etat', `${t.camp === 'neutre' && c.chance ? 'Un humain à 0 PF est assommé (coma si blessures ouvertes) ; il récupère 1 PF par heure de repos.' : 'À 0 PF, l\'ange ou le démon est étourdi (il garde ses facultés mentales) ; à –5, assommé. Récupère 1 PF par minute.'}${R.supByName(vue(c).superieur)?.rec ? ' Récupération des PP : ' + esc(R.supByName(vue(c).superieur).rec) + '.' : ''}`)}
   </section>`, `
   <section class="card">
     <h2>Blessures</h2>
@@ -548,21 +558,21 @@ function renderCombat(c) {
     <h2>Attaques <span class="tag">Défense ${L(R.talentLevel(c, 'Défense'))}</span></h2>
     ${weapons || `<div class="empty">${stowed ? 'Aucune arme en main' : 'Aucune arme'}</div>`}
     <button class="tiroir" data-act="nues" data-v="${nuesOpen ? '' : '1'}" aria-expanded="${!!nuesOpen}"><b>Corps à corps</b> <small>coups, morsure, lutte… · ${L(R.talentLevel(c, 'Corps à corps'))}</small><i class="rt-chev ${nuesOpen ? 'open' : ''}">⌄</i></button>
-    ${nuesOpen ? nues + (bareFor(c).length < bareNames().length ? '<p class="small muted" style="margin:6px 0 0">Poing américain, bottes ferrées ou casque : ajoute-les à l’équipement du Sac pour débloquer leurs attaques.</p>' : '') : ''}
+    ${nuesOpen ? nues : ''}
     <div class="row" style="margin-top:8px">
       <button class="btn pri" data-act="defense">Se défendre</button>
       ${fxLine([...dfx.map((f) => `${esc(f.n)} : Défense ${sgn(f.v)}${f.once ? ' (prochain jet)' : ''}`), ...(supM ? [`Supériorité martiale : adversaires −${half(R.lvlInt(c.pouvoirs.find((x) => x.n === supM.n).r))} col. pour t’attaquer`] : [])])}
       <span class="spacer"></span>
       <button class="btn sm ghost" data-act="go-sac">${icon('bag')} ${stowed ? `${stowed} arme(s) rangée(s) · ` : ''}Gérer dans le Sac</button>
     </div>
-    ${rappel('att', `Attaque et défense : test résisté. Si la défense réussit, sa MR est retranchée à celle de l'attaquant ; le coup porte si la MR finale est positive ou nulle. <b>Niveau de dommage</b> = MR finale + puissance de l'arme (+ Force au contact) – protection.`)}
+    ${rappel('att', `Attaque et défense : test résisté. Si la défense réussit, sa MR est retranchée à celle de l'attaquant ; le coup porte si la MR finale est positive ou nulle. <b>Niveau de dommage</b> = MR finale + puissance de l'arme (+ Force au contact) – protection. <b>Poing américain, bottes ferrées, casque</b> : leurs attaques s’ajoutent au corps à corps s’ils sont dans l’équipement du Sac.`)}
   </section>`, renderCombatTalents(c), `
   <section class="card">
     <h2>Protection <span class="tag">${prot}${pfx.length ? ` + ${pfx.reduce((t2, f) => t2 + f.prot, 0)} (pouvoirs)` : ''}</span></h2>
     ${worn.length ? `<div class="small">${worn.map((x) => `<b>${esc(x.n)}</b> ${x.p}${x.q ? ` <span class="muted">(${esc(x.q)})</span>` : ''}`).join('<br>')}</div>` : (pfx.length ? '' : '<div class="empty">Aucune armure portée</div>')}
     ${fxLine(pfx.map((f) => `${esc(f.n)} : +${f.prot} contre les attaques ${esc(f.vs)}${f.note ? ' · ' + esc(f.note) : ''}`))}
-    <p class="small muted" style="margin:6px 0 0">Couverture partielle : ignorée sur un double ou un triple de l'attaquant ; importante : sur un triple.</p>
     <div class="row" style="margin-top:6px"><span class="spacer"></span><button class="btn sm ghost" data-act="go-sac">${icon('bag')} Armures dans le Sac</button></div>
+    ${rappel('prot', `Couverture partielle : ignorée sur un double ou un triple de l'attaquant ; importante : sur un triple.`)}
   </section>`, `
   ${combatPows.length ? `<section class="card">
     <h2>Pouvoirs de combat ${t.nopp ? '' : `<span class="tag">${c.ppCur} / ${ppm} PP</span>`}</h2>
@@ -573,12 +583,12 @@ function renderCombat(c) {
         ${!t.nopp && pp ? `<button class="btn sm pri" data-act="pow-use" data-i="${i}" title="Dépense les PP (et lance le test si le pouvoir en demande un)">Activer · ${pp} PP</button>` : ''}
         ${inv ? '' : `<button class="btn sm" data-act="pow-roll" data-i="${i}" title="Lance le test sans dépenser de PP">Test</button>`}</div>`;
     }).join('')}
-    <p class="small muted" style="margin-bottom:0">Tous les pouvoirs, avec leur description, sont dans l'onglet Pouvoirs.</p>
+    ${rappel('powcb', `Tous les pouvoirs, avec leur description, sont dans l'onglet Pouvoirs.`, 'Aide')}
   </section>` : ''}`, `
   <section class="card">
-    <h2><button class="h2-btn" data-act="toggle" data-key="modifs" aria-expanded="${!!ui.open.modifs}">Modificateurs<i class="rt-chev ${ui.open.modifs ? 'open' : ''}">⌄</i></button></h2>
-    ${ui.open.modifs ? `<table class="ref">${R.MODIFS_ATTAQUE.map(([a2, b]) => `<tr><td>${a2}</td><td>${b}</td></tr>`).join('')}</table>
-    <p class="small muted" style="margin-bottom:0">Main gauche (Ag 3) : +1 Combat, +1 Défense, –1 puissance. Deux armes (Fo 3) : +1 Combat, +1 puissance, –1 Défense. Arme à deux mains tenue à une main (Fo 4) : –1 puissance. Talent inférieur à 2 : une attaque tous les deux tours.</p>` : ''}
+    <h2>Modificateurs</h2>
+    ${rappel('modifs', `<table class="ref">${R.MODIFS_ATTAQUE.map(([a2, b]) => `<tr><td>${a2}</td><td>${b}</td></tr>`).join('')}</table>
+    <p>Main gauche (Ag 3) : +1 Combat, +1 Défense, –1 puissance. Deux armes (Fo 3) : +1 Combat, +1 puissance, –1 Défense. Arme à deux mains tenue à une main (Fo 4) : –1 puissance. Talent inférieur à 2 : une attaque tous les deux tours.</p>`)}
   </section>`], [2, 3, 5]);
 }
 // ---- Effets actifs des pouvoirs (texte des pouvoirs, livre de règles chap. 3) ----
@@ -763,13 +773,13 @@ function renderSac(c) {
     <h2>Armes <span class="tag">${c.armes.filter((w) => w.main !== false && !isBare(w)).length} en main</span></h2>
     ${weapons || '<div class="empty">Aucune arme</div>'}
     <div class="row" style="margin-top:8px"><button class="btn" data-act="weapon-add">${icon('plus')} Arme</button></div>
-    <p class="small muted" style="margin-bottom:0">Les armes <b>en main</b> sont proposées dans l'onglet Combat pour attaquer ; les autres restent rangées ici.</p>
+    ${rappel('armes', `Les armes <b>en main</b> sont proposées dans l'onglet Combat pour attaquer ; les autres restent rangées ici.`, 'Aide')}
   </section>`, `
   <section class="card">
     <h2>Armures et boucliers <span class="tag">protection portée : ${prot}</span></h2>
     ${armors || '<div class="empty">Aucune</div>'}
     <div class="row" style="margin-top:8px"><button class="btn" data-act="armor-add">${icon('plus')} Armure ou bouclier</button></div>
-    <p class="small muted" style="margin-bottom:0">Les protections <b>portées</b> sont retirées des dégâts dans l'onglet Combat. Force minimale non atteinte : −2 colonnes à toutes les actions physiques.</p>
+    ${rappel('armures', `Les protections <b>portées</b> sont retirées des dégâts dans l'onglet Combat. Force minimale non atteinte : −2 colonnes à toutes les actions physiques.`)}
   </section>`, `
   <section class="card">
     <h2>Équipement</h2>
@@ -859,8 +869,10 @@ function hierBlock(c, sup) {
 function invokeDialog(c) {
   const sup = R.supByName(c.superieur); const h = SUP_HIER[sup?.n]; if (!h?.invKey) return;
   if (c.chance) return toast('L\'invocation se fait avec la Foi : impossible avec la Chance');
-  const av = (+c.pa.total || 0) - (+c.pa.spent || 0); const g = +c.grade || 0;
-  const paMod = R.invocPaMod(av);
+  const av = R.paAvail(c); const g = +c.grade || 0;
+  const secret = admOn(c); // les PA sont tenus par le MJ : leur effet s'applique sans être montré
+  if (secret && admSt(c)?.mod?.[c.id] == null) return toast('Table pas encore jointe : le MJ tient tes PA, réessaie dans un instant');
+  const paMod = secret ? 0 : R.invocPaMod(av);
   const SIT = [['futile', 'Demande futile', -3], ['vie', 'Situation de vie ou de mort', 1], ['adv', 'Supérieur du camp adverse présent', 1],
     ['ennemi', 'Ennemi personnel du supérieur présent', 2], ['terre', 'Le supérieur est sur terre (et +2 à la MR)', -1], ['retry', 'Deuxième essai dans l\'heure', -4]];
   const LAST = [['', 'Jamais / plus d\'un an', 1], ['1', 'Moins d\'un mois', -4], ['6', 'Entre un et six mois', -2], ['12', 'Entre sept et douze mois', 0]];
@@ -868,7 +880,7 @@ function invokeDialog(c) {
   dialog(`Invoquer ${sup.n}`, `<p class="small" style="margin-top:0">Test de <b>Foi</b> (${L(c.car.foi)}) contre la difficulté <b>${esc(h.inv)}</b> (${diff.n}).</p>
     ${SIT.map(([k, n, m]) => `<label class="small" style="display:block"><input type="checkbox" data-inv="${k}" data-m="${m}"> ${esc(n)} (${sgn(m)})</label>`).join('')}
     <div class="field" style="margin-top:8px"><label>Dernière invocation réussie</label><select id="inv-last">${LAST.map(([k, n, m]) => `<option value="${m}">${esc(n)} (${sgn(m)})</option>`).join('')}</select></div>
-    <p class="small muted">Automatique : grade ${g} (${sgn(g)}), PA disponibles ${av} (${sgn(paMod)}).</p>`,
+    <p class="small muted">Automatique : grade ${g} (${sgn(g)}), ${secret ? 'avis de l’administration (secret)' : `PA disponibles ${av} (${sgn(paMod)})`}.</p>`,
   `<button class="btn" data-dact="close">Annuler</button><button class="btn pri" id="inv-go">Lancer le test</button>`);
   dlg.querySelector('#inv-go').onclick = () => {
     const boxes = [...dlg.querySelectorAll('[data-inv]:checked')];
@@ -880,7 +892,7 @@ function invokeDialog(c) {
       const row = HIERARCHIE.invocation.resultats.find((x) => { const m = String(x.mr).match(/^(\d+)(?:-(\d+)|\+)?/); return m && mr >= +m[1] && (x.mr.endsWith('+') || mr <= +(m[2] || m[1])); });
       return `${terre ? `MR ${mr} avec le bonus du supérieur sur terre. ` : ''}${esc(row?.effet || '')}${h.intervention ? `<br><i>${esc(h.intervention)}</i>` : ''}`;
     } });
-    rollState.diff = h.invKey; rollState.shift = shift; showRoll();
+    rollState.diff = h.invKey; rollState.shift = shift; if (secret) rollState.secret = admSt(c)?.mod?.[c.id] ?? 0; showRoll();
   };
 }
 function hierRulesDialog(c) {
@@ -971,14 +983,14 @@ function renderVie(c) {
   const done = qs.filter(([, v]) => v).length;
   return `${Q ? `<section class="card">
     <h2>${campIco(camp)} Questionnaire de vie privée <span class="tag">${done}/${qs.length}</span></h2>
-    <p class="small muted" style="margin-top:0">Ce que fait ton ${camp === 'ange' ? 'ange' : 'démon'} quand il n’est pas en mission. Choisis une réponse par question (touche-la de nouveau pour l’enlever). <i>${esc(Q.ref)}</i></p>
     <div class="lst">${qs.map(([x, v, i], j) => `${x.dep && j ? '' : `${j ? '</div>' : ''}<div>`}<div class="vie-q${x.dep ? ' sub' : ''}"><div class="vie-h">${esc(x.q)}</div>
       ${x.opts.map((o) => `<button class="choice vie-o${v === o.k ? ' on' : ''}" data-act="vie-pick" data-key="${camp}-${i}" data-v="${o.k}"><span><b>${o.k}.</b> ${esc(o.t)}</span></button>`).join('')}</div>`).join('')}${qs.length ? '</div>' : ''}</div>
+    ${rappel('vie', `Ce que fait ton ${camp === 'ange' ? 'ange' : 'démon'} quand il n’est pas en mission. Choisis une réponse par question (touche-la de nouveau pour l’enlever). <i>${esc(Q.ref)}</i>`, 'Aide')}
   </section>` : `<section class="card"><h2>Questionnaire de vie privée</h2><p class="small muted" style="margin:0">Le livre en propose un pour les anges et un pour les démons. Pour ton personnage, raconte sa vie privée dans le background ci-dessous.</p></section>`}
   <section class="card"><h2>Background</h2>
     <div class="grid" data-form="vie"><div class="field full"><label>Histoire du personnage, avant et depuis son incarnation</label>
       <textarea name="vie.bg" rows="10" placeholder="D’où il vient, ce qu’il a vécu, ses proches, ses secrets, ce qui le fait avancer…">${esc(c.vie?.bg || '')}</textarea></div></div>
-    <p class="small muted" style="margin-bottom:0">Visible du MJ quand ta fiche est partagée avec une table.</p>
+    ${rappel('bg', `Visible du MJ quand ta fiche est partagée avec une table.`, 'Aide')}
   </section>`;
 }
 // Carnet d'un infiltré sous couverture : la hiérarchie du faux camp, et un œil discret pour voir la vraie
@@ -997,7 +1009,7 @@ function couvForm(c) {
   return `<div class="couv-form"><h3>Couverture</h3>
     <div class="field"><label for="couv-sup">Je me fais passer pour ${i.faux === 'demon' ? 'un démon' : 'un ange'} de</label><select id="couv-sup"><option value="">— pas de couverture —</option>${supsCamp(i.faux).map((s) => `<option ${c.couverture?.superieur === s.n ? 'selected' : ''} value="${esc(s.n)}">${esc(s.n)} — ${esc(s.titre)}</option>`).join('')}</select></div>
     ${infiltre(c) && c.creation !== 'crea' ? '<button class="btn pri" data-act="couv-on">Reprendre ma couverture</button>' : ''}
-    <p class="small muted">Sous couverture, ta fiche affiche ce faux camp et ce faux supérieur : couleurs, en-tête, Carnet, liste des personnages, impression. Pour revoir ta vraie identité, touche l'œil dans le Carnet, carte Hiérarchie. Seul ton MJ est prévenu.</p></div>`;
+    ${rappel('couv', `Sous couverture, ta fiche affiche ce faux camp et ce faux supérieur : couleurs, en-tête, Carnet, liste des personnages, impression. Pour revoir ta vraie identité, touche l'œil dans le Carnet, carte Hiérarchie. Seul ton MJ est prévenu.`, 'Aide')}</div>`;
 }
 function renderCarnet(c) {
   const cv = couvert(c);
@@ -1005,7 +1017,7 @@ function renderCarnet(c) {
   const id = c.identite;
   const locked = ui.mode === 'normal';
   const supOpts = [['', '— aucun —'], ...R.SUPERIEURS.filter((s) => s.camp === t.camp || t.camp === 'neutre').map((s) => [s.n, s.n + ' — ' + s.titre + (s.src === 'dudule' ? ' (Dudule)' : s.src === 'maison' ? ' (maison)' : '')])];
-  const av = (+c.pa.total || 0) - (+c.pa.spent || 0);
+  const av = R.paAvail(c);
   return cols2([`
   <section class="card">
     <h2>Identité</h2>
@@ -1040,11 +1052,10 @@ function renderCarnet(c) {
       ${sup.pw ? `<b>Pouvoirs de base</b> : ${esc(sup.pw)}` : ''}
       ${sup.avantage ? `<br><b>Avantage</b> : ${esc(sup.avantage)}` : ''}
     </div>${t.sup ? hierBlock(c, sup) : ''}` : ''}
-    ${t.sup ? `<p class="small muted">${esc(R.GRADES[c.grade || 0].txt)}</p>` : ''}
-    ${t.note ? `<p class="small muted">${esc(t.note)}</p>` : ''}
     ${couvForm(c)}
+    ${t.sup || t.note ? rappel('nature', [t.sup && R.GRADES[c.grade || 0].txt, t.note].filter(Boolean).map((x) => `<p>${esc(x)}</p>`).join('')) : ''}
   </section>`}`, `
-  ${t.sup || t.camp !== 'neutre' || true ? `<section class="card">
+  ${admOn(c) ? renderAdmCard(c) : `<section class="card">
     <h2>Points d'administration <span class="tag">${av} disponibles</span></h2>
     <div class="annexes"><span class="pill">Gagnés <b>${c.pa.total || 0}</b></span><span class="pill light">Dépensés <b>${c.pa.spent || 0}</b></span></div>
     <div class="row" style="margin-top:8px"><input class="inp" style="max-width:90px" type="number" id="pa-gain" placeholder="PA"><input class="inp" style="flex:1;min-width:140px" id="pa-why" placeholder="Mission, raison…"><button class="btn pri" data-act="pa-gain">Ajouter</button></div>
@@ -1053,19 +1064,19 @@ function renderCarnet(c) {
       return `<div class="trow small"><div class="tn">${esc(e.label)} <span class="muted">${new Date(e.t).toLocaleDateString('fr-FR')}</span></div><b>${e.gain ? '+' + e.gain : '–' + e.cost}</b>${i === c.pa.log.length - 1 ? `<button class="ibtn" style="width:30px;height:30px" data-act="pa-undo" title="Annuler">${icon('undo')}</button>` : ''}</div>`;
     }).join('')}` : ''}
     ${t.sup ? `<div class="row" style="margin-top:8px"><button class="btn sm" data-act="hier-reward">Récompense de l'administration (d66)</button></div>` : ''}
-    <p class="small muted" style="margin-bottom:0">L'administration ne communique jamais le total de PA : c'est le MJ qui les distribue. Passer en mode « PA » (bouton en haut) pour les dépenser.</p>
-  </section>` : ''}`, renderTableCard(c), `
+    ${rappel('pa', `L'administration ne communique jamais le total de PA : c'est le MJ qui les distribue. Passer en mode « PA » (bouton en haut) pour les dépenser.`)}
+  </section>`}`, renderTableCard(c), `
   <section class="card">
     <h2>Limitations</h2>
     ${c.limitations.map((l, i) => `<div class="trow"><div class="tn"><span class="badge ${l.k === 'Blâme' ? 'no' : ''}">${esc(l.k)}</span> ${esc(l.txt)}</div><button class="ibtn" style="width:30px;height:30px" data-act="lim-del" data-i="${i}">${icon('x')}</button></div>`).join('') || '<div class="empty">Aucune</div>'}
     <div class="row" style="margin-top:8px"><select class="inp" id="lim-k" style="max-width:150px"><option>Avertissement</option><option>Blâme</option><option>Mesure disciplinaire</option></select><input class="inp" id="lim-txt" style="flex:1;min-width:140px" placeholder="Description"><button class="btn" data-act="lim-add">Ajouter</button></div>
-    ${t.sup ? `<div class="row" style="margin-top:8px"><button class="btn sm" data-act="hier-avert">Tirer un avertissement (d66)</button>${sup && SUP_HIER[sup.n]?.blames ? `<button class="btn sm" data-act="hier-blame">Tirer un blâme de ${esc(sup.n)} (d6)</button>` : ''}</div>
-    <p class="small muted" style="margin-bottom:0">Avertissement dès que le total de PA tombe à –5 (retiré quand il remonte à 0) ; blâme infligé par le supérieur pour une grosse faute, jusqu'à ce que le personnage fasse amende honorable.</p>` : ''}
+    ${t.sup ? `${admOn(c) ? '' : `<div class="row" style="margin-top:8px"><button class="btn sm" data-act="hier-avert">Tirer un avertissement (d66)</button>${sup && SUP_HIER[sup.n]?.blames ? `<button class="btn sm" data-act="hier-blame">Tirer un blâme de ${esc(sup.n)} (d6)</button>` : ''}</div>`}
+    ${rappel('lim', `Avertissement dès que le total de PA tombe à –5 (retiré quand il remonte à 0) ; blâme infligé par le supérieur pour une grosse faute, jusqu'à ce que le personnage fasse amende honorable.`)}` : ''}
   </section>`, `
   <section class="card">
     <h2>Notes</h2>
     <div class="grid" data-form="id">${F.area('notes', 'Notes', c.notes)}</div>
-    <p class="small muted" style="margin-bottom:0">Possessions, armes, armures et équipement : onglet <b data-act="go-sac" style="cursor:pointer;text-decoration:underline">Sac</b>.</p>
+    ${rappel('notes', `Possessions, armes, armures et équipement : onglet <b data-act="go-sac" style="cursor:pointer;text-decoration:underline">Sac</b>.`, 'Aide')}
   </section>`], [1, 4]);
 }
 
@@ -1259,7 +1270,7 @@ function showRoll() {
     // Avec le bandit manchot, le bandeau de la machine dit déjà Réussite ou Échec
     out = (out || `<div class="dice">${res.dice.map((d, i) => `<div class="die roll ${['', 'd2', 'u'][i]}">${d}</div>`).join('')}</div>
       <div class="verdict ${cls}">${res.divin === 'unique' ? '111 — Dieu s\'en mêle ! ' : res.divin === 'bete' ? '666 — le Nombre de la Bête ! ' : ''}${res.ok ? 'Réussite' : 'Échec'}</div>`) + `
-      <div class="vsub">Résultat ${res.res} / seuil ${res.seuil ?? '×'} · RU ${res.ru}${res.triple ? ' · TRIPLE' : res.double ? ' · double' : ''}</div>
+      <div class="vsub">Résultat ${res.res} / seuil ${s.secret != null ? 'secret' : res.seuil ?? '×'} · RU ${res.ru}${res.triple ? ' · TRIPLE' : res.double ? ' · double' : ''}</div>
       <div class="vsub" style="color:#fff;font-size:17px;margin-top:4px">${res.ok ? `MR <b>${res.mr}</b> — ${R.MR_TXT(res.mr)}` : R.ECHEC_TXT(res.ru)}</div>
       ${res.ok && s.after ? `<div class="vsub" style="margin-top:6px">${s.after(res)}</div>` : ''}`;
   }
@@ -1295,7 +1306,7 @@ function showRoll() {
     ${out}
   </div>
   <div class="dlg-f rt-foot">
-    <div class="rt-seuil"><small>Seuil</small><b>${seuilInfo ?? '×'}</b></div>
+    <div class="rt-seuil"><small>Seuil</small><b>${s.secret != null ? '?' : seuilInfo ?? '×'}</b></div>
     <span class="rt-detail">Base ${base ?? '×'} · Mod ${sgn(s.shift + s.prec + sitShift(s) + fxShift(s) + (s.wound ? wm : 0))} · Risque ${s.risk}</span>
     ${slot.slotOn() ? '' : `<button class="btn pri" data-ract="go">${icon('die')} Lancer d66+6</button>`}
   </div>`;
@@ -1305,7 +1316,8 @@ function doRoll() {
   const s = rollState; const c = s.char || C() || NOBODY;
   const malus = s.wound ? R.woundMalus(c) : 0;
   const diff = R.DIFFICULTES.find((d) => d.k === s.diff);
-  const totalShift = (diff.s || 0) + s.shift + s.prec + malus + sitShift(s) + fxShift(s);
+  let totalShift = (diff.s || 0) + s.shift + s.prec + malus + sitShift(s) + fxShift(s);
+  if (s.secret) totalShift += s.secret; // avis de l'administration sur une invocation
   let seuil, eff;
   if (s.opp) { seuil = R.seuilOppose(s.r + s.shift + s.prec + malus - s.oppR, s.risk); eff = s.r + s.shift + s.prec + malus; }
   else if (s.diff === 'triviale') { seuil = 66; eff = s.r; }
@@ -1477,7 +1489,8 @@ function addPowerDialog() {
     const np = { n: p.n, r: inv ? 0 : 2 };
     if (isProg()) {
       const cost = R.powerUnitCost(c, p) * (inv ? 1 : 2);
-      const av = (+c.pa.total || 0) - (+c.pa.spent || 0);
+      const av = R.paAvail(c);
+      if (admOn(c)) return toast('Un nouveau pouvoir se demande à l’administration (Carnet)');
       if (cost > av) return toast(`Il faut ${cost} PA (${av} disponibles)`);
       c.pouvoirs.push(np);
       c.pa.spent += cost; c.pa.log.push({ t: Date.now(), cost, kind: 'newpow', key: c.pouvoirs.length - 1, label: `Nouveau pouvoir : ${p.n}` });
@@ -2053,7 +2066,7 @@ function renderTableCard(c) {
       <label class="small"><input type="checkbox" data-act="table-private" ${c.notesPrivees ? 'checked' : ''}> Ne pas montrer mes notes au MJ</label>
       <div class="row" style="margin-top:8px"><button class="btn sm" data-act="table-push">Envoyer maintenant</button><button class="btn sm danger" data-act="table-stop">Arrêter le partage</button></div>`
     : `<div class="row"><input class="inp" id="table-code" style="max-width:170px;text-transform:uppercase" placeholder="Code de la table" autocomplete="off"><button class="btn pri" data-act="table-share">Partager ma fiche</button></div>`}
-    <p class="small muted" style="margin-bottom:0">Le MJ voit ta fiche en lecture seule (caractéristiques, talents, pouvoirs, PF, PP, blessures…) ; elle se met à jour toute seule quelques secondes après chaque modification.</p>
+    ${rappel('table', `Le MJ voit ta fiche en lecture seule (caractéristiques, talents, pouvoirs, PF, PP, blessures…) ; elle se met à jour toute seule quelques secondes après chaque modification.`, 'Aide')}
   </section>`;
 }
 
@@ -2124,7 +2137,7 @@ function renderMJ() {
     <button class="ibtn" data-act="help" data-v="mj" title="Manuel du maître de jeu">${icon('help')}</button>
     <button class="ibtn" data-act="freeroll" title="Lancer les dés">${icon('die')}</button>
   </header>
-  <main>${body}</main>
+  <main class="large">${body}</main>
   <nav class="tabs">${MJ_SECS.map(([k, l, ic]) => `<button class="${ui.mjSec === k ? 'on' : ''}" data-act="mj-sec" data-v="${k}">${icon(ic)}${l}</button>`).join('')}</nav>`;
 }
 // ---- Tables aléatoires du MJ (js/data/tables-mj.js) ----
@@ -2182,7 +2195,7 @@ function renderScenTables(s) {
     ${book.map((t) => aleaCard(t)).join('')}
     ${mine.map((t) => aleaCard(t, `<button class="btn sm ghost" data-act="sc-tab-del" data-key="${esc(t.id)}">Retirer</button>`)).join('')}
     <div class="row"><button class="btn sm" data-act="sc-tab-add">${icon('plus')} Ajouter une table</button></div>
-    ${book.length ? '<p class="small muted" style="margin-bottom:0">Les tables écrites pour ce scénario sont reliées automatiquement.</p>' : ''}</section>`;
+    ${book.length ? rappel('sctab', 'Les tables écrites pour ce scénario sont reliées automatiquement.', 'Aide') : ''}</section>`;
 }
 function sceneTables(s, sc) {
   const l = (sc.tables || []).map(tableById).filter(Boolean); if (!l.length) return '';
@@ -2230,10 +2243,10 @@ function renderAlea() {
     <div class="row"><input class="inp" id="alea-q" placeholder="Rechercher une table…" value="${esc(ui.aleaQ || '')}" style="flex:1;min-width:160px">
       <select class="inp" id="alea-camp" style="max-width:150px">${[['', 'Tous les camps'], ['ange', 'Anges'], ['demon', 'Démons'], ['tiers', 'Troisième Force']].map(([v, l]) => `<option value="${v}" ${camp === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     <div class="seg" style="margin-top:8px">${[['gen', `Générales (${TABLES_MJ.length - nScen})`], ['scen', `Propres aux scénarios (${nScen})`], ['tout', 'Toutes']].map(([k, l]) => `<button class="${kind === k ? 'on' : ''}" data-act="mj-alea-kind" data-v="${k}">${l}</button>`).join('')}</div>
-    <p class="small muted" style="margin-bottom:0">Tables relevées dans les livres. Les tables propres à un scénario apparaissent aussi d’elles-mêmes dans ce scénario. Le résultat peut être noté dans le journal de la campagne (onglet « Choix des joueurs »).</p></section>
+    ${rappel('alea', `Tables relevées dans les livres. Les tables propres à un scénario apparaissent aussi d’elles-mêmes dans ce scénario. Le résultat peut être noté dans le journal de la campagne (onglet « Choix des joueurs »).`, 'Aide')}</section>
     ${groups.map((g) => `<section class="card"><h2>${esc(g)}</h2>
       ${g === supTables[0]?.groupe ? `<div class="row" style="margin-bottom:8px"><select class="inp" id="alea-sup">${supTables.map((t) => `<option ${t.sup === supSel ? 'selected' : ''}>${esc(t.sup)}</option>`).join('')}</select></div>${supTables.filter((t) => t.sup === supSel).map((t) => aleaCard(t)).join('')}` : ''}
-      ${list.filter((t) => t.groupe === g).map((t) => aleaCard(t)).join('')}</section>`).join('') || '<section class="card"><div class="empty">Aucune table</div></section>'}`;
+      <div class="lst">${list.filter((t) => t.groupe === g).map((t) => aleaCard(t)).join('')}</div></section>`).join('') || '<section class="card"><div class="empty">Aucune table</div></section>'}`;
 }
 function renderMJTables() {
   return `<section class="card">
@@ -2244,7 +2257,7 @@ function renderMJTables() {
     <div class="row"><input class="inp" id="mj-name" placeholder="Nom de la campagne ou du groupe" style="flex:1;min-width:160px"><button class="btn pri" data-act="mj-create">${icon('plus')} Créer</button></div>
     <h3>Retrouver une table sur cet appareil</h3>
     <div class="row"><input class="inp" id="mj-code" placeholder="Code" style="max-width:150px;text-transform:uppercase"><button class="btn" data-act="mj-add">Ajouter</button></div>
-    <p class="small muted" style="margin-bottom:0">Crée une table et donne son code (ou le lien d’invitation) à tes joueurs : « Rejoindre une table avec un code » les mène à la création de leur personnage, avec les types et supérieurs que tu autorises. Leurs fiches apparaissent alors ici et se mettent à jour en direct. Chacun doit être connecté (compte Google ou e-mail).</p>
+    ${rappel('tables', `Crée une table et donne son code (ou le lien d’invitation) à tes joueurs : « Rejoindre une table avec un code » les mène à la création de leur personnage, avec les types et supérieurs que tu autorises. Leurs fiches apparaissent alors ici et se mettent à jour en direct. Chacun doit être connecté (compte Google ou e-mail).`, 'Aide')}
   </section>`;
 }
 function mjBar(cur, max, cls = '') {
@@ -2336,14 +2349,13 @@ function renderMJVie(list) {
       }).join('') || '<div class="empty">Aucune réponse pour l’instant</div>'}</section>`;
   };
   const bgs = list.filter((x) => x.c.vie?.bg);
-  return `<section class="card">
+  return cols2([`<section class="card">
       <h2>Vie privée</h2>
       <input class="inp" id="vie-q" placeholder="Rechercher dans les réponses et les backgrounds (famille, patron, police…)" value="${esc(ui.vieQ || '')}">
       ${q ? `<div class="vie-found" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">${found.length ? found.map((x) => `<span class="pj">${crest(x.c)} ${esc(nm(x))}</span>`).join(' ') : '<span class="small muted">Aucun PJ ne correspond</span>'}</div>` : ''}
-      <p class="small muted" style="margin-bottom:0">Les joueurs remplissent l’onglet <b>Vie privée</b> de leur fiche. Ici, leurs réponses sont regroupées avec une idée d’accroche pour chacune : « Noter » la met au journal de la campagne, rattachée aux PJ concernés.${empty.length ? ` Pas encore rempli : ${esc(empty.map(nm).join(', '))}.` : ''}</p>
-    </section>
-    ${camps.map(block).join('')}
-    ${bgs.length ? `<section class="card"><h2>Backgrounds</h2>${bgs.map((x) => `<details class="vie-bg"><summary>${crest(x.c)} <b>${esc(nm(x))}</b></summary><p class="small" style="white-space:pre-line">${esc(x.c.vie.bg)}</p></details>`).join('')}</section>` : ''}`;
+      ${empty.length ? `<p class="small" style="margin:8px 0 0"><b>Pas encore rempli</b> : ${esc(empty.map(nm).join(', '))}</p>` : ''}
+      ${rappel('viemj', `Les joueurs remplissent l’onglet <b>Vie privée</b> de leur fiche. Ici, leurs réponses sont regroupées avec une idée d’accroche pour chacune : « Noter » la met au journal de la campagne, rattachée aux PJ concernés.`, 'Aide')}
+    </section>`, ...camps.map(block), `${bgs.length ? `<section class="card"><h2>Backgrounds</h2>${bgs.map((x) => `<details class="vie-bg"><summary>${crest(x.c)} <b>${esc(nm(x))}</b></summary><p class="small" style="white-space:pre-line">${esc(x.c.vie.bg)}</p></details>`).join('')}</section>` : ''}`], [camps.length > 1 ? 2 : 1]);
 }
 function renderMJTable() {
   const t = table.current;
@@ -2354,23 +2366,24 @@ function renderMJTable() {
   const list = table.characters();
   const sel = list.find((x) => x.id === ui.mjChar);
   if (ui.mjTab === 'fiche' && !sel) ui.mjTab = 'vue';
-  const tabs = [['vue', 'Vue d\'ensemble'], ['comp', 'Comparatif'], ['vie', 'Vie privée'], ...(sel ? [['fiche', sel.c.nom || 'Fiche']] : [])];
+  const tabs = [['vue', 'Vue d\'ensemble'], ['comp', 'Comparatif'], ['vie', 'Vie privée'], ['adm', `Administration${admCount() ? ` (${admCount()})` : ''}`], ...(sel ? [['fiche', sel.c.nom || 'Fiche']] : [])];
   let body;
-  if (!list.length) body = `<section class="card"><div class="empty">Aucune fiche partagée pour l'instant.</div><p class="small muted">Donne le code <b class="type">${esc(t.id)}</b> à tes joueurs, ou envoie-leur le lien d’invitation : ils touchent « Rejoindre une table avec un code » et créent leur personnage.</p></section>`;
+  if (ui.mjTab === 'adm') body = renderAdm();
+  else if (!list.length) body = `<section class="card"><div class="empty">Aucune fiche partagée pour l'instant.</div><p class="small muted">Donne le code <b class="type">${esc(t.id)}</b> à tes joueurs, ou envoie-leur le lien d’invitation : ils touchent « Rejoindre une table avec un code » et créent leur personnage.</p></section>`;
   else if (ui.mjTab === 'comp') body = renderMJComp(list);
   else if (ui.mjTab === 'vie') body = renderMJVie(list);
   else if (ui.mjTab === 'fiche') body = renderMJFiche(sel);
-  else body = list.map(renderMJCard).join('');
-  return `<section class="card dark">
+  else body = `<div class="lst pjs">${list.map(renderMJCard).join('')}</div>`;
+  return `<div class="lst"><section class="card dark">
       <div class="row"><div style="flex:1"><div class="small muted d">Code à donner aux joueurs</div><div class="type" style="font-size:28px;letter-spacing:.15em">${esc(t.id)}</div></div>
         <button class="btn sm" data-act="mj-copy">Copier le code</button><button class="btn sm pri" data-act="mj-link">Copier le lien d’invitation</button><button class="btn sm" data-act="mj-close">Changer de table</button></div>
       <div class="small muted d" style="margin-top:4px">${list.length} fiche(s) partagée(s) · mise à jour ${esc(ago(t.updatedAt))}${table.error ? ' · ⚠ ' + esc(table.error) : ''}</div>
       <div class="field" style="margin:10px 0 0"><label class="d">Camp de la table ${campIco(tableCamp())}</label><select id="mj-camp">
         <option value="" ${table.camp() ? '' : 'selected'}>Automatique${autoCamp() ? ` : ${esc(campLabel(autoCamp()))}` : ' (d’après les fiches)'}</option>
-        ${CAMPS.map(([k, l]) => `<option value="${k}" ${table.camp() === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
-        <div class="small muted d" style="margin-top:4px">Les scénarios des livres et les tables aléatoires proposés se limitent à ce camp.</div></div>
+        ${CAMPS.map(([k, l]) => `<option value="${k}" ${table.camp() === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
+      ${rappel('camp', 'Les scénarios des livres et les tables aléatoires proposés se limitent au camp de la table.', 'Aide')}
     </section>
-    ${ui.mjTab === 'vue' ? renderMJCrea(t) : ''}
+    ${ui.mjTab === 'vue' ? renderMJCrea(t) : ''}</div>
     <div class="seg" style="margin-bottom:10px">${tabs.map(([k, l]) => `<button class="${ui.mjTab === k ? 'on' : ''}" data-act="mj-tab" data-v="${k}">${esc(l)}</button>`).join('')}</div>
     ${body}`;
 }
@@ -2472,15 +2485,15 @@ function renderMJComp(list) {
         return `<td><button class="cell" data-act="mj-roll" data-id="${esc(x.id)}" data-k="${k}" data-key="${esc(key)}">${L(v)}</button></td>`;
       }).join('')}<td>${c.pfCur ?? a.pf}/${a.pf}</td><td>${R.typeOf(c).nopp ? '—' : `${c.ppCur ?? R.ppMax(c)}/${R.ppMax(c)}`}</td><td>${R.woundMalus(c) || ''}</td></tr>`;
     }).join('')}</table></div>
-    <p class="small muted" style="margin-bottom:0">Règle du grand secret : le MJ peut lancer lui-même les tests de Perception, Fouille ou Sixième sens sans que les joueurs connaissent le résultat.</p></section>`;
+    ${rappel('secret', `Règle du grand secret : le MJ peut lancer lui-même les tests de Perception, Fouille ou Sixième sens sans que les joueurs connaissent le résultat.`)}</section>`;
 }
 function renderMJFiche(x) {
   const c = x.c; const a = R.annexes(c); const ty = R.typeOf(c); const sup = R.supByName(c.superieur); const ppm = R.ppMax(c);
   const id = c.identite || {};
   const roll = (kind, key, label, val) => `<button class="pill light" data-act="mj-roll" data-id="${esc(x.id)}" data-k="${kind}" data-key="${esc(key)}">${esc(label)} <b>${val}</b></button>`;
   const talents = R.TALENTS.filter((t) => t.kind !== 'm' && t.kind !== 'lang' && (t.cat === 'p' || c.tal[t.n]));
-  const av = (+c.pa?.total || 0) - (+c.pa?.spent || 0);
-  return `
+  const av = R.paAvail(c); const adm = !!table.current?.state?.adm?.on && ADM.admType(c);
+  return cols2([`
   <section class="card">
     <h2>${esc(c.nom || 'Sans nom')} <span class="tag">${esc(x.player || '')} · ${esc(ago(x.updatedAt))}</span></h2>
     <div class="small">${esc(supLine(c))}${horsListeTag(c)}${sup ? ` — <i>${esc(sup.titre)}</i>` : ''}</div>
@@ -2488,8 +2501,8 @@ function renderMJFiche(x) {
     ${id.apparence ? `<p class="small" style="white-space:pre-line">${esc(id.apparence)}</p>` : ''}
     ${vieAnswers(c).some(([, v]) => v) ? `<div class="small" style="margin-top:6px"><b>Vie privée</b> : ${esc(vieAnswers(c).filter(([, v]) => v).map(([x, v]) => `${x.q} : ${x.opts.find((o) => o.k === v)?.t || v}`).join(' · '))}</div>` : ''}
     ${c.vie?.bg ? `<details class="small" style="margin-top:6px"><summary><b>Background</b></summary><p style="white-space:pre-line;margin:4px 0 0">${esc(c.vie.bg)}</p></details>` : ''}
-    ${ty.sup ? `<div class="small" style="margin-top:6px">PA : <b>${c.pa?.total || 0}</b> gagnés, <b>${av}</b> disponibles${sup?.rec ? ` · Récupération : ${esc(sup.rec)}` : ''}</div>` : ''}
-  </section>
+    ${ty.sup ? `<div class="small" style="margin-top:6px">PA : ${adm ? (table.reg ? `<b>${ADM.paOf(table.reg, x.id, c)}</b> au registre` : 'registre en cours de chargement') : `<b>${c.pa?.total || 0}</b> gagnés, <b>${av}</b> disponibles`}${sup?.rec ? ` · Récupération : ${esc(sup.rec)}` : ''}</div>` : ''}
+  </section>`, `
   <section class="card">
     <h2>Caractéristiques</h2>
     <div class="annexes">${R.CARACS.map((k) => roll('car', k.k, R.caracName(c, k.k), L(c.car[k.k]))).join('')}</div>
@@ -2497,7 +2510,7 @@ function renderMJFiche(x) {
     <div class="seuils" style="margin-top:8px"><div>BL<b>${a.bl}</b></div><div>BG<b>${a.bg}</b></div><div>BF<b>${a.bf}</b></div><div>MS<b>${a.ms}</b></div></div>
     <h3>Blessures</h3>
     ${c.blessures.map((b) => `<div class="wound"><span class="g ${b.g}">${b.g}</span><div class="tn">${R.BLESSURES[b.g].n} ${b.note ? '<small class="muted">' + esc(b.note) + '</small>' : ''}<br><small class="muted">${b.ouverte ? 'Ouverte' : 'Refermée'}</small></div></div>`).join('') || '<div class="empty">Aucune</div>'}
-  </section>
+  </section>`, `
   <section class="card">
     <h2>Talents <span class="tag">toucher pour lancer</span></h2>
     <div class="cols2">${talents.map((t) => {
@@ -2506,7 +2519,7 @@ function renderMJFiche(x) {
     }).join('')}
     ${c.multi.map((m) => `<div class="trow"><div class="tn">${esc(m.t)} <span class="spe">${esc(m.label)}</span></div><div class="tl">${L(2 + (+m.r || 0))}</div></div>`).join('')}</div>
     ${c.langues.length ? `<div class="small" style="margin-top:6px">Langues : ${esc(c.langues.join(', '))}</div>` : ''}
-  </section>
+  </section>`, `
   <section class="card">
     <h2>Pouvoirs</h2>
     ${c.pouvoirs.map((p, i) => {
@@ -2518,7 +2531,7 @@ function renderMJFiche(x) {
         ${ui.open[k] ? `<div class="desc">${esc(d.d || par?.d || '')}</div>` : ''}</div>`;
     }).join('') || '<div class="empty">Aucun</div>'}
     ${sup?.dom ? `<div class="small" style="margin-top:6px">Pouvoirs de grade : ${esc(sup.dom.split(',').map((dm) => { const n = dm.trim().replace('*', ''); return n + ' ' + (+c.gradeDom?.[n] || 0); }).join(', '))}</div>` : ''}
-  </section>
+  </section>`, `
   <section class="card">
     <h2>Combat</h2>
     ${roll('tal', 'Défense', 'Défense', L(R.talentLevel(c, 'Défense')))}
@@ -2528,16 +2541,16 @@ function renderMJFiche(x) {
     ${ui.open.nuesMJ ? bareFor(c).map(bareWeapon).map((w) => `<div class="trow"><div class="tn"><b>${esc(w.n)}</b><br><small>préc. ${sgn(w.prec)} · puiss. ${sgn(w.puis)}${w.q ? ' · ' + esc(w.q) : ''}</small></div>
       <button class="btn sm pri" data-act="mj-attack" data-id="${esc(x.id)}" data-v="${esc(w.n)}">Attaquer</button></div>`).join('') : ''}
     ${c.armures.length ? `<div class="small" style="margin-top:6px">Protections : ${esc(c.armures.map((p) => `${p.n} ${p.p}${p.portee === false ? ' (rangée)' : ''}`).join(', '))}</div>` : ''}
-  </section>
+  </section>`, `
   ${c.limitations.length || c.possessions || c.notes ? `<section class="card"><h2>Carnet</h2>
     ${c.limitations.map((l) => `<div><span class="badge ${l.k === 'Blâme' ? 'no' : ''}">${esc(l.k)}</span> ${esc(l.txt)}</div>`).join('')}
     ${c.possessions ? `<h3>Possessions</h3><p class="small" style="white-space:pre-line">${esc(c.possessions)}</p>` : ''}
-    ${c.notes ? `<h3>Notes du joueur</h3><p class="small" style="white-space:pre-line">${esc(c.notes)}</p>` : ''}</section>` : ''}
+    ${c.notes ? `<h3>Notes du joueur</h3><p class="small" style="white-space:pre-line">${esc(c.notes)}</p>` : ''}</section>` : ''}`, `
   <section class="card">
     <h2>Mes notes de MJ <span class="tag">gardées sur cet appareil</span></h2>
     <div class="field"><textarea id="mj-note" data-key="${esc(x.id)}" placeholder="Secrets, plans, rancunes du supérieur…">${esc(table.note(x.id))}</textarea></div>
     <div class="row end" style="margin-top:8px"><button class="btn sm danger" data-act="mj-kick" data-key="${esc(x.id)}">Retirer de la table</button></div>
-  </section>`;
+  </section>`], [3, 4, 5, 6]);
 }
 // ================= Scénarios : préparation des scènes et des combats =================
 const lvlOpts = (max = 16) => Array.from({ length: max + 1 }, (_, r) => [r, L(r)]);
@@ -2646,6 +2659,7 @@ function renderScen(s) {
         <button class="btn sm" data-act="sc-export">Exporter</button><button class="btn sm" data-act="sc-tab-add">Table aléatoire</button><button class="btn sm" data-act="sc-dup">Dupliquer</button><button class="btn sm danger" data-act="sc-del">Supprimer</button></div>
       <div class="small muted d" style="margin-top:6px">${s.scenes.length} scène(s) · ${nbPnj} PNJ · modifié ${esc(ago(s.updatedAt))}</div>
     </section>
+    <div class="scn"><div class="mj-a">
     <section class="card" data-scform>
       <h2>Synopsis</h2>
       ${synEdit ? `<div class="grid">${F.text('', 'Titre du scénario', s.nom, '', 'data-sf="nom"')}
@@ -2660,8 +2674,10 @@ function renderScen(s) {
     ${renderProgress(s)}
     ${renderScenTables(s)}
     ${renderScenMemo(s)}
+    </div><div class="mj-b">
     ${s.scenes.map((sc, i) => `${sc.done ? '' : `<div class="sc-ins"><button data-act="sc-scene-ins" data-i="${i}" title="Insérer une scène à cet endroit">＋ Insérer une scène ici</button></div>`}${renderSceneCard(s, sc, i)}`).join('')}
-    <div class="row" style="justify-content:center;margin-bottom:12px"><button class="btn pri" data-act="sc-scene-add">${icon('plus')} Ajouter une scène</button></div>`;
+    <div class="row" style="justify-content:center;margin-bottom:12px"><button class="btn pri" data-act="sc-scene-add">${icon('plus')} Ajouter une scène</button></div>
+    </div></div>`;
 }
 function renderScenList() {
   const camp = tableCamp(); const all = scen.all();
@@ -2674,23 +2690,22 @@ function renderScenList() {
   return `<section class="card">
     <h2>Mes scénarios <span class="tag">gardés sur cet appareil</span></h2>
     ${campBar()}
-    ${list.map(row).join('') || '<div class="empty">Aucun scénario pour l\'instant</div>'}
-    ${other.length ? `<button class="btn sm ghost" data-act="toggle" data-key="scOther" style="margin-top:6px">${ui.open.scOther ? 'Masquer' : 'Voir'} les scénarios d’un autre camp (${other.length})</button>${ui.open.scOther ? other.map(row).join('') : ''}` : ''}
+    ${list.length ? `<div class="lst">${list.map(row).join('')}</div>` : '<div class="empty">Aucun scénario pour l\'instant</div>'}
+    ${other.length ? `<button class="btn sm ghost" data-act="toggle" data-key="scOther" style="margin-top:6px">${ui.open.scOther ? 'Masquer' : 'Voir'} les scénarios d’un autre camp (${other.length})</button>${ui.open.scOther ? `<div class="lst">${other.map(row).join('')}</div>` : ''}` : ''}
     <h3>Nouveau scénario</h3>
     <div class="row"><input class="inp" id="sc-name" placeholder="Titre du scénario" style="flex:1;min-width:160px"><button class="btn pri" data-act="sc-create">${icon('plus')} Créer</button></div>
     <div class="row" style="margin-top:8px"><button class="btn sm pri" data-act="sc-library">${icon('book')} Scénarios des livres (${SCENARIOS_LIVRES.length})</button><button class="btn sm" data-act="sc-import">Importer un scénario (fichier)</button></div>
-    <p class="small muted" style="margin-bottom:0">Découpe ton scénario en scènes et prépare à l'avance les adversaires de chaque combat : attaque, défense, Volonté, Foi, seuils de blessure, PF, PP, pouvoirs. Le jour de la partie, « Lancer le combat » crée une fiche de suivi par adversaire (PF, PP, blessures et malus) avec les jets d'attaque et de défense à portée de main.</p>
-    <p class="small muted" style="margin-bottom:0">Les types d'ennemis réutilisables sont rangés dans <b data-act="mj-sec" data-v="outils" style="cursor:pointer;text-decoration:underline">Outils › Bestiaire</b>.</p>
+    ${rappel('scen', `<p>Découpe ton scénario en scènes et prépare à l'avance les adversaires de chaque combat : attaque, défense, Volonté, Foi, seuils de blessure, PF, PP, pouvoirs. Le jour de la partie, « Lancer le combat » crée une fiche de suivi par adversaire (PF, PP, blessures et malus) avec les jets d'attaque et de défense à portée de main.</p><p>Les types d'ennemis réutilisables sont rangés dans <b data-act="mj-sec" data-v="outils" style="cursor:pointer;text-decoration:underline">Outils › Bestiaire</b>.</p>`, 'Aide')}
   </section>`;
 }
 function renderBestiaire() {
   const types = scen.types();
   return `<section class="card">
     <h2>Bestiaire <span class="tag">types d'ennemis réutilisables</span></h2>
-    ${types.map((t) => `<div class="trow click" data-act="sc-type-edit" data-key="${esc(t.id)}"><div class="tn"><b>${esc(t.nom)}</b>${t.source ? ` <small>· ${esc(t.source)}</small>` : ''}<br><small>${esc(npcSummary(t))}</small></div><div class="tl">›</div></div>`).join('') || '<div class="empty">Aucun type d\'ennemi pour l\'instant</div>'}
+    ${types.length ? `<div class="lst">${types.map((t) => `<div class="trow click" data-act="sc-type-edit" data-key="${esc(t.id)}"><div class="tn"><b>${esc(t.nom)}</b>${t.source ? ` <small>· ${esc(t.source)}</small>` : ''}<br><small>${esc(npcSummary(t))}</small></div><div class="tl">›</div></div>`).join('')}</div>` : '<div class="empty">Aucun type d\'ennemi pour l\'instant</div>'}
     <div class="row" style="margin-top:8px"><button class="btn sm pri" data-act="sc-type-new">${icon('plus')} Nouveau type</button><button class="btn sm" data-act="sc-type-book">${icon('book')} Bestiaire des livres (${BOOK.length})</button><button class="btn sm" data-act="sc-type-quick">PNJ rapide</button><button class="btn sm" data-act="sc-type-char">Depuis un personnage</button>
       <span class="spacer"></span><button class="btn sm" data-act="sc-type-import">Importer un bestiaire</button>${types.length ? '<button class="btn sm" data-act="sc-type-export">Exporter le bestiaire</button>' : ''}</div>
-    <p class="small muted" style="margin-bottom:0">Prépare une fois un type d'ennemi (sbire de la Mafia, démon de Baal, soldat de Dieu…), puis ajoute-le à n'importe quelle scène en choisissant combien il en faut : bouton « Depuis le bestiaire » d'une scène, ou « Renfort » pendant un combat.</p>
+    ${rappel('best', `Prépare une fois un type d'ennemi (sbire de la Mafia, démon de Baal, soldat de Dieu…), puis ajoute-le à n'importe quelle scène en choisissant combien il en faut : bouton « Depuis le bestiaire » d'une scène, ou « Renfort » pendant un combat.`, 'Aide')}
   </section>`;
 }
 // Choix d'un type : bestiaire personnel puis fiches des livres pas encore copiées
@@ -3001,13 +3016,13 @@ function renderNpcEdit(s, sc, n) {
         : `<button class="btn sm" data-act="sc-npc-tobest" ${at}>${fromType ? 'Mettre à jour le type du bestiaire' : 'Enregistrer dans le bestiaire'}</button><button class="btn sm" data-act="sc-npc-dup" ${at}>Dupliquer</button><button class="btn sm danger" data-act="sc-npc-del" ${at}>Supprimer</button>`}</div>
       ${isType ? '<div class="small muted d" style="margin-top:6px">Type d\'ennemi du bestiaire : les scènes qui l\'utilisent en ont une copie, modifier le type ne change pas les scènes déjà préparées.</div>'
         : fromType ? `<div class="small muted d" style="margin-top:6px">Créé à partir du type « ${esc(fromType.nom)} » du bestiaire.</div>` : ''}</section>
-  <div data-scform>
+  <div data-scform>${cols2([`
   <section class="card">
     <h2>Identité</h2>
     <div class="grid g2">${F.text('', 'Nom', n.nom, '', nf('nom'))}${F.text('', 'Source (supérieur, organisation…)', n.source, '', nf('source') + ' placeholder="Ex. Démon de Baal, sbire de la Mafia"')}
       ${F.select('', 'Type (seuils, Foi/Chance, 111/666)', n.type, Object.entries(R.TYPES).map(([k2, t]) => [k2, t.n])).replace('<select ', `<select ${nf('type')} `)}
       ${isType ? '' : F.num('', 'Nombre d\'exemplaires', n.qty, '', nf('qty') + ' min="1"')}</div>
-  </section>
+  </section>`, `
   <section class="card">
     <h2>Caractéristiques</h2>
     <div class="grid g3 g-md-6">${R.CARACS.map((k2) => F.select('', k2.k === 'foi' && R.TYPES[n.type]?.chance ? 'Chance' : k2.n, n.car[k2.k], lvlOpts(14)).replace('<select ', `<select ${nf('car.' + k2.k)} `)).join('')}</div>
@@ -3018,8 +3033,9 @@ function renderNpcEdit(s, sc, n) {
       ${F.num('', 'PP', n.pp, '', nf('pp'))}
       ${F.num('', 'PF', n.pfFix ?? '', '', nf('pfFix') + ` placeholder="${a.pf}"`)}</div>
     <div class="grid g3 g-md-6" style="margin-top:8px">${['BL', 'BG', 'BF', 'MS'].map((g, j) => F.num('', 'Seuil ' + g, n.seuilsFix?.[j] ?? '', '', nf('seuilsFix.' + j) + ` placeholder="${[a.bl, a.bg, a.bf, a.ms][j]}"`)).join('')}</div>
-    <p class="small muted" style="margin-bottom:0">Calculé d'après les règles : PF ${a.pf} (Fo/2 + Vo/2), seuils ${a.bl}/${a.bg}/${a.bf}/${a.ms} (Fo/2 + ${R.TYPES[n.type]?.bl ?? 2}, ×2, ×3, ×4). Laisser vide pour garder le calcul ; retenu : PF <b>${st.pf}</b>, seuils <b>${st.bl}/${st.bg}/${st.bf}/${st.ms}</b>.</p>
-  </section>
+    <p class="small" style="margin:8px 0 0">Retenu : PF <b>${st.pf}</b>, seuils <b>${st.bl}/${st.bg}/${st.bf}/${st.ms}</b>.</p>
+    ${rappel('calc', `Calculé d'après les règles : PF ${a.pf} (Fo/2 + Vo/2), seuils ${a.bl}/${a.bg}/${a.bf}/${a.ms} (Fo/2 + ${R.TYPES[n.type]?.bl ?? 2}, ×2, ×3, ×4). Laisser vide pour garder le calcul.`)}
+  </section>`, `
   <section class="card">
     <h2>Attaques</h2>
     ${n.armes.map((w, i) => `<div class="grid g3 g-md-6 weap">${F.text('', 'Arme', w.n, '', `data-wf="n" data-i="${i}"`)}
@@ -3028,7 +3044,7 @@ function renderNpcEdit(s, sc, n) {
       <label class="small chk"><input type="checkbox" data-wf="melee" data-i="${i}" ${w.melee ? 'checked' : ''}> Contact (+Force)</label>
       <div class="field"><label>&nbsp;</label><button class="btn sm danger" data-act="sc-w-del" data-i="${i}">Retirer</button></div></div>`).join('') || '<div class="empty">Aucune attaque</div>'}
     <div class="row" style="margin-top:8px"><button class="btn sm" data-act="sc-w-add">${icon('plus')} Arme du livre</button><button class="btn sm" data-act="sc-w-free">${icon('plus')} Attaque libre (griffes, pouvoir…)</button></div>
-  </section>
+  </section>`, `
   <section class="card">
     <h2>Pouvoirs</h2>
     ${n.pouvoirs.map((p, i) => {
@@ -3043,13 +3059,12 @@ function renderNpcEdit(s, sc, n) {
     <div class="row" style="margin-top:8px"><button class="btn sm" data-act="sc-p-add">${icon('plus')} Pouvoir</button></div>
     <label class="small chk" style="margin-top:8px"><input type="checkbox" data-nf="esquive" ${n.esquive ? 'checked' : ''}> Esquive acrobatique : les joueurs doivent annoncer leurs attaques physiques</label>
     <label class="small chk"><input type="checkbox" data-nf="volonte" ${n.volonte ? 'checked' : ''}> Volonté supra-normale : les joueurs doivent annoncer leurs attaques mentales</label>
-  </section>
-  ${!isType && jTid() ? npcEditJournal(sc, n) : ''}
+  </section>`, !isType && jTid() ? npcEditJournal(sc, n) : '', `
   <section class="card">
     <h2>Talents et notes</h2>
     <div class="field"><label>Talents utiles</label><textarea data-nf="talents" style="min-height:60px" placeholder="Discrétion 3, Intimidation 4, Conduite 2…">${esc(n.talents)}</textarea></div>
     <div class="field" style="margin-top:8px"><label>Notes (tactique, motivations, butin…)</label><textarea data-nf="notes">${esc(n.notes)}</textarea></div>
-  </section></div>`;
+  </section>`], [2, 3])}</div>`;
 }
 
 // Fiche d'un PNJ de scène : sa fiche dans le journal de la table (ce que savent les joueurs)
@@ -3108,13 +3123,12 @@ function renderMemo() {
       ${tid ? `<div class="seg" style="margin-bottom:8px">${[['0', `Table « ${tName} »`], ['1', 'Toutes les tables']].map(([v, l]) => `<button class="${(f.allTables ? '1' : '0') === v ? 'on' : ''}" data-act="sc-memo-t" data-v="${v}">${esc(l)}</button>`).join('')}</div>` : ''}
       <div class="seg">${[['0', 'Tout le journal'], ['1', `Fils en suspens (${open.length})`]].map(([v, l]) => `<button class="${(f.open ? '1' : '0') === v ? 'on' : ''}" data-act="sc-memo-f" data-v="${v}">${l}</button>`).join('')}</div>
       <div class="grid g2" style="margin-top:8px">${sel('memo-pj', 'Personnage', f.pj, [['', 'Tous'], ...names.map((p) => [p, p])])}${sel('memo-scen', 'Scénario', f.scen, [['', 'Tous'], ...scens.map((x) => [x.id, x.nom])])}</div>
-      <div style="margin-top:6px">${list.map((e) => memoItem(e)).join('') || `<div class="empty">${all.length ? 'Rien avec ces filtres' : 'Aucun choix noté pour l\'instant'}</div>`}</div>
+      <div style="margin-top:6px">${list.length ? `<div class="lst">${list.map((e) => memoItem(e)).join('')}</div>` : `<div class="empty">${all.length ? 'Rien avec ces filtres' : 'Aucun choix noté pour l\'instant'}</div>`}</div>
     </section>
     <section class="card">
-      <h2>Comment ça marche</h2>
-      <p class="small" style="margin-top:0">Note ici ce que les joueurs ont décidé (épargner un PNJ, promettre un service à un démon, trahir leur supérieur…) et la <b>suite</b> qu'il faudra leur faire vivre. Une suite non refermée est un <b>fil en suspens</b> ; choisis le scénario où la faire ressortir : elle s'affichera en tête de ce scénario. Dans une scène, prépare les <b>choix possibles</b> (bouton « Modifier » de la scène) : le jour de la partie, touche l'option choisie et c'est noté.</p>
+      <h2>Mémoire de la campagne</h2>
       <div class="row"><button class="btn sm" data-act="sc-memo-import">Importer une mémoire</button>${all.length ? '<button class="btn sm" data-act="sc-memo-export">Exporter la mémoire</button>' : ''}</div>
-      <p class="small muted" style="margin-bottom:0">Le journal est gardé sur cet appareil ; l'export d'un scénario emporte aussi les choix qui le concernent.</p>
+      ${rappel('memo', `<p>Note ici ce que les joueurs ont décidé (épargner un PNJ, promettre un service à un démon, trahir leur supérieur…) et la <b>suite</b> qu'il faudra leur faire vivre. Une suite non refermée est un <b>fil en suspens</b> ; choisis le scénario où la faire ressortir : elle s'affichera en tête de ce scénario. Dans une scène, prépare les <b>choix possibles</b> (bouton « Modifier » de la scène) : le jour de la partie, touche l'option choisie et c'est noté.</p><p>Le journal est gardé sur cet appareil ; l'export d'un scénario emporte aussi les choix qui le concernent.</p>`, 'Aide')}
     </section>`;
 }
 function renderScenMemo(s) {
@@ -3206,13 +3220,12 @@ function renderLive(s, sc) {
       ${scenAlerts(sc.npcs.filter((n) => alive.some((u) => u.npc === n.id)))}
       <div class="row" style="margin-top:8px"><button class="btn sm" data-act="lv-add">${icon('plus')} ${lv.units.length ? 'Renfort' : 'Ajouter des adversaires'}</button><button class="btn sm" data-act="sc-memo-new" data-sid="${esc(s.id)}" data-scene="${esc(sc.id)}">${icon('edit')} Noter un choix</button><span class="spacer"></span><button class="btn sm danger" data-act="lv-end">Terminer le combat</button></div>
     </section>
-    ${renderInit(sc)}
+    <div class="cbt"><div class="mj-a">${renderInit(sc)}
     ${pjs.length ? `<section class="card"><h2>Personnages joueurs <span class="tag">toucher pour lancer en secret</span></h2>
       <div style="overflow-x:auto"><table class="ref comp"><tr><th>PJ</th><th>Per</th><th>Vol.</th><th>Foi</th><th>Déf.</th><th>BL/BG/BF/MS</th><th>PF</th><th>Malus</th></tr>
       ${pjs.map((x) => { const c = x.c; const a = R.annexes(c); const cell = (k2, key, v) => `<td><button class="cell" data-act="mj-roll" data-id="${esc(x.id)}" data-k="${k2}" data-key="${esc(key)}">${L(v)}</button></td>`;
         return `<tr><td><b>${esc(c.nom || '?')}</b></td>${cell('car', 'pe', c.car.pe)}${cell('car', 'vo', c.car.vo)}${cell('car', 'foi', c.car.foi)}${cell('tal', 'Défense', R.talentLevel(c, 'Défense'))}
-          <td>${a.bl}/${a.bg}/${a.bf}/${a.ms}</td><td>${c.pfCur ?? a.pf}/${a.pf}</td><td>${R.woundMalus(c) || ''}</td></tr>`; }).join('')}</table></div></section>` : ''}
-    ${lv.units.map((u) => renderUnit(sc, u)).join('')}`;
+          <td>${a.bl}/${a.bg}/${a.bf}/${a.ms}</td><td>${c.pfCur ?? a.pf}/${a.pf}</td><td>${R.woundMalus(c) || ''}</td></tr>`; }).join('')}</table></div></section>` : ''}</div><div class="mj-b lst">${lv.units.map((u) => renderUnit(sc, u)).join('')}</div></div>`;
 }
 // ---- Onglet Combat du MJ : combats en cours, combats préparés, combat improvisé ----
 function liveCombats() {
@@ -3236,11 +3249,10 @@ function renderMJCombat() {
   };
   return `<section class="card dark">
       <h2 style="margin-top:0">${icon('sword')} Combat</h2>
-      <p class="small muted d" style="margin-top:0">Ordre d'initiative, tour en cours, PF et blessures des adversaires, PJ de la table ouverte. Un combat improvisé se lance sans préparer de scénario : ajoute les adversaires depuis le bestiaire ou un PNJ rapide.</p>
       <div class="row"><button class="btn pri" data-act="mj-cb-impro">${icon('plus')} Combat improvisé</button><button class="btn sm ghost" data-act="mj-sec" data-v="scen">Préparer dans un scénario</button></div>
+      ${rappel('cbmj', `Ordre d'initiative, tour en cours, PF et blessures des adversaires, PJ de la table ouverte. Un combat improvisé se lance sans préparer de scénario : ajoute les adversaires depuis le bestiaire ou un PNJ rapide.`, 'Aide')}
     </section>
-    <section class="card"><h2>Combats en cours</h2>${live.length ? live.map((x) => row(x, 'mj-cb-open', 'Reprendre')).join('') : '<div class="empty">Aucun combat en cours</div>'}</section>
-    ${ready.length ? `<section class="card"><h2>Combats préparés <span class="tag">scènes avec des PNJ</span></h2>${ready.slice(0, 15).map((x) => row(x, 'mj-cb-open', 'Lancer')).join('')}</section>` : ''}`;
+    ${cols2([`<section class="card"><h2>Combats en cours</h2>${live.length ? live.map((x) => row(x, 'mj-cb-open', 'Reprendre')).join('') : '<div class="empty">Aucun combat en cours</div>'}</section>`, `${ready.length ? `<section class="card"><h2>Combats préparés <span class="tag">scènes avec des PNJ</span></h2>${ready.slice(0, 15).map((x) => row(x, 'mj-cb-open', 'Lancer')).join('')}</section>` : ''}`], [1])}`;
 }
 // ---- Initiative ----
 // sc.live.init = { k: caractéristique testée, diff, order: [{ t: 'u' | 'pj' | 'x', id, ok, mr, r, dice }], turn }
@@ -3314,7 +3326,7 @@ function renderInit(sc) {
     ${missing.length ? `<div class="small" style="margin-top:8px"><b>Pas encore placés :</b> ${missing.map((f) => `<button class="pill light" data-act="lv-iroll" data-key="${esc(fKey(f))}">${esc(f.nom)} ${f.r == null ? '· saisir' : '· lancer'}</button>`).join(' ')}</div>` : ''}
     <div class="row" style="margin-top:10px"><button class="btn pri" data-act="lv-inext">Tour suivant</button><span class="spacer"></span>
       <button class="btn sm" data-act="lv-iadd">${icon('plus')} Participant</button><button class="btn sm ghost" data-act="lv-init">Relancer</button></div>
-    <p class="small muted" style="margin-bottom:0">Les PJ sont lancés en secret par le MJ ; touche un résultat pour saisir la MR annoncée par un joueur (vide = échec). Les blessures ouvertes comptent dans le jet.</p>
+    ${rappel('init', `Les PJ sont lancés en secret par le MJ ; touche un résultat pour saisir la MR annoncée par un joueur (vide = échec). Les blessures ouvertes comptent dans le jet.`)}
   </section>`;
 }
 function initDialog(s, sc) {
@@ -3737,6 +3749,7 @@ function attackRoll(c, w, char, extra) { // extra(res) : suite du résultat (lut
 async function mjAction(act, b) {
   const key = b.dataset.key;
   try {
+    if (act.startsWith('mj-adm-')) return await admMJ(act, b);
     switch (act) {
       case 'mj-enter': return enterMJ();
       case 'mj-alea-kind': ui.aleaKind = b.dataset.v; return render();
@@ -3844,16 +3857,16 @@ let renderLater = false; // mise à jour reçue pendant une saisie : affichée d
 const typingIn = (root) => { const a = document.activeElement; return !!a && ['INPUT', 'TEXTAREA', 'SELECT'].includes(a.tagName) && root.contains(a); };
 function jWatch(id) {
   if (jw.id === id) return;
-  jw.stop?.(); Object.assign(jw, { id, state: null, stop: null, err: '' });
+  jw.stop?.(); Object.assign(jw, { id, state: null, stop: null, err: '', adm: '' });
   if (!id) return;
   store.connectedUser().then((u) => {
     if (jw.id !== id) return;
     if (!u) { jw.err = 'Non connecté'; jRefresh(); return; }
-    jw.stop = cloud.watchTable(id, (t) => { if (jw.id !== id) return; jw.state = t.state; jw.err = ''; jRefresh(); }, (e) => { jw.err = errText(e); jRefresh(); });
+    jw.stop = cloud.watchTable(id, (t) => { if (jw.id !== id) return; jw.state = t.state; jw.err = ''; const k = JSON.stringify(t.state.adm || null); if (k !== jw.adm) { jw.adm = k; admReceive(); if (ui.tab === 'carnet') jRefresh(); } if (ui.tab === 'journal') jRefresh(); }, (e) => { jw.err = errText(e); jRefresh(); });
   }).catch((e) => { jw.err = errText(e); jRefresh(); });
 }
 function jRefresh() {
-  if (ui.screen !== 'perso' || ui.tab !== 'journal') return;
+  if (ui.screen !== 'perso' || !['journal', 'carnet'].includes(ui.tab)) return;
   if (dlg.open || typingIn($app)) { renderLater = true; return; }
   render();
 }
@@ -4107,18 +4120,19 @@ function renderJournal() {
   const mine = x.shared && !x.mj && c?.jrnl ? { s: c.jrnl.journal.filter((s) => !list.some((y) => y.id === s.id)).length, n: c.jrnl.npcs.filter((n) => !j.npcs.some((y) => y.id === n.id)).length + c.jrnl.lieux.filter((l) => !j.lieux.some((y) => y.id === l.id)).length } : null;
   const shareInfo = x.shared ? `<p class="small jr-shared">${icon('user')} Journal partagé avec la table « ${esc(x.name)} » : ${x.mj ? 'les joueurs le voient et le complètent aussi.' : 'les autres joueurs et le MJ le voient et le complètent.'}</p>
       ${mine && (mine.s || mine.n) && !(c.jImportHide || []).includes(x.id) ? `<p class="small jr-import">${icon('upload')} <a href="#" data-act="j-import">Verser mon journal perso</a> <span class="muted">(${mine.s} session(s), ${mine.n} fiche(s))</span> <button class="btn sm ghost" data-act="j-import-hide">Ne plus proposer</button></p>` : ''}`
-    : `<p class="small muted">Journal personnel de ${esc(c?.nom || 'ce personnage')}, gardé dans sa fiche. Quand il rejoint une table, c’est le journal de la table qui s’affiche, partagé avec les autres joueurs et le MJ.</p>`;
+    : '';
+  const jAide = x.shared ? '' : rappel('jperso', `Journal personnel de ${esc(c?.nom || 'ce personnage')}, gardé dans sa fiche. Quand il rejoint une table, c’est le journal de la table qui s’affiche, partagé avec les autres joueurs et le MJ.`, 'Aide');
   const tabs = `<div class="seg jr-tabs">${[['sessions', `Sessions (${list.length})`], ['npcs', `PNJ (${j.npcs.length})`], ['lieux', `Lieux (${j.lieux.length})`], ...(x.shared && !x.mj ? [['docs', `📜 Documents (${dw.list.length})`]] : []), ...(x.shared ? [['hist', 'Historique']] : [])].map(([k, l]) => `<button class="${view === k ? 'on' : ''}" data-act="j-view" data-v="${k}">${l}</button>`).join('')}</div>`;
-  const side = (extra) => `<section class="card jr-side"><h2>Journal de campagne</h2>${shareInfo}${tabs}${extra}</section>`;
+  const side = (extra) => `<section class="card jr-side"><h2>Journal de campagne</h2>${shareInfo}${tabs}${extra}${jAide}</section>`;
   const search = (ph) => `<input class="inp jr-q" id="jr-q" type="search" placeholder="${ph}" value="${esc(ui.jSearch || '')}">`;
   if (view === 'docs') {
-    return `<div class="jr-grid">${side(`${search('Rechercher un document…')}<p class="small muted">Les lettres, photos et plans que le MJ t’a montrés. Toi seul (et le MJ) peux les voir.</p>`)}
+    return `<div class="jr-grid">${side(`${search('Rechercher un document…')}${rappel('jdocs', `Les lettres, photos et plans que le MJ t’a montrés. Toi seul (et le MJ) peux les voir.`, 'Aide')}`)}
       <section class="card"><h2>Documents reçus</h2>${renderDocsReceived()}<p class="empty jr-none" hidden>Rien ne correspond.</p></section></div>`;
   }
   if (view === 'hist') {
     const f = ui.jHistF || '';
     const log = [...(j.jlog || [])].reverse().filter((e) => !f || e.cat === f);
-    return `<div class="jr-grid">${side(`<p class="small muted">Qui a modifié quoi dans le journal de la table (les 300 dernières modifications).</p>`)}
+    return `<div class="jr-grid">${side(`${rappel('jhist', `Qui a modifié quoi dans le journal de la table (les 300 dernières modifications).`, 'Aide')}`)}
       <section class="card"><h2>Historique</h2>
         <div class="seg" style="margin-bottom:8px">${HIST_CATS.map(([k, l]) => `<button class="${f === k ? 'on' : ''}" data-act="j-hist-f" data-v="${k}">${l}</button>`).join('')}</div>
         ${log.length ? `<div class="jr-hist">${log.map((e) => `<div><span>${esc(e.text)}</span><small class="muted">${esc(e.by || '?')} · ${ago(e.at)}</small></div>`).join('')}</div>` : '<div class="empty">Rien pour l’instant</div>'}
@@ -4126,12 +4140,12 @@ function renderJournal() {
   }
   if (view === 'npcs') {
     return `<div class="jr-grid">${side(`<button class="btn pri jr-block" data-act="j-npc-new">${icon('plus')} Nouveau PNJ</button>${search('Rechercher un PNJ…')}
-      <p class="small muted">Chaque PNJ a sa fiche : rôle, nature (humain, ange, démon…), attitude, où le trouver, notes, image, et les sessions où vous l’avez croisé.</p>`)}
+      ${rappel('jnpc', `Chaque PNJ a sa fiche : rôle, nature (humain, ange, démon…), attitude, où le trouver, notes, image, et les sessions où vous l’avez croisé.`, 'Aide')}`)}
       <section class="card"><h2>Personnages non joueurs</h2>${npcCards(j)}<p class="empty jr-none" hidden>Rien ne correspond.</p></section></div>`;
   }
   if (view === 'lieux') {
     return `<div class="jr-grid">${side(`<button class="btn pri jr-block" data-act="j-place-new">${icon('plus')} Nouveau lieu</button>${search('Rechercher un lieu…')}
-      <p class="small muted">Chaque lieu a sa fiche : type, où il se trouve, notes, image (plan, photo), les PNJ qu’on y trouve et les sessions où vous y êtes passés.</p>`)}
+      ${rappel('jlieu', `Chaque lieu a sa fiche : type, où il se trouve, notes, image (plan, photo), les PNJ qu’on y trouve et les sessions où vous y êtes passés.`, 'Aide')}`)}
       <section class="card"><h2>Lieux importants</h2>${placeCards(j)}<p class="empty jr-none" hidden>Rien ne correspond.</p></section></div>`;
   }
   if (!list.length) {
@@ -4459,6 +4473,271 @@ function renderDocsReceived() {
   return `<div class="docs-grid">${dw.list.map((d) => `<button class="doc-thumb" data-act="j-doc" data-id="${esc(d.id)}" data-search="${esc(norm(d.title + ' ' + d.text))}"><img src="${d.img}" alt=""><span>${esc(d.title || 'Document')}</span><small>${d.sn ? `S${d.sn} · ` : ''}${ago(d.at)}</small></button>`).join('')}</div>`;
 }
 
+// ================= Administration : PA secrets et demandes à la hiérarchie (adm.js) =================
+const admOn = (c) => !!c?.adm?.on;
+const admSt = (c) => (jw.id === c.table ? jw.state?.adm : null) || null; // administration de la table, vue du joueur
+const jj = (iso) => (iso ? new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
+// Réponses du MJ : appliquées à la fiche dès qu'elles arrivent. On attend que la fiche soit à jour (synchronisée depuis peu),
+// sinon un appareil resté en retard écraserait ce qui a été fait sur un autre.
+function admReceive() {
+  const id = jw.id; const st = jw.state; if (!id || !st) return;
+  const on = (c) => !!st.adm?.on && ADM.admType(c);
+  const todo = store.list().filter((c) => c.table === id && c.creation !== 'crea' && (on(c) !== admOn(c) || (on(c) && ADM.unread(c, st).length)));
+  if (!todo.length) return;
+  if (!['synced', 'pending'].includes(store.status.state) || Date.now() - store.meta.lastSync > 120000) { store.sync(); return; } // la suite au retour de la synchro
+  let mine = [];
+  for (const c of todo) {
+    c.adm ||= { seen: [], log: [] }; c.adm.on = on(c);
+    const got = on(c) ? ADM.receive(c, st) : [];
+    if (c === C()) mine = got;
+    c.updatedAt = Date.now(); store.save();
+    table.schedule(c, () => store.save());
+  }
+  if (ui.screen !== 'perso') return;
+  if (mine.length && !dlg.open) admMsgDialog(mine);
+  else if (mine.length) toast('✉ Message de l’administration (Carnet)');
+  if (typingIn($app)) renderLater = true; else render();
+}
+const admMsg = (m) => `<div class="adm-msg ${m.ok === false || m.kind === 'sanction' || /Catastrophe|Échec/.test(m.verdict || '') ? 'no' : ''}"><div><b>${esc(m.titre)}</b>${m.verdict ? ` : <b>${esc(m.verdict)}</b>` : m.kind === 'reponse' ? ` <span class="badge ${m.ok ? 'ok' : 'no'}">${m.ok ? 'Acceptée' : 'Refusée'}</span>` : ''} <small>${esc(jj(m.day))}</small></div>
+  ${m.q && m.q !== m.eff ? `<div class="small muted">${esc(m.q)}</div>` : ''}${m.txt ? `<div class="adm-txt">${esc(m.txt)}</div>` : ''}${m.eff ? `<div class="small"><b>→ ${esc(m.eff)}</b></div>` : ''}</div>`;
+function admMsgDialog(l) {
+  dialog('Message de l’administration', l.map(admMsg).join(''), '<button class="btn pri" data-dact="close">Fermer</button>');
+}
+// Carte du Carnet : remplace le compteur de PA quand le MJ tient l'administration
+function renderAdmCard(c) {
+  const st = admSt(c); const r = st && ADM.openReq(jw.state, c.id); const a = c.adm; const log = a.log || [];
+  return `<section class="card">
+    <h2>Administration ${st?.day ? `<span class="tag">${esc(jj(st.day))}</span>` : ''}</h2>
+    ${r ? `<div class="adm-msg"><div><b>${esc(ADM.REQ[r.type])}</b> <span class="badge">En cours de traitement</span></div>
+        ${r.item ? `<div>${esc(r.item.name)}</div>` : ''}${r.txt ? `<div class="adm-txt">${esc(r.txt)}</div>` : ''}
+        <div class="small muted">Déposée le ${esc(jj(r.day))}. Compte une semaine de jeu.</div>
+        <div class="row" style="margin-top:6px"><button class="btn sm" data-act="adm-cancel" data-id="${esc(r.id)}">Retirer la demande</button></div></div>`
+    : a.choix ? `<p style="margin-top:0"><b>Grande générosité</b> : l’administration te laisse choisir ta récompense.</p>
+        <button class="btn pri" data-act="adm-pick" data-v="choix">${icon('gift')} Choisir ma récompense</button>`
+    : `<div class="row"><button class="btn pri" data-act="adm-new" data-v="demander">${icon('gift')} Demander une récompense</button>
+        <button class="btn" data-act="adm-pick" data-v="exiger">${icon('star')} Exiger une récompense</button>
+        <button class="btn" data-act="adm-new" data-v="autre">${icon('send')} Autre requête</button></div>`}
+    ${!st ? `<p class="small muted">${esc(jw.err ? 'Table injoignable : ' + jw.err : 'Connexion à la table…')}</p>` : ''}
+    ${c.secCredit ? `<div class="row" style="margin-top:8px"><button class="btn sm gold" data-act="adm-free">${icon('plus')} Placer ${c.secCredit} rang(s) de talent secondaire offert(s)</button></div>` : ''}
+    ${log.length ? `<h3>Courrier</h3>${log.slice().reverse().slice(0, ui.open.admlog ? 40 : 4).map(admMsg).join('')}
+      ${log.length > 4 ? `<button class="btn sm ghost" data-act="toggle" data-key="admlog">${ui.open.admlog ? 'Réduire' : `Tout voir (${log.length})`}</button>` : ''}` : ''}
+    ${rappel('adm', `<p>L'administration note tes missions en points d'administration (PA), mais ne te dit jamais ton total : le MJ le garde.</p>
+      <p><b>Demander</b> : la récompense est tirée au hasard, au coût habituel. Acceptée si ton total est positif, parfois sinon.</p>
+      <p><b>Exiger</b> : tu choisis la récompense, mais elle coûte le <b>double</b> et il faut avoir ces PA. Sinon, c'est non.</p>
+      <p><b>Autre requête</b> : matériel, couverture, renseignement, levée d'un blâme… Le MJ répond librement.</p>
+      <p>Une seule demande à la fois, traitée en une semaine de jeu.</p>`)}
+  </section>`;
+}
+function admSend(type, item = null) {
+  const c = C(); const txt = type === 'autre';
+  dialog(ADM.REQ[type], `${item ? `<p style="margin-top:0"><b>${esc(item.name)}</b>${type === 'exiger' ? `<br><span class="small muted">Coût : ${2 * item.cost} PA (le double du coût habituel). Refusée si tu ne les as pas.</span>` : ''}</p>` : ''}
+    <div class="field"><label for="adm-txt">${txt ? 'Ta requête' : 'Pourquoi tu la mérites (facultatif)'}</label><textarea id="adm-txt" rows="4" maxlength="800" placeholder="${txt ? 'Une fausse carte de police, la levée de mon blâme, des renseignements sur…' : 'Adressé à l’administration, en y mettant les formes…'}"></textarea></div>`,
+  '<button class="btn" data-dact="close">Annuler</button><button class="btn pri" id="adm-go">Déposer</button>');
+  const go = dlg.querySelector('#adm-go');
+  go.onclick = async () => {
+    const t = dlg.querySelector('#adm-txt').value.trim(); if (txt && !t) return toast('Écris ta requête');
+    go.disabled = true;
+    try {
+      await cloud.updateTable(c.table, (st) => ADM.addReq(st, c.id, { type, txt: t, item: item && { id: item.id, name: item.name } }));
+      if (type === 'choix') { c.adm.choix = false; commit(false); }
+      closeDlg(); render(); toast('Demande déposée');
+    } catch (e) { go.disabled = false; toast(errText(e)); }
+  };
+}
+async function admPlayer(act, b, c) {
+  switch (act) {
+    case 'adm-new': return admSend(b.dataset.v);
+    case 'adm-pick': {
+      const type = b.dataset.v; const k = type === 'exiger' ? 2 : 1;
+      return chooseList(type === 'exiger' ? 'Exiger une récompense' : 'Choisir une récompense', ADM.candidates(c).map((x) => ({ x, label: x.name, sub: `${ADM.catName(x.cat)} · ${k * x.cost} PA` })), ({ x }) => admSend(type, x));
+    }
+    case 'adm-cancel': {
+      if (!(await confirmDlg('Retirer la demande', 'Retirer cette demande avant la réponse ?'))) return;
+      let choix = false;
+      try {
+        await cloud.updateTable(c.table, (st) => { const r = st.adm?.req?.[b.dataset.id]; if (r?.char !== c.id) return false; choix = r.type === 'choix'; delete st.adm.req[b.dataset.id]; });
+        if (choix) { c.adm.choix = true; commit(false); }
+        render();
+      } catch (e) { toast(errText(e)); }
+      return;
+    }
+    case 'adm-free': ui.mode = 'prog'; ui.tab = 'fiche'; localStorage.setItem('insmv.tab', 'fiche'); render(); return window.scrollTo(0, 0);
+  }
+}
+
+// ---- Côté MJ : onglet « Administration » d'une table ----
+const admChars = () => table.characters().filter((x) => ADM.admType(x.c) && x.c.creation !== 'crea');
+const admReg = (x) => table.reg?.chars?.[x.id] || null;
+const admReqs = () => Object.entries(table.current?.state?.adm?.req || {}).map(([id, r]) => ({ id, ...r })).sort((a, b) => a.at - b.at);
+const admAlerts = () => (table.current?.state?.adm?.on && table.reg ? admChars().flatMap((x) => ADM.alerts(x.c, table.current.state, admReg(x)).map((a) => ({ ...a, x }))) : []);
+const admCount = () => (table.current?.state?.adm?.on ? admReqs().filter((r) => !table.reg?.dec?.[r.id]).length + admAlerts().length : 0);
+const paTxt = (n) => `${n > 0 ? '+' : ''}${n}`;
+async function admRun(op, msg) { const r = await table.adm((st, reg) => ADM.run(st, reg, op)); render(); if (msg) toast(msg); return r; }
+function renderAdm() {
+  const st = table.current.state; const list = admChars();
+  if (!st.adm?.on) {
+    return `<section class="card"><h2>Administration</h2>
+      <p style="margin-top:0">Tiens toi-même les points d'administration, comme le demande le livre (p. 93-95) : les joueurs ne voient plus leur total et passent par des <b>demandes</b>.</p>
+      <ul class="small"><li>Les PA déjà gagnés sont repris dans ton registre, que toi seul peux lire.</li><li>Dans leur Carnet, une carte « Administration » remplace le compteur et le mode PA.</li><li>Humains, renégats, psioniques et païens gardent le mode PA habituel.</li></ul>
+      <button class="btn pri" data-act="mj-adm-on">${icon('check')} Activer l'administration</button></section>`;
+  }
+  if (!table.reg) return '<section class="card"><p>Ouverture du registre…</p></section>';
+  const day = st.adm.day; const al = admAlerts(); const reqs = admReqs();
+  const nom = (id) => esc(charName(id) || 'Fiche retirée de la table');
+  return `<div class="lst">
+  <section class="card">
+    <h2>Date de la campagne <span class="tag">${esc(jj(day))}</span></h2>
+    <div class="row"><input type="date" class="inp" id="adm-day" value="${esc(day)}" style="max-width:170px" aria-label="Date de la campagne">
+      <button class="btn sm" data-act="mj-adm-day" data-v="1">+1 jour</button><button class="btn sm" data-act="mj-adm-day" data-v="7">+1 semaine</button><button class="btn sm" data-act="mj-adm-day" data-v="m">+1 mois</button>
+      <span class="spacer"></span><button class="btn pri" data-act="mj-adm-mission" ${list.length ? '' : 'disabled'}>${icon('flag')} Fin de mission</button></div>
+    ${rappel('admj', 'Une demande met une semaine de jeu à être traitée : quand tu avances la date, les réponses prêtes partent toutes seules. La date sert aussi à compter les durées demandées pour monter en grade. Les joueurs la voient.', 'Aide')}
+  </section>
+  ${al.length ? `<section class="card"><h2>À régler <span class="tag">${al.length}</span></h2>${al.map((a, i) => `<div class="trow"><div class="tn"><b>${esc(a.x.c.nom || 'Sans nom')}</b><br><small>${esc(a.txt)}</small></div>
+      <button class="btn sm pri" data-act="mj-adm-alert" data-i="${i}">${{ avert: 'Avertir', lever: 'Lever', grade: 'Promouvoir' }[a.k]}</button></div>`).join('')}</section>` : ''}
+  <section class="card"><h2>Demandes <span class="tag">${reqs.length || 'aucune'}</span></h2>
+    ${reqs.map((r) => { const d = table.reg.dec?.[r.id]; return `<div class="adm-msg"><div><b>${nom(r.char)}</b> · ${esc(ADM.REQ[r.type])} <small>${esc(jj(r.day))}</small></div>
+      ${r.item ? `<div>${esc(r.item.name)}</div>` : ''}${r.txt ? `<div class="adm-txt">${esc(r.txt)}</div>` : ''}
+      ${d ? `<div class="small"><span class="badge ${d.ok ? 'ok' : 'no'}">${d.ok ? 'Acceptée' : 'Refusée'}</span> ${d.ok && d.grant?.name ? esc(d.grant.name) + ' · ' : ''}${d.ok ? `${d.cost} PA · ` : ''}part le ${esc(jj(d.due))}</div>` : ''}
+      <div class="row" style="margin-top:6px"><button class="btn sm ${d ? '' : 'pri'}" data-act="mj-adm-req" data-id="${esc(r.id)}" ${mjCharById(r.char) ? '' : 'disabled'}>${icon('edit')} ${d ? 'Modifier' : 'Traiter'}</button>${d ? `<button class="btn sm" data-act="mj-adm-send" data-id="${esc(r.id)}">${icon('send')} Envoyer maintenant</button>` : ''}</div></div>`; }).join('') || '<div class="empty">Les demandes des joueurs arrivent ici.</div>'}
+  </section>
+  <section class="card"><h2>Registre <span class="tag">secret</span></h2>
+    ${list.map((x) => { const r = admReg(x); const pa = ADM.paOf(table.reg, x.id, x.c); const open = ui.open['adm-' + x.id]; const sup = R.supByName(x.c.superieur);
+      return `<div class="adm-pj"><div class="trow"><div class="tn"><b>${esc(x.c.nom || 'Sans nom')}</b><br><small>${esc(supLine(x.c))} · invocation ${sgn(R.invocPaMod(pa))}</small></div><span class="pill">PA <b>${pa}</b></span></div>
+      <div class="row"><button class="btn sm" data-act="mj-adm-adjust" data-id="${esc(x.id)}">${icon('edit')} Corriger</button>${SUP_HIER[sup?.n]?.blames ? `<button class="btn sm" data-act="mj-adm-blame" data-id="${esc(x.id)}">${icon('warn')} Blâmer</button>` : ''}
+        <button class="btn sm ghost" data-act="toggle" data-key="adm-${esc(x.id)}">${icon('list')} Historique</button></div>
+      ${open ? `<div class="small">${(r?.log || []).slice().reverse().slice(0, 60).map((e) => `<div class="trow"><div class="tn">${esc(e.label)} <span class="muted">${esc(jj(e.day))}</span></div><b>${paTxt(e.n)}</b></div>`).join('')}<div class="trow"><div class="tn">Repris de la fiche</div><b>${r ? r.init : pa}</b></div></div>` : ''}</div>`; }).join('') || '<div class="empty">Aucun ange ni démon à cette table.</div>'}
+    <div class="row" style="margin-top:10px"><span class="spacer"></span><button class="btn sm ghost" data-act="mj-adm-off">Désactiver</button></div>
+  </section></div>`;
+}
+// Fin de mission : une évaluation par personnage ; le joueur ne reçoit que le verdict et le mot
+function admMission() {
+  const list = admChars();
+  dialog('Fin de mission', `<div class="field"><label for="am-nom">Mission</label><input id="am-nom" maxlength="80" placeholder="Nom de la mission"></div>
+    ${list.map((x) => { const sup = R.supByName(x.c.superieur); return `<div class="adm-ev" data-ev="${esc(x.id)}"><b>${esc(x.c.nom || 'Sans nom')}</b> <span class="small muted">${esc(sup ? sup.n : '')}</span>
+      <div class="grid g3"><div class="field"><label>Verdict</label><select data-f="verdict"><option value="">Pas noté</option>${ADM.VERDICTS.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></div>
+        <div class="field"><label>PA de mission</label><input type="number" data-f="pa" value="0" min="-3" max="3"></div>
+        <div class="field"><label>Avis du supérieur</label><select data-f="sup">${[2, 1, 0, -1, -2].map((n) => `<option value="${n}" ${n ? '' : 'selected'}>${paTxt(n)}</option>`).join('')}</select></div></div>
+      ${sup?.promo ? `<div class="grid g3"><div class="field"><label>Promotion</label><input type="number" data-f="promo" value="0"></div><p class="small muted adm-promo">${esc(sup.promo)}</p></div>` : ''}
+      <div class="field"><label>Mot au joueur (facultatif)</label><input data-f="txt" maxlength="300"></div></div>`; }).join('')}
+    <p class="small muted">Le joueur ne voit que le verdict et ton mot, jamais les PA. L'avis du supérieur est le plus souvent 0.</p>`,
+  '<button class="btn" data-dact="close">Annuler</button><button class="btn pri" id="am-ok">Enregistrer et envoyer</button>');
+  dlg.querySelectorAll('[data-f="verdict"]').forEach((s) => { s.onchange = () => { s.closest('[data-ev]').querySelector('[data-f="pa"]').value = ADM.VERDICTS.find((v) => v[0] === s.value)?.[2] ?? 0; }; });
+  const ok = dlg.querySelector('#am-ok');
+  ok.onclick = async () => {
+    const rows = [...dlg.querySelectorAll('[data-ev]')].map((d) => { const v = (f) => d.querySelector(`[data-f="${f}"]`)?.value || ''; return { id: d.dataset.ev, verdict: v('verdict'), pa: +v('pa') || 0, sup: +v('sup') || 0, promo: +v('promo') || 0, txt: v('txt').trim() }; }).filter((r) => r.verdict);
+    if (!rows.length) return toast('Donne au moins un verdict');
+    ok.disabled = true;
+    try { await admRun(ADM.mission(dlg.querySelector('#am-nom').value.trim() || 'Mission', rows)); closeDlg(); render(); toast('Verdicts envoyés'); } catch (e) { ok.disabled = false; toast(errText(e)); }
+  };
+}
+// Traiter une demande : l'appli applique la règle et tire les dés, le MJ garde la main sur tout
+function admDecide(reqId) {
+  const r = table.current.state.adm.req?.[reqId]; const x = r && mjCharById(r.char); if (!x) return;
+  const c = x.c; const pa = ADM.paOf(table.reg, x.id, c); const cands = ADM.candidates(c);
+  const known = (id) => cands.find((k) => k.id === id);
+  const k2 = r.type === 'exiger' ? 2 : 1;
+  const s = (ui.admS ||= {})[reqId] ||= table.reg.dec?.[reqId]?.s || (() => { // mêmes dés si on rouvre la fenêtre
+    const o = { ok: true, cat: '', eff: '', cost: 0, txt: '', poss: '' };
+    if (r.type === 'demander') { o.d6 = 1 + Math.floor(Math.random() * 6); o.ok = ADM.askOk(pa, o.d6); roll(o); }
+    if (r.item) { const k = known(r.item.id); o.eff = k ? k.id : ''; o.cost = k ? k2 * k.cost : 0; o.ok = !!k && (r.type !== 'exiger' || ADM.demandOk(pa, k.cost)); }
+    return o;
+  })();
+  function roll(o) { const w = ADM.rollReward(cands); o.d66 = w.d; o.cat = w.cat; o.eff = w.id || (w.cat === 'choix' ? 'choix' : 'poss'); o.cost = known(w.id)?.cost || 0; }
+  const regle = r.type === 'demander' ? (pa >= 0 ? 'Total non négatif : acceptée d’office, sauf veto.' : `d6 secret : ${s.d6}. ${ADM.askOk(pa, s.d6) ? 'Acceptée' : 'Refusée'} (refus si le dé est inférieur à ${-pa}).`)
+    : r.type === 'exiger' ? (known(r.item?.id) ? `Il faut ${2 * known(r.item.id).cost} PA : ${ADM.demandOk(pa, known(r.item.id).cost) ? 'acceptée' : 'refusée'}.` : 'Amélioration devenue impossible (maximum du grade atteint).')
+    : r.type === 'choix' ? 'Grande générosité (66) : récompense choisie par le joueur, au coût habituel.' : 'Pas de règle : à toi de juger.';
+  const opt = (v, n) => `<option value="${esc(v)}" ${v === s.eff ? 'selected' : ''}>${esc(n)}</option>`;
+  const read = () => { const v = (id) => dlg.querySelector(id)?.value; s.txt = v('#ad-txt') ?? s.txt; s.poss = v('#ad-poss') ?? s.poss; s.cost = +(v('#ad-cost') ?? s.cost) || 0; };
+  const draw = () => {
+    const cats = [...new Set(cands.map((k) => k.cat))].filter((k) => r.type !== 'demander' || !s.cat || k === s.cat);
+    dialog(ADM.REQ[r.type], `<div class="adm-dec"><p style="margin-top:0"><b>${esc(c.nom || 'Sans nom')}</b> · total <b>${pa} PA</b>${r.item ? `<br>${esc(r.item.name)}` : ''}</p>${r.txt ? `<div class="adm-msg"><div class="adm-txt">${esc(r.txt)}</div></div>` : ''}
+      <p class="small">${esc(regle)}</p>
+      <div class="seg" style="margin-bottom:10px"><button data-ad="ok" class="${s.ok ? 'on' : ''}">Accepter</button><button data-ad="no" class="${s.ok ? '' : 'on'}">Refuser</button></div>
+      ${s.ok ? `${r.type === 'demander' ? `<div class="field"><label for="ad-cat">Récompense tirée (d66 : ${s.d66})</label><div class="row"><select id="ad-cat" style="flex:1">${ADM.CATS.map(([d, k, n]) => `<option value="${k}" ${k === s.cat ? 'selected' : ''}>${d} · ${esc(n)}</option>`).join('')}</select><button class="btn sm" data-ad="roll">${icon('die')} Relancer</button></div></div>` : ''}
+        <div class="grid g2"><div class="field"><label for="ad-eff">Effet sur la fiche</label><select id="ad-eff">
+          ${opt('', 'Aucun (à jouer en partie)')}${opt('poss', 'Ajout aux possessions')}${s.cat === 'choix' ? opt('choix', 'Le joueur choisit sa récompense') : ''}
+          ${r.type === 'autre' ? c.limitations.map((l, i) => opt('lim|' + i, `Lever : ${l.k}, ${l.txt.slice(0, 60)}`)).join('') : ''}
+          ${cats.map((k) => `<optgroup label="${esc(ADM.catName(k))}">${cands.filter((y) => y.cat === k).map((y) => opt(y.id, `${y.name} (${k2 * y.cost} PA)`)).join('')}</optgroup>`).join('')}</select></div>
+        <div class="field"><label for="ad-cost">PA dépensés</label><input id="ad-cost" type="number" min="0" value="${s.cost}"></div></div>
+        ${s.eff === 'poss' ? `<div class="field"><label for="ad-poss">Ce qu'il reçoit</label><input id="ad-poss" maxlength="200" value="${esc(s.poss)}" placeholder="Couverture, contact, arme bénie, familier…"></div><p class="small muted">Le livre ne donne pas de coût pour ce type de récompense : fixe-le toi-même.</p>` : ''}
+        ${s.cost > 0 && pa > -5 && pa - s.cost <= -5 ? `<p class="small">⚠ Total après dépense : ${pa - s.cost} PA. Un avertissement suivra.</p>` : ''}` : ''}
+      <div class="field"><label for="ad-txt">Réponse au joueur (facultatif)</label><textarea id="ad-txt" rows="3" maxlength="800">${esc(s.txt)}</textarea></div></div>`,
+    `<button class="btn" id="ad-now">Envoyer maintenant</button><button class="btn pri" id="ad-ok">Répondre dans une semaine</button>`);
+    dlg.querySelectorAll('[data-ad]').forEach((b) => { b.onclick = () => { read(); if (b.dataset.ad === 'roll') roll(s); else s.ok = b.dataset.ad === 'ok'; draw(); }; });
+    const on = (id, fn) => { const el = dlg.querySelector(id); if (el) el.onchange = () => { read(); fn(el.value); draw(); }; };
+    on('#ad-cat', (v) => { s.cat = v; const k = cands.find((y) => y.cat === v); s.eff = k ? k.id : v === 'choix' ? 'choix' : 'poss'; s.cost = k ? k.cost : 0; });
+    on('#ad-eff', (v) => { s.eff = v; s.cost = k2 * (known(v)?.cost || 0); });
+    on('#ad-cost', () => {});
+    const go = (now) => async (e) => {
+      read();
+      if (s.ok && s.eff === 'poss' && !s.poss.trim()) return toast('Décris ce qu’il reçoit');
+      const lim = s.eff.startsWith('lim|') ? c.limitations[+s.eff.slice(4)] : null; const k = known(s.eff);
+      const grant = !s.ok ? null : k ? { ...k, cost: undefined, id: undefined, cat: undefined } : lim ? { kind: 'limoff', k: lim.k, txt: lim.txt, name: `${lim.k} levé` }
+        : s.eff === 'poss' ? { kind: 'poss', txt: s.poss.trim(), name: s.poss.trim() } : s.eff === 'choix' ? { kind: 'choix', name: 'Au choix du joueur' } : null;
+      const dec = { ok: s.ok, cost: s.ok ? Math.max(0, s.cost) : 0, grant, txt: s.txt.trim(), s: { ...s } };
+      e.target.disabled = true;
+      try { const sent = await admRun(now ? ADM.answer(reqId, dec) : ADM.prepare(reqId, dec)); delete ui.admS[reqId]; closeDlg(); render(); toast(now || sent ? 'Réponse envoyée' : 'Réponse prête : elle partira une semaine après la demande'); } catch (er) { e.target.disabled = false; toast(errText(er)); }
+    };
+    dlg.querySelector('#ad-ok').onclick = go(false); dlg.querySelector('#ad-now').onclick = go(true);
+  };
+  draw();
+}
+// Avertissement (d66) ou blâme du supérieur (d6) : tiré, retouché par le MJ, puis inscrit sur la fiche du joueur
+function admPunish(x, k) {
+  const sup = R.supByName(x.c.superieur);
+  const tirer = () => {
+    if (k === 'Avertissement') { const d = d66(); return `${d66Row(HIERARCHIE.avertissements.table, d)?.effet || ''}`; }
+    return `${sup.n} : ${SUP_HIER[sup.n].blames[Math.floor(Math.random() * 6)] || 'au choix du supérieur'}`;
+  };
+  dialog(`${k} : ${esc(x.c.nom || 'Sans nom')}`, `<div class="field"><label for="ap-txt">Limitation inscrite sur la fiche</label><textarea id="ap-txt" rows="4" maxlength="500">${esc(tirer())}</textarea></div>
+    <p class="small muted">Précise-la pour ce personnage (quel interdit, quelle peur…). ${k === 'Avertissement' ? 'Levé quand le total remonte à 0 PA.' : 'Levé quand le personnage fait amende honorable : il peut en faire la requête.'}</p>`,
+  '<button class="btn" id="ap-roll">Relancer</button><button class="btn pri" id="ap-ok">Envoyer</button>');
+  const ta = dlg.querySelector('#ap-txt'); const ok = dlg.querySelector('#ap-ok');
+  dlg.querySelector('#ap-roll').onclick = () => { ta.value = tirer(); };
+  ok.onclick = async () => {
+    const txt = ta.value.trim(); if (!txt) return; ok.disabled = true;
+    try { await admRun(ADM.notify(x.id, { kind: 'sanction', titre: k === 'Blâme' ? `Blâme de ${sup.n}` : 'Avertissement de l’administration', grant: { kind: 'lim', k, txt } })); closeDlg(); render(); toast(`${k} envoyé`); } catch (e) { ok.disabled = false; toast(errText(e)); }
+  };
+}
+function admAdjust(x) {
+  dialog(`Corriger les PA : ${esc(x.c.nom || 'Sans nom')}`, `<div class="grid g2"><div class="field"><label for="aj-n">PA à ajouter ou retirer</label><input id="aj-n" type="number" value="1"></div><div class="field"><label for="aj-l">Raison</label><input id="aj-l" maxlength="120" placeholder="Critère de promotion, oubli…"></div></div>
+    <p class="small muted">Total actuel : ${ADM.paOf(table.reg, x.id, x.c)} PA. Le joueur n'est pas prévenu.</p>`, '<button class="btn" data-dact="close">Annuler</button><button class="btn pri" id="aj-ok">Enregistrer</button>');
+  const ok = dlg.querySelector('#aj-ok');
+  ok.onclick = async () => {
+    const n = Math.trunc(+dlg.querySelector('#aj-n').value); if (!n) return toast('Combien de PA ?');
+    ok.disabled = true;
+    try { await admRun(ADM.adjustPA(x.id, n, dlg.querySelector('#aj-l').value.trim() || 'Correction du MJ')); closeDlg(); render(); } catch (e) { ok.disabled = false; toast(errText(e)); }
+  };
+}
+async function admSetDay(day) {
+  if (!/^\d{4}-\d\d-\d\d$/.test(day)) return render();
+  const n = await admRun(ADM.setDay(day)); toast(n ? `${jj(day)} : ${n} réponse(s) envoyée(s)` : jj(day));
+}
+async function admMJ(act, b) {
+  const x = mjCharById(b.dataset.id); const adm = table.current?.state?.adm;
+  switch (act) {
+    case 'mj-adm-on':
+      if (!(await confirmDlg('Activer l’administration', 'Les anges et démons de la table ne verront plus leurs PA et passeront par des demandes. Leur total actuel est repris dans ton registre.'))) return;
+      await table.adm((st, reg) => ADM.enable(st, reg, todayISO())); render(); return toast('Administration activée');
+    case 'mj-adm-off':
+      if (!(await confirmDlg('Désactiver l’administration', 'Les joueurs retrouvent le mode PA, avec le total que leur fiche avait avant l’activation. Ton registre est conservé si tu réactives plus tard.'))) return;
+      await table.adm((st) => { st.adm.on = false; }); return render();
+    case 'mj-adm-day': return admSetDay(b.dataset.v === 'm' ? ADM.addMonths(adm.day, 1) : ADM.addDays(adm.day, +b.dataset.v));
+    case 'mj-adm-mission': return admMission();
+    case 'mj-adm-req': return admDecide(b.dataset.id);
+    case 'mj-adm-send': await admRun(ADM.answer(b.dataset.id)); delete ui.admS?.[b.dataset.id]; return toast('Réponse envoyée');
+    case 'mj-adm-adjust': return x && admAdjust(x);
+    case 'mj-adm-blame': return x && admPunish(x, 'Blâme');
+    case 'mj-adm-alert': {
+      const a = admAlerts()[+b.dataset.i]; if (!a) return;
+      if (a.k === 'avert') return admPunish(a.x, 'Avertissement');
+      if (a.k === 'lever') return admRun(ADM.notify(a.x.id, { kind: 'levee', titre: 'Avertissement levé', grant: { kind: 'limoff', k: a.lim.k, txt: a.lim.txt } }), 'Avertissement levé');
+      if (!(await confirmDlg('Promotion', `Promouvoir ${esc(a.x.c.nom)} au grade ${a.grade} ? ${esc(a.txt)}`))) return;
+      return admRun(ADM.notify(a.x.id, { kind: 'promotion', titre: `Promotion au grade ${a.grade}`, grant: { kind: 'grade', grade: a.grade } }), 'Promotion envoyée');
+    }
+  }
+}
+
 // ================= Évènements =================
 document.addEventListener('click', async (e) => {
   if (dlg.open && dlg.contains(e.target)) return handleDlgClick(e);
@@ -4467,6 +4746,7 @@ document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const act = b.dataset.act; const c = C();
   if (act.startsWith('j-')) return journalAction(act, b);
+  if (act.startsWith('adm-')) return admPlayer(act, b, c);
   if (act.startsWith('mj-')) return mjAction(act, b);
   if (act.startsWith('table-')) return tableAction(act, b, c);
   if (act.startsWith('sc-') || act.startsWith('lv-')) return scenAction(act, b);
@@ -4482,7 +4762,7 @@ document.addEventListener('click', async (e) => {
     case 'sync': return store.sync({ interactive: true });
     case 'help': return helpDialog(b.dataset.v);
     case 'mode': {
-      dialog('Mode de la fiche', Object.entries(MODES).map(([k, m]) => `<button class="choice ${ui.mode === k ? 'on' : ''}" data-dact="setmode" data-v="${k}">${icon(m.icon)}<span><b>${m.label === 'PA' ? 'Progression (PA)' : m.label === 'Jeu' ? 'Jeu' : 'Libre'}</b><small>${m.desc}</small></span></button>`).join(''));
+      dialog('Mode de la fiche', Object.entries(MODES).filter(([k]) => k !== 'prog' || !admOn(c)).map(([k, m]) => `<button class="choice ${ui.mode === k ? 'on' : ''}" data-dact="setmode" data-v="${k}">${icon(m.icon)}<span><b>${m.label === 'PA' ? 'Progression (PA)' : m.label === 'Jeu' ? 'Jeu' : 'Libre'}</b><small>${m.desc}</small></span></button>`).join(''));
       return;
     }
     case 'talf': ui.talFilter = b.dataset.v; return render();
@@ -4526,7 +4806,7 @@ document.addEventListener('click', async (e) => {
       const v = await ask('Langue', 'Langue');
       if (!v) return;
       if (isProg()) { // une langue = un rang secondaire
-        const av = (+c.pa.total || 0) - (+c.pa.spent || 0);
+        const av = R.paAvail(c);
         if (c.secCredit > 0) { c.secCredit--; c.pa.log.push({ t: Date.now(), cost: 0, credit: -1, kind: 'lang', label: 'Langue : ' + v }); }
         else if (av >= 1) { c.pa.spent++; c.secCredit = (c.secCredit || 0) + 1; c.pa.log.push({ t: Date.now(), cost: 1, credit: 1, kind: 'lang', label: 'Langue : ' + v }); }
         else return toast('Pas assez de PA');
@@ -4735,6 +5015,7 @@ document.addEventListener('change', (e) => {
   if (el.id === 'adv-focus') { const c = C(); c.paFocus = el.value; return commit(); }
   if (el.id === 'alea-camp') { ui.aleaCamp = el.value; return render(); }
   if (el.id === 'couv-sup') { const c = C(); if (el.value) c.couverture = { superieur: el.value }; else delete c.couverture; ui.vrai = c.id; return commit(); }
+  if (el.id === 'adm-day') return admSetDay(el.value).catch((err) => toast(errText(err)));
   if (el.id === 'mj-camp') { table.setCamp(el.value); ui.aleaCamp = undefined; return render(); }
   if (el.id === 'alea-sup') { ui.aleaSup = el.value; return render(); }
   if (el.dataset.aleaMod) { (ui.aleaMod ||= {})[el.dataset.aleaMod] = el.value; return; }
@@ -4770,6 +5051,10 @@ document.addEventListener('input', (e) => {
 });
 
 store.onStatus((s, info) => {
+  if (s.state === 'synced') { // fiche à jour : le courrier en attente peut être appliqué ; connexion tardive : on rejoint la table
+    if (jw.id && !jw.stop && jw.err) { const id = jw.id; jw.id = null; jWatch(id); }
+    admReceive();
+  }
   if (info?.reloaded || (!C() && !dlg.open)) { render(); if (s.state === 'error' || s.state === 'synced') toast(s.message); return; }
   if (s.state === 'error') toast(s.message);
   { const el = document.querySelector('.sync'); if (el) el.className = 'sync ' + s.state; } });

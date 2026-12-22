@@ -109,6 +109,28 @@ export async function updateTable(id, fn) {
     return true;
   });
 }
+// ----- Registre du MJ (PA de chaque personnage) : users/{uid du MJ}/insmv/mj-{table} -----
+// Dans l'espace privé du compte : les joueurs ne peuvent pas le lire. Pas de champ « json » : pull() l'ignore.
+const regDoc = (tid) => fb.doc(col(), 'mj-' + tid);
+const regOf = (snap) => (snap.exists() ? JSON.parse(snap.data().reg || '{}') : {});
+// fn(state, reg) modifie la table et le registre, enregistrés ensemble ou pas du tout. Réservé au MJ de la table
+export async function admTx(tid, fn) {
+  const u = me();
+  return fb.runTransaction(db, async (tx) => {
+    const [a, b] = [await tx.get(tableDoc(tid)), await tx.get(regDoc(tid))];
+    if (!a.exists()) throw new Error('Table introuvable');
+    const st = JSON.parse(a.data().json || '{}'); const reg = regOf(b);
+    if (st.gm?.uid !== u.uid) throw new Error('Seul le MJ de la table tient l’administration');
+    const res = fn(st, reg);
+    const json = JSON.stringify(st);
+    if (json !== a.data().json) tx.update(tableDoc(tid), { json, updatedAt: Date.now() });
+    tx.set(regDoc(tid), { mj: true, reg: JSON.stringify(reg), updatedAt: Date.now() });
+    return res;
+  });
+}
+export function watchReg(tid, onData, onError) {
+  return fb.onSnapshot(regDoc(tid), (snap) => onData(regOf(snap)), (e) => onError?.(e));
+}
 // Tables INS/MV dont je suis membre : retrouvées sur tous mes appareils, sans ressaisir de code
 export async function myTables() {
   const u = me();

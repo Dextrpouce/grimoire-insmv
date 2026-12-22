@@ -89,8 +89,34 @@ main.large { max-width: 1240px; }
   .lst { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1100px) { .cols2.tal { columns: 3; } }
-.rappel { display: inline-flex; align-items: center; min-height: 36px; margin-top: 4px; padding: 0; border: 0; background: none; color: var(--ink-soft); font: inherit; font-size: 13px; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
-.h2-btn { display: flex; align-items: center; justify-content: space-between; flex: 1; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: left; cursor: pointer; }
+@media (max-width: 1099px) { .cols .cols2 { columns: 1; } }
+.cols .g-md-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Écran du MJ : colonne étroite (synopsis, initiative) et colonne large (scènes, adversaires) */
+.mj-b.lst { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) {
+  .cbt { display: flex; gap: 12px; align-items: flex-start; }
+  .cbt > .mj-a, .cbt > .mj-b { flex: 1 1 0; min-width: 0; }
+  .scn > .mj-a { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; align-items: start; }
+  .scn > .mj-a > :first-child { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  .lst.pjs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .scn { display: flex; gap: 12px; align-items: flex-start; }
+  .scn > .mj-a { display: block; flex: 0 0 400px; min-width: 0; }
+  .scn > .mj-b { flex: 1; min-width: 0; }
+  .cbt > .mj-a { flex: 0 0 400px; }
+  .cbt > .mj-b.lst { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.rappel { margin-top: 10px; border-top: 1px solid var(--line); }
+.card > .rappel:last-child { margin-bottom: -8px; }
+.rappel > button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--ink-soft); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.rappel > button:hover { color: var(--ink); }
+.rappel .rt-chev, .tiroir .rt-chev { flex: none; width: 9px; height: 9px; margin: -5px 5px 0 auto; font-size: 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.rappel .rt-chev.open, .tiroir .rt-chev.open { margin-top: 5px; transform: rotate(225deg); }
+.rappel-i { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border: 1px solid currentColor; border-radius: 50%; font-size: 12px; font-weight: 700; }
+.rappel-t { padding: 0 2px 12px; font-size: 14px; line-height: 1.45; }
+.rappel-t p { margin: 0 0 8px; } .rappel-t p:last-child { margin-bottom: 0; } .rappel-t table { margin-bottom: 8px; }
+.card.dark .rappel { border-color: #34343d; } .card.dark .rappel > button { color: var(--on-dark-soft); } .card.dark .rappel > button:hover { color: var(--on-dark); }
 .wound, .trow.pow-cb { flex-wrap: wrap; justify-content: flex-end; }
 .wound .g { flex: none; }
 .wound .tn { flex: 1 1 calc(100% - 100px); min-width: 0; }
@@ -855,6 +881,18 @@ dialog .jr-pj-secrets { background: var(--bg3); }
 .doc-zoom.fs.on { display: block; overflow: auto; }
 .doc-zoom.fs.on img { width: auto; height: auto; max-width: none; object-fit: initial; }
 .doc-zoom:fullscreen { max-height: none; }
+
+/* Administration : demandes, courrier et registre du MJ */
+.adm-msg { border-left: 4px solid var(--green); background: var(--card2); color: var(--ink); border-radius: 0 8px 8px 0; padding: 7px 10px; margin: 0 0 8px; }
+.adm-msg.no { border-color: var(--red); }
+.adm-msg small, .adm-msg .muted, dialog .adm-msg small, dialog .adm-msg .muted { color: var(--ink-soft); }
+dialog .adm-msg .badge { background: #fff; color: var(--ink-soft); } dialog .adm-msg .badge.ok { background: #d8efdf; color: #1f5a33; } dialog .adm-msg .badge.no { background: #f6d9da; color: #8a1217; }
+.adm-txt { white-space: pre-line; font-family: var(--font-type); font-size: 14px; margin: 3px 0; overflow-wrap: anywhere; }
+.adm-pj { padding: 4px 0 10px; border-bottom: 1px solid var(--line); }
+.adm-pj > .trow { border-bottom: 0; }
+.adm-ev { border-top: 1px solid #34343d; padding: 10px 0; }
+.adm-ev .field, .adm-dec .field { margin-top: 8px; }
+.adm-promo { grid-column: span 2; align-self: center; margin: 0; }
 
 /* Inscrire une scène jouée dans la session : PNJ à révéler */
 .jl-reveal { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
