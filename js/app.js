@@ -1049,21 +1049,91 @@ function vieAnswers(c) { // [question, réponse choisie] des questions qui s'app
   if (!Q) return [];
   return Q.qs.map((x, i) => [x, a[`${camp}-${i}`], i]).filter(([x]) => !x.dep || a[`${camp}-${x.dep.q}`] === x.dep.v);
 }
+// ---- Portail de l'administration : Carnet et Vie privée sont deux rubriques d'un même faux site officiel ----
+const SITE = {
+  ange: { admin: 'Administration céleste', mot: 'Foi, ordre, formulaires', nom: 'Mon espace béni', url: 'mon-espace.paradis', carte: 'Carte d’agent céleste', fin: 'Valable jusqu’au Jugement dernier',
+    pied: ['Guichets ouverts tous les jours, sauf le septième.', 'Vos données sont conservées pour l’éternité. Vos péchés aussi.'] },
+  demon: { admin: 'Administration infernale', mot: 'Rendement, souffrance, paperasse', nom: 'Mon espace damné', url: 'mon-espace.enfer', carte: 'Carte d’agent infernal', fin: 'Valable jusqu’à l’Apocalypse',
+    pied: ['Guichets ouverts le 6 de chaque mois, de 6 h 00 à 6 h 06.', 'Vos données sont revendues. Votre âme l’est déjà.'] },
+  neutre: { admin: 'Bureau des non-alignés', mot: 'Ni en haut, ni en bas', nom: 'Mon espace terrestre', url: 'mon-espace.terre', carte: 'Titre de séjour terrestre', fin: 'Valable jusqu’à preuve du contraire',
+    pied: ['Guichets ouverts selon l’humeur de l’agent.', 'Aucune des deux autres administrations ne reconnaît ce service.'] },
+};
+const siteOf = (c) => SITE[R.typeOf(vue(c)).camp] || SITE.neutre;
+const dossierNo = (c) => { let h = 7; for (const x of String(c.id)) h = (h * 31 + x.charCodeAt(0)) % 100000000; const n = String(h).padStart(8, '0'); return `${n.slice(0, 2)} ${n.slice(2, 5)} ${n.slice(5)}`; };
+const ID_CHAMPS = [['corps', 'corps d’accueil'], ['age', 'âge apparent'], ['metier', 'métier'], ['contact', 'contact'], ['apparence', 'apparence']];
+const idManque = (c) => ID_CHAMPS.filter(([k]) => !String(c.identite?.[k] || '').trim()).map((x) => x[1]);
+// Pages du Carnet : [clé, titre, état affiché à l'accueil]
+function sitePages(c) {
+  const t = R.typeOf(vue(c)); const v = vue(c); const m = idManque(c).length; const n = c.limitations.length; const r = admOn(c) && admSt(c) ? ADM.openReq(jw.state, c.id) : null;
+  return [
+    ['identite', 'Mon identité', m ? `${m} champ${m > 1 ? 's' : ''} à remplir` : 'Dossier complet'],
+    ['hierarchie', t.sup ? 'Ma hiérarchie' : 'Ma nature', supLine(v)],
+    admOn(c) ? ['adm', 'Mes demandes', r ? 'Une demande en cours' : c.adm.choix ? 'Récompense à choisir' : 'Aucune demande en cours'] : ['adm', 'Mes points d’administration', `${R.paAvail(c)} PA disponibles`],
+    ['discipline', 'Ma discipline', n ? `${n} mention${n > 1 ? 's' : ''} au dossier` : 'Casier vierge'],
+    store.configured && ['table', 'Ma table de jeu', c.table ? `Partagé avec ${c.tableName || c.table}` : 'Dossier non partagé'],
+    ['notes', 'Mes notes', String(c.notes || '').trim() ? 'Notes enregistrées' : 'Aucune note'],
+  ].filter(Boolean);
+}
+// Cadre du site : adresse, bandeau, rubriques, fil d'Ariane, menu, pied de page
+function siteShell(c, tab, page, body) {
+  const S = siteOf(c); const camp = R.typeOf(vue(c)).camp; const pages = sitePages(c); const cur = pages.find((p) => p[0] === page);
+  const nav = (k, l) => `<button class="${tab === k ? 'on' : ''}" ${tab === k ? 'aria-current="page"' : ''} data-act="site" data-tb="${k}">${l}</button>`;
+  return `<div class="site site-${camp}">
+    <div class="site-url" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>https://<b>${S.url}</b>/${tab === 'vie' ? 'vie-privee' : 'dossier' + (cur ? '/' + page : '')}</span></div>
+    <header class="site-h"><div class="site-logo">${CAMP_ICO[camp === 'neutre' ? 'tiers' : camp]}<div><b>${S.admin}</b><small>${S.mot}</small></div></div>
+      <div class="site-srv"><b>${S.nom}</b><small>Dossier n° ${dossierNo(c)}</small></div></header>
+    <nav class="site-n" aria-label="Rubriques du portail">${nav('carnet', 'Mon dossier')}${nav('vie', 'Ma vie privée')}</nav>
+    <div class="site-b ${cur ? 'sub' : ''}">
+      ${cur ? `<nav class="site-m" aria-label="Pages du dossier"><button data-act="site" data-tb="carnet">Accueil du dossier</button>${pages.map(([k, l]) => `<button class="${k === page ? 'on' : ''}" ${k === page ? 'aria-current="page"' : ''} data-act="site" data-tb="carnet" data-v="${k}">${l}</button>`).join('')}</nav>` : ''}
+      <div class="site-p">${cur ? `<div class="site-ariane"><button data-act="site" data-tb="carnet">Mon dossier</button><span aria-hidden="true">›</span><span>${cur[1]}</span></div>` : ''}${body}</div>
+    </div>
+    <footer class="site-f"><b>${S.admin}</b>${S.pied.map((x) => `<span>${x}</span>`).join('')}</footer>
+  </div>`;
+}
+// Accueil du dossier : carte d'agent, ce qui attend une réponse, puis les pages
+function siteAccueil(c) {
+  const S = siteOf(c); const v = vue(c); const sup = R.supByName(v.superieur); const t = R.typeOf(v);
+  const m = idManque(c); const r = admOn(c) && admSt(c) ? ADM.openReq(jw.state, c.id) : null; const qs = vieAnswers(c); const nq = qs.filter(([, x]) => !x).length;
+  const last = admOn(c) ? c.adm.log?.at(-1) : null;
+  const avis = [
+    c.adm?.choix && admOn(c) && ['adm', 'Vous pouvez choisir votre récompense.', 'Choisir'],
+    r && ['adm', `${ADM.REQ[r.type]} déposée le ${jj(r.day)} : en cours de traitement.`, 'Suivre'],
+    c.secCredit && admOn(c) && ['adm', `${c.secCredit} rang${c.secCredit > 1 ? 's' : ''} de talent secondaire à placer.`, 'Placer'],
+    last && ['adm', `Dernier courrier : ${last.titre}${last.verdict ? ', ' + last.verdict.toLowerCase() : last.kind === 'reponse' ? (last.ok ? ', acceptée' : ', refusée') : ''} (${jj(last.day)}).`, 'Lire'],
+    c.limitations.length && ['discipline', `${c.limitations.length} mention${c.limitations.length > 1 ? 's' : ''} disciplinaire${c.limitations.length > 1 ? 's' : ''} à votre dossier.`, 'Consulter'],
+    m.length && ['identite', `Pièces manquantes : ${m.join(', ')}.`, 'Compléter'],
+    nq && ['vie', `Déclaration de vie privée : ${nq} question${nq > 1 ? 's' : ''} sans réponse.`, 'Répondre'],
+  ].filter(Boolean);
+  const go = (k) => (k === 'vie' ? 'data-tb="vie"' : `data-tb="carnet" data-v="${k}"`);
+  return `<div class="site-top"><div class="agent">
+      <div class="agent-t"><b>${S.carte}</b><span>n° ${dossierNo(c)}</span></div>
+      <button class="agent-ph" data-act="${c.portrait ? 'portrait-view' : 'site'}" data-tb="carnet" data-v="identite" aria-label="${c.portrait ? 'Voir le portrait' : 'Ajouter un portrait'}">${c.portrait ? `<img src="${c.portrait}" alt="">` : `${icon('user')}<small>Photo manquante</small>`}</button>
+      <dl><div class="nom"><dt>Nom</dt><dd>${esc(c.nom || 'Sans nom')}</dd></div><div><dt>Statut</dt><dd>${esc(t.n)}</dd></div>
+        ${sup ? `<div><dt>Service</dt><dd>${esc(sup.n)}</dd></div>` : ''}${t.sup ? `<div><dt>Grade</dt><dd>${c.grade || 0}</dd></div>` : ''}</dl>
+      <div class="agent-b">${S.fin}</div></div>
+    <section class="site-avis"><h2>Bonjour ${esc(c.nom || 'à vous')}</h2>
+      ${avis.length ? `<ul>${avis.map(([k, x, l]) => `<li><span>${esc(x)}</span><button data-act="site" ${go(k)}>${l}</button></li>`).join('')}</ul>` : '<p>Votre dossier est à jour. Aucune démarche ne vous attend.</p>'}</section></div>
+    <h2 class="site-t">Mes démarches</h2>
+    <div class="site-tiles">${sitePages(c).map(([k, l, e]) => `<button data-act="site" ${go(k)}><b>${l}</b><small>${esc(e)}</small></button>`).join('')}</div>`;
+}
 function renderVie(c) {
-  const camp = vieCamp(c); const Q = VIE_Q[camp]; const a = c.vie?.q || {};
-  const qs = vieAnswers(c);
+  const camp = vieCamp(c); const Q = VIE_Q[camp]; const qs = vieAnswers(c);
   const done = qs.filter(([, v]) => v).length;
-  return `${Q ? `<section class="card">
-    <h2>${campIco(camp)} Questionnaire de vie privée <span class="tag">${done}/${qs.length}</span></h2>
-    <div class="lst">${qs.map(([x, v, i], j) => `${x.dep && j ? '' : `${j ? '</div>' : ''}<div>`}<div class="vie-q${x.dep ? ' sub' : ''}"><div class="vie-h">${esc(x.q)}</div>
-      ${x.opts.map((o) => `<button class="choice vie-o${v === o.k ? ' on' : ''}" data-act="vie-pick" data-key="${camp}-${i}" data-v="${o.k}"><span><b>${o.k}.</b> ${esc(o.t)}</span></button>`).join('')}</div>`).join('')}${qs.length ? '</div>' : ''}</div>
+  let num = 0;
+  return siteShell(c, 'vie', '', `<div class="site-vie">
+  ${Q ? `<section class="card"><h2>Déclaration de vie privée</h2>
+    <p class="site-form">Formulaire ${camp === 'ange' ? '7-77 B' : '66-6 B'}, à remplir par l’agent incarné</p>
+    <div class="site-prog"><div role="progressbar" aria-valuemin="0" aria-valuemax="${qs.length}" aria-valuenow="${done}" aria-label="Questions remplies"><i style="width:${qs.length ? (done / qs.length) * 100 : 0}%"></i></div><span>${done === qs.length ? 'Déclaration complète' : `${done} sur ${qs.length} remplies`}</span></div>
+    ${qs.map(([x, v, i]) => `<fieldset class="site-q${x.dep ? ' sub' : ''}"><legend>${x.dep ? '' : `${++num}. `}${esc(x.q)}</legend>
+      ${x.opts.map((o) => `<button class="site-o${v === o.k ? ' on' : ''}" role="radio" aria-checked="${v === o.k}" data-act="vie-pick" data-key="${camp}-${i}" data-v="${o.k}"><i></i><span>${esc(o.t)}</span></button>`).join('')}</fieldset>`).join('')}
     ${rappel('vie', `Ce que fait ton ${camp === 'ange' ? 'ange' : 'démon'} quand il n’est pas en mission. Choisis une réponse par question (touche-la de nouveau pour l’enlever). <i>${esc(Q.ref)}</i>`, 'Aide')}
-  </section>` : `<section class="card"><h2>Questionnaire de vie privée</h2><p class="small muted" style="margin:0">Le livre en propose un pour les anges et un pour les démons. Pour ton personnage, raconte sa vie privée dans le background ci-dessous.</p></section>`}
-  <section class="card"><h2>Background</h2>
-    <div class="grid" data-form="vie"><div class="field full"><label>Histoire du personnage, avant et depuis son incarnation</label>
-      <textarea name="vie.bg" rows="10" placeholder="D’où il vient, ce qu’il a vécu, ses proches, ses secrets, ce qui le fait avancer…">${esc(c.vie?.bg || '')}</textarea></div></div>
-    ${rappel('bg', `Visible du MJ quand ta fiche est partagée avec une table.`, 'Aide')}
-  </section>`;
+  </section>` : ''}
+  <section class="card"><h2>Récit de vie</h2>
+    <p class="site-form">${Q ? 'Annexe à la déclaration' : 'Le questionnaire du livre ne concerne que les anges et les démons : raconte ici la vie privée du personnage'}</p>
+    <div class="grid" data-form="vie"><div class="field full"><label for="vie-bg">Histoire du personnage, avant et depuis son incarnation</label>
+      <textarea id="vie-bg" name="vie.bg" rows="14" placeholder="D’où il vient, ce qu’il a vécu, ses proches, ses secrets, ce qui le fait avancer…">${esc(c.vie?.bg || '')}</textarea></div></div>
+    ${rappel('bg', `Enregistré tout seul. Visible du MJ quand ta fiche est partagée avec une table.`, 'Aide')}
+  </section></div>`);
 }
 // Carnet d'un infiltré sous couverture : la hiérarchie du faux camp, et un œil discret pour voir la vraie
 function couvCard(c) {
@@ -1081,7 +1151,7 @@ function couvForm(c) {
   return `<div class="couv-form"><h3>Couverture</h3>
     <div class="field"><label for="couv-sup">Je me fais passer pour ${i.faux === 'demon' ? 'un démon' : 'un ange'} de</label><select id="couv-sup"><option value="">— pas de couverture —</option>${supsCamp(i.faux).map((s) => `<option ${c.couverture?.superieur === s.n ? 'selected' : ''} value="${esc(s.n)}">${esc(s.n)} — ${esc(s.titre)}</option>`).join('')}</select></div>
     ${infiltre(c) && c.creation !== 'crea' ? '<button class="btn pri" data-act="couv-on">Reprendre ma couverture</button>' : ''}
-    ${rappel('couv', `Sous couverture, ta fiche affiche ce faux camp et ce faux supérieur : couleurs, en-tête, Carnet, liste des personnages, impression. Pour revoir ta vraie identité, touche l'œil dans le Carnet, carte Hiérarchie. Seul ton MJ est prévenu.`, 'Aide')}</div>`;
+    ${rappel('couv', `Sous couverture, ta fiche affiche ce faux camp et ce faux supérieur : couleurs, en-tête, Carnet, liste des personnages, impression. Pour revoir ta vraie identité, touche l'œil dans le Carnet, page Ma hiérarchie. Seul ton MJ est prévenu.`, 'Aide')}</div>`;
 }
 function renderCarnet(c) {
   const cv = couvert(c);
@@ -1090,9 +1160,11 @@ function renderCarnet(c) {
   const locked = ui.mode === 'normal';
   const supOpts = [['', '— aucun —'], ...R.SUPERIEURS.filter((s) => s.camp === t.camp || t.camp === 'neutre').map((s) => [s.n, s.n + ' — ' + s.titre + (s.src === 'dudule' ? ' (Dudule)' : s.src === 'maison' ? ' (maison)' : '')])];
   const av = R.paAvail(c);
-  return cols2([`
+  const page = sitePages(c).some((p) => p[0] === ui.site) ? ui.site : '';
+  if (!page) return siteShell(c, 'carnet', '', siteAccueil(c));
+  return siteShell(c, 'carnet', page, { identite: () => `
   <section class="card">
-    <h2>Identité</h2>
+    <h2>Mon identité</h2>
     <div class="id-wrap">
       <div class="grid g2" data-form="id">
         ${F.text('nom', 'Nom', c.nom, 'full')}
@@ -1104,7 +1176,7 @@ function renderCarnet(c) {
       </div>
       ${portraitBox(c)}
     </div>
-  </section>`, `
+  </section>`, hierarchie: () => `
   ${cv ? couvCard(c) : `<section class="card">
     <h2>${t.camp === 'ange' ? 'Hiérarchie céleste' : t.camp === 'demon' ? 'Hiérarchie infernale' : 'Nature'}</h2>
     <div class="grid g2" data-form="id">
@@ -1126,7 +1198,7 @@ function renderCarnet(c) {
     </div>${t.sup ? hierBlock(c, sup) : ''}` : ''}
     ${couvForm(c)}
     ${t.sup || t.note ? rappel('nature', [t.sup && R.GRADES[c.grade || 0].txt, t.note].filter(Boolean).map((x) => `<p>${esc(x)}</p>`).join('')) : ''}
-  </section>`}`, `
+  </section>`}`, adm: () => `
   ${admOn(c) ? renderAdmCard(c) : `<section class="card">
     <h2>Points d'administration <span class="tag">${av} disponibles</span></h2>
     <div class="annexes"><span class="pill">Gagnés <b>${c.pa.total || 0}</b></span><span class="pill light">Dépensés <b>${c.pa.spent || 0}</b></span></div>
@@ -1137,19 +1209,19 @@ function renderCarnet(c) {
     }).join('')}` : ''}
     ${t.sup ? `<div class="row" style="margin-top:8px"><button class="btn sm" data-act="hier-reward">Récompense de l'administration (d66)</button></div>` : ''}
     ${rappel('pa', `L'administration ne communique jamais le total de PA : c'est le MJ qui les distribue. Passer en mode « PA » (bouton en haut) pour les dépenser.`)}
-  </section>`}`, renderTableCard(c), `
+  </section>`}`, table: () => renderTableCard(c), discipline: () => `
   <section class="card">
-    <h2>Limitations</h2>
-    ${c.limitations.map((l, i) => `<div class="trow"><div class="tn"><span class="badge ${l.k === 'Blâme' ? 'no' : ''}">${esc(l.k)}</span> ${esc(l.txt)}</div><button class="ibtn" style="width:30px;height:30px" data-act="lim-del" data-i="${i}">${icon('x')}</button></div>`).join('') || '<div class="empty">Aucune</div>'}
+    <h2>Ma discipline</h2>
+    ${c.limitations.map((l, i) => `<div class="trow"><div class="tn"><span class="badge ${l.k === 'Blâme' ? 'no' : ''}">${esc(l.k)}</span> ${esc(l.txt)}</div><button class="ibtn" style="width:30px;height:30px" data-act="lim-del" data-i="${i}">${icon('x')}</button></div>`).join('') || '<div class="empty">Aucun avertissement, aucun blâme</div>'}
     <div class="row" style="margin-top:8px"><select class="inp" id="lim-k" style="max-width:150px"><option>Avertissement</option><option>Blâme</option><option>Mesure disciplinaire</option></select><input class="inp" id="lim-txt" style="flex:1;min-width:140px" placeholder="Description"><button class="btn" data-act="lim-add">Ajouter</button></div>
     ${t.sup ? `${admOn(c) ? '' : `<div class="row" style="margin-top:8px"><button class="btn sm" data-act="hier-avert">Tirer un avertissement (d66)</button>${sup && SUP_HIER[sup.n]?.blames ? `<button class="btn sm" data-act="hier-blame">Tirer un blâme de ${esc(sup.n)} (d6)</button>` : ''}</div>`}
     ${rappel('lim', `Avertissement dès que le total de PA tombe à –5 (retiré quand il remonte à 0) ; blâme infligé par le supérieur pour une grosse faute, jusqu'à ce que le personnage fasse amende honorable.`)}` : ''}
-  </section>`, `
+  </section>`, notes: () => `
   <section class="card">
-    <h2>Notes</h2>
+    <h2>Mes notes</h2>
     <div class="grid" data-form="id">${F.area('notes', 'Notes', c.notes)}</div>
     ${rappel('notes', `Possessions, armes, armures et équipement : onglet <b data-act="go-sac" style="cursor:pointer;text-decoration:underline">Sac</b>.`, 'Aide')}
-  </section>`], [1, 4]);
+  </section>` }[page]());
 }
 
 // Fiche d'une caractéristique (livre de base p. 31-35) : bouton « i » de la fiche (r = rang du personnage) et Biblio
@@ -1971,7 +2043,7 @@ function charsDialog() {
     ${loose.length || !tables.length ? `<section class="pick-group ${loose.some((c) => c.id === cur?.id) ? 'active' : ''}"><div class="pick-head"><b>${tables.length ? 'Sans table' : 'Mes personnages'}</b>${tables.length ? '<small>pas partagés avec un MJ</small>' : ''}</div>
       ${loose.map(row).join('') || '<p class="small muted">Aucun personnage.</p>'}</section>` : ''}
     ${store.configured ? '<button class="pick-add" data-dact="join">Rejoindre une table avec un code</button>' : ''}
-    <p class="small muted">Un personnage déjà créé rejoint une table depuis son Carnet (carte « Table de jeu »).</p>`,
+    <p class="small muted">Un personnage déjà créé rejoint une table depuis son Carnet (page « Ma table de jeu »).</p>`,
   `<button class="btn ghost" data-dact="mjhome">👑 ${inMJ ? 'Mes tables de MJ' : 'Maître de jeu…'}</button>${inMJ ? '<button class="btn ghost" data-dact="mjquit">Quitter le mode MJ</button>' : ''}<button class="btn pri" data-dact="new">${icon('plus')} Nouveau</button>`);
   // Tables de MJ créées depuis un autre appareil : on les ajoute puis on redessine le sélecteur
   table.discover().then((n) => { if (n && dlg.open && dlg.querySelector('.pick-group, .pick-head')) charsDialog(); });
@@ -4888,7 +4960,7 @@ async function admMJ(act, b) {
 document.addEventListener('click', async (e) => {
   if (dlg.open && dlg.contains(e.target)) return handleDlgClick(e);
   const tabBtn = e.target.closest('[data-tab]');
-  if (tabBtn) { ui.tab = tabBtn.dataset.tab; localStorage.setItem('insmv.tab', ui.tab); render(); window.scrollTo(0, 0); return; }
+  if (tabBtn) { if (ui.tab === 'carnet') ui.site = ''; ui.tab = tabBtn.dataset.tab; localStorage.setItem('insmv.tab', ui.tab); render(); window.scrollTo(0, 0); return; }
   const b = e.target.closest('[data-act]'); if (!b) return;
   const act = b.dataset.act; const c = C();
   if (act.startsWith('j-')) return journalAction(act, b);
@@ -4999,6 +5071,7 @@ document.addEventListener('click', async (e) => {
     case 'serv-nb': { const s = c.servants[i]; s.nb = Math.max(0, Math.min(s.max, s.nb + +b.dataset.v)); return commit(); }
     case 'serv-del': if (await confirmDlg('Retirer', `Retirer ${esc(c.servants[i].n)} ?`)) { c.servants.splice(i, 1); commit(); } return;
     case 'portrait-pick': return pickPortrait(!!b.dataset.cam);
+    case 'site': ui.tab = b.dataset.tb; ui.site = b.dataset.v || ''; localStorage.setItem('insmv.tab', ui.tab); render(); return window.scrollTo(0, 0);
     case 'vie-pick': { c.vie ||= {}; c.vie.q ||= {}; const k = b.dataset.key; c.vie.q[k] = c.vie.q[k] === b.dataset.v ? '' : b.dataset.v; return commit(); }
     case 'portrait-view': return portraitDialog();
     case 'fx-off': if (key === 'Lutte') return talentFx(c, ''); c.effets = (c.effets || []).filter((e) => e.n !== key); return commit();

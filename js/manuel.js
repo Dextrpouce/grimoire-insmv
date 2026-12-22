@@ -45,7 +45,7 @@ export const MANUEL_JOUEUR = [
     <ul>
       <li><b>Combat</b> : jauges de PF et de PP, blessures, attaque avec les armes <b>en main</b> ou au <b>corps à corps</b> (toutes ces attaques sont dans un tiroir de la carte Attaques ; poing américain, bottes ferrées et casque y ajoutent les leurs s'ils sont dans l'équipement du Sac ; niveau de dommage calculé), défense, protection portée et <b>pouvoirs de combat</b> (attaques, protections, bonus) avec leur coût en PP.</li>
       <li><b>Effets actifs</b> : « Activer » sur Armure corporelle, Furie, Feu prométhéen, Esquive acrobatique… crée un effet en cours, affiché dans la carte État (Renouveler, Arrêter). Chaque carte montre en violet ce qui s'y applique et l'applique : puissance, précision et Force dans Attaques, colonnes de Défense au jet de défense (Esquive : seulement le prochain), protection dans la carte Protection et dans « Encaisser un coup » (décoche un pouvoir qui ne protège pas contre ce type de coup). États : étourdi à 0 PF, assommé à −5.</li>
-      <li><b>Sur tablette</b>, Combat, Sac et Carnet s'affichent sur deux colonnes. </li>
+      <li><b>Sur tablette</b>, Combat et Sac s'affichent sur deux colonnes, et le Carnet garde son menu à gauche.</li>
       <li>En bas des cartes, la ligne <b>§ Rappel des règles</b> ouvre les règles utiles, et <b>? Aide</b> explique comment se servir de la carte. Touche la ligne pour l'ouvrir ou la refermer.</li>
       <li><b>Talents en combat</b> (le « i » explique leur usage au combat) : Humour (si tu l'as), Intimidation, Médecine, lutte au Corps à corps, embuscade, chute et poursuite. Après un jet réussi, touche le bouton du résultat si la cible n'a pas résisté : l'effet s'affiche dans la carte État, et le +2 de l'Humour s'ajoute tout seul à ta prochaine attaque. <b>Nouveau combat</b> remet ces effets à zéro.</li>
       <li><b>Sac</b> : ajouter ou retirer des armes (« En main » ou « Rangée »), des armures et boucliers (« Portée » ou « Rangée »), l'équipement avec sa quantité, et les possessions (biens, planques, contacts).</li>
@@ -55,10 +55,12 @@ export const MANUEL_JOUEUR = [
     </ul>` },
   { id: 'carnet', titre: 'Carnet et supérieur', html: `
     <ul>
-      <li>Identité, supérieur, grade et notes (les possessions sont dans le Sac).</li>
-      <li>Bouton <b>Invoquer</b> : test de Foi contre la difficulté de ton supérieur, avec les modificateurs du livre.</li>
-      <li>Points d'administration avec historique, avertissements et blâmes (avec les tirages du livre).</li>
-      <li>Carte <b>Table de jeu</b> : pour partager ta fiche avec le maître de jeu (voir plus bas).</li>
+      <li>Le Carnet et la Vie privée forment le <b>site de ton administration</b> : céleste, infernale, ou bureau des non-alignés.</li>
+      <li>L'accueil <b>Mon dossier</b> montre ta carte d'agent, ce qui attend une réponse et tes démarches : identité, hiérarchie, administration, discipline, table de jeu, notes. Touche <b>Carnet</b> en bas pour y revenir.</li>
+      <li><b>Mon identité</b>, <b>Ma hiérarchie</b> (supérieur et grade) et <b>Mes notes</b> (les possessions sont dans le Sac).</li>
+      <li>Bouton <b>Invoquer</b>, dans Ma hiérarchie : test de Foi contre la difficulté de ton supérieur, avec les modificateurs du livre.</li>
+      <li><b>Mes points d'administration</b> avec historique ; <b>Ma discipline</b> : avertissements et blâmes (avec les tirages du livre).</li>
+      <li><b>Ma table de jeu</b> : pour partager ta fiche avec le maître de jeu (voir plus bas).</li>
     </ul>` },
   { id: 'sync', titre: 'Sauvegarde en ligne et connexion', html: `
     <p>La pastille ronde en haut indique l'état de la sauvegarde en ligne :</p>
@@ -74,14 +76,14 @@ export const MANUEL_JOUEUR = [
     <p><b>Tu as déjà un personnage</b> :</p>
     <ol>
       <li>Le maître de jeu te donne le <b>code de la table</b> (6 lettres et chiffres).</li>
-      <li>Dans le <b>Carnet</b> de ton personnage, carte « Table de jeu », saisis le code et touche <b>Partager ma fiche</b>.</li>
+      <li>Dans le <b>Carnet</b> de ton personnage, page « Ma table de jeu », saisis le code et touche <b>Partager ma fiche</b>.</li>
       <li>Ta fiche apparaît chez le MJ et se met à jour toute seule pendant la partie.</li>
     </ol>
-    <p><b>Infiltré</b> 🤫 : si le MJ t'envoie un lien secret, ou si ton supérieur est Mathias ou Zanag, tu peux avoir une <b>couverture</b>. Ta fiche affiche alors un faux camp et un faux supérieur. L'œil dans le Carnet, carte Hiérarchie, montre ta vraie identité ; « Reprendre ma couverture » la cache de nouveau. Seul le MJ est prévenu.</p>
-    <p><b>« Hors liste »</b> dans la carte « Table de jeu » : ton type de personnage ou ton supérieur n'est pas dans les choix du MJ. Rien n'est bloqué, parles-en avec lui.</p>
+    <p><b>Infiltré</b> 🤫 : si le MJ t'envoie un lien secret, ou si ton supérieur est Mathias ou Zanag, tu peux avoir une <b>couverture</b>. Ta fiche affiche alors un faux camp et un faux supérieur. L'œil dans le Carnet, page Ma hiérarchie, montre ta vraie identité ; « Reprendre ma couverture » la cache de nouveau. Seul le MJ est prévenu.</p>
+    <p><b>« Hors liste »</b> dans la page « Ma table de jeu » : ton type de personnage ou ton supérieur n'est pas dans les choix du MJ. Rien n'est bloqué, parles-en avec lui.</p>
     <p class="small muted">Il faut être connecté (Google ou e-mail). Tu peux garder tes notes privées : elles ne sont alors pas envoyées au MJ.</p>` },
   { id: 'adm', titre: 'Administration : demander et exiger', html: `
-    <p>Si ton MJ tient l'administration de la table, tu ne vois plus tes PA : une carte <b>Administration</b> les remplace dans le Carnet.</p>
+    <p>Si ton MJ tient l'administration de la table, tu ne vois plus tes PA : la page <b>Mes demandes</b> les remplace dans le Carnet.</p>
     <ul>
       <li><b>Demander une récompense</b> : elle est tirée au hasard. Plus tu es bien noté, plus c'est sûr.</li>
       <li><b>Exiger une récompense</b> : tu la choisis, mais elle coûte le double. Si tu n'as pas assez de PA, c'est refusé. Tu peux aussi exiger une arme magique, un talisman, une planque ou un serviteur.</li>
