@@ -4,10 +4,11 @@
 //  - le registre du MJ (espace privé de son compte) : reg = { chars: { [perso]: { init, day0, pa, log: [{ day, n, label }] } }, dec: { [demande]: réponse prête } }
 // Aucun total ni gain de PA ne doit entrer dans st.adm.
 import * as R from './rules.js';
+import * as RW from './recompenses.js';
 
 export const DELAI = 7; // jours de traitement d'une demande
 export const VERDICTS = [['catastrophe', 'Catastrophe', -3], ['echec', 'Échec', -1], ['passable', 'Passable', 1], ['bien', 'Bien', 2], ['tresbien', 'Très bien', 3]];
-export const REQ = { demander: 'Demande de récompense', exiger: 'Récompense exigée', autre: 'Requête', choix: 'Récompense au choix' };
+export const REQ = { demander: 'Demande de récompense', exiger: 'Récompense exigée', autre: 'Requête', choix: 'Récompense au choix', don: 'Récompense' };
 
 // Personnages qui ont une hiérarchie : ni humains, ni renégats
 export const admType = (c) => { const t = R.TYPES[c?.type]; return !!t?.sup && !t.renegat; };
@@ -31,7 +32,7 @@ export const CATS = [ // table des récompenses aléatoires (p. 94)
   ['41-42', 'new-mental', 'Nouveau pouvoir mental'], ['43-44', 'new-physique', 'Nouveau pouvoir physique'], ['45-46', 'new-spirituel', 'Nouveau pouvoir spirituel'],
   ['51-54', 'pp', 'Point de Pouvoir'], ['55-56', 'servant', 'Servant'], ['61-65', 'tal', 'Talent principal'], ['66', 'choix', 'Grande générosité'],
 ];
-export const LIBRES = ['couverture', 'objet', 'servant']; // sans coût dans le livre : décrits et chiffrés par le MJ
+export const LIBRES = { couverture: 'couverture', objet: 'arme', servant: 'servant' }; // choisies par le MJ dans recompenses.js (récompense proposée d'abord)
 export const catName = (k) => (k === 'tal2' ? 'Talent secondaire ou exotique' : CATS.find((x) => x[1] === k)?.[2] || '');
 
 // [{ id, cat, kind, …référence, label, cost }] ; cost : coût habituel (le double si la récompense est exigée)
@@ -57,7 +58,7 @@ export function candidates(c) {
     if (d && !p.free && +p.r > 0 && !R.isInvariable(d)) add('pow-' + d.nat, 'pow', i, R.powerUnitCost(c, d), { n: p.n });
   });
   if (!R.typeOf(c).nopp) for (const d of R.POUVOIRS) {
-    if (d.multi || d.a?.special != null || !R.powerAccessible(c, d) || c.pouvoirs.some((p) => p.n === d.n)) continue;
+    if (d.multi || d.a?.special != null || !R.powerAccessible(c, d) || c.pouvoirs.some((p) => p.n === d.n && !p.tal)) continue;
     const cost = R.powerUnitCost(c, d) * (d.a?.inv ? 1 : 2);
     if (cost > 0) out.push({ id: 'newpow|' + d.n, cat: 'new-' + d.nat, kind: 'newpow', n: d.n, name: `Nouveau pouvoir : ${d.n}`, cost });
   }
@@ -70,7 +71,7 @@ export function rollReward(cands, roll = () => d6() * 10 + d6()) {
   for (let i = 0; i < 200; i++) {
     const d = roll();
     const cat = CATS.find(([r]) => { const [a, b] = r.split('-').map(Number); return d >= a && d <= (b || a); })[1];
-    if (cat === 'choix' || LIBRES.includes(cat)) return { d, cat, id: '' };
+    if (cat === 'choix' || LIBRES[cat]) return { d, cat, id: '' };
     const l = cands.filter((x) => x.cat === cat);
     if (l.length) return { d, cat, id: l[Math.floor(Math.random() * l.length)].id };
   }
@@ -90,11 +91,11 @@ export function applyGrant(c, g) {
     case 'car': case 'pp': case 'tal': return buy(g.kind, g.key);
     case 'spe': return c.tal[g.key]?.spe ? buy('spe', g.key) : buy('tal', g.key);
     case 'multi': case 'pow': {
-      const i = g.kind === 'pow' ? c.pouvoirs.findIndex((p) => p.n === g.n) : c.multi.findIndex((m) => m.t === g.n && (m.label || '') === g.label);
+      const i = g.kind === 'pow' ? c.pouvoirs.findIndex((p) => p.n === g.n && !p.tal) : c.multi.findIndex((m) => m.t === g.n && (m.label || '') === g.label);
       return i < 0 ? `${g.name} : introuvable sur la fiche, à reporter avec le MJ` : buy(g.kind, i);
     }
     case 'newpow':
-      if (!c.pouvoirs.some((p) => p.n === g.n)) c.pouvoirs.push({ n: g.n, r: R.powerDef(g.n)?.a?.inv ? 0 : 2 });
+      if (!c.pouvoirs.some((p) => p.n === g.n && !p.tal)) c.pouvoirs.push({ n: g.n, r: R.powerDef(g.n)?.a?.inv ? 0 : 2 });
       return `Nouveau pouvoir : ${g.n}`;
     case 'grade': c.grade = g.grade; return `Promotion : grade ${g.grade}`;
     case 'lim': c.limitations.push({ k: g.k, txt: g.txt }); return `${g.k} : ${g.txt}`;
@@ -103,7 +104,8 @@ export function applyGrant(c, g) {
       if (i >= 0) c.limitations.splice(i, 1);
       return `${g.k} levé : ${g.txt}`;
     }
-    case 'poss': c.possessions = [c.possessions, g.txt].filter(Boolean).join('\n'); return `Dans tes possessions : ${g.txt}`;
+    // rw : récompense structurée ; une version plus ancienne de l'appli inscrit seulement son nom dans les possessions
+    case 'poss': if (g.rw) return RW.give(c, g.rw); c.possessions = [c.possessions, g.txt].filter(Boolean).join('\n'); return `Dans tes possessions : ${g.txt}`;
     case 'choix': c.adm.choix = true; return 'Tu peux choisir ta récompense';
   }
   return '';
@@ -172,6 +174,11 @@ export const mission = (name, rows) => (st, reg) => {
   }
 };
 export const adjustPA = (id, n, label) => (st, reg) => entry(st, reg, id, n, label);
+// Récompense donnée par le MJ sans demande
+export const gift = (id, d) => (st, reg) => {
+  entry(st, reg, id, -(+d.cost || 0), `Récompense${d.grant?.name ? ' : ' + d.grant.name : ''}`);
+  send(st, id, { kind: 'don', titre: REQ.don, txt: d.txt || '', grant: d.grant || null });
+};
 export const notify = (id, msg) => (st) => send(st, id, msg);
 // dec : { ok, cost, grant, txt, s (saisie du MJ, pour rouvrir la fenêtre) }
 export const prepare = (reqId, dec) => (st, reg) => {

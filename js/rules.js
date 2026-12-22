@@ -95,11 +95,15 @@ export const TALENT_INFO = {
   'Torture': 'Test résisté par la Volonté de la victime.',
 };
 
+// Objet magique porté (js/recompenses.js) ; la ceinture de Samson amène la Force à 5+
+export const porteRel = (c, rel) => (c.magie || []).some((o) => o.rel === rel && o.porte);
+export const carEff = (c, k) => (k === 'fo' && porteRel(c, 'samson') ? Math.max(c.car.fo, 11) : c.car[k]);
+
 // Niveau de base d'un talent (en rangs) : la moitié de la caractéristique, 1 si aucune
 export function talentBase(c, name) {
   const t = talentDef(name);
   if (!t || !t.car) return 2;
-  return lvlInt(c.car[t.car]);
+  return lvlInt(carEff(c, t.car));
 }
 
 // Catégorie effective d'un talent pour ce personnage (exotique -> principal, sauf si le supérieur le rend secondaire)
@@ -276,10 +280,11 @@ export const usesChance = (c) => !!c.chance;
 // Seuils de blessure (BL en demi-niveaux), PF et PP de base
 export function annexes(c) {
   const t = typeOf(c);
-  const blBase = half(c.car.fo) + (t.bl ?? 2);
+  const fo = carEff(c, 'fo');
+  const blBase = half(fo) + (t.bl ?? 2) + (porteRel(c, 'invuln') ? 2 : 0);
   const bl = Math.floor(blBase);
   return {
-    pf: Math.floor(half(c.car.fo) + half(c.car.vo)),
+    pf: Math.floor(half(fo) + half(c.car.vo)),
     ppBase: t.nopp ? 0 : Math.floor(half(c.car.vo) + half(c.car.foi)),
     bl, bg: Math.floor(blBase * 2), bf: Math.floor(blBase * 3), ms: Math.floor(blBase * 4),
   };

@@ -15,6 +15,7 @@ import * as slot from './slot.js';
 import { applyJournalOp, logJournal, emptyJournal, jUid } from './journal.js';
 import { docImg } from './docstore.js';
 import * as ADM from './adm.js';
+import * as RW from './recompenses.js';
 
 // ---- Ordre de parution des livres (gamme INS/MV 4e, Siroz/Asmodée) ----
 // Livre de base fév. 2003 · Écran avr. 2003 · Fire & Ice sept. et nov. 2003 · Jésus Reviens ! janv. 2004 ·
@@ -415,7 +416,7 @@ function renderFiche(c) {
   const a = R.annexes(c); const t = R.typeOf(c);
   const caracs = R.CARACS.map((k) => {
     const name = R.caracName(c, k.k);
-    const inner = `<div class="ab">${k.k === 'foi' && c.chance ? 'Ch' : k.ab}</div><div class="v">${L(c.car[k.k])}</div><div class="n">${name}</div>`;
+    const inner = `<div class="ab">${k.k === 'foi' && c.chance ? 'Ch' : k.ab}</div><div class="v">${L(ui.mode === 'normal' ? R.carEff(c, k.k) : c.car[k.k])}</div><div class="n">${name}</div>`;
     return `<div class="carac-w">${ui.mode === 'normal' ? `<button class="carac" data-act="roll-car" data-key="${k.k}">${inner}</button>` : `<div class="carac">${inner}</div>`}
       <button class="carac-i" data-act="carac-info" data-key="${k.k}" aria-label="${name} : ce que dit le livre">i</button>
       ${ui.mode !== 'normal' ? `<div style="text-align:center;margin-top:4px">${pmButtons('car', k.k)}</div>` : ''}</div>`;
@@ -499,14 +500,13 @@ function renderCombat(c) {
   if (c.ppCur == null) c.ppCur = ppm;
   const malus = R.woundMalus(c);
   const prot = c.armures.filter((x) => x.portee !== false && !/bouclier/i.test(x.n + x.q)).reduce((s, x) => s + (+x.p || 0), 0);
-  const fo = R.lvlInt(c.car.fo);
   const inHand = c.armes.map((w, i) => ({ w, i })).filter(({ w }) => w.main !== false && !isBare(w));
   const weaponRow = (w, attrs, note = '') => {
     const tl = weaponLevel(c, w); const wf = weaponFx(c, w); const fo = effFo(c);
-    return `<div class="trow">
+    return `<div class="trow ${w.mag && !w.mag.perm ? 'pow-cb' : ''}">
       <div class="tn"><b>${esc(w.n)}</b><br><small>${esc(w.talent)}${w.spe ? ' (' + esc(w.spe) + ')' : ''} ${L(tl)} · précision ${sgn((+w.prec || 0) + wf.prec)} · puissance ${sgn((+w.puis || 0) + wf.puis)}${w.melee ? ` + Force ${fo}` : ''}${w.q ? ' · ' + esc(w.q) : ''}${note ? `<br><i>${note}</i>` : ''}</small>
         ${fxLine([...colFx(c).map((f) => `${esc(f.n)} : ${esc(f.txt)}`), ...wf.list.map((f) => `${esc(f.n)} : ${[f.prec ? `précision +${f.prec}` : '', f.puis ? `puissance +${f.puis}` : ''].filter(Boolean).join(', ')}`), ...wf.force.map((f) => `${esc(f.n)} : Force +${f.force} rang(s)`)])}</div>
-      <button class="btn sm pri" ${attrs}>Attaquer</button>
+      ${w.mag && !w.mag.perm ? magKeep('arme', w, c.armes.indexOf(w)) : ''}<button class="btn sm pri" ${attrs}>Attaquer</button>
     </div>`;
   };
   const weapons = inHand.map(({ w, i }) => weaponRow(w, `data-act="attack" data-i="${i}"`)).join('');
@@ -556,12 +556,13 @@ function renderCombat(c) {
   </section>`, `
   <section class="card">
     <h2>Attaques <span class="tag">Défense ${L(R.talentLevel(c, 'Défense'))}</span></h2>
-    ${weapons || `<div class="empty">${stowed ? 'Aucune arme en main' : 'Aucune arme'}</div>`}
+    ${weapons}${magCalls(c, 'arme')}
+    ${weapons || magCalls(c, 'arme') ? '' : `<div class="empty">${stowed ? 'Aucune arme en main' : 'Aucune arme'}</div>`}
     <button class="tiroir" data-act="nues" data-v="${nuesOpen ? '' : '1'}" aria-expanded="${!!nuesOpen}"><b>Corps à corps</b> <small>coups, morsure, lutte… · ${L(R.talentLevel(c, 'Corps à corps'))}</small><i class="rt-chev ${nuesOpen ? 'open' : ''}">⌄</i></button>
     ${nuesOpen ? nues : ''}
     <div class="row" style="margin-top:8px">
       <button class="btn pri" data-act="defense">Se défendre</button>
-      ${fxLine([...dfx.map((f) => `${esc(f.n)} : Défense ${sgn(f.v)}${f.once ? ' (prochain jet)' : ''}`), ...(supM ? [`Supériorité martiale : adversaires −${half(R.lvlInt(c.pouvoirs.find((x) => x.n === supM.n).r))} col. pour t’attaquer`] : [])])}
+      ${fxLine([...dfx.map((f) => `${esc(f.n)} : Défense ${sgn(f.v)}${f.once ? ' (prochain jet)' : ''}`), ...(supM ? [`Supériorité martiale : adversaires −${half(R.lvlInt(powBest(c, supM.n).r))} col. pour t’attaquer`] : [])])}
       <span class="spacer"></span>
       <button class="btn sm ghost" data-act="go-sac">${icon('bag')} ${stowed ? `${stowed} arme(s) rangée(s) · ` : ''}Gérer dans le Sac</button>
     </div>
@@ -570,6 +571,7 @@ function renderCombat(c) {
   <section class="card">
     <h2>Protection <span class="tag">${prot}${pfx.length ? ` + ${pfx.reduce((t2, f) => t2 + f.prot, 0)} (pouvoirs)` : ''}</span></h2>
     ${worn.length ? `<div class="small">${worn.map((x) => `<b>${esc(x.n)}</b> ${x.p}${x.q ? ` <span class="muted">(${esc(x.q)})</span>` : ''}`).join('<br>')}</div>` : (pfx.length ? '' : '<div class="empty">Aucune armure portée</div>')}
+    ${worn.filter((x) => x.mag && !x.mag.perm).map((x) => `<div class="row" style="margin-top:6px"><span class="small">${esc(x.n)}</span>${magKeep('armure', x, c.armures.indexOf(x))}</div>`).join('')}${magCalls(c, 'armure')}
     ${fxLine(pfx.map((f) => `${esc(f.n)} : +${f.prot} contre les attaques ${esc(f.vs)}${f.note ? ' · ' + esc(f.note) : ''}`))}
     <div class="row" style="margin-top:6px"><span class="spacer"></span><button class="btn sm ghost" data-act="go-sac">${icon('bag')} Armures dans le Sac</button></div>
     ${rappel('prot', `Couverture partielle : ignorée sur un double ou un triple de l'attaquant ; importante : sur un triple.`)}
@@ -579,12 +581,12 @@ function renderCombat(c) {
     ${combatPows.map(({ p, i }) => {
       const d = R.powerDef(p.n) || {}; const par = d.parent ? R.powerDef(d.parent) : null; const pp = ppCostOf(d.act || par?.act);
       const inv = (d.a && d.a.inv) || !p.r; const q = d.q || par?.q;
-      return `<div class="trow pow-cb"><div class="tn"><b>${esc(p.n)}</b>${inv ? '' : ` <span class="muted">${L(p.r)}</span>`}<br><small>${esc(d.s || par?.s || '')}${q && q !== '—' ? ' · ' + esc(q) : ''}</small></div>
+      return `<div class="trow pow-cb"><div class="tn"><b>${esc(p.n)}</b>${p.tal ? ' <span class="badge">talisman</span>' : ''}${inv ? '' : ` <span class="muted">${L(p.r)}</span>`}<br><small>${esc(d.s || par?.s || '')}${q && q !== '—' ? ' · ' + esc(q) : ''}</small></div>
         ${!t.nopp && pp ? `<button class="btn sm pri" data-act="pow-use" data-i="${i}" title="Dépense les PP (et lance le test si le pouvoir en demande un)">Activer · ${pp} PP</button>` : ''}
         ${inv ? '' : `<button class="btn sm" data-act="pow-roll" data-i="${i}" title="Lance le test sans dépenser de PP">Test</button>`}</div>`;
     }).join('')}
     ${rappel('powcb', `Tous les pouvoirs, avec leur description, sont dans l'onglet Pouvoirs.`, 'Aide')}
-  </section>` : ''}`, `
+  </section>` : ''}${renderServants(c)}`, `
   <section class="card">
     <h2>Modificateurs</h2>
     ${rappel('modifs', `<table class="ref">${R.MODIFS_ATTAQUE.map(([a2, b]) => `<tr><td>${a2}</td><td>${b}</td></tr>`).join('')}</table>
@@ -624,16 +626,18 @@ const TAL_FX = {
   'Adversaire immobilisé': { note: 'jusqu’à la fin du prochain tour : il ne peut pas agir, et sa Défense est divisée par deux contre tes alliés' },
 };
 const SCOPE_TXT = { all: 'toutes les armes', contact: 'armes de contact', mains: 'mains nues' };
+// Un talisman peut doubler un pouvoir du personnage : le meilleur niveau compte
+const powBest = (c, n) => c.pouvoirs.filter((x) => x.n === n).sort((a, b) => b.r - a.r)[0];
 // Effets en cours du personnage : pouvoirs activés qui ont un effet connu
 function activeFx(c) {
   return (c.effets || []).map((e) => {
     if (e.tal) return TAL_FX[e.n] ? { n: e.n, tal: true, ...TAL_FX[e.n] } : null;
-    const p = c.pouvoirs.find((x) => x.n === e.n); const f = POW_FX[e.n];
+    const p = powBest(c, e.n); const f = POW_FX[e.n];
     return p && f ? { n: e.n, ...f(R.lvlInt(p.r)) } : null;
   }).filter(Boolean);
 }
 const fxForce = (c) => activeFx(c).reduce((t, f) => t + (f.force || 0), 0);
-const effFo = (c) => R.lvlInt(c.car.fo + fxForce(c)); // niveau de Force ajouté aux dégâts au contact
+const effFo = (c) => R.lvlInt(R.carEff(c, 'fo') + fxForce(c)); // niveau de Force ajouté aux dégâts au contact
 function weaponFx(c, w) {
   const ok = (sc) => sc === 'all' || (sc === 'contact' && w.melee) || (sc === 'mains' && w.talent === 'Corps à corps');
   const list = activeFx(c).filter((f) => (f.prec || f.puis) && ok(f.scope));
@@ -708,7 +712,7 @@ function combatTalent(c, k) {
   const fxBtn = (n, label) => `<br><button class="btn sm pri" style="margin-top:8px" data-ract="talfx" data-v="${esc(n)}">${label}</button>`;
   const resist = (res) => `La cible teste sa Volonté : elle résiste si elle réussit avec une MR supérieure à <b>${res.mr}</b>.`;
   const hint = 'Test résisté : la cible fait ensuite un test de Volonté, à comparer à ta MR.';
-  const force = c.car.fo + fxForce(c);
+  const force = R.carEff(c, 'fo') + fxForce(c);
   const mains = (n, extra) => attackRoll(c, bareWeapon(n), undefined, extra);
   switch (k) {
     case 'humour': return openRoll({ label: 'Humour', r: lvl('Humour'), kind: 'resiste', hint,
@@ -754,15 +758,15 @@ function isCombatPower(name) {
 // ================= Sac : armes, armures et boucliers, équipement, possessions =================
 function renderSac(c) {
   c.sac ||= [];
-  const fo = R.lvlInt(c.car.fo);
+  const fo = R.lvlInt(R.carEff(c, 'fo'));
   const prot = c.armures.filter((x) => x.portee !== false && !/bouclier/i.test(x.n + x.q)).reduce((t, x) => t + (+x.p || 0), 0);
   const weapons = c.armes.map((w, i) => isBare(w) ? '' : `<div class="trow ${w.main === false ? 'stowed' : ''}">
       <div class="tn"><b>${esc(w.n)}</b><br><small>${esc(w.talent)}${w.spe ? ' (' + esc(w.spe) + ')' : ''} ${L(weaponLevel(c, w))} · précision ${sgn(+w.prec || 0)} · puissance ${sgn(+w.puis || 0)}${w.melee ? ` + Force ${fo}` : ''}${w.q ? ' · ' + esc(w.q) : ''}</small></div>
-      <button class="btn sm ${w.main === false ? '' : 'dark'}" data-act="weapon-hand" data-i="${i}" title="Les armes en main apparaissent dans l'onglet Combat">${w.main === false ? 'Rangée' : 'En main'}</button>
+      <button class="btn sm ${w.main === false ? '' : 'dark'}" data-act="weapon-hand" data-i="${i}" title="Les armes en main apparaissent dans l'onglet Combat">${magState(w, w.main !== false) || (w.main === false ? 'Rangée' : 'En main')}</button>
       <button class="ibtn" style="width:32px;height:32px" data-act="weapon-del" data-i="${i}" title="Retirer">${icon('trash')}</button>
     </div>`).join('');
   const armors = c.armures.map((x, i) => `<div class="trow ${x.portee === false ? 'stowed' : ''}"><div class="tn"><b>${esc(x.n)}</b><br><small>protection ${x.p}${x.q ? ' · ' + esc(x.q) : ''}${x.fmin ? ' · Force min. ' + esc(x.fmin) : ''}</small></div>
-      <button class="btn sm ${x.portee === false ? '' : 'dark'}" data-act="armor-toggle" data-i="${i}">${x.portee === false ? 'Rangée' : 'Portée'}</button>
+      <button class="btn sm ${x.portee === false ? '' : 'dark'}" data-act="armor-toggle" data-i="${i}">${magState(x, x.portee !== false) || (x.portee === false ? 'Rangée' : 'Portée')}</button>
       <button class="ibtn" style="width:32px;height:32px" data-act="armor-del" data-i="${i}" title="Retirer">${icon('trash')}</button></div>`).join('');
   const items = c.sac.map((it, i) => `<div class="trow sac-item">
       <input class="inp" value="${esc(it.n)}" data-sac="${i}" aria-label="Objet">
@@ -786,11 +790,79 @@ function renderSac(c) {
     ${items || '<div class="empty">Sac vide</div>'}
     <div class="row" style="margin-top:8px"><input class="inp" id="sac-new" placeholder="Téléphone, crucifix, lampe torche…" style="flex:1;min-width:160px"><button class="btn" data-act="sac-add">${icon('plus')} Ajouter</button></div>
     ${Object.values(BARE_GEAR).some(([, re]) => !hasGear(c, re)) ? `<div class="row" style="margin-top:8px"><span class="small muted">Pour le corps à corps :</span>${Object.values(BARE_GEAR).filter(([, re]) => !hasGear(c, re)).map(([n]) => `<button class="btn sm" data-act="sac-gear" data-v="${n}">${icon('plus')} ${n}</button>`).join('')}</div>` : ''}
-  </section>`, `
-  <section class="card">
+  </section>${renderMagie(c)}`, `
+  ${renderServants(c)}<section class="card">
     <h2>Possessions</h2>
     <div class="grid" data-form="id">${F.area('possessions', 'Biens, planques, contacts, ressources', c.possessions)}</div>
   </section>`], [2, 3]);
+}
+// ---- Récompenses de l'administration : objets magiques, armes invoquées, serviteurs (recompenses.js) ----
+const relFx = (c, tal) => (R.porteRel(c, 'diademe') && RW.DIADEME.includes(tal) ? [{ n: 'Diadème de persuasion', v: 4 }] : []);
+const crucifixFx = (c, d) => (R.porteRel(c, 'crucifix') && d?.nat === 'spirituel' ? [{ n: 'Crucifix d’exorcisme', txt: 'pour une attaque spirituelle contre un démon, ajoute +4 dans Ajustements' }] : []);
+// Arme ou armure sur sa marche intermédiaire : on paie en PP pour l'invoquer, puis chaque minute (table 29)
+const magState = (x, on) => (x.mag && !x.mag.perm ? (on ? 'Renvoyer' : `Invoquer · ${RW.ppInvoc(x.mag.pa)} PP`) : '');
+const magKeep = (k, x, i) => `<button class="btn sm" data-act="mag-keep" data-k="${k}" data-i="${i}" title="Garder une minute de plus">+1 min · ${RW.ppInvoc(x.mag.pa)} PP</button><button class="btn sm ghost" data-act="${k === 'arme' ? 'weapon-hand' : 'armor-toggle'}" data-i="${i}">Renvoyer</button>`;
+function magCalls(c, k) {
+  return (k === 'arme' ? c.armes : c.armures).map((x, i) => (x.mag && !x.mag.perm && (k === 'arme' ? x.main : x.portee) === false ? `<div class="trow"><div class="tn"><b>${esc(x.n)}</b><br><small>${k === 'arme' ? `précision ${sgn(x.prec)} · puissance ${sgn(x.puis)}` : `protection ${x.p}`} · à invoquer</small></div>
+    <button class="btn sm pri" data-act="${k === 'arme' ? 'weapon-hand' : 'armor-toggle'}" data-i="${i}">${magState(x, false)}</button></div>` : '')).join('');
+}
+function magPay(c, x) {
+  const n = RW.ppInvoc(x.mag.pa);
+  if (!RW.payPP(c, n)) { toast(`Il faut ${n} PP`); return false; }
+  toast(`${x.n} : –${n} PP pour une minute (reste ${c.ppCur})`); return true;
+}
+function renderMagie(c) {
+  const tal = c.pouvoirs.map((p, i) => ({ p, i })).filter(({ p }) => p.tal); const l = c.magie || [];
+  if (!tal.length && !l.length) return '';
+  return `<section class="card"><h2>Objets magiques</h2>
+    ${l.map((o, i) => `<div class="trow"><div class="tn"><b>${esc(o.n)}</b>${o.rel === 'perle' ? ` <span class="badge">${o.pp ? o.pp + ' PP' : 'ternie'}</span>` : ''}<br><small>${esc(o.d)}</small></div>
+      <button class="btn sm ${o.porte ? 'dark' : ''}" data-act="mag-porte" data-i="${i}">${o.porte ? 'Porté' : 'Rangé'}</button>
+      <button class="ibtn" style="width:32px;height:32px" data-act="mag-del" data-i="${i}" title="Retirer">${icon('trash')}</button></div>`).join('')}
+    ${tal.map(({ p, i }) => `<div class="trow"><div class="tn"><b>Talisman : ${esc(p.n)}</b> <span class="muted">${L(p.r)}</span><br><small>S'active dans l'onglet Pouvoirs, avec tes PP.</small></div>
+      <button class="ibtn" style="width:32px;height:32px" data-act="pow-del" data-i="${i}" title="Retirer">${icon('trash')}</button></div>`).join('')}
+    ${rappel('magie', 'Un objet <b>porté</b> agit tout seul : seuils de blessure, Force, bonus aux jets. La perle portée paie tes PP en premier, sauf pour un talisman.', 'Aide')}
+  </section>`;
+}
+const servNpc = (s) => { const b = RW.servantDef(s.t)?.best; return b ? BOOK.find((x) => x.id === 'livre-' + b) : null; };
+function renderServants(c, mj = '') {
+  const l = c.servants || []; if (!l.length) return '';
+  return `<section class="card"><h2>Serviteurs et troupes</h2>${l.map((s, i) => { const d = RW.servantDef(s.t) || {}; const n = servNpc(s);
+    return `<div class="trow"><div class="tn"><b>${esc(s.n)}</b><br><small>${s.n === d.n ? '' : esc(d.n || '') + ' · '}${esc(d.d || '')}${mj && s.max > 1 ? ` · ${s.nb} / ${s.max}` : ''}</small></div>
+      ${s.max > 1 && !mj ? `<span class="stepper"><button data-act="serv-nb" data-i="${i}" data-v="-1">–</button><b>${s.nb}/${s.max}</b><button data-act="serv-nb" data-i="${i}" data-v="1">+</button></span>` : ''}
+      ${n ? `<button class="btn sm" data-act="${mj ? 'mj-serv' : 'serv'}" data-i="${i}" data-id="${esc(mj)}">Fiche</button>` : ''}
+      ${mj ? '' : `<button class="ibtn" style="width:32px;height:32px" data-act="serv-del" data-i="${i}" title="Retirer">${icon('trash')}</button>`}</div>`; }).join('')}</section>`;
+}
+// Fiche d'un serviteur : caractéristiques du livre (bestiaire), jets, et suivi des PF pour un serviteur seul
+function servDialog(c, s, ro = false) {
+  const n = servNpc(s); const st = npcStats(n); const seul = s.max === 1;
+  s.pf ??= st.pf; s.pp ??= st.pp; s.bl ||= [];
+  const ch = npcChar(n, seul ? s.bl : []); const u = { label: s.n, bl: ch.blessures };
+  const pill = (lab, r, k) => `<button class="pill light" data-sv="${k}">${lab} <b>${L(r)}</b></button>`;
+  const save = () => { if (!ro) commit(); };
+  const draw = () => {
+    const pm = (k) => (ro ? '' : `<span class="stepper"><button data-sv="${k}" data-v="-1">–</button><button data-sv="${k}" data-v="1">+</button></span>`);
+    dialog(esc(s.n), `<p class="small muted" style="margin-top:0">${esc(n.nom)}${s.max > 1 ? ` · effectif ${s.nb} / ${s.max}` : ''}</p>
+      ${ro ? '' : `<div class="field"><label for="sv-n">Nom</label><input id="sv-n" maxlength="60" value="${esc(s.n)}"></div>`}
+      ${seul ? `<div class="tracker" style="margin-top:8px"><span class="lab">PF</span>${bar(s.pf, st.pf, 'pf')}${pm('pf')}</div>${st.pp ? `<div class="tracker" style="margin-top:6px"><span class="lab">PP</span>${bar(s.pp, st.pp)}${pm('pp')}</div>` : ''}` : `<p class="small">Chacun : ${st.pf} PF, ${st.pp} PP.</p>`}
+      <div class="annexes">${n.armes.map((w, i) => `<button class="btn sm pri" data-sv="att" data-v="${i}">${icon('sword')} ${esc(w.n)} ${L(w.att)}</button>`).join('')}${pill('Défense', n.def, 'def')}</div>
+      <div class="annexes">${R.CARACS.map((k) => pill(k.k === 'foi' && ch.chance ? 'Ch' : k.ab, n.car[k.k], k.k)).join('')}</div>
+      <div class="annexes"><span class="pill light">BL <b>${st.bl}</b> BG <b>${st.bg}</b> BF <b>${st.bf}</b> MS <b>${st.ms}</b></span></div>
+      ${s.bl.map((b, i) => `<div class="wound"><span class="g ${b.g}">${b.g}</span><div class="tn">${R.BLESSURES[b.g].n} <small class="muted">${esc(b.note || '')}</small></div>${ro ? '' : `<button class="btn sm" data-sv="heal" data-v="${i}">Guérie</button>`}</div>`).join('')}
+      ${n.pouvoirs.length ? `<p class="small"><b>Pouvoirs</b> : ${esc(n.pouvoirs.map((p) => p.n + (p.r ? ' ' + L(p.r) : '')).join(', '))}</p>` : ''}
+      <p class="small"><b>Talents</b> : ${esc(n.talents)}</p><p class="small muted" style="white-space:pre-line">${esc(n.notes)}</p>`,
+    `${seul && !ro ? '<button class="btn" data-sv="hit">Encaisser un coup</button>' : ''}<button class="btn pri" data-dact="close">Fermer</button>`);
+    const nm = dlg.querySelector('#sv-n'); if (nm) nm.onchange = () => { s.n = nm.value.trim() || s.n; u.label = s.n; save(); };
+    dlg.querySelectorAll('[data-sv]').forEach((b) => { b.onclick = () => {
+      const k = b.dataset.sv; const v = +b.dataset.v;
+      if (k === 'pf' || k === 'pp') { s[k] = Math.max(k === 'pp' ? 0 : -9, Math.min(st[k], s[k] + v)); save(); return draw(); }
+      if (k === 'heal') { const [w] = s.bl.splice(v, 1); s.pf = Math.min(st.pf, s.pf + R.BLESSURES[w.g].pf); save(); return draw(); }
+      if (k === 'hit') { const t = { label: s.n, bl: s.bl, pf: s.pf }; return lvHit(null, null, t, n, () => { s.pf = t.pf; save(); }); }
+      if (k === 'att') return npcAttack(u, n, n.armes[v]);
+      if (k === 'def') return openRoll({ label: `${s.n} — Défense`, r: n.def, char: ch, kind: 'defense', after: (res) => `MR de défense <b>${res.mr}</b> à retrancher à celle de l'attaquant.` });
+      return openRoll({ label: `${s.n} — ${R.caracName(ch, k)}`, r: n.car[k], char: ch });
+    }; });
+  };
+  draw();
 }
 function weaponLevel(c, w) {
   if (w.talent === 'Combat' || w.talent === 'Tir') {
@@ -815,8 +887,8 @@ function renderPouvoirs(c) {
     const inv = (d.a && d.a.inv) || !p.r;
     const open = ui.open['p' + i];
     return `<div class="pow">
-      <div class="ph"><div class="pn">${esc(p.n)}${p.free ? ' <span class="badge">gratuit</span>' : ''}</div>
-        ${ui.mode !== 'normal' && !inv ? pmButtons('pow', i) : ''}
+      <div class="ph"><div class="pn">${esc(p.n)}${p.tal ? ' <span class="badge">talisman</span>' : p.free ? ' <span class="badge">gratuit</span>' : ''}</div>
+        ${ui.mode !== 'normal' && !inv && !p.tal ? pmButtons('pow', i) : ''}
         <div class="pl">${inv ? '—' : L(p.r)}</div></div>
       <div class="meta">${d.nat ? `<span class="badge ${d.nat}">${d.nat}</span>` : ''}${esc(d.act || par?.act || '')}${d.q && d.q !== '—' ? ' · ' + esc(d.q) : ''}</div>
       ${powSum(d, par)}
@@ -2008,7 +2080,7 @@ function printSheet() {
   <p><b>Langues</b> : ${esc(c.langues.join(', ') || '—')}</p>
   <p><b>Pouvoirs</b> : ${esc(c.pouvoirs.filter((p) => !couvert(c) || p.n !== infiltre(c).pouvoir).map((p) => p.n + (p.r ? ' ' + L(p.r) : '')).join(', '))}</p>
   <p><b>Armes</b> : ${esc(c.armes.filter((x) => !isBare(x)).map((x) => `${x.n} (préc. ${sgn(x.prec)}, puiss. ${sgn(x.puis)})`).join(', ') || '—')}</p>
-  ${(c.sac || []).length ? `<p><b>Équipement</b> : ${esc(c.sac.map((x) => (x.nb ?? 1) > 1 ? `${x.n} ×${x.nb}` : x.n).join(', '))}</p>` : ''}<p><b>Possessions</b> : ${esc(c.possessions)}</p>${vieAnswers(c).some(([, v]) => v) ? `<p><b>Vie privée</b> : ${esc(vieAnswers(c).filter(([, v]) => v).map(([x, v]) => `${x.q} : ${x.opts.find((o) => o.k === v)?.t || v}`).join(' ; '))}</p>` : ''}${c.vie?.bg ? `<p><b>Background</b> : ${esc(c.vie.bg)}</p>` : ''}<p><b>Notes</b> : ${esc(c.notes)}</p>
+  ${(c.sac || []).length ? `<p><b>Équipement</b> : ${esc(c.sac.map((x) => (x.nb ?? 1) > 1 ? `${x.n} ×${x.nb}` : x.n).join(', '))}</p>` : ''}${c.magie?.length ? `<p><b>Objets magiques</b> : ${esc(c.magie.map((o) => o.n).join(', '))}</p>` : ''}${c.servants?.length ? `<p><b>Serviteurs</b> : ${esc(c.servants.map((s) => s.max > 1 ? `${s.n} (${s.nb})` : s.n).join(', '))}</p>` : ''}<p><b>Possessions</b> : ${esc(c.possessions)}</p>${vieAnswers(c).some(([, v]) => v) ? `<p><b>Vie privée</b> : ${esc(vieAnswers(c).filter(([, v]) => v).map(([x, v]) => `${x.q} : ${x.opts.find((o) => o.k === v)?.t || v}`).join(' ; '))}</p>` : ''}${c.vie?.bg ? `<p><b>Background</b> : ${esc(c.vie.bg)}</p>` : ''}<p><b>Notes</b> : ${esc(c.notes)}</p>
   <script>print()<\/script></body></html>`);
   w.document.close();
 }
@@ -2505,7 +2577,7 @@ function renderMJFiche(x) {
   </section>`, `
   <section class="card">
     <h2>Caractéristiques</h2>
-    <div class="annexes">${R.CARACS.map((k) => roll('car', k.k, R.caracName(c, k.k), L(c.car[k.k]))).join('')}</div>
+    <div class="annexes">${R.CARACS.map((k) => roll('car', k.k, R.caracName(c, k.k), L(R.carEff(c, k.k)))).join('')}</div>
     ${mjBar(c.pfCur ?? a.pf, a.pf, 'pf')}${ty.nopp ? '' : `<div style="margin-top:6px">${mjBar(c.ppCur ?? ppm, ppm)}</div>`}
     <div class="seuils" style="margin-top:8px"><div>BL<b>${a.bl}</b></div><div>BG<b>${a.bg}</b></div><div>BF<b>${a.bf}</b></div><div>MS<b>${a.ms}</b></div></div>
     <h3>Blessures</h3>
@@ -2542,8 +2614,9 @@ function renderMJFiche(x) {
       <button class="btn sm pri" data-act="mj-attack" data-id="${esc(x.id)}" data-v="${esc(w.n)}">Attaquer</button></div>`).join('') : ''}
     ${c.armures.length ? `<div class="small" style="margin-top:6px">Protections : ${esc(c.armures.map((p) => `${p.n} ${p.p}${p.portee === false ? ' (rangée)' : ''}`).join(', '))}</div>` : ''}
   </section>`, `
-  ${c.limitations.length || c.possessions || c.notes ? `<section class="card"><h2>Carnet</h2>
+  ${renderServants(c, x.id)}${c.limitations.length || c.possessions || c.notes || c.magie?.length ? `<section class="card"><h2>Carnet</h2>
     ${c.limitations.map((l) => `<div><span class="badge ${l.k === 'Blâme' ? 'no' : ''}">${esc(l.k)}</span> ${esc(l.txt)}</div>`).join('')}
+    ${c.magie?.length ? `<h3>Objets magiques</h3><p class="small">${c.magie.map((o) => `${esc(o.n)}${o.rel === 'perle' ? ` (${o.pp} PP)` : ''}${o.porte ? ' · porté' : ''}`).join('<br>')}</p>` : ''}
     ${c.possessions ? `<h3>Possessions</h3><p class="small" style="white-space:pre-line">${esc(c.possessions)}</p>` : ''}
     ${c.notes ? `<h3>Notes du joueur</h3><p class="small" style="white-space:pre-line">${esc(c.notes)}</p>` : ''}</section>` : ''}`, `
   <section class="card">
@@ -3442,7 +3515,7 @@ function renderUnit(sc, u) {
     <div class="row" style="margin-top:8px"><button class="btn sm dark" data-act="lv-hit" ${at()}>Encaisser un coup</button><span class="spacer"></span><button class="btn sm ghost" data-act="lv-out" ${at()}>${u.out ? 'Remettre en jeu' : 'Hors de combat'}</button></div>
   </section>`;
 }
-function lvHit(s, sc, u, n) {
+function lvHit(s, sc, u, n, save = () => scen.save(s)) {
   const st = npcStats(n);
   dialog('Encaisser : ' + esc(u.label), `<div class="grid g2">${F.num('dmg', 'Niveau de dommage reçu', '')}${F.num('prot', 'Protection à retirer', +n.prot || 0)}${F.text('note', 'Localisation, arme…', '', 'full')}</div>
     <div id="hit-res" class="verdict" style="margin-top:10px"></div><p class="small muted">Seuils : BL ${st.bl}, BG ${st.bg}, BF ${st.bf}, MS ${st.ms}. Couverture partielle : armure ignorée sur un double ou un triple ; importante : sur un triple.</p>`,
@@ -3464,7 +3537,7 @@ function lvHit(s, sc, u, n) {
       else if (u.pf <= 0) toast(`${u.label} : plus de PF, hors de combat`);
       else toast(`${u.label} : ${R.BLESSURES[g].n}, –${R.BLESSURES[g].pf} PF`);
       if (u.pf <= 0 || g === 'MS') u.out = true;
-      scen.save(s);
+      save();
     }
     render();
   };
@@ -3738,12 +3811,15 @@ async function scenAction(act, b) {
 }
 
 function mjCharById(id) { return table.characters().find((x) => x.id === id); }
+const magNote = (w) => [w.mag?.tue && `Tueuse ${w.mag.tue} : contre ces cibles, la blessure est plus grave d'un cran ; en cas de mort subite, le test de Force devient très difficile.`,
+  w.mag?.elem && `Élémentaire (${w.mag.elem}) : après une blessure grave ou pire, la cible subit au tour suivant une blessure un cran en dessous.`].filter(Boolean).map((x) => `<br><small>${esc(x)}</small>`).join('');
 function attackRoll(c, w, char, extra) { // extra(res) : suite du résultat (lutte)
   const fo = effFo(c); const wf = weaponFx(c, w); const puis = (+w.puis || 0) + wf.puis;
-  return openRoll({ label: 'Attaque : ' + w.n, r: weaponLevel(c, w), prec: (+w.prec || 0) + wf.prec, char, kind: 'attaque', sits: weaponSits(w),
+  const levels = w.mag?.ind ? [['Arme', w.mag.ind], ['Toi', weaponLevel(c, w)]].sort((a, b) => a[1] - b[1]) : null; // arme indépendante : son talent ou le tien
+  return openRoll({ levels, label: 'Attaque : ' + w.n, r: weaponLevel(c, w), prec: (+w.prec || 0) + wf.prec, char, kind: 'attaque', sits: weaponSits(w),
     fx: [...colFx(c), ...[...wf.list, ...wf.force].map((f) => ({ n: f.n, txt: [f.prec ? `précision +${f.prec}` : '', f.puis ? `puissance +${f.puis}` : '', f.force ? `Force +${f.force} rang(s)` : ''].filter(Boolean).join(', ') }))], after: (res) => {
     const dmg = res.mr + puis + (w.melee ? fo : 0);
-    return `Dommages : <b style="font-size:20px;color:#fff">${dmg}</b> <span class="muted">(MR ${res.mr} + puissance ${sgn(puis)}${w.melee ? ' + Force ' + fo : ''})</span>${/multiple/i.test(w.q || '') ? '<br><small>Arme multiple : 2 coups sur un double, 3 sur un triple (+4 par coup supplémentaire)</small>' : ''}${extra ? extra(res) : ''}`;
+    return `Dommages : <b style="font-size:20px;color:#fff">${dmg}</b> <span class="muted">(MR ${res.mr} + puissance ${sgn(puis)}${w.melee ? ' + Force ' + fo : ''})</span>${/multiple/i.test(w.q || '') ? '<br><small>Arme multiple : 2 coups sur un double, 3 sur un triple (+4 par coup supplémentaire)</small>' : ''}${magNote(w)}${extra ? extra(res) : ''}`;
   } });
 }
 async function mjAction(act, b) {
@@ -3812,12 +3888,13 @@ async function mjAction(act, b) {
       case 'mj-roll': {
         const x = mjCharById(b.dataset.id); if (!x) return;
         const c = x.c; const k = b.dataset.k;
-        if (k === 'car') return openRoll({ label: `${c.nom} — ${R.caracName(c, key)}`, r: c.car[key], char: c });
+        if (k === 'car') return openRoll({ label: `${c.nom} — ${R.caracName(c, key)}`, r: R.carEff(c, key), char: c });
         if (k === 'pow') { const p = c.pouvoirs[+key]; return openRoll({ label: `${c.nom} — ${p.n}`, r: p.r, char: c }); }
         const T = c.tal[key];
         const levels = T?.spe ? [['Général', R.talentLevel(c, key)], [T.spe, R.talentSpe(c, key)]] : null;
-        return openRoll({ label: `${c.nom} — ${key}`, r: R.talentLevel(c, key), levels, char: c, kind: key === 'Défense' ? 'defense' : undefined });
+        return openRoll({ label: `${c.nom} — ${key}`, r: R.talentLevel(c, key), levels, char: c, fx: relFx(c, key), kind: key === 'Défense' ? 'defense' : undefined });
       }
+      case 'mj-serv': { const x = mjCharById(b.dataset.id); if (x) servDialog(x.c, structuredClone(x.c.servants[+b.dataset.i]), true); return; }
       case 'mj-attack': { const x = mjCharById(b.dataset.id); if (x) return attackRoll(x.c, b.dataset.v ? bareWeapon(b.dataset.v) : x.c.armes[+key], x.c); return; }
       case 'mj-kick': {
         const x = mjCharById(key);
@@ -4528,6 +4605,7 @@ function renderAdmCard(c) {
       <p>Une seule demande à la fois, traitée en une semaine de jeu.</p>`)}
   </section>`;
 }
+const RW_SUB = { arme: 'Précision et puissance augmentées, propriétés spéciales', armure: 'Protection +3, immunités', talisman: 'Un pouvoir au niveau 2', relique: 'Perle de pouvoir, plume de vol, diadème…', lieu: 'Planque, lieu de réunion, yacht', couverture: 'Un poste à responsabilité', servant: 'Contact, groupe, serviteur, familier…' };
 function admSend(type, item = null) {
   const c = C(); const txt = type === 'autre';
   dialog(ADM.REQ[type], `${item ? `<p style="margin-top:0"><b>${esc(item.name)}</b>${type === 'exiger' ? `<br><span class="small muted">Coût : ${2 * item.cost} PA (le double du coût habituel). Refusée si tu ne les as pas.</span>` : ''}</p>` : ''}
@@ -4538,18 +4616,69 @@ function admSend(type, item = null) {
     const t = dlg.querySelector('#adm-txt').value.trim(); if (txt && !t) return toast('Écris ta requête');
     go.disabled = true;
     try {
-      await cloud.updateTable(c.table, (st) => ADM.addReq(st, c.id, { type, txt: t, item: item && { id: item.id, name: item.name } }));
+      await cloud.updateTable(c.table, (st) => ADM.addReq(st, c.id, { type, txt: t, item: item && { id: item.id, name: item.name, ...(item.rw ? { rw: item.rw } : {}) } }));
       if (type === 'choix') { c.adm.choix = false; commit(false); }
       closeDlg(); render(); toast('Demande déposée');
     } catch (e) { go.disabled = false; toast(errText(e)); }
   };
+}
+// Formulaire d'une récompense matérielle, commun au joueur et au MJ ; rwRead relit les champs dans rw
+function rwForm(rw, c, mj = false) {
+  const sel = (f, lab, opts, val, cls = '') => `<div class="field ${cls}"><label>${lab}</label><select data-rw="${f}">${opts.map(([v, n]) => `<option value="${esc(v)}" ${String(v) === String(val ?? '') ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div>`;
+  const txt = (f, lab, val, ph = '', list = null) => `<div class="field"><label>${lab}</label><input data-rw="${f}" maxlength="120" value="${esc(val || '')}" placeholder="${esc(ph)}" ${list ? 'list="rw-dl"' : ''}>${list ? `<datalist id="rw-dl">${list.map((x) => `<option value="${esc(x)}">`).join('')}</datalist>` : ''}</div>`;
+  const chk = (f, n, on, pa, d = '') => `<label class="chk"><input type="checkbox" data-rw="${f}" ${on ? 'checked' : ''}> ${esc(n)} <span class="muted small">+${pa} PA${d ? ' · ' + esc(d) : ''}</span></label>`;
+  const note = (t) => `<p class="small muted">${esc(t)}</p>`;
+  let h = '';
+  if (rw.k === 'arme') {
+    h = `<div class="grid g2">${sel('base', 'Arme', RW.ARMES.map((w) => [w.n, w.n]), rw.base)}${sel('niv', 'Puissance', RW.NIVEAUX.map(([n, v, pa, g], i) => [i, `${n[0].toUpperCase() + n.slice(1)} : +${v} précision et puissance, ${pa} PA${g === 4 ? ' (supérieurs)' : g ? ` (grade ${g})` : ''}`]).filter((x) => mj || x[0] < 3), rw.niv || 0)}
+      ${RW.canElem(rw) ? sel('elem', 'Élémentaire', [['', 'Non'], ...RW.ELEMENTS.map((x) => [x, `${x} (+10 PA)`])], rw.elem) : ''}
+      ${sel('ind', 'Indépendante (se bat seule)', [['', 'Non'], ...RW.INDEP.map(([r, pa]) => [r, `talent ${L(r)} (+${pa} PA)`])], rw.ind)}
+      ${sel('tue', 'Tueuse', [['', 'Non'], ...RW.TUEUSES.map(([n, pa]) => [n, `${n} (+${pa} PA)`])], rw.tue)}${txt('nom', 'Nom (facultatif)', rw.nom, 'Durandal…')}</div>
+      ${chk('perm', 'Permanente', rw.perm, 20, 'toujours là, ne se renvoie pas')}${RW.canRapide(rw) ? chk('rapide', 'Rapide', rw.rapide, 10, 'attaque multiple') : ''}`;
+  } else if (rw.k === 'armure') {
+    h = `<div class="grid g2">${sel('base', 'Armure', R.ARMURES.map(([n, p]) => [n, `${n} (protection ${p + 3})`]), rw.base)}${txt('nom', 'Nom (facultatif)', rw.nom)}</div>${RW.ARMURE_OPT.map(([id, n, pa, d]) => chk('opt:' + id, n, rw.opt?.includes(id), pa, d)).join('')}`;
+  } else if (rw.k === 'talisman') {
+    const l = RW.talismans(c); const o = (acc) => l.filter((d) => R.powerAccessible(c, d) === acc).map((d) => `<option value="${esc(d.n)}" ${d.n === rw.pow ? 'selected' : ''}>${esc(d.n)} (${3 * R.powerUnitCost(c, d)} PA)</option>`).join('');
+    h = `<div class="field"><label>Pouvoir contenu, au niveau 2</label><select data-rw="pow"><option value="">Choisir…</option><optgroup label="Pouvoirs accessibles">${o(true)}</optgroup>${mj ? `<optgroup label="Accès réservé">${o(false)}</optgroup>` : ''}</select></div>${rw.pow ? note(R.powerDef(rw.pow)?.s || '') : ''}`;
+  } else if (rw.k === 'relique') {
+    h = sel('id', 'Objet', [...RW.RELIQUES.map((x) => [x.id, `${x.n} (${x.pa} PA)`]), ...(mj ? [['autre', 'Objet inventé…']] : [])], rw.id)
+      + (rw.id === 'autre' ? txt('nom', 'Nom', rw.nom) + txt('d', 'Effet', rw.d) : note(RW.RELIQUES.find((x) => x.id === rw.id)?.d || ''));
+  } else if (rw.k === 'lieu') h = txt('txt', 'Lieu ou véhicule', rw.txt, 'Hangar, école privée, yacht…', RW.LIEUX) + note('Donne accès à l’endroit, sans autre avantage : les revenus vont à la hiérarchie.');
+  else if (rw.k === 'couverture') h = txt('txt', 'Poste', rw.txt, 'Directeur d’un casino…', RW.COUVERTURES) + note('Le personnage peut profiter des moyens de l’établissement, en restant discret.');
+  else if (rw.k === 'servant') {
+    const d = RW.servantDef(rw.id);
+    h = `<div class="grid g2">${sel('id', 'Serviteur', RW.servantsFor(c).map((x) => [x.id, `${x.n} (${x.pa} PA)`]), rw.id)}${txt('nom', d.ex ? 'Profession ou type' : 'Nom (facultatif)', rw.nom, d.ex ? d.ex[0] + '…' : '', d.ex || null)}</div>${note(d.d)}`;
+  }
+  const r = RW.restriction(rw, c);
+  return h + (r ? `<p class="small">⚠ ${esc(r)}</p>` : '');
+}
+function rwRead(rw) {
+  dlg.querySelectorAll('[data-rw]').forEach((el) => {
+    const f = el.dataset.rw; const v = el.type === 'checkbox' ? el.checked : el.value;
+    if (f.startsWith('opt:')) { const id = f.slice(4); rw.opt = (rw.opt || []).filter((x) => x !== id); if (v) rw.opt.push(id); } else rw[f] = f === 'niv' || (f === 'ind' && v) ? +v : v;
+  });
+  return RW.clean(rw);
+}
+// Le joueur décrit la récompense matérielle qu'il demande
+function admRwDialog(type, k) {
+  const c = C(); const rw = RW.blank(k, c); const m = type === 'exiger' ? 2 : 1;
+  const draw = () => {
+    dialog(RW.rwName(k), `<div class="adm-dec">${rwForm(rw, c)}</div><p><b>Coût : ${m * RW.price(rw, c)} PA</b>${m === 2 ? ' <span class="small muted">(le double du coût habituel)</span>' : ''}</p>`,
+      '<button class="btn" data-dact="close">Annuler</button><button class="btn pri" id="rw-ok">Continuer</button>');
+    dlg.querySelectorAll('[data-rw]').forEach((el) => { el.onchange = () => { rwRead(rw); if (el.tagName === 'SELECT' || el.type === 'checkbox') draw(); }; });
+    dlg.querySelector('#rw-ok').onclick = () => {
+      rwRead(rw); const no = RW.missing(rw) || RW.restriction(rw, c); if (no) return toast(no);
+      admSend(type, { id: 'rw', name: RW.label(rw, c), cost: RW.price(rw, c), rw });
+    };
+  };
+  draw();
 }
 async function admPlayer(act, b, c) {
   switch (act) {
     case 'adm-new': return admSend(b.dataset.v);
     case 'adm-pick': {
       const type = b.dataset.v; const k = type === 'exiger' ? 2 : 1;
-      return chooseList(type === 'exiger' ? 'Exiger une récompense' : 'Choisir une récompense', ADM.candidates(c).map((x) => ({ x, label: x.name, sub: `${ADM.catName(x.cat)} · ${k * x.cost} PA` })), ({ x }) => admSend(type, x));
+      return chooseList(type === 'exiger' ? 'Exiger une récompense' : 'Choisir une récompense', [...RW.RW.map(([rk, n]) => ({ rk, label: n + '…', sub: RW_SUB[rk] })), ...ADM.candidates(c).map((x) => ({ x, label: x.name, sub: `${ADM.catName(x.cat)} · ${k * x.cost} PA` }))], ({ x, rk }) => (rk ? admRwDialog(type, rk) : admSend(type, x)));
     }
     case 'adm-cancel': {
       if (!(await confirmDlg('Retirer la demande', 'Retirer cette demande avant la réponse ?'))) return;
@@ -4603,7 +4732,7 @@ function renderAdm() {
   <section class="card"><h2>Registre <span class="tag">secret</span></h2>
     ${list.map((x) => { const r = admReg(x); const pa = ADM.paOf(table.reg, x.id, x.c); const open = ui.open['adm-' + x.id]; const sup = R.supByName(x.c.superieur);
       return `<div class="adm-pj"><div class="trow"><div class="tn"><b>${esc(x.c.nom || 'Sans nom')}</b><br><small>${esc(supLine(x.c))} · invocation ${sgn(R.invocPaMod(pa))}</small></div><span class="pill">PA <b>${pa}</b></span></div>
-      <div class="row"><button class="btn sm" data-act="mj-adm-adjust" data-id="${esc(x.id)}">${icon('edit')} Corriger</button>${SUP_HIER[sup?.n]?.blames ? `<button class="btn sm" data-act="mj-adm-blame" data-id="${esc(x.id)}">${icon('warn')} Blâmer</button>` : ''}
+      <div class="row"><button class="btn sm pri" data-act="mj-adm-give" data-id="${esc(x.id)}">${icon('gift')} Récompenser</button><button class="btn sm" data-act="mj-adm-adjust" data-id="${esc(x.id)}">${icon('edit')} Corriger</button>${SUP_HIER[sup?.n]?.blames ? `<button class="btn sm" data-act="mj-adm-blame" data-id="${esc(x.id)}">${icon('warn')} Blâmer</button>` : ''}
         <button class="btn sm ghost" data-act="toggle" data-key="adm-${esc(x.id)}">${icon('list')} Historique</button></div>
       ${open ? `<div class="small">${(r?.log || []).slice().reverse().slice(0, 60).map((e) => `<div class="trow"><div class="tn">${esc(e.label)} <span class="muted">${esc(jj(e.day))}</span></div><b>${paTxt(e.n)}</b></div>`).join('')}<div class="trow"><div class="tn">Repris de la fiche</div><b>${r ? r.init : pa}</b></div></div>` : ''}</div>`; }).join('') || '<div class="empty">Aucun ange ni démon à cette table.</div>'}
     <div class="row" style="margin-top:10px"><span class="spacer"></span><button class="btn sm ghost" data-act="mj-adm-off">Désactiver</button></div>
@@ -4631,54 +4760,70 @@ function admMission() {
   };
 }
 // Traiter une demande : l'appli applique la règle et tire les dés, le MJ garde la main sur tout
-function admDecide(reqId) {
-  const r = table.current.state.adm.req?.[reqId]; const x = r && mjCharById(r.char); if (!x) return;
+// Sans demande (x donné) : récompense offerte par le MJ, gratuite sauf s'il indique un coût
+function admDecide(reqId, x0 = null) {
+  const r = x0 ? { type: 'don', char: x0.id } : table.current.state.adm.req?.[reqId]; const x = x0 || (r && mjCharById(r.char)); if (!x) return;
+  const don = r.type === 'don';
   const c = x.c; const pa = ADM.paOf(table.reg, x.id, c); const cands = ADM.candidates(c);
   const known = (id) => cands.find((k) => k.id === id);
   const k2 = r.type === 'exiger' ? 2 : 1;
-  const s = (ui.admS ||= {})[reqId] ||= table.reg.dec?.[reqId]?.s || (() => { // mêmes dés si on rouvre la fenêtre
+  const itemCost = known(r.item?.id)?.cost ?? (r.item?.rw ? RW.price(r.item.rw, c) : null);
+  const s = don ? { ok: true, cat: '', eff: 'rw:' + (R.typeOf(c).camp === 'demon' ? 'servant' : 'arme'), cost: 0, txt: '', poss: '' } : (ui.admS ||= {})[reqId] ||= table.reg.dec?.[reqId]?.s || (() => { // mêmes dés si on rouvre la fenêtre
     const o = { ok: true, cat: '', eff: '', cost: 0, txt: '', poss: '' };
     if (r.type === 'demander') { o.d6 = 1 + Math.floor(Math.random() * 6); o.ok = ADM.askOk(pa, o.d6); roll(o); }
-    if (r.item) { const k = known(r.item.id); o.eff = k ? k.id : ''; o.cost = k ? k2 * k.cost : 0; o.ok = !!k && (r.type !== 'exiger' || ADM.demandOk(pa, k.cost)); }
+    if (r.item) { const k = known(r.item.id); o.eff = k ? k.id : ''; o.cost = k ? k2 * k.cost : 0; o.ok = !!k && (r.type !== 'exiger' || ADM.demandOk(pa, k.cost));
+      if (r.item.rw) { o.rw = structuredClone(r.item.rw); o.eff = 'rw:' + o.rw.k; o.cost = k2 * itemCost; o.ok = r.type !== 'exiger' || ADM.demandOk(pa, itemCost); } }
     return o;
   })();
-  function roll(o) { const w = ADM.rollReward(cands); o.d66 = w.d; o.cat = w.cat; o.eff = w.id || (w.cat === 'choix' ? 'choix' : 'poss'); o.cost = known(w.id)?.cost || 0; }
+  function byCat(o, k) { o.rw = null; o.eff = k ? k.id : o.cat === 'choix' ? 'choix' : 'rw:' + ADM.LIBRES[o.cat]; o.cost = k ? k.cost : o.cat === 'choix' ? 0 : RW.price(rwOf(o), c); }
+  function rwOf(o) { const k = o.eff.startsWith('rw:') ? o.eff.slice(3) : ''; if (!k) return null; if (o.rw?.k !== k) o.rw = RW.blank(k, c); return o.rw; }
+  function roll(o) { const w = ADM.rollReward(cands); o.d66 = w.d; o.cat = w.cat; byCat(o, known(w.id)); }
+  const livre = () => { const rw = rwOf(s); return rw ? RW.price(rw, c) : known(s.eff)?.cost ?? null; }; // coût du livre
   const regle = r.type === 'demander' ? (pa >= 0 ? 'Total non négatif : acceptée d’office, sauf veto.' : `d6 secret : ${s.d6}. ${ADM.askOk(pa, s.d6) ? 'Acceptée' : 'Refusée'} (refus si le dé est inférieur à ${-pa}).`)
-    : r.type === 'exiger' ? (known(r.item?.id) ? `Il faut ${2 * known(r.item.id).cost} PA : ${ADM.demandOk(pa, known(r.item.id).cost) ? 'acceptée' : 'refusée'}.` : 'Amélioration devenue impossible (maximum du grade atteint).')
+    : r.type === 'exiger' ? (itemCost != null ? `Il faut ${2 * itemCost} PA : ${ADM.demandOk(pa, itemCost) ? 'acceptée' : 'refusée'}.` : 'Amélioration devenue impossible (maximum du grade atteint).')
+    : don ? 'Récompense offerte, sans demande du joueur. Gratuite, sauf si tu indiques un coût en PA.'
     : r.type === 'choix' ? 'Grande générosité (66) : récompense choisie par le joueur, au coût habituel.' : 'Pas de règle : à toi de juger.';
   const opt = (v, n) => `<option value="${esc(v)}" ${v === s.eff ? 'selected' : ''}>${esc(n)}</option>`;
-  const read = () => { const v = (id) => dlg.querySelector(id)?.value; s.txt = v('#ad-txt') ?? s.txt; s.poss = v('#ad-poss') ?? s.poss; s.cost = +(v('#ad-cost') ?? s.cost) || 0; };
+  const read = () => { const v = (id) => dlg.querySelector(id)?.value; s.txt = v('#ad-txt') ?? s.txt; s.poss = v('#ad-poss') ?? s.poss; const rw = rwOf(s); if (rw) rwRead(rw); s.cost = +(v('#ad-cost') ?? s.cost) || 0; };
   const draw = () => {
     const cats = [...new Set(cands.map((k) => k.cat))].filter((k) => r.type !== 'demander' || !s.cat || k === s.cat);
+    const rw = s.ok ? rwOf(s) : null; const prix = livre();
     dialog(ADM.REQ[r.type], `<div class="adm-dec"><p style="margin-top:0"><b>${esc(c.nom || 'Sans nom')}</b> · total <b>${pa} PA</b>${r.item ? `<br>${esc(r.item.name)}` : ''}</p>${r.txt ? `<div class="adm-msg"><div class="adm-txt">${esc(r.txt)}</div></div>` : ''}
       <p class="small">${esc(regle)}</p>
-      <div class="seg" style="margin-bottom:10px"><button data-ad="ok" class="${s.ok ? 'on' : ''}">Accepter</button><button data-ad="no" class="${s.ok ? '' : 'on'}">Refuser</button></div>
+      ${don ? '' : `<div class="seg" style="margin-bottom:10px"><button data-ad="ok" class="${s.ok ? 'on' : ''}">Accepter</button><button data-ad="no" class="${s.ok ? '' : 'on'}">Refuser</button></div>`}
       ${s.ok ? `${r.type === 'demander' ? `<div class="field"><label for="ad-cat">Récompense tirée (d66 : ${s.d66})</label><div class="row"><select id="ad-cat" style="flex:1">${ADM.CATS.map(([d, k, n]) => `<option value="${k}" ${k === s.cat ? 'selected' : ''}>${d} · ${esc(n)}</option>`).join('')}</select><button class="btn sm" data-ad="roll">${icon('die')} Relancer</button></div></div>` : ''}
         <div class="grid g2"><div class="field"><label for="ad-eff">Effet sur la fiche</label><select id="ad-eff">
-          ${opt('', 'Aucun (à jouer en partie)')}${opt('poss', 'Ajout aux possessions')}${s.cat === 'choix' ? opt('choix', 'Le joueur choisit sa récompense') : ''}
+          ${opt('', 'Aucun (à jouer en partie)')}<optgroup label="Objets, avantages et serviteurs">${RW.RW.map(([k, n]) => opt('rw:' + k, n)).join('')}${opt('poss', 'Autre possession (texte libre)')}</optgroup>${s.cat === 'choix' ? opt('choix', 'Le joueur choisit sa récompense') : ''}
           ${r.type === 'autre' ? c.limitations.map((l, i) => opt('lim|' + i, `Lever : ${l.k}, ${l.txt.slice(0, 60)}`)).join('') : ''}
           ${cats.map((k) => `<optgroup label="${esc(ADM.catName(k))}">${cands.filter((y) => y.cat === k).map((y) => opt(y.id, `${y.name} (${k2 * y.cost} PA)`)).join('')}</optgroup>`).join('')}</select></div>
-        <div class="field"><label for="ad-cost">PA dépensés</label><input id="ad-cost" type="number" min="0" value="${s.cost}"></div></div>
-        ${s.eff === 'poss' ? `<div class="field"><label for="ad-poss">Ce qu'il reçoit</label><input id="ad-poss" maxlength="200" value="${esc(s.poss)}" placeholder="Couverture, contact, arme bénie, familier…"></div><p class="small muted">Le livre ne donne pas de coût pour ce type de récompense : fixe-le toi-même.</p>` : ''}
+        <div class="field"><label for="ad-cost">PA dépensés${prix != null ? ` (livre : ${prix}${k2 === 2 ? ` × 2 = ${2 * prix}` : ''})` : ''}</label><input id="ad-cost" type="number" min="0" value="${s.cost}"></div></div>
+        ${rw ? rwForm(rw, c, true) : ''}
+        ${s.eff === 'poss' ? `<div class="field"><label for="ad-poss">Ce qu'il reçoit</label><input id="ad-poss" maxlength="200" value="${esc(s.poss)}" placeholder="Un dossier compromettant, une dette effacée…"></div>` : ''}
         ${s.cost > 0 && pa > -5 && pa - s.cost <= -5 ? `<p class="small">⚠ Total après dépense : ${pa - s.cost} PA. Un avertissement suivra.</p>` : ''}` : ''}
-      <div class="field"><label for="ad-txt">Réponse au joueur (facultatif)</label><textarea id="ad-txt" rows="3" maxlength="800">${esc(s.txt)}</textarea></div></div>`,
-    `<button class="btn" id="ad-now">Envoyer maintenant</button><button class="btn pri" id="ad-ok">Répondre dans une semaine</button>`);
+      <div class="field"><label for="ad-txt">${don ? 'Mot' : 'Réponse'} au joueur (facultatif)</label><textarea id="ad-txt" rows="3" maxlength="800">${esc(s.txt)}</textarea></div></div>`,
+    don ? '<button class="btn" data-dact="close">Annuler</button><button class="btn pri" id="ad-now">Envoyer</button>' : `<button class="btn" id="ad-now">Envoyer maintenant</button><button class="btn pri" id="ad-ok">Répondre dans une semaine</button>`);
     dlg.querySelectorAll('[data-ad]').forEach((b) => { b.onclick = () => { read(); if (b.dataset.ad === 'roll') roll(s); else s.ok = b.dataset.ad === 'ok'; draw(); }; });
     const on = (id, fn) => { const el = dlg.querySelector(id); if (el) el.onchange = () => { read(); fn(el.value); draw(); }; };
-    on('#ad-cat', (v) => { s.cat = v; const k = cands.find((y) => y.cat === v); s.eff = k ? k.id : v === 'choix' ? 'choix' : 'poss'; s.cost = k ? k.cost : 0; });
-    on('#ad-eff', (v) => { s.eff = v; s.cost = k2 * (known(v)?.cost || 0); });
+    on('#ad-cat', (v) => { s.cat = v; byCat(s, cands.find((y) => y.cat === v)); });
+    const auto = () => { if (!don) s.cost = k2 * (livre() || 0); };
+    on('#ad-eff', (v) => { s.eff = v; auto(); });
+    dlg.querySelectorAll('[data-rw]').forEach((el) => { el.onchange = () => { const p = livre(); read(); if (livre() !== p) auto(); draw(); }; });
     on('#ad-cost', () => {});
     const go = (now) => async (e) => {
       read();
       if (s.ok && s.eff === 'poss' && !s.poss.trim()) return toast('Décris ce qu’il reçoit');
+      const rw2 = s.ok ? rwOf(s) : null; if (rw2 && RW.missing(rw2)) return toast(RW.missing(rw2));
+      if (don && !s.eff && !s.txt.trim()) return toast('Choisis une récompense');
       const lim = s.eff.startsWith('lim|') ? c.limitations[+s.eff.slice(4)] : null; const k = known(s.eff);
       const grant = !s.ok ? null : k ? { ...k, cost: undefined, id: undefined, cat: undefined } : lim ? { kind: 'limoff', k: lim.k, txt: lim.txt, name: `${lim.k} levé` }
+        : rw2 ? { kind: 'poss', txt: RW.label(rw2, c), name: RW.label(rw2, c), rw: rw2 }
         : s.eff === 'poss' ? { kind: 'poss', txt: s.poss.trim(), name: s.poss.trim() } : s.eff === 'choix' ? { kind: 'choix', name: 'Au choix du joueur' } : null;
       const dec = { ok: s.ok, cost: s.ok ? Math.max(0, s.cost) : 0, grant, txt: s.txt.trim(), s: { ...s } };
       e.target.disabled = true;
-      try { const sent = await admRun(now ? ADM.answer(reqId, dec) : ADM.prepare(reqId, dec)); delete ui.admS[reqId]; closeDlg(); render(); toast(now || sent ? 'Réponse envoyée' : 'Réponse prête : elle partira une semaine après la demande'); } catch (er) { e.target.disabled = false; toast(errText(er)); }
+      try { const sent = await admRun(don ? ADM.gift(x.id, dec) : now ? ADM.answer(reqId, dec) : ADM.prepare(reqId, dec)); if (!don) delete ui.admS[reqId]; closeDlg(); render(); toast(don ? 'Récompense envoyée' : now || sent ? 'Réponse envoyée' : 'Réponse prête : elle partira une semaine après la demande'); } catch (er) { e.target.disabled = false; toast(errText(er)); }
     };
-    dlg.querySelector('#ad-ok').onclick = go(false); dlg.querySelector('#ad-now').onclick = go(true);
+    if (!don) dlg.querySelector('#ad-ok').onclick = go(false);
+    dlg.querySelector('#ad-now').onclick = go(true);
   };
   draw();
 }
@@ -4726,6 +4871,7 @@ async function admMJ(act, b) {
     case 'mj-adm-mission': return admMission();
     case 'mj-adm-req': return admDecide(b.dataset.id);
     case 'mj-adm-send': await admRun(ADM.answer(b.dataset.id)); delete ui.admS?.[b.dataset.id]; return toast('Réponse envoyée');
+    case 'mj-adm-give': return x && admDecide(null, x);
     case 'mj-adm-adjust': return x && admAdjust(x);
     case 'mj-adm-blame': return x && admPunish(x, 'Blâme');
     case 'mj-adm-alert': {
@@ -4775,11 +4921,11 @@ document.addEventListener('click', async (e) => {
       const levels = m ? [['Niveau', 2 + (+m.r || 0)]] : key === 'Langues' ? null : [['Général', R.talentLevel(c, key)], ...(t?.spe ? [[t.spe, R.talentSpe(c, key)]] : [])];
       return dialog(esc(m?.label ? `${key} : ${m.label}` : key), (ui.tab === 'combat' && TAL_COMBAT[key] ? `<div class="tal-encb"><b>En combat.</b> ${esc(TAL_COMBAT[key])}</div>` : '') + talentFiche(c, key, levels));
     }
-    case 'roll-car': return openRoll({ label: R.caracName(c, key), r: c.car[key] });
+    case 'roll-car': return openRoll({ label: R.caracName(c, key), r: R.carEff(c, key) });
     case 'roll-tal': {
       const t = c.tal[key];
       const levels = t?.spe ? [['Général', R.talentLevel(c, key)], [t.spe, R.talentSpe(c, key)]] : null;
-      return openRoll({ label: key, r: R.talentLevel(c, key), levels, kind: key === 'Défense' ? 'defense' : undefined });
+      return openRoll({ label: key, r: R.talentLevel(c, key), levels, fx: relFx(c, key), kind: key === 'Défense' ? 'defense' : undefined });
     }
     case 'roll-multi': { const m = c.multi[i]; return openRoll({ label: `${m.t} (${m.label})`, r: 2 + m.r }); }
     case 'spe': {
@@ -4827,8 +4973,8 @@ document.addEventListener('click', async (e) => {
     case 'wound-del': c.blessures.splice(i, 1); return commit();
     case 'close-pp': {
       const cost = R.GUERISON[c.blessures[i].g][1];
-      if ((c.ppCur ?? 0) < cost) return toast(`Il faut ${cost} PP`);
-      c.ppCur -= cost; c.blessures[i].ouverte = false; toast('Blessure refermée'); return commit();
+      if (!RW.payPP(c, cost)) return toast(`Il faut ${cost} PP`);
+      c.blessures[i].ouverte = false; toast('Blessure refermée'); return commit();
     }
     case 'close-med': {
       const g = c.blessures[i].g; const d = { BL: 'facile', BG: 'difficile', BF: 'tres', MS: 'incroyable' }[g];
@@ -4845,12 +4991,18 @@ document.addEventListener('click', async (e) => {
     case 'weapon-del': c.armes.splice(i, 1); return commit();
     case 'armor-add': return armorDialog();
     case 'armor-del': c.armures.splice(i, 1); return commit();
-    case 'armor-toggle': c.armures[i].portee = c.armures[i].portee === false; return commit();
+    case 'armor-toggle': { const x = c.armures[i]; if (x.portee === false && x.mag && !x.mag.perm && !magPay(c, x)) return; x.portee = x.portee === false; return commit(); }
+    case 'mag-keep': if (magPay(c, (b.dataset.k === 'arme' ? c.armes : c.armures)[i])) commit(); return;
+    case 'mag-porte': c.magie[i].porte = !c.magie[i].porte; return commit();
+    case 'mag-del': if (await confirmDlg('Retirer', `Retirer ${esc(c.magie[i].n)} ?`)) { c.magie.splice(i, 1); commit(); } return;
+    case 'serv': return servDialog(c, c.servants[i]);
+    case 'serv-nb': { const s = c.servants[i]; s.nb = Math.max(0, Math.min(s.max, s.nb + +b.dataset.v)); return commit(); }
+    case 'serv-del': if (await confirmDlg('Retirer', `Retirer ${esc(c.servants[i].n)} ?`)) { c.servants.splice(i, 1); commit(); } return;
     case 'portrait-pick': return pickPortrait(!!b.dataset.cam);
     case 'vie-pick': { c.vie ||= {}; c.vie.q ||= {}; const k = b.dataset.key; c.vie.q[k] = c.vie.q[k] === b.dataset.v ? '' : b.dataset.v; return commit(); }
     case 'portrait-view': return portraitDialog();
     case 'fx-off': if (key === 'Lutte') return talentFx(c, ''); c.effets = (c.effets || []).filter((e) => e.n !== key); return commit();
-    case 'weapon-hand': c.armes[i].main = c.armes[i].main === false; return commit();
+    case 'weapon-hand': { const w = c.armes[i]; if (w.main === false && w.mag && !w.mag.perm && !magPay(c, w)) return; w.main = w.main === false; return commit(); }
     case 'go-sac': ui.tab = 'sac'; localStorage.setItem('insmv.tab', 'sac'); render(); return window.scrollTo(0, 0);
     case 'sac-add': {
       const n = document.getElementById('sac-new')?.value.trim(); if (!n) return toast('Nom de l’objet ?');
@@ -4864,19 +5016,18 @@ document.addEventListener('click', async (e) => {
     case 'pow-del': if (await confirmDlg('Retirer', `Retirer ${esc(c.pouvoirs[i].n)} ?`)) { c.pouvoirs.splice(i, 1); commit(); } return;
     case 'pow-use': {
       const p = c.pouvoirs[i]; const d = R.powerDef(p.n) || R.powerDef(R.powerDef(p.n)?.parent); const cost = ppCostOf(d?.act);
-      if ((c.ppCur ?? R.ppMax(c)) < cost) return toast('Pas assez de PP');
-      c.ppCur = (c.ppCur ?? R.ppMax(c)) - cost;
+      if (!RW.payPP(c, cost, p.tal)) return toast('Pas assez de PP');
       if (POW_FX[p.n]) { c.effets = (c.effets || []).filter((e) => e.n !== p.n); c.effets.push({ n: p.n, at: Date.now() }); }
       commit(); // jauge de PP et effets à jour avant d'ouvrir le test
       toast(`${p.n} : –${cost} PP (reste ${c.ppCur})${POW_FX[p.n] ? ' · effet actif' : ''}`);
       if (p.r && /attaque|test/.test((d?.q || '') + (d?.d || ''))) {
         const psiT = c.type === 'psi' ? Object.entries(R.PSI_POUVOIRS).find(([, l]) => l.includes(p.n))?.[0] : null;
         if (psiT) return openRoll({ label: `${psiT} (activation de ${p.n})`, r: R.talentLevel(c, psiT) });
-        return openRoll({ label: p.n, r: p.r });
+        return openRoll({ label: p.n, r: p.r, fx: crucifixFx(c, d) });
       }
       return render();
     }
-    case 'pow-roll': { const p = c.pouvoirs[i]; return openRoll({ label: p.n, r: p.r }); }
+    case 'pow-roll': { const p = c.pouvoirs[i]; return openRoll({ label: p.n, r: p.r, fx: crucifixFx(c, R.powerDef(p.n)) }); }
     case 'toggle': ui.open[key] = !ui.open[key]; return render();
     case 'dom': c.gradeDom[key] = Math.max(0, Math.min(6, (+c.gradeDom[key] || 0) + +b.dataset.v)); return commit();
     // ---- carnet ----

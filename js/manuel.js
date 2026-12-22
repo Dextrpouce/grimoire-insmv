@@ -84,10 +84,13 @@ export const MANUEL_JOUEUR = [
     <p>Si ton MJ tient l'administration de la table, tu ne vois plus tes PA : une carte <b>Administration</b> les remplace dans le Carnet.</p>
     <ul>
       <li><b>Demander une récompense</b> : elle est tirée au hasard. Plus tu es bien noté, plus c'est sûr.</li>
-      <li><b>Exiger une récompense</b> : tu la choisis, mais elle coûte le double. Si tu n'as pas assez de PA, c'est refusé.</li>
+      <li><b>Exiger une récompense</b> : tu la choisis, mais elle coûte le double. Si tu n'as pas assez de PA, c'est refusé. Tu peux aussi exiger une arme magique, un talisman, une planque ou un serviteur.</li>
       <li><b>Autre requête</b> : matériel, couverture, renseignement, levée d'un blâme… Le MJ répond librement.</li>
       <li>Une seule demande à la fois, traitée en une semaine de jeu. La réponse s'affiche toute seule et l'amélioration est inscrite sur ta fiche.</li>
       <li>Un rang de talent obtenu offre un rang de talent secondaire : le bouton doré de la carte permet de le placer.</li>
+      <li><b>Armes et armures magiques</b> : elles arrivent dans ton Sac. <b>Invoquer</b> paie les PP pour une minute, « +1 min » les garde plus longtemps, « Renvoyer » les range.</li>
+      <li><b>Objets magiques</b> : marque-les « Porté » dans le Sac pour qu'ils agissent. Un talisman s'active comme un pouvoir, dans l'onglet Pouvoirs.</li>
+      <li><b>Serviteurs et familiers</b> : dans le Sac et l'onglet Combat. « Fiche » donne leurs caractéristiques et lance leurs jets.</li>
     </ul>` },
   { id: 'journal', titre: 'Journal de campagne', html: `
     <ul>
@@ -147,6 +150,7 @@ export const MANUEL_MJ = [
     <ul>
       <li><b>Fin de mission</b> : un verdict par personnage (PA proposés, modifiables), l'avis du supérieur et son critère de promotion. Le joueur ne reçoit que le verdict et ton mot.</li>
       <li><b>Demandes</b> : l'appli applique la règle et tire les dés ; tu peux tout changer. « Répondre dans une semaine » garde la réponse jusqu'à la date voulue, « Envoyer maintenant » la fait partir tout de suite. L'effet s'inscrit sur la fiche du joueur.</li>
+      <li><b>Récompenser</b> (dans le Registre) : donne une récompense sans attendre de demande. Armes, armures et objets magiques, talismans, lieux, couvertures, serviteurs et familiers (livre de base, p. 84-89) sont proposés avec leur coût. C'est gratuit, sauf si tu indiques des PA.</li>
       <li><b>Date de la campagne</b> : avance-la au fil du jeu. Les réponses arrivées à échéance partent alors toutes seules.</li>
       <li><b>À régler</b> : avertissement à infliger (-5 PA), avertissement à lever (0 PA), conditions de grade remplies depuis l'activation.</li>
       <li><b>Registre</b> : total, historique, correction, blâme du supérieur.</li>
