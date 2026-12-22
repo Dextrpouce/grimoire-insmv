@@ -885,6 +885,7 @@ dialog .adm-msg .badge { background: #fff; color: var(--ink-soft); } dialog .adm
 .adm-txt { white-space: pre-line; font-family: var(--font-type); font-size: 14px; margin: 3px 0; overflow-wrap: anywhere; }
 .adm-pj { padding: 4px 0 10px; border-bottom: 1px solid var(--line); }
 .adm-pj > .trow { border-bottom: 0; }
+.adm-pj > .adm-sanct { padding-top: 0; }
 .adm-ev { border-top: 1px solid #34343d; padding: 10px 0; }
 .adm-ev .field, .adm-dec .field { margin-top: 8px; }
 .adm-promo { grid-column: span 2; align-self: center; margin: 0; }

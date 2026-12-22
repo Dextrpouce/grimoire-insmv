@@ -159,7 +159,7 @@ const BTN_ICON = {
   'fx-off': 'stop', 'go-sac': 'bag', 'weapon-add': 'plus', 'armor-add': 'plus', 'sac-add': 'plus', toggle: 'eye',
   'weapon-hand': (b) => (/main/i.test(b.textContent) ? 'hand' : 'box'), 'armor-toggle': (b) => (/port/i.test(b.textContent) ? 'shield' : 'box'),
   'add-multi': 'plus', 'add-lang': 'plus', 'add-exo': 'plus', 'lim-add': 'plus', 'pa-gain': 'star', 'crea-done': 'check', 'crea-cancel': 'x',
-  'adv-buy': 'star', 'adv-plan': 'list', 'hier-rules': 'book', 'hier-reward': 'gift', 'hier-invoke': 'wing', 'hier-blame': 'warn', 'hier-avert': 'warn', help: 'help',
+  'adv-buy': 'star', 'adv-plan': 'list', 'hier-rules': 'book', 'hier-reward': 'gift', 'hier-invoke': 'wing', help: 'help',
   'table-share': 'send', 'table-push': 'send', 'table-stop': 'x', sync: 'cloud', new: 'plus', import: 'upload', go: 'die',
   // maître de jeu
   'mj-enter': 'crown', 'mj-create': 'plus', 'mj-add': 'plus', 'mj-copy': 'copy', 'mj-link': 'copy', 'mj-close': 'refresh', 'mj-retry': 'refresh', 'mj-kick': 'x',
@@ -1068,7 +1068,7 @@ const ID_CHAMPS = [['corps', 'corps d’accueil'], ['age', 'âge apparent'], ['m
 const idManque = (c) => ID_CHAMPS.filter(([k]) => !String(c.identite?.[k] || '').trim()).map((x) => x[1]);
 // Pages du portail : [clé, titre, état affiché à l'accueil]
 function sitePages(c) {
-  const t = R.typeOf(vue(c)); const v = vue(c); const m = idManque(c).length; const n = c.limitations.length; const r = admOn(c) && admSt(c) ? ADM.openReq(jw.state, c.id) : null;
+  const t = R.typeOf(vue(c)); const v = vue(c); const m = idManque(c).length; const r = admOn(c) && admSt(c) ? ADM.openReq(jw.state, c.id) : null;
   const qs = vieAnswers(c); const nr = qs.filter(([, x]) => x).length;
   return [
     ['identite', 'Mon identité', m ? `${m} champ${m > 1 ? 's' : ''} à remplir` : 'Dossier complet'],
@@ -1076,7 +1076,6 @@ function sitePages(c) {
     admOn(c) ? ['adm', 'Mes demandes', r ? 'Une demande en cours' : c.adm.choix ? 'Récompense à choisir' : 'Aucune demande en cours'] : ['adm', 'Mes points d’administration', `${R.paAvail(c)} PA disponibles`],
     ADM.admType(c) && ['messages', 'Ma messagerie', !admOn(c) ? 'Service fermé' : chatNew(c) ? `${chatNew(c)} nouveau${chatNew(c) > 1 ? 'x' : ''} message${chatNew(c) > 1 ? 's' : ''}` : 'Aucun nouveau message'],
     ['vie', 'Ma vie privée', qs.length ? `${nr} réponse${nr > 1 ? 's' : ''} sur ${qs.length}` : c.vie?.bg ? 'Récit enregistré' : 'Récit à rédiger'],
-    ['discipline', 'Ma discipline', n ? `${n} mention${n > 1 ? 's' : ''} au dossier` : 'Casier vierge'],
     store.configured && ['table', 'Ma table de jeu', c.table ? `Partagé avec ${c.tableName || c.table}` : 'Dossier non partagé'],
     ['notes', 'Mes notes', String(c.notes || '').trim() ? 'Notes enregistrées' : 'Aucune note'],
   ].filter(Boolean);
@@ -1107,7 +1106,7 @@ function siteAccueil(c) {
     r && ['adm', `${ADM.REQ[r.type]} déposée le ${jj(r.day)} : en cours de traitement.`, 'Suivre'],
     c.secCredit && admOn(c) && ['adm', `${c.secCredit} rang${c.secCredit > 1 ? 's' : ''} de talent secondaire à placer.`, 'Placer'],
     last && ['adm', `Dernier courrier : ${last.titre}${last.verdict ? ', ' + last.verdict.toLowerCase() : last.kind === 'reponse' ? (last.ok ? ', acceptée' : ', refusée') : ''} (${jj(last.day)}).`, 'Lire'],
-    c.limitations.length && ['discipline', `${c.limitations.length} mention${c.limitations.length > 1 ? 's' : ''} disciplinaire${c.limitations.length > 1 ? 's' : ''} à votre dossier.`, 'Consulter'],
+    c.limitations.length && !couvert(c) && ['hierarchie', `${c.limitations.length} mention${c.limitations.length > 1 ? 's' : ''} disciplinaire${c.limitations.length > 1 ? 's' : ''} à votre dossier.`, 'Consulter'],
     m.length && ['identite', `Pièces manquantes : ${m.join(', ')}.`, 'Compléter'],
     nq && ['vie', `Déclaration de vie privée : ${nq} question${nq > 1 ? 's' : ''} sans réponse.`, 'Répondre'],
   ].filter(Boolean);
@@ -1159,6 +1158,19 @@ function couvForm(c) {
     ${infiltre(c) && c.creation !== 'crea' ? '<button class="btn pri" data-act="couv-on">Reprendre ma couverture</button>' : ''}
     ${rappel('couv', `Sous couverture, ta fiche affiche ce faux camp et ce faux supérieur : couleurs, en-tête, portail, liste des personnages, impression. Pour revoir ta vraie identité, touche l'œil de la page Ma hiérarchie. Seul ton MJ est prévenu. Dans la messagerie, les dossiers de ton vrai supérieur et de ton vrai camp sont cachés jusque-là.`, 'Aide')}</div>`;
 }
+// Sanctions en cours, décidées par le MJ : lecture seule quand il tient l'administration, sinon retirées à la main
+function sanctCard(c) {
+  const l = c.limitations; if (!l.length) return '';
+  const on = admOn(c); const st = on && admSt(c); const busy = st && ADM.openReq(jw.state, c.id);
+  const fin = (x) => (ADM.creation(x) ? 'Choisi à la création du personnage.' : x.k === 'Blâme' ? 'Levé quand vous aurez fait amende honorable.' : x.k === 'Avertissement' ? 'Infligé par l’administration, levé quand elle sera de nouveau satisfaite de vous.' : 'Levée sur décision de votre hiérarchie.');
+  return `<section class="card">
+    <h2>Sanctions en cours <span class="tag">${l.length}</span></h2>
+    ${l.map((x, i) => `<div class="adm-msg no"><div class="row"><b style="flex:1">${esc(x.k)}</b>${on ? '' : `<button class="btn sm" data-act="lim-del" data-i="${i}">Lever</button>`}</div>
+      <div class="adm-txt">${esc(x.txt)}</div><div class="small muted">${fin(x)}</div>
+      ${st && x.k === 'Blâme' ? `<div class="row" style="margin-top:6px"><button class="btn sm" data-act="adm-amende" data-i="${i}" ${busy ? 'disabled' : ''}>Faire amende honorable</button>${busy ? '<small>Une demande est déjà en cours.</small>' : ''}</div>` : ''}</div>`).join('')}
+    ${rappel('lim', `C'est le MJ qui décide des sanctions. Un avertissement tombe quand le total de PA descend à –5 ou moins, et il est retiré quand le total remonte à 0. Un blâme est infligé par le supérieur pour une grosse faute, jusqu'à ce que le personnage fasse amende honorable.`)}
+  </section>`;
+}
 function renderCarnet(c) {
   const cv = couvert(c);
   const t = R.typeOf(c); const sup = cv ? null : R.supByName(c.superieur);
@@ -1186,7 +1198,7 @@ function renderCarnet(c) {
       ${portraitBox(c)}
     </div>
   </section>`, hierarchie: () => `
-  ${cv ? couvCard(c) : `<section class="card">
+  ${cv ? '' : sanctCard(c)}${cv ? couvCard(c) : `<section class="card">
     <h2>${t.camp === 'ange' ? 'Hiérarchie céleste' : t.camp === 'demon' ? 'Hiérarchie infernale' : 'Nature'}</h2>
     ${!crea ? `<dl class="site-lu">${lu.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : `<div class="grid g2" data-form="id">
       ${F.select('type', 'Type', c.type, Object.entries(R.TYPES).map(([k, v]) => [k, v.n]))}
@@ -1207,6 +1219,7 @@ function renderCarnet(c) {
     </div>${t.sup ? hierBlock(c, sup) : ''}` : ''}
     ${couvForm(c)}
     ${t.sup || t.note ? rappel('nature', [t.sup && R.GRADES[c.grade || 0].txt, t.note].filter(Boolean).map((x) => `<p>${esc(x)}</p>`).join('')) : ''}
+    ${t.sup && !admOn(c) ? rappel('sanct', `<div class="row"><select class="inp" id="lim-k" style="max-width:190px" aria-label="Sanction">${ADM.SANCTIONS.map((k) => `<option>${k}</option>`).join('')}</select><input class="inp" id="lim-txt" style="flex:1;min-width:140px" aria-label="Effet de la sanction" placeholder="Effet, tel que le MJ l’a dit"><button class="btn" data-act="lim-add">Noter</button></div>`, 'Noter une sanction décidée par le MJ') : ''}
   </section>`}`, adm: () => `
   ${admOn(c) ? renderAdmCard(c) : `<section class="card">
     <h2>Points d'administration <span class="tag">${av} disponibles</span></h2>
@@ -1218,14 +1231,7 @@ function renderCarnet(c) {
     }).join('')}` : ''}
     ${t.sup ? `<div class="row" style="margin-top:8px"><button class="btn sm" data-act="hier-reward">Récompense de l'administration (d66)</button></div>` : ''}
     ${rappel('pa', `L'administration ne communique jamais le total de PA : c'est le MJ qui les distribue. Passer en mode « PA » (bouton en haut) pour les dépenser.`)}
-  </section>`}`, table: () => renderTableCard(c), messages: () => renderChat(c), discipline: () => `
-  <section class="card">
-    <h2>Ma discipline</h2>
-    ${c.limitations.map((l, i) => `<div class="trow"><div class="tn"><span class="badge ${l.k === 'Blâme' ? 'no' : ''}">${esc(l.k)}</span> ${esc(l.txt)}</div><button class="ibtn" style="width:30px;height:30px" data-act="lim-del" data-i="${i}">${icon('x')}</button></div>`).join('') || '<div class="empty">Aucun avertissement, aucun blâme</div>'}
-    <div class="row" style="margin-top:8px"><select class="inp" id="lim-k" style="max-width:150px"><option>Avertissement</option><option>Blâme</option><option>Mesure disciplinaire</option></select><input class="inp" id="lim-txt" style="flex:1;min-width:140px" placeholder="Description"><button class="btn" data-act="lim-add">Ajouter</button></div>
-    ${t.sup ? `${admOn(c) ? '' : `<div class="row" style="margin-top:8px"><button class="btn sm" data-act="hier-avert">Tirer un avertissement (d66)</button>${sup && SUP_HIER[sup.n]?.blames ? `<button class="btn sm" data-act="hier-blame">Tirer un blâme de ${esc(sup.n)} (d6)</button>` : ''}</div>`}
-    ${rappel('lim', `Avertissement dès que le total de PA tombe à –5 (retiré quand il remonte à 0) ; blâme infligé par le supérieur pour une grosse faute, jusqu'à ce que le personnage fasse amende honorable.`)}` : ''}
-  </section>`, notes: () => `
+  </section>`}`, table: () => renderTableCard(c), messages: () => renderChat(c), notes: () => `
   <section class="card">
     <h2>Mes notes</h2>
     <div class="grid" data-form="id">${F.area('notes', 'Notes', c.notes)}</div>
@@ -4768,17 +4774,18 @@ function renderAdmCard(c) {
   </section>`;
 }
 const RW_SUB = { arme: 'Précision et puissance augmentées, propriétés spéciales', armure: 'Protection +3, immunités', talisman: 'Un pouvoir au niveau 2', relique: 'Perle de pouvoir, plume de vol, diadème…', lieu: 'Planque, lieu de réunion, yacht', couverture: 'Un poste à responsabilité', servant: 'Contact, groupe, serviteur, familier…' };
-function admSend(type, item = null) {
+// lim : le blâme pour lequel le personnage fait amende honorable
+function admSend(type, item = null, lim = null) {
   const c = C(); const txt = type === 'autre';
-  dialog(ADM.REQ[type], `${item ? `<p style="margin-top:0"><b>${esc(item.name)}</b>${type === 'exiger' ? `<br><span class="small muted">Coût : ${2 * item.cost} PA (le double du coût habituel). Refusée si tu ne les as pas.</span>` : ''}</p>` : ''}
-    <div class="field"><label for="adm-txt">${txt ? 'Ta requête' : 'Pourquoi tu la mérites (facultatif)'}</label><textarea id="adm-txt" rows="4" maxlength="800" placeholder="${txt ? 'Une fausse carte de police, la levée de mon blâme, des renseignements sur…' : 'Adressé à l’administration, en y mettant les formes…'}"></textarea></div>`,
+  dialog(lim ? 'Faire amende honorable' : ADM.REQ[type], `${lim ? `<div class="adm-msg no"><b>${esc(lim.k)}</b><div class="adm-txt">${esc(lim.txt)}</div></div>` : ''}${item ? `<p style="margin-top:0"><b>${esc(item.name)}</b>${type === 'exiger' ? `<br><span class="small muted">Coût : ${2 * item.cost} PA (le double du coût habituel). Refusée si tu ne les as pas.</span>` : ''}</p>` : ''}
+    <div class="field"><label for="adm-txt">${lim ? 'Ce que tu as fait, ou proposes de faire, pour réparer ta faute' : txt ? 'Ta requête' : 'Pourquoi tu la mérites (facultatif)'}</label><textarea id="adm-txt" rows="4" maxlength="800" placeholder="${lim ? 'Excuses, pénitence, service rendu…' : txt ? 'Une fausse carte de police, des renseignements sur…' : 'Adressé à l’administration, en y mettant les formes…'}"></textarea></div>`,
   '<button class="btn" data-dact="close">Annuler</button><button class="btn pri" id="adm-go">Déposer</button>');
   const go = dlg.querySelector('#adm-go');
   go.onclick = async () => {
-    const t = dlg.querySelector('#adm-txt').value.trim(); if (txt && !t) return toast('Écris ta requête');
+    const t = dlg.querySelector('#adm-txt').value.trim(); if (txt && !t) return toast(lim ? 'Dis comment tu répares ta faute' : 'Écris ta requête');
     go.disabled = true;
     try {
-      await cloud.updateTable(c.table, (st) => ADM.addReq(st, c.id, { type, txt: t, item: item && { id: item.id, name: item.name, ...(item.rw ? { rw: item.rw } : {}) } }));
+      await cloud.updateTable(c.table, (st) => ADM.addReq(st, c.id, { type, lim: lim && { k: lim.k, txt: lim.txt }, txt: lim ? `Amende honorable pour mon blâme (${lim.txt})\n${t}` : t, item: item && { id: item.id, name: item.name, ...(item.rw ? { rw: item.rw } : {}) } }));
       if (type === 'choix') { c.adm.choix = false; commit(false); }
       closeDlg(); render(); toast('Demande déposée');
     } catch (e) { go.disabled = false; toast(errText(e)); }
@@ -4852,6 +4859,7 @@ async function admPlayer(act, b, c) {
       } catch (e) { toast(errText(e)); }
       return;
     }
+    case 'adm-amende': { const l = c.limitations[+b.dataset.i]; return l && admSend('autre', null, l); }
     case 'adm-free': ui.mode = 'prog'; ui.tab = 'fiche'; localStorage.setItem('insmv.tab', 'fiche'); render(); return window.scrollTo(0, 0);
   }
 }
@@ -5110,7 +5118,8 @@ function renderAdm() {
   <section class="card"><h2>Registre <span class="tag">secret</span></h2>
     ${list.map((x) => { const r = admReg(x); const pa = ADM.paOf(table.reg, x.id, x.c); const open = ui.open['adm-' + x.id]; const sup = R.supByName(x.c.superieur);
       return `<div class="adm-pj"><div class="trow"><div class="tn"><b>${esc(x.c.nom || 'Sans nom')}</b><br><small>${esc(supLine(x.c))} · invocation ${sgn(R.invocPaMod(pa))}</small></div><span class="pill">PA <b>${pa}</b></span></div>
-      <div class="row"><button class="btn sm pri" data-act="mj-adm-give" data-id="${esc(x.id)}">${icon('gift')} Récompenser</button><button class="btn sm" data-act="mj-adm-adjust" data-id="${esc(x.id)}">${icon('edit')} Corriger</button>${SUP_HIER[sup?.n]?.blames ? `<button class="btn sm" data-act="mj-adm-blame" data-id="${esc(x.id)}">${icon('warn')} Blâmer</button>` : ''}
+      ${ADM.sanctions(x.c, st).map((l, i) => `<div class="trow adm-sanct"><div class="tn small"><span class="badge ${l.k === 'Blâme' ? 'no' : ''}">${esc(l.k)}</span> ${esc(l.txt)}${l.wait ? ' <span class="muted">(pas encore reçu par le joueur)</span>' : ''}</div><button class="btn sm" data-act="mj-adm-lift" data-id="${esc(x.id)}" data-i="${i}">Lever</button></div>`).join('')}
+      <div class="row"><button class="btn sm pri" data-act="mj-adm-give" data-id="${esc(x.id)}">${icon('gift')} Récompenser</button><button class="btn sm" data-act="mj-adm-adjust" data-id="${esc(x.id)}">${icon('edit')} Corriger</button><button class="btn sm" data-act="mj-adm-punish" data-id="${esc(x.id)}">${icon('warn')} Sanctionner</button>
         <button class="btn sm ghost" data-act="toggle" data-key="adm-${esc(x.id)}">${icon('list')} Historique</button></div>
       ${open ? `<div class="small">${(r?.log || []).slice().reverse().slice(0, 60).map((e) => `<div class="trow"><div class="tn">${esc(e.label)} <span class="muted">${esc(jj(e.day))}</span></div><b>${paTxt(e.n)}</b></div>`).join('')}<div class="trow"><div class="tn">Repris de la fiche</div><b>${r ? r.init : pa}</b></div></div>` : ''}</div>`; }).join('') || '<div class="empty">Aucun ange ni démon à cette table.</div>'}
     <div class="row" style="margin-top:10px"><span class="spacer"></span><button class="btn sm ghost" data-act="mj-adm-off">Désactiver</button></div>
@@ -5149,6 +5158,7 @@ function admDecide(reqId, x0 = null) {
   const s = don ? { ok: true, cat: '', eff: 'rw:' + (R.typeOf(c).camp === 'demon' ? 'servant' : 'arme'), cost: 0, txt: '', poss: '' } : (ui.admS ||= {})[reqId] ||= table.reg.dec?.[reqId]?.s || (() => { // mêmes dés si on rouvre la fenêtre
     const o = { ok: true, cat: '', eff: '', cost: 0, txt: '', poss: '' };
     if (r.type === 'demander') { o.d6 = 1 + Math.floor(Math.random() * 6); o.ok = ADM.askOk(pa, o.d6); roll(o); }
+    if (r.lim) { const i = c.limitations.findIndex((l) => l.k === r.lim.k && l.txt === r.lim.txt); if (i >= 0) o.eff = 'lim|' + i; } // amende honorable
     if (r.item) { const k = known(r.item.id); o.eff = k ? k.id : ''; o.cost = k ? k2 * k.cost : 0; o.ok = !!k && (r.type !== 'exiger' || ADM.demandOk(pa, k.cost));
       if (r.item.rw) { o.rw = structuredClone(r.item.rw); o.eff = 'rw:' + o.rw.k; o.cost = k2 * itemCost; o.ok = r.type !== 'exiger' || ADM.demandOk(pa, itemCost); } }
     return o;
@@ -5193,7 +5203,7 @@ function admDecide(reqId, x0 = null) {
       const rw2 = s.ok ? rwOf(s) : null; if (rw2 && RW.missing(rw2)) return toast(RW.missing(rw2));
       if (don && !s.eff && !s.txt.trim()) return toast('Choisis une récompense');
       const lim = s.eff.startsWith('lim|') ? c.limitations[+s.eff.slice(4)] : null; const k = known(s.eff);
-      const grant = !s.ok ? null : k ? { ...k, cost: undefined, id: undefined, cat: undefined } : lim ? { kind: 'limoff', k: lim.k, txt: lim.txt, name: `${lim.k} levé` }
+      const grant = !s.ok ? null : k ? { ...k, cost: undefined, id: undefined, cat: undefined } : lim ? { kind: 'limoff', k: lim.k, txt: lim.txt, name: ADM.leve(lim.k) }
         : rw2 ? { kind: 'poss', txt: RW.label(rw2, c), name: RW.label(rw2, c), rw: rw2 }
         : s.eff === 'poss' ? { kind: 'poss', txt: s.poss.trim(), name: s.poss.trim() } : s.eff === 'choix' ? { kind: 'choix', name: 'Au choix du joueur' } : null;
       const dec = { ok: s.ok, cost: s.ok ? Math.max(0, s.cost) : 0, grant, txt: s.txt.trim(), s: { ...s } };
@@ -5205,21 +5215,34 @@ function admDecide(reqId, x0 = null) {
   };
   draw();
 }
-// Avertissement (d66) ou blâme du supérieur (d6) : tiré, retouché par le MJ, puis inscrit sur la fiche du joueur
-function admPunish(x, k) {
-  const sup = R.supByName(x.c.superieur);
+// Sanction décidée par le MJ : tirée dans la table du livre (avertissement d66, blâme du supérieur d6) ou écrite librement.
+// k0 : sanction proposée par une alerte, déjà tirée
+function admPunish(x, k0 = '') {
+  const sup = R.supByName(x.c.superieur); const blames = SUP_HIER[sup?.n]?.blames;
+  let k = k0 || (sup ? 'Blâme' : 'Avertissement');
   const tirer = () => {
-    if (k === 'Avertissement') { const d = d66(); return `${d66Row(HIERARCHIE.avertissements.table, d)?.effet || ''}`; }
-    return `${sup.n} : ${SUP_HIER[sup.n].blames[Math.floor(Math.random() * 6)] || 'au choix du supérieur'}`;
+    if (k === 'Avertissement') return d66Row(HIERARCHIE.avertissements.table, d66())?.effet || '';
+    return blames[Math.floor(Math.random() * 6)] || 'au choix du supérieur';
   };
-  dialog(`${k} : ${esc(x.c.nom || 'Sans nom')}`, `<div class="field"><label for="ap-txt">Limitation inscrite sur la fiche</label><textarea id="ap-txt" rows="4" maxlength="500">${esc(tirer())}</textarea></div>
-    <p class="small muted">Précise-la pour ce personnage (quel interdit, quelle peur…). ${k === 'Avertissement' ? 'Levé quand le total remonte à 0 PA.' : 'Levé quand le personnage fait amende honorable : il peut en faire la requête.'}</p>`,
-  '<button class="btn" id="ap-roll">Relancer</button><button class="btn pri" id="ap-ok">Envoyer</button>');
-  const ta = dlg.querySelector('#ap-txt'); const ok = dlg.querySelector('#ap-ok');
-  dlg.querySelector('#ap-roll').onclick = () => { ta.value = tirer(); };
+  const AIDE = { Avertissement: 'À lever quand le total remonte à 0 PA : l’appli te le rappellera s’il était descendu à -5.', 'Blâme': 'À lever quand le personnage a fait amende honorable. Il peut te le demander depuis son portail.', 'Mesure disciplinaire': 'Pas de table dans le livre : à toi d’en fixer l’effet et la durée.' };
+  dialog(`Sanctionner : ${esc(x.c.nom || 'Sans nom')}`, `<div class="field"><label for="ap-k">Sanction</label><select id="ap-k">${ADM.SANCTIONS.map((y) => `<option ${y === k ? 'selected' : ''}>${y}</option>`).join('')}</select></div>
+    <div class="field"><label for="ap-txt">Effet inscrit sur la fiche</label><textarea id="ap-txt" rows="4" maxlength="500" placeholder="Quel interdit, quelle peur, quelle corvée…"></textarea></div>
+    <p class="small muted" id="ap-aide"></p>`,
+  `<button class="btn" id="ap-roll">${icon('die')} <span></span></button><button class="btn pri" id="ap-ok">Envoyer</button>`);
+  const ta = dlg.querySelector('#ap-txt'); const ok = dlg.querySelector('#ap-ok'); const rb = dlg.querySelector('#ap-roll'); let tire = '';
+  const maj = () => {
+    dlg.querySelector('#ap-aide').textContent = AIDE[k];
+    rb.hidden = !(k === 'Avertissement' || (k === 'Blâme' && blames));
+    rb.querySelector('span').textContent = k === 'Blâme' ? 'Tirer (d6)' : 'Tirer (d66)';
+  };
+  rb.onclick = () => { ta.value = tire = tirer(); };
+  dlg.querySelector('#ap-k').onchange = (e) => { k = e.target.value; if (ta.value === tire) ta.value = tire = ''; maj(); }; // un texte écrit à la main est gardé
+  maj(); if (k0) rb.onclick();
   ok.onclick = async () => {
-    const txt = ta.value.trim(); if (!txt) return; ok.disabled = true;
-    try { await admRun(ADM.notify(x.id, { kind: 'sanction', titre: k === 'Blâme' ? `Blâme de ${sup.n}` : 'Avertissement de l’administration', grant: { kind: 'lim', k, txt } })); closeDlg(); render(); toast(`${k} envoyé`); } catch (e) { ok.disabled = false; toast(errText(e)); }
+    let txt = ta.value.trim(); if (!txt) return toast('Tire ou écris l’effet de la sanction');
+    if (k === 'Blâme' && sup && !txt.startsWith(sup.n)) txt = `${sup.n} : ${txt}`;
+    ok.disabled = true;
+    try { await admRun(ADM.notify(x.id, { kind: 'sanction', titre: k === 'Blâme' ? `Blâme${sup ? ` de ${sup.n}` : ''}` : k === 'Avertissement' ? 'Avertissement de l’administration' : k, grant: { kind: 'lim', k, txt } })); closeDlg(); render(); toast('Sanction envoyée'); } catch (e) { ok.disabled = false; toast(errText(e)); }
   };
 }
 function admAdjust(x) {
@@ -5251,11 +5274,16 @@ async function admMJ(act, b) {
     case 'mj-adm-send': await admRun(ADM.answer(b.dataset.id)); delete ui.admS?.[b.dataset.id]; return toast('Réponse envoyée');
     case 'mj-adm-give': return x && admDecide(null, x);
     case 'mj-adm-adjust': return x && admAdjust(x);
-    case 'mj-adm-blame': return x && admPunish(x, 'Blâme');
+    case 'mj-adm-punish': return x && admPunish(x);
+    case 'mj-adm-lift': {
+      const l = x && ADM.sanctions(x.c, table.current.state)[+b.dataset.i]; if (!l) return;
+      if (!(await confirmDlg('Lever la sanction', `${esc(x.c.nom || 'Sans nom')} en sera prévenu.<br><b>${esc(l.k)}</b> : ${esc(l.txt)}`))) return;
+      return admRun(ADM.lift(x.id, l), ADM.leve(l.k));
+    }
     case 'mj-adm-alert': {
       const a = admAlerts()[+b.dataset.i]; if (!a) return;
       if (a.k === 'avert') return admPunish(a.x, 'Avertissement');
-      if (a.k === 'lever') return admRun(ADM.notify(a.x.id, { kind: 'levee', titre: 'Avertissement levé', grant: { kind: 'limoff', k: a.lim.k, txt: a.lim.txt } }), 'Avertissement levé');
+      if (a.k === 'lever') return admRun(ADM.lift(a.x.id, a.lim), ADM.leve(a.lim.k));
       if (!(await confirmDlg('Promotion', `Promouvoir ${esc(a.x.c.nom)} au grade ${a.grade} ? ${esc(a.txt)}`))) return;
       return admRun(ADM.notify(a.x.id, { kind: 'promotion', titre: `Promotion au grade ${a.grade}`, grant: { kind: 'grade', grade: a.grade } }), 'Promotion envoyée');
     }
@@ -5431,17 +5459,11 @@ document.addEventListener('click', async (e) => {
       const d = d66(); const row = d66Row(HIERARCHIE.recompenses.table, d);
       return dialog(`Récompense : ${d}`, `<p>${esc(row?.effet || '—')}</p><p class="small muted">${esc(HIERARCHIE.recompenses.table_note || '')} C'est le MJ qui accorde la récompense et en fixe le coût en PA.</p>`);
     }
-    case 'hier-avert': {
-      const d = d66(); const row = d66Row(HIERARCHIE.avertissements.table, d); if (!row) return;
-      c.limitations.push({ k: 'Avertissement', txt: `${row.effet} (d66 : ${d})` }); toast(`Avertissement (${d}) : ${row.effet.split(' :')[0]}`); return commit();
-    }
-    case 'hier-blame': {
-      const sup = R.supByName(c.superieur); const b = SUP_HIER[sup?.n]?.blames; if (!b) return;
-      const d = 1 + Math.floor(Math.random() * 6); const txt = b[d - 1] || 'blâme au choix du supérieur (case illisible dans le livre)';
-      c.limitations.push({ k: 'Blâme', txt: `${sup.n} (${d}) : ${txt}` }); toast(`Blâme de ${sup.n} (${d})`); return commit();
-    }
     case 'lim-add': { const txt = document.getElementById('lim-txt').value.trim(); if (!txt) return; c.limitations.push({ k: document.getElementById('lim-k').value, txt }); return commit(); }
-    case 'lim-del': c.limitations.splice(i, 1); return commit();
+    case 'lim-del': {
+      const l = c.limitations[i]; if (!l || !(await confirmDlg('Lever la sanction', `Le MJ a-t-il levé cette sanction ?<br><b>${esc(l.k)}</b> : ${esc(l.txt)}`))) return;
+      const j = c.limitations.indexOf(l); if (j >= 0) c.limitations.splice(j, 1); return commit();
+    }
     // ---- biblio ----
     case 'btab': ui.biblio = b.dataset.v; ui.q = ''; return render();
     case 'only-access': ui.onlyAccess = b.checked; return render();

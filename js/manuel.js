@@ -56,11 +56,12 @@ export const MANUEL_JOUEUR = [
   { id: 'carnet', titre: 'MyHeaven, MyFuckingHell, MyAdmin : ton portail', html: `
     <ul>
       <li>Un seul onglet, le <b>site de ton administration</b>, dont le nom suit ton camp.</li>
-      <li>L'accueil montre ta carte d'agent, ce qui attend une réponse et tes démarches : identité, hiérarchie, administration, messagerie, vie privée, discipline, table de jeu, notes. Touche l'onglet en bas pour y revenir.</li>
+      <li>L'accueil montre ta carte d'agent, ce qui attend une réponse et tes démarches : identité, hiérarchie, administration, messagerie, vie privée, table de jeu, notes. Touche l'onglet en bas pour y revenir.</li>
       <li><b>Mon identité</b>, <b>Ma hiérarchie</b> (type, supérieur, grade et caractéristique d'âme, en lecture seule après la création ; pour corriger une erreur : menu ⋮, « Reprendre en création sur mesure ») et <b>Mes notes</b> (les possessions sont dans le Sac).</li>
       <li><b>Ma vie privée</b> : questionnaire d'On Ferme ! pour les anges et les démons, et background du personnage.</li>
       <li>Bouton <b>Invoquer</b>, dans Ma hiérarchie : test de Foi contre la difficulté de ton supérieur, avec les modificateurs du livre.</li>
-      <li><b>Mes points d'administration</b> avec historique ; <b>Ma discipline</b> : avertissements et blâmes (avec les tirages du livre).</li>
+      <li><b>Mes points d'administration</b> avec historique.</li>
+      <li><b>Sanctions</b> : c'est le MJ qui décide des avertissements, blâmes et mesures disciplinaires. Ils s'affichent en haut de Ma hiérarchie, seulement s'il y en a. Si le MJ tient l'administration, <b>Faire amende honorable</b> lui demande de lever un blâme ; sinon, note toi-même ce qu'il a décidé, en bas de la page.</li>
       <li><b>Ma table de jeu</b> : pour partager ta fiche avec le maître de jeu (voir plus bas).</li>
     </ul>` },
   { id: 'sync', titre: 'Sauvegarde en ligne et connexion', html: `
@@ -174,7 +175,8 @@ export const MANUEL_MJ = [
       <li><b>Date de la campagne</b> : avance-la au fil du jeu. Les réponses arrivées à échéance partent alors toutes seules.</li>
       <li><b>À régler</b> : avertissement à infliger (-5 PA), avertissement à lever (0 PA), conditions de grade remplies depuis l'activation.</li>
       <li><b>Messagerie</b> : une seule file montre les dossiers à traiter, arrivés ou en route, et les messages au contact, pour toute l'équipe. <b>Traiter</b> applique les tables de la p. 92-93 (chances, délai, fuites) ; tu peux tout corriger ou décider sans dés. À sa date d'arrivée, le dossier attend ta réponse, signée par le service ou, plus rarement, par <b>le supérieur en personne</b>. Tu peux aussi écrire le premier. Le joueur ne sait rien du résultat des dés.</li>
-      <li><b>Registre</b> : total, historique, correction, blâme du supérieur.</li>
+      <li><b>Registre</b> : total, historique, correction, sanctions en cours.</li>
+      <li><b>Sanctionner</b> (dans le Registre) : avertissement, blâme ou mesure disciplinaire, tiré dans la table du livre ou écrit par toi. <b>Lever</b>, à côté d'une sanction, la retire quand tu veux. Le joueur est prévenu, mais ne peut ni en ajouter ni en retirer.</li>
       <li>À l'invocation, le modificateur dû aux PA s'applique sans être montré au joueur : le seuil reste caché.</li>
     </ul>
     <p class="small muted">Le mode Libre permet toujours à un joueur de corriger sa fiche. Tous les joueurs doivent avoir la dernière version de l'appli.</p>` },

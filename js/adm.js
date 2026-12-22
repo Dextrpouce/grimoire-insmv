@@ -10,6 +10,9 @@ export const DELAI = 7; // jours de traitement d'une demande
 export const VERDICTS = [['catastrophe', 'Catastrophe', -3], ['echec', 'Échec', -1], ['passable', 'Passable', 1], ['bien', 'Bien', 2], ['tresbien', 'Très bien', 3]];
 export const REQ = { demander: 'Demande de récompense', exiger: 'Récompense exigée', autre: 'Requête', choix: 'Récompense au choix', don: 'Récompense' };
 
+export const SANCTIONS = ['Avertissement', 'Blâme', 'Mesure disciplinaire'];
+export const leve = (k) => `${k} levé${k === 'Mesure disciplinaire' ? 'e' : ''}`;
+
 // Personnages qui ont une hiérarchie : ni humains, ni renégats
 export const admType = (c) => { const t = R.TYPES[c?.type]; return !!t?.sup && !t.renegat; };
 
@@ -102,7 +105,7 @@ export function applyGrant(c, g) {
     case 'limoff': {
       const i = c.limitations.findIndex((l) => l.k === g.k && l.txt === g.txt);
       if (i >= 0) c.limitations.splice(i, 1);
-      return `${g.k} levé : ${g.txt}`;
+      return `${leve(g.k)} : ${g.txt}`;
     }
     // rw : récompense structurée ; une version plus ancienne de l'appli inscrit seulement son nom dans les possessions
     case 'poss': if (g.rw) return RW.give(c, g.rw); c.possessions = [c.possessions, g.txt].filter(Boolean).join('\n'); return `Dans tes possessions : ${g.txt}`;
@@ -180,6 +183,7 @@ export const gift = (id, d) => (st, reg) => {
   send(st, id, { kind: 'don', titre: REQ.don, txt: d.txt || '', grant: d.grant || null });
 };
 export const notify = (id, msg) => (st) => send(st, id, msg);
+export const lift = (id, l) => notify(id, { kind: 'levee', titre: leve(l.k), grant: { kind: 'limoff', k: l.k, txt: l.txt } });
 // dec : { ok, cost, grant, txt, s (saisie du MJ, pour rouvrir la fenêtre) }
 export const prepare = (reqId, dec) => (st, reg) => {
   const r = st.adm.req[reqId]; if (!r) throw new Error('Le joueur a retiré cette demande');
@@ -205,7 +209,7 @@ export const openReq = (st, charId) => Object.entries(st?.adm?.req || {}).map(([
 export function addReq(st, charId, r) {
   if (!st.adm?.on) throw new Error('Le MJ a désactivé l’administration');
   if (openReq(st, charId)) throw new Error('Une demande est déjà en cours');
-  (st.adm.req ||= {})[uid()] = { char: charId, type: r.type, txt: r.txt || '', item: r.item || null, day: st.adm.day, at: Date.now() };
+  (st.adm.req ||= {})[uid()] = { char: charId, type: r.type, txt: r.txt || '', item: r.item || null, ...(r.lim ? { lim: r.lim } : {}), day: st.adm.day, at: Date.now() };
 }
 
 // ---- Signalements au MJ ----
@@ -224,21 +228,24 @@ export function promotion(c, r, day) {
   if (c.limitations.some((l) => l.k === 'Blâme') || (g.req.foi && c.car.foi < g.req.foi) || (g.req.pp && R.ppMax(c) < g.req.pp)) return null;
   return { grade: g.next, txt: `Plus de ${th} PA depuis ${dur}, aucun blâme${g.next === 3 ? ' ; il faut aussi une action d’éclat' : ''}.` };
 }
-// Avertissement déjà infligé (sur la fiche, ou envoyé et pas encore reçu)
-const creation = (l) => /^Avertissement de départ/.test(l.txt || ''); // choisi à la création : jamais levé d'office
-export function warnings(c, st) {
-  const l = c.limitations.filter((x) => x.k === 'Avertissement' && !creation(x));
-  for (const m of unread(c, st)) {
-    if (m.grant?.kind === 'lim' && m.grant.k === 'Avertissement') l.push({ k: m.grant.k, txt: m.grant.txt });
-    if (m.grant?.kind === 'limoff') { const i = l.findIndex((x) => x.k === m.grant.k && x.txt === m.grant.txt); if (i >= 0) l.splice(i, 1); }
+// Sanctions en cours : sur la fiche, ou envoyées et pas encore reçues (wait)
+export const creation = (l) => /^Avertissement de départ/.test(l.txt || ''); // choisi à la création : jamais levé d'office
+export function sanctions(c, st) {
+  const l = c.limitations.map((x) => ({ k: x.k, txt: x.txt }));
+  for (const { grant: g } of unread(c, st)) {
+    if (g?.kind === 'lim') l.push({ k: g.k, txt: g.txt, wait: true });
+    if (g?.kind === 'limoff') { const i = l.findIndex((x) => x.k === g.k && x.txt === g.txt); if (i >= 0) l.splice(i, 1); }
   }
   return l;
 }
+const warnings = (c, st) => sanctions(c, st).filter((x) => x.k === 'Avertissement' && !creation(x));
+const plusBas = (r) => { let pa = r.init; let min = pa; for (const e of r.log) { pa += e.n; min = Math.min(min, pa); } return min; };
 export function alerts(c, st, r) {
   if (!r) return [];
   const w = warnings(c, st); const out = [];
   if (r.pa <= -5 && !w.length) out.push({ k: 'avert', txt: 'Total à -5 PA ou moins : avertissement à infliger.' });
-  if (r.pa >= 0) for (const l of w) out.push({ k: 'lever', lim: l, txt: `Total remonté à 0 PA ou plus : avertissement à lever (${l.txt}).` });
+  // Un avertissement donné par le MJ sans que le total soit passé par -5 : à lui seul de décider quand le lever
+  if (r.pa >= 0 && plusBas(r) <= -5) for (const l of w) out.push({ k: 'lever', lim: l, txt: `Total remonté à 0 PA ou plus, avertissement à lever : ${l.txt}` });
   const p = promotion(c, r, st.adm.day);
   if (p && !unread(c, st).some((m) => m.grant?.kind === 'grade')) out.push({ k: 'grade', grade: p.grade, txt: `Conditions du grade ${p.grade} remplies. ${p.txt}` });
   return out;
