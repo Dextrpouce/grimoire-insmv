@@ -4,7 +4,7 @@ import { store } from './store.js';
 
 const KEY = 'insmv.tables';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-const data = Object.assign({ mine: {}, notes: {}, open: null }, load());
+const data = Object.assign({ mine: {}, joined: {}, notes: {}, open: null }, load());
 const persist = () => localStorage.setItem(KEY, JSON.stringify(data));
 const listeners = new Set();
 const emit = () => listeners.forEach((fn) => fn());
@@ -15,6 +15,9 @@ export const errText = (e) => (e?.code === 'permission-denied' ? 'Accès refusé
   : e?.code === 'unavailable' || !navigator.onLine ? 'Hors ligne'
   : e?.code === 'auth/popup-closed-by-user' ? 'Connexion annulée'
   : e?.message || 'Erreur');
+
+// Tables rejointes en joueur, même sans personnage : { name, crea } (règles de création du MJ, copie locale)
+const remember = (id, { name, crea }) => { data.joined[id] = { name, crea: crea || null }; persist(); };
 
 let cur = null;      // table suivie par le MJ : { id, name, members, state, updatedAt }
 let curError = '';
@@ -31,6 +34,7 @@ export const table = {
   list() {
     const out = new Map();
     for (const [id, t] of Object.entries(data.mine)) out.set(id, { id, name: t.name, mj: true });
+    for (const [id, t] of Object.entries(data.joined)) if (!out.has(id)) out.set(id, { id, name: t.name || id, mj: false });
     for (const c of store.list()) if (c.table && !out.has(c.table)) out.set(c.table, { id: c.table, name: c.tableName || c.table, mj: false });
     return [...out.values()].sort((a, b) => (b.mj - a.mj) || String(a.name).localeCompare(String(b.name), 'fr'));
   },
@@ -49,11 +53,29 @@ export const table = {
   },
 
   // ================= Joueur =================
+  // Rejoindre une table avec son code, avant même d'avoir un personnage
+  async join(code) {
+    const id = cleanCode(code);
+    if (!id) throw new Error('Saisis le code de la table');
+    await store.ensureUser();
+    const info = await cloud.joinTable(id);
+    remember(id, info);
+    return { id, ...info };
+  },
+  leave(id) { delete data.joined[id]; persist(); emit(); },
+  // Règles de création de la table : { types, sup, mot } ou null (tout est permis)
+  crea(id) { return (cur?.id === id ? cur.state?.crea : data.joined[id]?.crea) || null; },
+  // Relit les règles en ligne (le MJ a pu les changer) ; hors ligne, on garde la dernière copie
+  async refreshCrea(id) {
+    try { if (await store.connectedUser()) remember(id, await cloud.tableInfo(id)); } catch { /* hors ligne */ }
+    return this.crea(id);
+  },
   async share(c, code) {
     const id = cleanCode(code);
     if (!id) throw new Error('Code vide');
     await store.ensureUser();
-    const name = await cloud.joinTable(id);
+    const info = await cloud.joinTable(id); const { name } = info;
+    remember(id, info);
     c.table = id; c.tableName = name;
     await this.push(c);
     return name;
@@ -65,12 +87,15 @@ export const table = {
     if (c.notesPrivees) snapshot.notes = '';
     delete snapshot.jrnl; delete snapshot.jImportHide; // journal personnel : le MJ voit celui de la table
     delete snapshot.portrait; // le document de la table regroupe toutes les fiches (1 Mo au plus) : seule la vignette part
+    let crea = null;
     await cloud.updateTable(c.table, (st, uid, name) => {
+      crea = st.crea || null;
       st.chars ||= {};
       const prev = st.chars[c.id];
       if (prev && prev.owner !== uid) return false;
       st.chars[c.id] = { owner: uid, player: name, json: JSON.stringify(snapshot), updatedAt: Date.now() };
     });
+    remember(c.table, { name: c.tableName, crea });
     c.tableSent = Date.now(); c.tableErr = '';
   },
   // Envoi différé après une modification (regroupe les changements rapprochés)
@@ -108,12 +133,12 @@ export const table = {
   async add(code) {
     const id = cleanCode(code);
     await store.ensureUser();
-    const name = await cloud.joinTable(id, { asGm: true });
+    const { name } = await cloud.joinTable(id, { asGm: true });
     data.mine[id] = { name, createdAt: Date.now() }; persist();
     this.open(id);
     return name;
   },
-  forget(id) { delete data.mine[id]; delete data.notes[id]; if (data.open === id) this.close(); persist(); emit(); },
+  forget(id) { delete data.mine[id]; delete data.joined[id]; delete data.notes[id]; if (data.open === id) this.close(); persist(); emit(); },
   async open(id) {
     stop?.(); stop = null; cur = null; curError = '';
     data.open = id; persist(); emit();
@@ -132,6 +157,14 @@ export const table = {
       try { c = JSON.parse(x.json); } catch { /* fiche illisible */ }
       return c ? { id, player: x.player, owner: x.owner, updatedAt: x.updatedAt, c } : null;
     }).filter(Boolean).sort((a, b) => (a.c.nom || '').localeCompare(b.c.nom || '', 'fr'));
+  },
+  // Règles de création de la table ouverte, partagées avec les joueurs (réservé au MJ)
+  async setCrea(crea) {
+    const ok = await cloud.updateTable(cur.id, (st, uid) => {
+      if (st.gm?.uid !== uid) return false;
+      if (crea) st.crea = crea; else delete st.crea;
+    });
+    if (!ok) throw new Error('Seul le MJ de la table peut changer ces règles');
   },
   async kick(charId) {
     await cloud.updateTable(cur.id, (st, uid) => {

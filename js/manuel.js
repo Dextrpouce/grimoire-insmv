@@ -65,12 +65,15 @@ export const MANUEL_JOUEUR = [
     </ul>
     <p>Connexion avec un <b>compte Google</b>, ou avec un <b>e-mail et un mot de passe</b> (n'importe quelle adresse : iCloud, Gmail, Outlook…). Pas encore de compte ? « Créer un compte » dans la fenêtre de connexion. Mot de passe oublié ? Le lien envoie un e-mail de réinitialisation.</p>
     <p>Une fois connecté, tes personnages se retrouvent sur tous tes appareils. Sans compte, tout fonctionne quand même, mais seulement sur cet appareil.</p>` },
-  { id: 'table', titre: 'Partager sa fiche avec le MJ', html: `
+  { id: 'table', titre: 'Rejoindre la table du MJ', html: `
+    <p><b>Tu n'as pas encore de personnage</b> : sur l'accueil (ou en touchant le nom en haut), <b>Rejoindre une table avec un code</b>, ou ouvre simplement le <b>lien d'invitation</b> du MJ. Tu lis son mot sur la campagne, puis <b>Créer mon personnage</b> : seuls les types et les supérieurs qu'il a prévus sont proposés, et ta fiche lui est partagée à la fin.</p>
+    <p><b>Tu as déjà un personnage</b> :</p>
     <ol>
       <li>Le maître de jeu te donne le <b>code de la table</b> (6 lettres et chiffres).</li>
       <li>Dans le <b>Carnet</b> de ton personnage, carte « Table de jeu », saisis le code et touche <b>Partager ma fiche</b>.</li>
       <li>Ta fiche apparaît chez le MJ et se met à jour toute seule pendant la partie.</li>
     </ol>
+    <p><b>« Hors liste »</b> dans la carte « Table de jeu » : ton type de personnage ou ton supérieur n'est pas dans les choix du MJ. Rien n'est bloqué, parles-en avec lui.</p>
     <p class="small muted">Il faut être connecté (Google ou e-mail). Tu peux garder tes notes privées : elles ne sont alors pas envoyées au MJ.</p>` },
   { id: 'journal', titre: 'Journal de campagne', html: `
     <ul>
@@ -111,8 +114,10 @@ export const MANUEL_MJ = [
     <ol>
       <li>Connecte-toi (pastille en haut de l'écran joueur, compte Google ou e-mail).</li>
       <li>Onglet <b>Joueurs</b> (sans table ouverte) : donne un nom (campagne ou groupe) et touche <b>Créer</b>.</li>
-      <li>Donne le <b>code</b> affiché (bouton <b>Copier</b>) à tes joueurs : ils le saisissent dans le Carnet de leur personnage, carte « Table de jeu », puis « Partager ma fiche ».</li>
+      <li>Carte <b>Création des personnages</b> › <b>Choisir ce qui est permis</b> : coche les types de personnages et les supérieurs de ta campagne, et laisse un mot aux joueurs. Au départ tout est permis ; tu peux changer d'avis plus tard, avec le même code.</li>
+      <li>Donne le <b>code</b> à tes joueurs, ou envoie-leur le <b>lien d'invitation</b>. Ils touchent « Rejoindre une table avec un code » et créent leur personnage ; ceux qui en ont déjà un le partagent depuis leur Carnet.</li>
     </ol>
+    <p>Un personnage qui sort de tes choix n'est ni bloqué ni modifié : il porte l'étiquette <b>« Hors liste »</b>. Les membres de la table peuvent lire ces réglages : n'y mets pas de secret de scénario.</p>
     <p><b>Sur un autre appareil</b>, tes tables de MJ réapparaissent toutes seules dans le sélecteur une fois connecté avec le même compte. Sinon, saisis le code dans « Retrouver une table » (seulement avec le compte qui a créé la table).</p>` },
   { id: 'suivi', titre: 'Suivre les fiches en direct', html: `
     <ul>

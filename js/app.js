@@ -155,7 +155,7 @@ const BTN_ICON = {
   'adv-buy': 'star', 'adv-plan': 'list', 'hier-rules': 'book', 'hier-reward': 'gift', 'hier-invoke': 'wing', 'hier-blame': 'warn', 'hier-avert': 'warn', help: 'help',
   'table-share': 'send', 'table-push': 'send', 'table-stop': 'x', sync: 'cloud', new: 'plus', import: 'upload', go: 'die',
   // maître de jeu
-  'mj-enter': 'crown', 'mj-create': 'plus', 'mj-add': 'plus', 'mj-copy': 'copy', 'mj-close': 'refresh', 'mj-retry': 'refresh', 'mj-kick': 'x',
+  'mj-enter': 'crown', 'mj-create': 'plus', 'mj-add': 'plus', 'mj-copy': 'copy', 'mj-link': 'copy', 'mj-close': 'refresh', 'mj-retry': 'refresh', 'mj-kick': 'x',
   'mj-cloud': 'cloud', 'mj-char': 'eye', 'mj-roll': 'die', 'mj-attack': 'sword', 'mj-alea-roll': 'die', 'mj-alea-note': 'edit',
   'mj-cb-impro': 'plus', 'mj-cb-open': 'play', 'mj-sec': 'book',
   'lv-init': 'die', 'lv-iadd': 'plus', 'lv-inext': 'next', 'lv-attack': 'sword', 'lv-hit': 'heart', 'lv-wclose': 'check', 'lv-out': 'skull',
@@ -282,6 +282,8 @@ function renderHome() {
       <button class="btn" data-act="import">Importer un fichier</button>
       <button class="btn" data-act="help" data-v="joueur">${icon('help')} Manuel</button>
     </div>
+    ${store.configured ? `<div class="row" style="justify-content:center;margin-top:10px">${table.list().filter((t) => !t.mj).map((t) => `<button class="btn pri" data-act="newin" data-id="${esc(t.id)}">${icon('plus')} Personnage pour « ${esc(t.name)} »</button>`).join('')}
+      <button class="btn" data-act="join">Rejoindre une table avec un code</button></div>` : ''}
     <div style="margin-top:10px"><button class="btn dark" style="border:1px solid #4a4a55" data-act="mj-enter">${icon('book')} Mode maître de jeu</button></div>
     ${store.configured ? `<div style="margin-top:12px"><button class="btn ghost" style="color:var(--on-dark);border-color:#4a4a55" data-act="sync">${icon('cloud')} Récupérer mes personnages (se connecter)</button>
       <p class="small muted d">${store.status.state === 'needauth' ? 'Tes personnages créés sur un autre appareil apparaîtront ici après connexion.' : esc(store.status.message || '')}</p></div>` : ''}
@@ -1421,7 +1423,28 @@ function supDrawer(s, act) {
       ${pick('Choisir ' + esc(s.n), 'sup-end')}</div></details>${pick('Choisir', 'sup-pick')}</div>`;
 }
 // table : code d'une table de jeu à rejoindre une fois le personnage créé (« Nouveau personnage dans cette table »)
-function startGenerator(tableId = null) { gen = { step: 'type', table: tableId }; drawGen(); }
+function startGenerator(tableId = null) {
+  const g = gen = { step: 'type', table: tableId, crea: tableId ? table.crea(tableId) : null };
+  drawGen();
+  if (!tableId) return;
+  // Le MJ a pu changer ses règles depuis : on les relit sans faire attendre le joueur
+  table.refreshCrea(tableId).then((crea) => {
+    if (gen !== g || JSON.stringify(crea) === JSON.stringify(g.crea)) return;
+    g.crea = crea; if (['type', 'method', 'profil', 'sup', 'supMesure'].includes(g.step)) drawGen();
+  });
+}
+// ---- Règles de création d'une table : { types, sup, mot }, null = tout est permis ----
+const typeOk = (crea, k) => !crea?.types || crea.types.includes(k);
+const supOk = (crea, n) => !crea?.sup || crea.sup.includes(n);
+const supRapide = (s) => s.src === 'base' || (s.src === 'maison' && !!s.c); // a ses modificateurs de création rapide
+const aSuperieur = (k) => R.TYPES[k].sup || R.TYPES[k].camp !== 'neutre';   // types à qui l'on demande un supérieur
+// Ce qui, dans une fiche, sort des choix du MJ
+function horsListe(c, crea) {
+  const out = [];
+  if (!typeOk(crea, c.type)) out.push(R.TYPES[c.type]?.n || c.type);
+  if (c.superieur && !supOk(crea, c.superieur)) out.push(c.superieur);
+  return out;
+}
 function drawGen() {
   const g = gen;
   let body = '', foot = '', title = 'Nouveau personnage';
@@ -1429,8 +1452,10 @@ function drawGen() {
     // Ange et démon : deux grandes cartes illustrées ; les autres types en liste
     const DUO = { demon: 'img/demon.webp', ange: 'img/ange.webp' };
     const DUO_ICO = CAMP_ICO; // auréole et cornes au-dessus du titre
-    body = GTYPES.map(([h, list]) => (h ? `<div class="list-h">${h}</div>` : '') + (list.every((k) => DUO[k])
-      ? `<div class="duo">${['ange', 'demon'].filter((k) => list.includes(k)).map((k) => `<button class="duo-card ${k}" data-g="type" data-v="${k}">
+    const tb = g.table && table.list().find((x) => x.id === g.table);
+    body = (tb ? `<div class="gen-table"><b>${esc(tb.name)}</b>${g.crea?.mot ? `<p>${esc(g.crea.mot)}</p>` : ''}</div>` : '')
+      + GTYPES.map(([h, l]) => [h, l.filter((k) => typeOk(g.crea, k))]).filter(([, l]) => l.length).map(([h, list]) => (h ? `<div class="list-h">${h}</div>` : '') + (list.every((k) => DUO[k])
+      ? `<div class="duo ${list.length === 1 ? 'solo' : ''}">${['ange', 'demon'].filter((k) => list.includes(k)).map((k) => `<button class="duo-card ${k}" data-g="type" data-v="${k}">
           <span class="dc-ico">${DUO_ICO[k]}</span><b>${R.TYPES[k].n}</b><small>${TYPE_DESC[k].replace(/\s*\d+ PA\.?\s*$/, '')}</small>
           <span class="dc-pa">${R.TYPES[k].pa} PA</span><span class="dc-img"><img src="${DUO[k]}" alt="${R.TYPES[k].n}"></span></button>`).join('')}</div>`
       : list.map((k) => `<button class="choice" data-g="type" data-v="${k}"><span><b>${R.TYPES[k].n}</b><small>${TYPE_DESC[k]}</small></span></button>`).join(''))).join('');
@@ -1440,8 +1465,9 @@ function drawGen() {
     body = `<p class="small muted">${esc(t.note || '')}</p>` + t.tiers.map((x, i) => `<button class="choice" data-g="tier" data-v="${i}"><span><b>${esc(x[0])} — ${x[1]} PA</b><small>Caracs ${x[2].join('–')} PA · Talents ${x[3].join('–')} PA · Pouvoirs ${x[4].join('–')} PA · ${x[5]} PP max</small></span></button>`).join('');
   } else if (g.step === 'method') {
     title = R.TYPES[g.type].n;
-    body = `<button class="choice" data-g="method" data-v="rapide"><span><b>Création rapide</b><small>Un profil, un supérieur, deux pouvoirs tirés aux dés : le personnage est prêt en deux minutes. Conseillée pour débuter.</small></span></button>
-      <button class="choice" data-g="method" data-v="inter"><span><b>Création intermédiaire</b><small>Création rapide, puis retouches en dépensant les mêmes PA (échanger un talent, choisir ses pouvoirs…).</small></span></button>
+    const rapide = R.SUPERIEURS.some((s) => s.camp === g.camp && supRapide(s) && supOk(g.crea, s.n));
+    body = (rapide ? '' : '<p class="small muted">Les supérieurs choisis par ton MJ n’existent qu’en création sur mesure.</p>') + (!rapide ? '' : `<button class="choice" data-g="method" data-v="rapide"><span><b>Création rapide</b><small>Un profil, un supérieur, deux pouvoirs tirés aux dés : le personnage est prêt en deux minutes. Conseillée pour débuter.</small></span></button>
+      <button class="choice" data-g="method" data-v="inter"><span><b>Création intermédiaire</b><small>Création rapide, puis retouches en dépensant les mêmes PA (échanger un talent, choisir ses pouvoirs…).</small></span></button>`) + `
       <button class="choice" data-g="method" data-v="mesure"><span><b>Création sur mesure</b><small>${R.TYPES[g.type].pa} PA à répartir librement entre caractéristiques, talents, pouvoirs et PP.</small></span></button>`;
   } else if (g.step === 'profil') {
     title = 'Le profil';
@@ -1454,16 +1480,16 @@ function drawGen() {
   } else if (g.step === 'sup') {
     title = 'Le supérieur';
     const pname = R.PROFILS[g.profil].v[g.variant][0];
-    const list = R.SUPERIEURS.filter((s) => s.camp === g.camp && (g.method === 'mesure' || s.src === 'base' || (s.src === 'maison' && s.c)));
+    const list = R.SUPERIEURS.filter((s) => s.camp === g.camp && supRapide(s) && supOk(g.crea, s.n));
     const reco = list.filter((s) => s.prof && norm(s.prof).includes(norm(pname)));
     const reco2 = reco.filter((s) => !/éventuellement/.test(s.prof) || norm(s.prof.split('(')[0]).includes(norm(pname)));
     const item = (s) => supDrawer(s, 'sup');
     body = SUP_AIDE + (reco2.length ? `<div class="list-h">Conseillés pour un ${pname}</div>` + reco2.map(item).join('') : '') +
-      `<div class="list-h">Tous</div>` + list.filter((s) => !reco2.includes(s)).map(item).join('');
+      (list.length > reco2.length ? `<div class="list-h">${reco2.length ? 'Les autres' : 'Tous'}</div>` : '') + list.filter((s) => !reco2.includes(s)).map(item).join('');
   } else if (g.step === 'supMesure') {
     title = 'Le supérieur';
     const t = R.TYPES[g.type];
-    const list = R.SUPERIEURS.filter((s) => s.camp === t.camp);
+    const list = R.SUPERIEURS.filter((s) => s.camp === t.camp && supOk(g.crea, s.n));
     body = SUP_AIDE + `<button class="choice" data-g="supM" data-v=""><span><b>Aucun / plus tard</b></span></button>` + list.map((s) => supDrawer(s, 'supM')).join('');
   } else if (g.step === 'spe') {
     title = 'Spécialités et langues';
@@ -1554,6 +1580,7 @@ function genClick(e) {
       table.share(c, g.table).then((name) => { store.save(); render(); toast(`${c.nom} rejoint la table « ${name} »`); })
         .catch((e) => { c.tableErr = errText(e); toast('Partage avec la table impossible : ' + errText(e)); });
     }
+    ui.screen = 'perso'; localStorage.setItem('insmv.screen', 'perso');
     ui.tab = 'fiche';
     ui.mode = c.creation === 'crea' ? 'crea' : 'normal';
     render();
@@ -1651,14 +1678,15 @@ function charsDialog() {
       <div class="pick-head"><b>${esc(t.name)}</b><small>code ${esc(t.id)}${t.mj ? ' · 👑 tu es le MJ' : ''}</small></div>
       ${t.mj ? `<button class="choice ${active ? 'on' : ''}" data-dact="mjt" data-id="${esc(t.id)}"><span class="crest">👑</span><span><b>Mener la partie</b><small>Joueurs, Combat, Scénarios, Journal, Outils</small></span></button>` : ''}
       ${chars.map(row).join('')}
-      ${t.mj ? '' : `<button class="pick-add" data-dact="newin" data-id="${esc(t.id)}">${icon('plus')} Nouveau personnage dans cette table</button>`}
+      ${t.mj ? '' : `<button class="pick-add" data-dact="newin" data-id="${esc(t.id)}">${icon('plus')} Nouveau personnage dans cette table</button>${chars.length ? '' : `<button class="pick-add" data-dact="leave" data-id="${esc(t.id)}">Retirer cette table de ma liste</button>`}`}
     </section>`;
   }).join('');
   const loose = list.filter((c) => !c.table);
   dialog('Personnages et tables', `${blocks}
     ${loose.length || !tables.length ? `<section class="pick-group ${loose.some((c) => c.id === cur?.id) ? 'active' : ''}"><div class="pick-head"><b>${tables.length ? 'Sans table' : 'Mes personnages'}</b>${tables.length ? '<small>pas partagés avec un MJ</small>' : ''}</div>
       ${loose.map(row).join('') || '<p class="small muted">Aucun personnage.</p>'}</section>` : ''}
-    <p class="small muted">Un personnage rejoint une table depuis son Carnet (carte « Table de jeu ») ou avec « Nouveau personnage dans cette table ».</p>`,
+    ${store.configured ? '<button class="pick-add" data-dact="join">Rejoindre une table avec un code</button>' : ''}
+    <p class="small muted">Un personnage déjà créé rejoint une table depuis son Carnet (carte « Table de jeu »).</p>`,
   `<button class="btn ghost" data-dact="mjhome">👑 ${inMJ ? 'Mes tables de MJ' : 'Maître de jeu…'}</button>${inMJ ? '<button class="btn ghost" data-dact="mjquit">Quitter le mode MJ</button>' : ''}<button class="btn pri" data-dact="new">${icon('plus')} Nouveau</button>`);
   // Tables de MJ créées depuis un autre appareil : on les ajoute puis on redessine le sélecteur
   table.discover().then((n) => { if (n && dlg.open && dlg.querySelector('.pick-group, .pick-head')) charsDialog(); });
@@ -1778,6 +1806,30 @@ function ago(t) {
   const m = Math.round((Date.now() - t) / 60000);
   return m < 1 ? 'à l\'instant' : m < 60 ? `il y a ${m} min` : m < 1440 ? `il y a ${Math.round(m / 60)} h` : 'le ' + new Date(t).toLocaleDateString('fr-FR');
 }
+const tableLink = (id) => `${location.origin}${location.pathname}?table=${encodeURIComponent(id)}`;
+// Rejoindre une table avec le code du MJ (ou son lien d'invitation), sans avoir de personnage
+function joinDialog(code = '', msg = '') {
+  dialog('Rejoindre une table', `<p class="small muted">Saisis le code donné par ton maître de jeu. Tu créeras ensuite ton personnage avec les choix prévus pour sa campagne. Il faut un compte (Google ou e-mail).</p>
+    <div class="field"><label for="join-code">Code de la table</label><input id="join-code" value="${esc(code)}" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em"></div>
+    ${msg ? `<p class="small" role="alert" style="color:#ff8a8f">${esc(msg)}</p>` : ''}`,
+  '<button class="btn" data-dact="close">Annuler</button><button class="btn pri" id="join-ok">Rejoindre</button>');
+  const inp = dlg.querySelector('#join-code'); const ok = dlg.querySelector('#join-ok');
+  const go = async () => {
+    const v = inp.value; ok.disabled = true; ok.textContent = 'Connexion…';
+    try { const t = await table.join(v); store.sync(); render(); joinedDialog(t); } catch (e) { joinDialog(v, errText(e)); }
+  };
+  ok.onclick = go; inp.onkeydown = (e) => { if (e.key === 'Enter' && !ok.disabled) go(); };
+  if (!code) inp.focus();
+}
+function joinedDialog(t) {
+  const libres = store.list().filter((c) => !c.table); const crea = t.crea;
+  const types = crea?.types ? crea.types.map((k) => R.TYPES[k]?.n).filter(Boolean).join(', ') : '';
+  dialog(esc(t.name), `<p>Tu as rejoint la table.</p>${crea?.mot ? `<div class="gen-table"><b>Le mot du MJ</b><p>${esc(crea.mot)}</p></div>` : ''}
+    ${types ? `<p class="small muted">Personnages possibles : ${esc(types)}.</p>` : ''}
+    <button class="choice" data-dact="newin" data-id="${esc(t.id)}">${icon('plus')}<span><b>Créer mon personnage</b><small>Il sera partagé avec le MJ à la fin de la création</small></span></button>
+    ${libres.length ? `<div class="list-h">Ou venir avec un personnage existant</div>${libres.map((c) => { const h = horsListe(c, crea); return `<button class="choice" data-dact="sharein" data-id="${esc(t.id)}" data-char="${esc(c.id)}">${crest(c)}<span><b>${esc(c.nom || 'Sans nom')}</b><small>${esc(R.typeOf(c).n)}${c.superieur ? ' · ' + esc(c.superieur) : ''}${h.length ? ' · hors des choix du MJ' : ''}</small></span></button>`; }).join('')}` : ''}`,
+  '<button class="btn" data-dact="close">Plus tard</button>');
+}
 function tableStatus(c) { return c.tableErr ? 'Erreur : ' + c.tableErr : c.tableSent ? 'Dernier envoi ' + ago(c.tableSent) : 'Envoi en cours…'; }
 function renderTableCard(c) {
   if (!store.configured) return '';
@@ -1785,6 +1837,7 @@ function renderTableCard(c) {
     <h2>Table de jeu <span class="tag">partage avec le MJ</span></h2>
     ${c.table ? `<p style="margin-top:0">Fiche partagée avec la table <b>${esc(c.tableName || c.table)}</b> (code <span class="type">${esc(c.table)}</span>).<br>
       <span class="small muted" id="table-status">${esc(tableStatus(c))}</span></p>
+      ${horsListe(c, table.crea(c.table)).length ? `<p class="small"><span class="badge no">Hors liste</span> ${esc(horsListe(c, table.crea(c.table)).join(', '))} : ce n’est pas dans les choix du MJ pour cette campagne. Parles-en avec lui.</p>` : ''}
       <label class="small"><input type="checkbox" data-act="table-private" ${c.notesPrivees ? 'checked' : ''}> Ne pas montrer mes notes au MJ</label>
       <div class="row" style="margin-top:8px"><button class="btn sm" data-act="table-push">Envoyer maintenant</button><button class="btn sm danger" data-act="table-stop">Arrêter le partage</button></div>`
     : `<div class="row"><input class="inp" id="table-code" style="max-width:170px;text-transform:uppercase" placeholder="Code de la table" autocomplete="off"><button class="btn pri" data-act="table-share">Partager ma fiche</button></div>`}
@@ -1979,7 +2032,7 @@ function renderMJTables() {
     <div class="row"><input class="inp" id="mj-name" placeholder="Nom de la campagne ou du groupe" style="flex:1;min-width:160px"><button class="btn pri" data-act="mj-create">${icon('plus')} Créer</button></div>
     <h3>Retrouver une table sur cet appareil</h3>
     <div class="row"><input class="inp" id="mj-code" placeholder="Code" style="max-width:150px;text-transform:uppercase"><button class="btn" data-act="mj-add">Ajouter</button></div>
-    <p class="small muted" style="margin-bottom:0">Crée une table et donne son code à tes joueurs. Dans le <b>Carnet</b> de leur personnage, carte « Table de jeu », ils saisissent le code et touchent « Partager ma fiche ». Leurs fiches apparaissent alors ici et se mettent à jour en direct. Chacun doit être connecté (compte Google ou e-mail).</p>
+    <p class="small muted" style="margin-bottom:0">Crée une table et donne son code (ou le lien d’invitation) à tes joueurs : « Rejoindre une table avec un code » les mène à la création de leur personnage, avec les types et supérieurs que tu autorises. Leurs fiches apparaissent alors ici et se mettent à jour en direct. Chacun doit être connecté (compte Google ou e-mail).</p>
   </section>`;
 }
 function mjBar(cur, max, cls = '') {
@@ -2091,22 +2144,71 @@ function renderMJTable() {
   if (ui.mjTab === 'fiche' && !sel) ui.mjTab = 'vue';
   const tabs = [['vue', 'Vue d\'ensemble'], ['comp', 'Comparatif'], ['vie', 'Vie privée'], ...(sel ? [['fiche', sel.c.nom || 'Fiche']] : [])];
   let body;
-  if (!list.length) body = `<section class="card"><div class="empty">Aucune fiche partagée pour l'instant.</div><p class="small muted">Donne le code <b class="type">${esc(t.id)}</b> à tes joueurs : Carnet de leur personnage > Table de jeu > Partager ma fiche.</p></section>`;
+  if (!list.length) body = `<section class="card"><div class="empty">Aucune fiche partagée pour l'instant.</div><p class="small muted">Donne le code <b class="type">${esc(t.id)}</b> à tes joueurs, ou envoie-leur le lien d’invitation : ils touchent « Rejoindre une table avec un code » et créent leur personnage.</p></section>`;
   else if (ui.mjTab === 'comp') body = renderMJComp(list);
   else if (ui.mjTab === 'vie') body = renderMJVie(list);
   else if (ui.mjTab === 'fiche') body = renderMJFiche(sel);
   else body = list.map(renderMJCard).join('');
   return `<section class="card dark">
       <div class="row"><div style="flex:1"><div class="small muted d">Code à donner aux joueurs</div><div class="type" style="font-size:28px;letter-spacing:.15em">${esc(t.id)}</div></div>
-        <button class="btn sm" data-act="mj-copy">Copier</button><button class="btn sm" data-act="mj-close">Changer de table</button></div>
+        <button class="btn sm" data-act="mj-copy">Copier le code</button><button class="btn sm pri" data-act="mj-link">Copier le lien d’invitation</button><button class="btn sm" data-act="mj-close">Changer de table</button></div>
       <div class="small muted d" style="margin-top:4px">${list.length} fiche(s) partagée(s) · mise à jour ${esc(ago(t.updatedAt))}${table.error ? ' · ⚠ ' + esc(table.error) : ''}</div>
       <div class="field" style="margin:10px 0 0"><label class="d">Camp de la table ${campIco(tableCamp())}</label><select id="mj-camp">
         <option value="" ${table.camp() ? '' : 'selected'}>Automatique${autoCamp() ? ` : ${esc(campLabel(autoCamp()))}` : ' (d’après les fiches)'}</option>
         ${CAMPS.map(([k, l]) => `<option value="${k}" ${table.camp() === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
         <div class="small muted d" style="margin-top:4px">Les scénarios des livres et les tables aléatoires proposés se limitent à ce camp.</div></div>
     </section>
+    ${ui.mjTab === 'vue' ? renderMJCrea(t) : ''}
     <div class="seg" style="margin-bottom:10px">${tabs.map(([k, l]) => `<button class="${ui.mjTab === k ? 'on' : ''}" data-act="mj-tab" data-v="${k}">${esc(l)}</button>`).join('')}</div>
     ${body}`;
+}
+// ---- Création des personnages : ce que le MJ autorise à sa table ----
+const horsListeTag = (c) => { const h = horsListe(c, table.current?.state?.crea); return h.length ? ` <span class="badge no">Hors liste : ${esc(h.join(', '))}</span>` : ''; };
+const CREA_CAMPS = [['ange', 'Archanges'], ['demon', 'Princes-démons']];
+const campDemande = (types, camp) => types.some((k) => R.TYPES[k]?.camp === camp && aSuperieur(k));
+function renderMJCrea(t) {
+  const crea = t.state?.crea || null; const all = GTYPES.flatMap(([, l]) => l);
+  const types = crea?.types || all;
+  const sups = CREA_CAMPS.filter(([camp]) => campDemande(types, camp)).map(([camp, lab]) => {
+    const l = R.SUPERIEURS.filter((s) => s.camp === camp); const ok = l.filter((s) => supOk(crea, s.n));
+    return `<p class="small"><b>${lab}</b> : ${ok.length === l.length ? 'tous' : `${ok.length} sur ${l.length} — ${esc(ok.map((s) => s.n).join(', '))}`}</p>`;
+  }).join('');
+  return `<section class="card crea-card"><h2>Création des personnages</h2>
+    <p class="small"><b>Types</b> : ${crea?.types ? esc(types.map((k) => R.TYPES[k]?.n).filter(Boolean).join(', ')) : 'tous'}</p>${sups}
+    ${crea?.mot ? `<p class="small" style="white-space:pre-line"><b>Mot aux joueurs</b> : ${esc(crea.mot)}</p>` : ''}
+    <div class="row"><button class="btn sm pri" data-act="mj-crea">Choisir ce qui est permis</button></div></section>`;
+}
+function creaDialog() {
+  const crea = table.current?.state?.crea || null; const all = GTYPES.flatMap(([, l]) => l);
+  const box = (attr, v, on, lab, sub = '') => `<label class="crea-opt"><input type="checkbox" ${attr}="${esc(v)}" ${on ? 'checked' : ''}><span>${esc(lab)}${sub ? ` <small>${esc(sub)}</small>` : ''}</span></label>`;
+  dialog('Création des personnages', `<p class="small muted">Les joueurs qui créent un personnage dans cette table ne verront que ce qui est coché. Tu peux changer à tout moment : les personnages déjà créés ne sont pas modifiés, seulement signalés « hors liste ». Les membres de la table peuvent lire ces réglages.</p>
+    <div class="field"><label for="crea-mot">Mot aux joueurs (facultatif)</label><textarea id="crea-mot" rows="3" maxlength="600" placeholder="Époque, lieu, ambiance, conseils…">${esc(crea?.mot || '')}</textarea></div>
+    <div class="list-h">Types de personnages</div><div class="crea-grid">${all.map((k) => box('data-ct', k, typeOk(crea, k), R.TYPES[k].n)).join('')}</div>
+    ${CREA_CAMPS.map(([camp, lab]) => `<div data-cc="${camp}"><div class="list-h">${lab} <span data-cn></span></div>
+      <div class="seg"><button data-cs="tous">Tous</button><button data-cs="aucun">Aucun</button><button data-cs="base">Livre de base seulement</button></div>
+      <div class="crea-grid">${R.SUPERIEURS.filter((s) => s.camp === camp).sort((a, b) => a.n.localeCompare(b.n, 'fr', { sensitivity: 'base' })).map((s) => box('data-cp', s.n, supOk(crea, s.n), s.n, s.titre + (supRapide(s) ? '' : ' · sur mesure seulement'))).join('')}</div></div>`).join('')}`,
+  '<button class="btn" data-dact="close">Annuler</button><button class="btn pri" id="crea-ok">Enregistrer</button>');
+  const boxes = (sel, root = dlg) => [...root.querySelectorAll(sel)];
+  const types = () => boxes('[data-ct]:checked').map((x) => x.dataset.ct);
+  const upd = () => boxes('[data-cc]').forEach((d) => {
+    d.hidden = !campDemande(types(), d.dataset.cc);
+    d.querySelector('[data-cn]').textContent = `${boxes('[data-cp]:checked', d).length} / ${boxes('[data-cp]', d).length}`;
+  });
+  upd(); dlg.querySelector('.dlg-b').onchange = upd;
+  boxes('[data-cs]').forEach((b) => { b.onclick = () => {
+    boxes('[data-cp]', b.closest('[data-cc]')).forEach((x) => { x.checked = b.dataset.cs === 'tous' || (b.dataset.cs === 'base' && R.supByName(x.dataset.cp).src === 'base'); });
+    upd();
+  }; });
+  const ok = dlg.querySelector('#crea-ok');
+  ok.onclick = async () => {
+    const t = types(); if (!t.length) return toast('Coche au moins un type de personnage');
+    const vide = boxes('[data-cc]').find((d) => !d.hidden && !d.querySelector('[data-cp]:checked'));
+    if (vide) return toast(`Coche au moins un supérieur chez les ${vide.dataset.cc === 'ange' ? 'archanges' : 'princes-démons'}`);
+    const sup = boxes('[data-cp]:checked').map((x) => x.dataset.cp); const mot = dlg.querySelector('#crea-mot').value.trim();
+    const r = { types: t.length === all.length ? null : t, sup: sup.length === boxes('[data-cp]').length ? null : sup, mot };
+    ok.disabled = true;
+    try { await table.setCrea(r.types || r.sup || r.mot ? r : null); closeDlg(); render(); toast('Règles de création enregistrées'); } catch (e) { ok.disabled = false; toast(errText(e)); }
+  };
 }
 function supLine(c) {
   const ty = R.typeOf(c); const sup = R.supByName(c.superieur);
@@ -2119,7 +2221,7 @@ function renderMJCard(x) {
   const pill = (lab, val, kind, key) => `<button class="pill light" data-act="mj-roll" data-id="${esc(x.id)}" data-k="${kind}" data-key="${esc(key)}">${lab} <b>${val}</b></button>`;
   return `<section class="card">
     <h2>${miniOf(c) ? crest(c, 'mj') : ''}<span data-act="mj-char" data-key="${esc(x.id)}" style="cursor:pointer;text-decoration:underline dotted">${esc(c.nom || 'Sans nom')}</span><span class="tag">${esc(x.player || '')} · ${esc(ago(x.updatedAt))}</span></h2>
-    <div class="small muted" style="margin:-4px 0 8px">${esc(supLine(c))}</div>
+    <div class="small muted" style="margin:-4px 0 8px">${esc(supLine(c))}${horsListeTag(c)}</div>
     ${mjBar(pf, a.pf, 'pf')}${ty.nopp ? '' : `<div style="margin-top:6px">${mjBar(pp, ppm)}</div>`}
     <div class="annexes">
       ${open.length ? open.map((b) => `<span class="pill" style="background:${b.g === 'BL' ? '#8a7a3a' : b.g === 'BG' ? '#b0601c' : b.g === 'BF' ? 'var(--red)' : '#000'}">${b.g}${b.note ? ' · ' + esc(b.note) : ''}</span>`).join('') + `<span class="pill light">malus <b>${malus}</b></span>` : '<span class="pill light">aucune blessure ouverte</span>'}
@@ -2156,7 +2258,7 @@ function renderMJFiche(x) {
   return `
   <section class="card">
     <h2>${esc(c.nom || 'Sans nom')} <span class="tag">${esc(x.player || '')} · ${esc(ago(x.updatedAt))}</span></h2>
-    <div class="small">${esc(supLine(c))}${sup ? ` — <i>${esc(sup.titre)}</i>` : ''}</div>
+    <div class="small">${esc(supLine(c))}${horsListeTag(c)}${sup ? ` — <i>${esc(sup.titre)}</i>` : ''}</div>
     ${id.corps || id.metier || id.age ? `<div class="small muted" style="margin-top:4px">${esc([id.corps, id.age && id.age + ' ans', id.metier].filter(Boolean).join(' · '))}</div>` : ''}
     ${id.apparence ? `<p class="small" style="white-space:pre-line">${esc(id.apparence)}</p>` : ''}
     ${vieAnswers(c).some(([, v]) => v) ? `<div class="small" style="margin-top:6px"><b>Vie privée</b> : ${esc(vieAnswers(c).filter(([, v]) => v).map(([x, v]) => `${x.q} : ${x.opts.find((o) => o.k === v)?.t || v}`).join(' · '))}</div>` : ''}
@@ -3456,6 +3558,12 @@ async function mjAction(act, b) {
         try { await navigator.clipboard.writeText(code); toast('Code copié'); } catch { toast('Code : ' + code); }
         return;
       }
+      case 'mj-link': {
+        const code = table.current?.id; if (!code) return;
+        try { await navigator.clipboard.writeText(tableLink(code)); toast('Lien d’invitation copié'); } catch { dialog('Lien d’invitation', `<input class="inp" readonly value="${esc(tableLink(code))}">`); }
+        return;
+      }
+      case 'mj-crea': return creaDialog();
       case 'mj-tab': ui.mjTab = b.dataset.v; render(); return window.scrollTo(0, 0);
       case 'mj-vie-note': return memoDialog(newEntry({ kind: 'choix', txt: 'Vie privée : ' + (VIE_HOOKS[key] || ''), pjs: (b.dataset.pjs || '').split('|').filter(Boolean) }));
       case 'mj-char': ui.mjChar = key; ui.mjTab = 'fiche'; render(); return window.scrollTo(0, 0);
@@ -4136,6 +4244,8 @@ document.addEventListener('click', async (e) => {
   const i = +b.dataset.i; const key = b.dataset.key;
   switch (act) {
     case 'new': return startGenerator();
+    case 'join': return joinDialog();
+    case 'newin': return startGenerator(b.dataset.id);
     case 'import': return importFile();
     case 'chars': return charsDialog();
     case 'menu': return menuDialog();
@@ -4332,6 +4442,15 @@ function handleDlgClick(e) {
     case 'mjhome': closeDlg(); if (store.configured && table.openId) table.close(); ui.mjSec = 'joueurs'; localStorage.setItem('insmv.mjsec', 'joueurs'); return enterMJ();
     case 'mjquit': closeDlg(); ui.screen = 'perso'; localStorage.setItem('insmv.screen', 'perso'); return render();
     case 'newin': closeDlg(); return startGenerator(d.dataset.id);
+    case 'join': return joinDialog();
+    case 'leave': table.leave(d.dataset.id); return charsDialog();
+    case 'sharein': {
+      const x = store.list().find((y) => y.id === d.dataset.char); if (!x) return;
+      closeDlg(); store.select(x.id); ui.screen = 'perso'; localStorage.setItem('insmv.screen', 'perso');
+      return table.share(x, d.dataset.id).then((name) => toast(`${x.nom || 'Fiche'} rejoint la table « ${name} »`))
+        .catch((err) => { x.tableErr = errText(err); toast('Partage avec la table impossible : ' + errText(err)); })
+        .finally(() => { store.save(); render(); });
+    }
     case 'new': closeDlg(); return startGenerator();
     case 'export1': closeDlg(); return download((c.nom || 'personnage').replace(/\W+/g, '_') + '.json', store.exportOne(c));
     case 'exportAll': closeDlg(); return download('insmv-personnages.json', store.exportAll());
@@ -4412,4 +4531,11 @@ store.onStatus((s, info) => {
   { const el = document.querySelector('.sync'); if (el) el.className = 'sync ' + s.state; } });
 render();
 if (store.configured) store.sync();
+// Page rechargée en mode MJ : on se rebranche sur la table ouverte (si le compte est toujours connecté)
+if (store.configured && ui.screen === 'mj' && table.openId) store.connectedUser().then((u) => { if (u && table.openId && !table.current) table.open(table.openId); }).catch(() => {});
+// Lien d'invitation du MJ (…?table=CODE) : on ouvre « Rejoindre », puis on nettoie l'adresse
+{
+  const code = new URLSearchParams(location.search).get('table');
+  if (code) { history.replaceState(null, '', location.pathname + location.hash); if (store.configured) joinDialog(code); }
+}
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -210,6 +210,16 @@ dialog::backdrop { background: rgba(0, 0, 0, .7); }
 .choice img { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; flex: none; }
 .list-h { font-family: var(--font-title); text-transform: uppercase; letter-spacing: .08em; color: var(--on-dark-soft); font-size: 13px; margin: 14px 0 6px; }
 .choice .prof-txt { display: block; margin: 3px 0 5px; font-size: 14.5px; line-height: 1.4; }
+.duo.solo { grid-template-columns: minmax(0, 270px); justify-content: center; }
+.gen-table { border-left: 3px solid var(--accent-hi); background: #0e0e11; border-radius: 0 10px 10px 0; padding: 8px 12px; margin-bottom: 12px; }
+.gen-table b { font-family: var(--font-title); letter-spacing: .03em; }
+.gen-table p { margin: 4px 0 0; font-size: 14.5px; white-space: pre-line; }
+/* MJ : types et supérieurs permis à la table */
+.crea-card p { margin: 0 0 6px; }
+.crea-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 2px 12px; margin: 6px 0; }
+.crea-opt { display: flex; gap: 8px; align-items: flex-start; padding: 6px 2px; cursor: pointer; line-height: 1.3; }
+.crea-opt input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--accent); }
+.crea-opt small { display: block; color: var(--on-dark-soft); }
 /* Générateur : tiroir d'un supérieur */
 .sup-dr { position: relative; border: 1px solid #2f2f38; border-radius: 12px; background: #0e0e11; margin-bottom: 8px; }
 .sup-dr:hover, .sup-dr:has(details[open]) { border-color: var(--accent-hi); }

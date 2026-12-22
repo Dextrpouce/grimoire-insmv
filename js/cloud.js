@@ -59,7 +59,8 @@ export async function pull() {
 }
 // ----- Table de jeu (module MJ) : groups/{code} -----
 // Même collection et mêmes champs que les groupes du Grimoire WFRP (les règles Firestore existantes s'appliquent).
-// json = { kind: 'insmv', gm: { uid, name }, chars: { [idPerso]: { owner, player, json, updatedAt } } }
+// json = { kind: 'insmv', gm: { uid, name }, chars: { [idPerso]: { owner, player, json, updatedAt } },
+//          crea: { types, sup, mot } } — règles de création : types et supérieurs autorisés (null = tous), mot aux joueurs
 const tableDoc = (id) => fb.doc(db, 'groups', id);
 const me = () => { const u = user(); if (!u) throw Object.assign(new Error('Non connecté'), { auth: true }); return u; };
 const meName = (u) => u.displayName || u.email || 'Joueur';
@@ -72,7 +73,15 @@ export async function createTable(id, name) {
     json: JSON.stringify(state), updatedAt: Date.now(), createdAt: Date.now(),
   });
 }
-// asGm : ouverture côté maître de jeu, réservée au compte qui a créé la table
+// Ce qu'un joueur doit savoir de la table : son nom et les règles de création fixées par le MJ (json.crea)
+const infoOf = (d, st) => ({ name: d.name, crea: st.crea || null });
+export async function tableInfo(id) {
+  me();
+  const snap = await fb.getDoc(tableDoc(id));
+  if (!snap.exists()) throw new Error('Table introuvable');
+  return infoOf(snap.data(), JSON.parse(snap.data().json || '{}'));
+}
+// asGm : ouverture côté maître de jeu, réservée au compte qui a créé la table. Renvoie { name, crea }
 export async function joinTable(id, { asGm = false } = {}) {
   const u = me();
   return fb.runTransaction(db, async (tx) => {
@@ -85,7 +94,7 @@ export async function joinTable(id, { asGm = false } = {}) {
     if (!d.members.includes(u.uid)) {
       tx.update(tableDoc(id), { members: [...d.members, u.uid], memberNames: { ...d.memberNames, [u.uid]: meName(u) } });
     }
-    return d.name;
+    return infoOf(d, st);
   });
 }
 // fn(state, uid, nom) modifie l'état ; renvoie false pour ne rien écrire
