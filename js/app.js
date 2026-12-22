@@ -1153,7 +1153,7 @@ function couvForm(c) {
   return `<div class="couv-form"><h3>Couverture</h3>
     <div class="field"><label for="couv-sup">Je me fais passer pour ${i.faux === 'demon' ? 'un démon' : 'un ange'} de</label><select id="couv-sup"><option value="">— pas de couverture —</option>${supsCamp(i.faux).map((s) => `<option ${c.couverture?.superieur === s.n ? 'selected' : ''} value="${esc(s.n)}">${esc(s.n)} — ${esc(s.titre)}</option>`).join('')}</select></div>
     ${infiltre(c) && c.creation !== 'crea' ? '<button class="btn pri" data-act="couv-on">Reprendre ma couverture</button>' : ''}
-    ${rappel('couv', `Sous couverture, ta fiche affiche ce faux camp et ce faux supérieur : couleurs, en-tête, portail, liste des personnages, impression. Pour revoir ta vraie identité, touche l'œil de la page Ma hiérarchie. Seul ton MJ est prévenu. Dans la messagerie, les messages de ton vrai supérieur sont cachés jusque-là.`, 'Aide')}</div>`;
+    ${rappel('couv', `Sous couverture, ta fiche affiche ce faux camp et ce faux supérieur : couleurs, en-tête, portail, liste des personnages, impression. Pour revoir ta vraie identité, touche l'œil de la page Ma hiérarchie. Seul ton MJ est prévenu. Dans la messagerie, les dossiers de ton vrai supérieur et de ton vrai camp sont cachés jusque-là.`, 'Aide')}</div>`;
 }
 function renderCarnet(c) {
   const cv = couvert(c);
@@ -4773,34 +4773,63 @@ async function admPlayer(act, b, c) {
 }
 
 // ---- Messagerie avec la hiérarchie (livre de base p. 92-93, messages.js) ----
-// Fils du joueur. Sous couverture, celui du vrai supérieur est caché, comme le reste
-const chatWhos = (c) => [...new Set(['contact', vue(c).superieur, ...MSG.whos(jw.state, c.id), ui.chatNewWho].filter((w) => w && !(couvert(c) && w === c.superieur)))];
-const chatNew = (c) => (admSt(c) ? chatWhos(c).reduce((n, w) => n + MSG.unread(jw.state, c.id, w, 'mj', c.adm.chatVu).length, 0) : 0);
-const chatNom = (c, w) => (w === 'contact' ? 'Mon contact' : w);
-const chatCur = (c) => { const l = chatWhos(c); return l.includes(ui.chatWho) ? ui.chatWho : l.find((w) => MSG.unread(jw.state, c.id, w, 'mj', c.adm?.chatVu).length) || 'contact'; };
-const bub = (m, me, qui, more = '') => `<div class="bub ${me ? 'me' : ''}"><div class="bub-t">${esc(m.txt)}</div><small>${esc([qui, jj(m.day), m.via && MSG.VIA[m.via].n.toLowerCase()].filter(Boolean).join(' · '))}</small>${more}</div>`;
-const chatTabs = (c, w) => `<div class="chat-w" role="group" aria-label="Correspondants">${chatWhos(c).map((x) => { const n = MSG.unread(jw.state, c.id, x, 'mj', c.adm.chatVu).length; return `<button class="${x === w ? 'on' : ''}" aria-pressed="${x === w}" data-act="chat-who" data-v="${esc(x)}">${esc(chatNom(c, x))}${n && x !== w ? ` <b class="chat-n">${n}</b>` : ''}</button>`; }).join('')}<button data-act="chat-new">${icon('plus')} Autre supérieur</button></div>`;
+// Une liste (contact et dossiers), puis un fil ou le formulaire. ui.chatWho : null (la liste), 'contact', 'new' ou l'id d'un dossier
+// Sous couverture, les dossiers du vrai supérieur et de l'autre camp sont cachés, comme le reste
+const chatDos = (c) => MSG.dossiers(jw.state, c.id).filter((d) => !couvert(c) || (d.sup !== c.superieur && R.supByName(d.sup)?.camp === R.typeOf(vue(c)).camp));
+const chatN = (c, w) => MSG.unread(jw.state, c.id, w, 'mj', c.adm?.chatVu).length;
+const chatNew = (c) => (admSt(c) ? ['contact', ...chatDos(c).map((d) => d.id)].reduce((n, w) => n + chatN(c, w), 0) : 0);
+const chatCur = (c) => (['contact', 'new'].includes(ui.chatWho) || chatDos(c).some((d) => d.id === ui.chatWho) ? ui.chatWho : null);
+const chatOpen = (w, form = {}) => { ui.chatWho = w; ui.chatForm = form; ui.chatDraft = ''; render(); };
+const nbNew = (n) => (n ? ` <b class="chat-n">${n}</b>` : '');
+const bub = (m, me, qui, more = '') => `<div class="bub ${me ? 'me' : ''} ${m.sign ? 'gd' : ''} ${m.rel ? 'rel' : ''}">${m.sign ? `<b class="bub-s">${esc(qui)}, en personne</b>` : ''}<div class="bub-t">${esc(m.txt)}</div><small>${esc([m.sign ? '' : qui, jj(m.day)].filter(Boolean).join(' · '))}</small>${more}</div>`;
+const dosRow = (attrs, titre, sous, badge, cls = '') => `<button class="dos ${cls}" ${attrs}><span class="dos-t"><b>${titre}</b><small>${sous}</small></span>${badge}</button>`;
+const dosTag = (k) => `<span class="dos-e ${k}">${MSG.STATUT[k]}</span>`;
+const dosHead = (d, tag) => `<div class="dos-h"><div><b>${esc(d.objet)}</b><small>${esc([d.n && `Dossier ${d.n}`, MSG.service(d.sup), `Traitement ${MSG.TRAIT[d.trait].n.toLowerCase()}`].filter(Boolean).join(' · '))}</small></div>${tag}</div>`;
+const optF = (l, v) => l.map((x) => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('');
+const chatTa = (label, rows = 2) => `<textarea id="chat-txt" rows="${rows}" maxlength="${MSG.LEN}" aria-label="${esc(label)}" placeholder="${esc(label)}…">${esc(ui.chatDraft || '')}</textarea>`;
+const sendBtn = (l = 'Envoyer') => `<button class="btn pri" data-act="chat-send">${icon('send')} ${l}</button>`;
+function chatHead(c) {
+  const w = chatCur(c); if (w === 'contact') return '<div class="dos-h"><div><b>Mon contact</b><small>Discussion directe</small></div></div>';
+  const d = MSG.dossier(jw.state, c.id, w); return dosHead(d, dosTag(MSG.statut(d, MSG.thread(jw.state, c.id, w))));
+}
 function chatLog(c) {
-  const w = chatCur(c); const l = MSG.thread(jw.state, c.id, w);
-  return l.map((m) => bub(m, m.from === 'pj', m.from === 'pj' ? '' : chatNom(c, w))).join('')
-    || `<p class="chat-vide">${w === 'contact' ? 'Votre contact transmet les ordres de mission et reçoit les rapports. Écrivez-lui ici.' : `Aucun échange avec ${esc(w)}. Les messages importants passent par la voie hiérarchique, sans accusé de réception.`}</p>`;
+  const w = chatCur(c); const d = w !== 'contact' && MSG.dossier(jw.state, c.id, w);
+  return MSG.thread(jw.state, c.id, w).map((m) => bub(m, m.from === 'pj', m.from === 'pj' ? '' : !d ? 'Mon contact' : m.sign ? d.sup : MSG.service(d.sup))).join('')
+    || '<p class="chat-vide">Votre contact transmet les ordres de mission et reçoit les rapports. Écrivez-lui ici.</p>';
 }
 const CHAT_REGLE = `<p>D'habitude, tu parles à ton <b>contact</b> deux fois par mission : à l'ordre de mission, puis au rapport.</p>
-  <p>Pour prévenir un <b>supérieur</b> en cours de route, choisis un moyen. Son facteur de communication donne les chances, et le MJ lance les dés en secret.</p>
-  <ul><li><b>Par ton contact</b> : Difficile.</li><li><b>Lors d'une invocation réussie</b> : automatique pour ton supérieur, Facile pour un autre.</li><li><b>Téléphone arabe</b>, par un haut gradé que tu connais sur terre : Très difficile, avec le plus de fuites. C'est le seul moyen d'écrire à l'autre camp (en général Incroyable).</li><li><b>Notre-Dame</b>, pour les anges : Difficile, +2 colonnes. L'autre camp peut écouter le téléphone, pas une visite.</li></ul>
-  <p>Une information capitale, liée au domaine du supérieur ou au Grand Jeu passe mieux, une broutille passe mal. Ton grade et ta note comptent aussi.</p>
-  <p>Le message arrive en quelques heures, jours, semaines ou mois… ou se perd. Il peut aussi tomber dans d'autres mains.</p>`;
+  <p>Pour le reste, tu écris aux <b>services</b> d'un supérieur, pas à lui. Le MJ suit les règles du livre (p. 92-93) en secret : le dossier avance en quelques heures, jours, semaines ou mois… ou se perd. Il peut aussi être lu par d'autres. Une information importante passe mieux qu'une broutille ; ton grade et ta note comptent.</p>
+  <p><b>Règles maison</b> : le traitement urgent donne +2 colonnes et plus de fuites, le confidentiel –2 colonnes et moins de fuites. Après une semaine sans réponse, tu peux relancer.</p>
+  <p>Parler à un supérieur en l'invoquant, ou passer un message à l'autre camp : cela se joue à la table.</p>`;
+function chatForm(c) {
+  const f = ui.chatForm ||= {}; const own = vue(c).superieur; f.sup ??= own || ''; f.objet ||= MSG.OBJETS[0]; f.trait ||= 'ordinaire';
+  return `<div class="chat-f"><div class="grid g2"><div class="field"><label for="chat-sup">Service destinataire</label><button class="btn dos-sup" id="chat-sup" data-act="chat-sup">${f.sup ? esc(MSG.service(f.sup)) : 'Choisir un service'}</button></div>
+      <div class="field"><label for="chat-objet">Objet</label><select id="chat-objet" data-chatf="objet">${optF(MSG.OBJETS, f.objet)}</select></div></div>
+    <fieldset class="traits"><legend>Traitement</legend>${Object.entries(MSG.TRAIT).map(([k, t]) => `<label><input type="radio" name="chat-trait" data-chatf="trait" value="${k}" ${k === f.trait ? 'checked' : ''}><span><b>${t.n}</b><small>${t.d}</small></span></label>`).join('')}</fieldset>
+    <div class="field"><label for="chat-txt">Votre message</label>${chatTa('Exposez les faits', 5)}</div>
+    <div class="row end"><button class="btn" data-act="chat-who">Annuler</button>${sendBtn('Déposer le dossier')}</div></div>`;
+}
+function chatPied(c) {
+  const w = chatCur(c); if (w === 'contact') return `<div class="chat-s">${chatTa('Message à votre contact')}${sendBtn()}</div>`;
+  const st = jw.state; const l = MSG.thread(st, c.id, w); const s = MSG.statut(MSG.dossier(st, c.id, w), l);
+  if (s === 'clos') return '<p class="small muted">Ce dossier est clos. Ouvrez-en un autre pour toute nouvelle demande.</p>';
+  if (s !== 'cours') return `<div class="chat-s">${chatTa('Répondre au service')}${sendBtn()}</div><div class="row end"><button class="btn sm" data-act="chat-clore">${icon('check')} Clore le dossier</button></div>`;
+  const le = MSG.relanceLe(l);
+  return `<p class="small muted">Votre dossier est entre les mains du service. ${le <= st.adm.day ? 'Sans réponse depuis une semaine, vous pouvez le relancer.' : `Relance possible à partir du ${esc(jj(le))}.`}</p>${le <= st.adm.day ? `<div class="row end"><button class="btn pri" data-act="chat-relance">${icon('send')} Relancer le service</button></div>` : ''}`;
+}
 function renderChat(c) {
   const st = admSt(c); const h = `<h2>Ma messagerie ${st?.day ? `<span class="tag">${esc(jj(st.day))}</span>` : ''}</h2>`;
   if (!admOn(c)) return `<section class="card">${h}<p>Le service ouvre quand ton personnage est à une table dont le MJ a activé l'administration.</p>${rappel('chat', CHAT_REGLE)}</section>`;
   if (!st) return `<section class="card">${h}<p class="muted">${esc(jw.err ? 'Table injoignable : ' + jw.err : 'Connexion à la table…')}</p></section>`;
-  const w = chatCur(c); const sup = w === 'contact' ? null : R.supByName(w); const v = vue(c); const camp = R.typeOf(v).camp;
-  const vl = sup ? MSG.vias(camp, sup) : []; const via = vl.includes(ui.chatVia) ? ui.chatVia : vl[0];
+  const w = chatCur(c); const back = `<button class="btn sm" data-act="chat-who">${icon('back')} Tous les messages</button>`;
+  if (w === 'new') return `<section class="card"><h2>Ouvrir un dossier</h2>${chatForm(c)}</section>`;
+  if (w) return `<section class="card">${h}${back}<div class="chat"><div id="chat-head">${chatHead(c)}</div>
+    <div class="chat-l" id="chat-log" tabindex="0" aria-live="polite" aria-label="Échanges">${chatLog(c)}</div><div class="chat-f">${chatPied(c)}</div></div></section>`;
+  const l = chatDos(c); const last = MSG.thread(jw.state, c.id, 'contact').at(-1);
   return `<section class="card">${h}
-    <div class="chat"><div id="chat-tabs">${chatTabs(c, w)}</div>
-    <div class="chat-l" id="chat-log" tabindex="0" aria-live="polite" aria-label="Conversation avec ${esc(chatNom(c, w))}">${chatLog(c)}</div>
-    <div class="chat-f">${sup ? `<div class="field"><label for="chat-via">Moyen d'envoi</label><select id="chat-via">${vl.map((k) => `<option value="${k}" ${k === via ? 'selected' : ''}>${MSG.VIA[k].n} (${k === 'invocation' && w === v.superieur ? 'automatique' : R.DIFFICULTES.find((d) => d.k === MSG.difOf(k, camp, v.superieur, sup)).n.replace(' (standard)', '').toLowerCase()})</option>`).join('')}</select></div>` : ''}
-      <div class="chat-s"><textarea id="chat-txt" rows="2" maxlength="${MSG.LEN}" aria-label="Votre message" placeholder="${sup ? `Information pour ${esc(w)}…` : 'Message à votre contact…'}">${esc(ui.chatDraft || '')}</textarea><button class="btn pri" data-act="chat-send">${icon('send')} Envoyer</button></div></div></div>
+    ${dosRow('data-act="chat-who" data-v="contact"', `Mon contact${nbNew(chatN(c, 'contact'))}`, last ? esc(last.txt) : 'Ordres de mission et rapports', '')}
+    <div class="dos-b"><h3>Mes dossiers</h3><button class="btn pri" data-act="chat-new">${icon('plus')} Ouvrir un dossier</button></div>
+    ${l.map((d) => { const s = MSG.statut(d, MSG.thread(jw.state, c.id, d.id)); return dosRow(`data-act="chat-who" data-v="${esc(d.id)}"`, esc(d.objet) + nbNew(chatN(c, d.id)), esc([MSG.service(d.sup), d.n, jj(d.day)].filter(Boolean).join(' · ')), dosTag(s), s); }).join('') || '<p class="muted">Aucun dossier. Pour informer un supérieur ou lui demander quelque chose, écrivez à ses services.</p>'}
     ${rappel('chat', CHAT_REGLE)}
   </section>`;
 }
@@ -4809,125 +4838,158 @@ function chatEnd() {
   const el = document.getElementById('chat-log'); if (!el) return;
   el.scrollTop = el.scrollHeight;
   if (ui.screen === 'mj') {
-    const x = mjChatX(); const w = mjChatW(x); const st = table.current?.state;
-    if (x && table.reg) { ui.mjChat = x.id; ui.mjChatWho = w; } // le fil affiché reste ouvert une fois lu
-    const last = x && MSG.lastId(st, x.id, w, 'pj');
+    const x = mjChatX(); const w = mjChatW(x); const last = x && w && MSG.lastId(table.current?.state, x.id, w, 'pj');
     if (last && table.reg && table.reg.vu?.[x.id]?.[w] !== last && ui.chatMark !== last) { ui.chatMark = last; table.adm((s, reg) => ADM.run(s, reg, MSG.seen(x.id, w))).catch(() => { ui.chatMark = null; }); }
     return;
   }
   const c = C(); if (!c?.adm || !admSt(c)) return;
-  const w = chatCur(c); const last = MSG.lastId(jw.state, c.id, w, 'mj'); ui.chatWho = w;
+  const w = chatCur(c); const last = w && MSG.lastId(jw.state, c.id, w, 'mj');
   if (last && c.adm.chatVu?.[w] !== last) { (c.adm.chatVu ||= {})[w] = last; commit(false); }
 }
-// Message reçu pendant qu'on écrit : seuls la conversation et ses onglets sont redessinés
+// Message reçu pendant qu'on écrit : seuls la conversation et son en-tête sont redessinés
 function chatPatch() {
   const el = document.getElementById('chat-log'); if (!el) return;
-  const tabs = document.getElementById('chat-tabs'); const mj = ui.screen === 'mj'; const x = mj ? mjChatX() : C(); if (!x || (!mj && !admSt(x))) return;
+  const mj = ui.screen === 'mj'; const x = mj ? mjChatX() : C(); if (!x || (!mj && !admSt(x)) || !(mj ? mjChatW(x) : chatCur(x))) return;
   el.innerHTML = mj ? mjChatLog(x) : chatLog(x);
+  document.getElementById('chat-head').innerHTML = mj ? mjChatHead(x) : chatHead(x);
   chatEnd();
-  tabs.innerHTML = mj ? mjChatTabs(x, mjChatW(x)) : chatTabs(x, chatCur(x));
 }
 function chatPing() {
   const c = C(); if (ui.screen !== 'perso' || !c?.adm || !admOn(c) || !admSt(c)) return;
-  const l = MSG.whos(jw.state, c.id).flatMap((w) => MSG.unread(jw.state, c.id, w, 'mj', c.adm.chatVu)); const id = l.map((m) => m.id).join();
+  const l = ['contact', ...chatDos(c).map((d) => d.id)].flatMap((w) => MSG.unread(jw.state, c.id, w, 'mj', c.adm.chatVu)); const id = l.map((m) => m.id).join();
   if (!l.length || id === ui.chatPing) return;
   ui.chatPing = id;
   if (!document.getElementById('chat-log')) toast('✉ Vous avez un message ! (Ma messagerie)');
 }
 async function chatSend(b) {
   const ta = document.getElementById('chat-txt'); const txt = ta?.value.trim(); if (!txt) return toast('Écris ton message');
-  const via = document.getElementById('chat-via')?.value; b.disabled = true;
+  const f = ui.chatForm ||= {}; const mj = ui.screen === 'mj'; let w; b.disabled = true;
   try {
-    if (ui.screen === 'mj') {
-      const x = mjChatX(); const w = mjChatW(x); const all = document.getElementById('chat-all')?.checked;
-      await table.adm((st, reg) => ADM.run(st, reg, MSG.say(all ? admChars().map((y) => y.id) : [x.id], w, txt)));
+    if (mj) {
+      const x = mjChatX(); w = mjChatW(x); const all = w === 'contact' && document.getElementById('chat-all')?.checked;
+      if (w === 'new') { const id = MSG.uid(); await table.adm((st, reg) => ADM.run(st, reg, MSG.ouvrir(x.id, { ...f, id, txt }))); ui.mjChatWho = id; } else await table.adm((st, reg) => ADM.run(st, reg, MSG.say(all ? admChars().map((y) => y.id) : [x.id], w, txt, w === 'contact' ? {} : f)));
       if (all) toast('Message envoyé à toute l’équipe');
-    } else { const c = C(); const w = chatCur(c); await cloud.updateTable(c.table, (st) => { MSG.add(st, c.id, { from: 'pj', who: w, via, txt }); }); }
+    } else {
+      const c = C(); w = chatCur(c); const id = MSG.uid();
+      if (w === 'new' && !f.sup) return toast('Choisis un service');
+      await cloud.updateTable(c.table, (st) => { if (w === 'contact') MSG.add(st, c.id, { from: 'pj', who: w, txt }); else if (w === 'new') MSG.deposer(st, c.id, { ...f, id, txt }); else MSG.repondre(st, c.id, w, txt); });
+      if (w === 'new') { ui.chatWho = id; toast('Dossier déposé'); }
+    }
     ui.chatDraft = ''; const t = document.getElementById('chat-txt'); if (t) t.value = '';
-    chatPatch();
+    if (w === 'contact') chatPatch(); else { ui.chatForm = {}; t?.blur(); render(); }
   } catch (e) { toast(errText(e)); } finally { b.disabled = false; const n = document.querySelector('[data-act="chat-send"]'); if (n) n.disabled = false; }
 }
-const supPick = (camp, fn) => chooseList('Écrire à…', [...R.SUPERIEURS].sort((a, b) => (b.camp === camp) - (a.camp === camp) || a.n.localeCompare(b.n, 'fr')).map((s) => ({ s, label: s.n, sub: s.titre })), ({ s }) => fn(s.n));
-function chatAct(act, b) {
-  if (act === 'chat-send') return chatSend(b);
-  if (act === 'chat-who') { ui.chatWho = b.dataset.v; ui.chatDraft = ''; return render(); }
-  if (act === 'chat-new') { const c = C(); return supPick(R.typeOf(vue(c)).camp, (n) => { if (couvert(c) && n === c.superieur) return toast('Lève d’abord ta couverture'); ui.chatNewWho = ui.chatWho = n; ui.chatDraft = ''; render(); }); }
+// camp : services de ce camp seulement ; sinon tous, ceux du camp « first » d'abord
+const supPick = (camp, fn, first) => chooseList('Quel service ?', R.SUPERIEURS.filter((s) => !camp || s.camp === camp).sort((a, b) => (b.camp === first) - (a.camp === first) || a.n.localeCompare(b.n, 'fr')).map((s) => ({ s, label: MSG.service(s.n), sub: s.titre })), ({ s }) => fn(s.n));
+async function chatAct(act, b) {
+  const c = C();
+  const op = async (fn) => { b.disabled = true; try { await cloud.updateTable(c.table, fn); render(); } catch (e) { b.disabled = false; toast(errText(e)); } };
+  switch (act) {
+    case 'chat-send': return chatSend(b);
+    case 'chat-who': return chatOpen(b.dataset.v || null);
+    case 'chat-new': return chatOpen('new');
+    case 'chat-sup': return supPick(R.typeOf(vue(c)).camp, (n) => { if (couvert(c) && n === c.superieur) return toast('Lève d’abord ta couverture'); ui.chatForm.sup = n; render(); });
+    case 'chat-relance': { const w = chatCur(c); await op((st) => MSG.relancer(st, c.id, w)); return toast('Le service est relancé'); }
+    case 'chat-clore': { const w = chatCur(c); return op((st) => MSG.clore(st, c.id, w)); }
+  }
 }
-// Côté MJ : il tient le contact et tous les supérieurs
-const mjChatX = () => { const l = admChars(); return l.find((x) => x.id === ui.mjChat) || l.find((x) => mjChatN(x)) || l[0]; };
-const mjChatWhos = (x) => [...new Set(['contact', x.c.superieur, ...MSG.whos(table.current.state, x.id), ui.mjChatNew === x.id && ui.mjChatWho].filter(Boolean))];
-const mjChatN = (x) => (table.reg ? mjChatWhos(x).reduce((n, w) => n + MSG.attente(x.c, table.current.state, table.reg, w), 0) : 0);
-const mjChatW = (x) => { if (!x) return ''; const l = mjChatWhos(x); return l.includes(ui.mjChatWho) ? ui.mjChatWho : l.find((w) => MSG.attente(x.c, table.current.state, table.reg, w)) || 'contact'; };
+// Côté MJ : une file pour toute l'équipe, puis les fils de chaque personnage. ui.mjChatWho : comme ui.chatWho
+const mjChatX = () => { const l = admChars(); return l.find((x) => x.id === ui.mjChat) || l[0]; };
+const mjChatW = (x) => (x && (ui.mjChatWho === 'contact' || (ui.mjChatWho === 'new' && ui.chatForm?.sup) || MSG.dossier(table.current.state, x.id, ui.mjChatWho)) ? ui.mjChatWho : null);
+const MJ_E = { atraiter: 'À traiter', arrive: 'À toi de répondre', contact: 'Contact', route: 'En route', perdu: 'Perdu', classe: 'Arrivé' };
+const mjTag = (e, due) => `<span class="dos-e ${e}">${e === 'route' ? `Arrive le ${esc(jj(due))}` : MJ_E[e]}</span>`;
+const mjFuite = (f, more = '') => `<div class="small">Lu par <b>${esc(f.sup)}</b> (${MSG.FUITE[f.k]})${more}</div>`;
+function mjChatHead(x) {
+  const w = mjChatW(x); const nom = esc(x.c.nom || 'Sans nom');
+  if (w === 'contact') return `<div class="dos-h"><div><b>${nom} et son contact</b><small>Discussion directe</small></div></div>`;
+  const d = MSG.dossier(table.current.state, x.id, w); return `<div class="small muted">${nom}</div>${dosHead(d, d.close ? dosTag('clos') : '')}`;
+}
 function mjChatLog(x) {
-  const st = table.current.state; const reg = table.reg; const w = mjChatW(x);
+  const st = table.current.state; const reg = table.reg; const w = mjChatW(x); const d = w !== 'contact' && MSG.dossier(st, x.id, w);
   return MSG.thread(st, x.id, w).map((m) => {
-    if (m.from === 'mj') return bub(m, true, w === 'contact' ? 'Contact' : w);
-    const e = MSG.etat(m, x.c, st, reg); const r = reg?.msg?.[m.id]; const id = `data-id="${esc(m.id)}"`;
-    return bub(m, false, x.c.nom || 'Sans nom', e === 'libre' ? '' : `<div class="bub-x">${e === 'atraiter' ? `<button class="btn sm pri" data-act="mj-chat-go" ${id}>${icon('die')} Transmettre</button>`
-      : `<span class="badge ${e === 'perdu' ? 'no' : e === 'route' ? '' : 'ok'}">${{ perdu: 'Perdu', route: `Arrive le ${esc(jj(r.due))}`, arrive: 'Arrivé : à toi de répondre', classe: 'Arrivé' }[e]}</span>${e === 'arrive' ? ` <button class="btn sm" data-act="mj-chat-file" ${id}>${icon('check')} Sans réponse</button>` : ''} <button class="btn sm ghost" data-act="mj-chat-go" ${id}>${icon('edit')} Revoir</button>`}
-      ${(r?.fuites || []).map((f) => `<div class="small">Intercepté par <b>${esc(f.sup)}</b> (${MSG.FUITE[f.k]})</div>`).join('')}</div>`);
-  }).join('') || '<p class="chat-vide">Aucun échange. Tu peux écrire le premier : ordre de mission, convocation, menace…</p>';
+    if (m.from === 'mj') return bub(m, true, !d ? 'Contact' : m.sign ? d.sup : MSG.service(d.sup));
+    const e = MSG.etat(m, st, reg); const r = reg?.msg?.[m.id]; const id = `data-id="${esc(m.id)}"`;
+    return bub(m, false, x.c.nom || 'Sans nom', e === 'libre' ? '' : `<div class="bub-x">${e === 'atraiter' ? `<button class="btn sm pri" data-act="mj-chat-go" ${id}>${icon('die')} Traiter</button>`
+      : `${mjTag(e, r.due)}${e === 'arrive' ? ` <button class="btn sm" data-act="mj-chat-file" ${id}>${icon('check')} Sans réponse</button>` : ''} <button class="btn sm ghost" data-act="mj-chat-go" ${id}>${icon('edit')} Revoir</button>`}
+      ${(r?.fuites || []).map((f) => mjFuite(f)).join('')}</div>`);
+  }).join('') || '<p class="chat-vide">Aucun échange. Tu peux écrire le premier : ordre de mission, nouvelles…</p>';
 }
-function mjChatTabs(x, w) {
-  const nb = (n) => (n ? ` <b class="chat-n">${n}</b>` : ''); const l = admChars();
-  return `${l.length > 1 ? `<div class="chat-w" role="group" aria-label="Personnages">${l.map((y) => `<button class="${y.id === x.id ? 'on' : ''}" aria-pressed="${y.id === x.id}" data-act="mj-chat-pj" data-id="${esc(y.id)}">${esc(y.c.nom || 'Sans nom')}${nb(mjChatN(y))}</button>`).join('')}</div>` : ''}
-    <div class="chat-w who" role="group" aria-label="Tu écris au nom de">${mjChatWhos(x).map((y) => `<button class="${y === w ? 'on' : ''}" aria-pressed="${y === w}" data-act="mj-chat-who" data-v="${esc(y)}">${y === 'contact' ? 'Contact' : esc(y)}${nb(MSG.attente(x.c, table.current.state, table.reg, y))}</button>`).join('')}<button data-act="mj-chat-new">${icon('plus')} Autre supérieur</button></div>`;
+function mjChatPied(x, w) {
+  const nom = x.c.nom || 'ce personnage'; const f = ui.chatForm ||= {};
+  if (w === 'contact') return `<div class="chat-s">${chatTa(`Le contact écrit à ${nom}`)}${sendBtn()}</div>${admChars().length > 1 ? '<label class="chk"><input type="checkbox" id="chat-all"> À toute l’équipe (ordre de mission)</label>' : ''}`;
+  const sup = w === 'new' ? f.sup : MSG.dossier(table.current.state, x.id, w).sup;
+  return `${w === 'new' ? `<div class="field"><label for="chat-objet">Objet</label><select id="chat-objet" data-chatf="objet">${optF(MSG.OBJETS_MJ, f.objet ||= MSG.OBJETS_MJ[0])}</select></div>` : ''}
+    <div class="field"><label for="chat-sign">Signature</label><select id="chat-sign" data-chatf="sign"><option value="">${esc(MSG.service(sup))}</option><option value="1" ${f.sign ? 'selected' : ''}>${esc(sup)}, en personne</option></select></div>
+    <div class="chat-s">${chatTa(`Écrire à ${nom}`, 3)}${sendBtn()}</div>
+    <div class="row"><label class="chk"><input type="checkbox" data-chatf="close" ${f.close ? 'checked' : ''}> Clore le dossier avec ce message</label>${w !== 'new' && !MSG.dossier(table.current.state, x.id, w).close ? `<span class="spacer"></span><button class="btn sm" data-act="mj-chat-clore">Clore sans écrire</button>` : ''}</div>`;
 }
 function mjChatCard() {
   const x = mjChatX(); if (!x) return '';
-  const w = mjChatW(x); const l = admChars();
-  return `<section class="card"><h2>Messagerie</h2><div class="chat">
-    <div id="chat-tabs">${mjChatTabs(x, w)}</div>
-    <div class="chat-l" id="chat-log" tabindex="0" aria-live="polite" aria-label="Conversation">${mjChatLog(x)}</div>
-    <div class="chat-f"><div class="chat-s"><textarea id="chat-txt" rows="2" maxlength="${MSG.LEN}" aria-label="Message à ${esc(x.c.nom || 'ce personnage')}" placeholder="${w === 'contact' ? 'Le contact écrit' : esc(w) + ' écrit'} à ${esc(x.c.nom || 'ce personnage')}…">${esc(ui.chatDraft || '')}</textarea><button class="btn pri" data-act="chat-send">${icon('send')} Envoyer</button></div>
-      ${w === 'contact' && l.length > 1 ? '<label class="chk"><input type="checkbox" id="chat-all"> À toute l’équipe (ordre de mission)</label>' : ''}</div></div>
-    ${rappel('chatmj', '<p>Le joueur ne sait jamais si son message à un supérieur est arrivé. « Transmettre » applique la table du livre (p. 92-93) : test du facteur de communication, délai, puis fuites. Les PA de ton registre comptent.</p><p>Un message arrivé à sa date attend ta réponse, au nom du supérieur. Un supérieur qui a intercepté le message peut écrire aussi : « Autre supérieur ».</p><p>Les 40 derniers messages de chaque personnage sont gardés.</p>')}
+  const w = mjChatW(x); const st = table.current.state; const l = admChars();
+  if (w) return `<section class="card"><h2>Messagerie</h2><button class="btn sm" data-act="mj-chat-who">${icon('back')} Tous les messages</button><div class="chat">
+    ${w === 'new' ? `<div class="dos-h"><div><b>${esc(MSG.service(ui.chatForm.sup))} à ${esc(x.c.nom || 'Sans nom')}</b><small>Nouveau courrier</small></div></div>` : `<div id="chat-head">${mjChatHead(x)}</div>
+    <div class="chat-l" id="chat-log" tabindex="0" aria-live="polite" aria-label="Échanges">${mjChatLog(x)}</div>`}
+    <div class="chat-f">${mjChatPied(x, w)}</div></div></section>`;
+  const ordre = ['atraiter', 'arrive', 'contact', 'route'];
+  const q = l.flatMap((y) => MSG.file(st, table.reg, y.id).map((f) => ({ ...f, x: y }))).sort((a, b) => ordre.indexOf(a.e) - ordre.indexOf(b.e) || (a.due || '').localeCompare(b.due || '') || a.m.at - b.m.at);
+  const at = (id, v) => `data-act="mj-chat-who" data-id="${esc(id)}" data-v="${esc(v)}"`;
+  return `<section class="card"><h2>Messagerie</h2>
+    ${q.map((f) => dosRow(at(f.x.id, f.who), `${esc(f.x.c.nom || 'Sans nom')} : ${f.d ? esc(f.d.objet) : 'message au contact'}`, esc(f.d ? [MSG.service(f.d.sup), f.d.trait !== 'ordinaire' && MSG.TRAIT[f.d.trait].n, f.m.rel && 'Relance', jj(f.m.day)].filter(Boolean).join(' · ') : f.m.txt), mjTag(f.e, f.due))).join('') || '<p class="muted">Rien à traiter.</p>'}
+    <div class="dos-b"><h3>Tous les échanges</h3><button class="btn" data-act="mj-chat-new">${icon('plus')} Écrire à ${esc(x.c.nom || 'Sans nom')}</button></div>
+    ${l.length > 1 ? `<div class="chat-w" role="group" aria-label="Personnages">${l.map((y) => `<button class="${y.id === x.id ? 'on' : ''}" aria-pressed="${y.id === x.id}" data-act="mj-chat-pj" data-id="${esc(y.id)}">${esc(y.c.nom || 'Sans nom')}${nbNew(MSG.attente(st, table.reg, y.id))}</button>`).join('')}</div>` : ''}
+    ${dosRow(at(x.id, 'contact'), 'Contact', 'Discussion directe', '')}
+    ${MSG.dossiers(st, x.id).map((d) => dosRow(at(x.id, d.id), esc(d.objet), esc([MSG.service(d.sup), d.n, jj(d.day)].filter(Boolean).join(' · ')), d.close ? dosTag('clos') : '', d.close ? 'clos' : '')).join('')}
+    ${rappel('chatmj', `<p>Le joueur écrit aux services d'un supérieur. Il voit « En cours d'instruction », que son dossier soit en route, perdu ou pas encore traité.</p><p>« Traiter » applique la table du livre (p. 92-93) : test du facteur de communication, délai, puis fuites. Les PA de ton registre comptent. Tu peux tout corriger, ou décider sans dés. Écrire une réponse suffit aussi à régler le dossier.</p><p><b>Règles maison</b> : urgent, +2 colonnes et 2 chances sur 9 de fuite vers un allié du destinataire, autant vers un ennemi de son camp ; ordinaire, 1 sur 9 ; confidentiel, –2 colonnes et 1 sur 18. Une relance, après une semaine, se traite comme un nouveau message.</p><p>Un supérieur qui a lu un dossier peut écrire à son tour. Les ${MSG.MAX} derniers messages de chaque personnage sont gardés.</p>`)}
   </section>`;
 }
 // Sort d'un message : réglages du livre, jet, puis le MJ garde ou corrige
 function mjTransmit(x, m) {
-  const st = table.current.state; const sup = R.supByName(m.who); const camp = R.typeOf(x.c).camp; const day = st.adm.day; const old = table.reg.msg?.[m.id];
-  const s = { via: m.via || 'contact', info: 0, dom: false, jeu: false, rel: '', infl: [], res: old ? { ...old } : null, ...(old?.o || {}) };
-  s.dif ||= MSG.difOf(s.via, camp, x.c.superieur, sup); s.pa = ADM.paOf(table.reg, x.id, x.c);
+  const st = table.current.state; const d = MSG.dossier(st, x.id, m.who); const sup = R.supByName(d.sup); const day = st.adm.day; const old = table.reg.msg?.[m.id]; const o = old?.o || {};
+  const s = { trait: o.trait || d.trait, dif: o.dif || MSG.difOf(x.c, sup), info: o.info || 0, dom: !!o.dom, jeu: !!o.jeu, infl: [...(o.infl || [])], pa: ADM.paOf(table.reg, x.id, x.c), res: old ? { ...old, fuites: [...(old.fuites || [])] } : null };
   const opt = (l, v) => l.map(([k, n]) => `<option value="${esc(k)}" ${String(k) === String(v) ? 'selected' : ''}>${esc(n)}</option>`).join('');
   const draw = () => {
-    const t = MSG.test(x.c, m.who, s); const r = s.res;
-    dialog(`Message pour ${esc(m.who)}`, `<div class="adm-msg"><b>${esc(x.c.nom || 'Sans nom')}</b> <small>${esc(MSG.VIA[s.via].n.toLowerCase())}</small><div class="adm-txt">${esc(m.txt)}</div></div>
+    const t = MSG.test(x.c, d.sup, s); const r = s.res;
+    dialog(esc(MSG.service(d.sup)), `<div class="adm-msg"><b>${esc(x.c.nom || 'Sans nom')}</b> <small>${esc([d.objet, d.n].filter(Boolean).join(' · '))}</small><div class="adm-txt">${esc(m.txt)}</div></div>
       <div class="grid g2"><div class="field"><label for="mt-info">Information</label><select id="mt-info">${opt([[-4, 'Triviale (-4)'], [0, 'Ordinaire'], [2, 'Capitale (+2)']], s.info)}</select></div>
-        <div class="field"><label for="mt-dif">Difficulté</label><select id="mt-dif">${opt(R.DIFFICULTES.filter((d) => d.s != null).map((d) => [d.k, d.n]), s.dif)}</select></div></div>
-      <label class="chk"><input type="checkbox" id="mt-dom" ${s.dom ? 'checked' : ''}> Liée au domaine de ${esc(m.who)} (+2)</label><label class="chk"><input type="checkbox" id="mt-jeu" ${s.jeu ? 'checked' : ''}> Liée au Grand Jeu (+2)</label>
-      ${s.via === 'invocation' ? `<div class="field"><label for="mt-rel">${esc(x.c.superieur)}, pour ${esc(m.who)}, est</label><select id="mt-rel">${opt([['', 'Ni allié ni ennemi'], ['allie', 'Un allié (aucune fuite)'], ['ennemi', 'Un ennemi (il sait tout)']], s.rel)}</select></div>` : ''}
-      ${s.infl.map((f, i) => `<div class="trow"><div class="tn">${esc(f.n)} ${f.s > 0 ? 'accélère' : 'bloque'} le message</div><button class="btn sm" data-mt="del" data-i="${i}">Retirer</button></div>`).join('')}
+        <div class="field"><label for="mt-trait">Traitement</label><select id="mt-trait">${opt(Object.entries(MSG.TRAIT).map(([k, v]) => [k, v.n + (v.mod ? ` (${sgn(v.mod)})` : '')]), s.trait)}</select></div>
+        <div class="field"><label for="mt-dif">Difficulté</label><select id="mt-dif">${opt(R.DIFFICULTES.filter((y) => y.s != null).map((y) => [y.k, y.n]), s.dif)}</select></div></div>
+      <label class="chk"><input type="checkbox" id="mt-dom" ${s.dom ? 'checked' : ''}> Liée au domaine de ${esc(d.sup)} (+2)</label><label class="chk"><input type="checkbox" id="mt-jeu" ${s.jeu ? 'checked' : ''}> Liée au Grand Jeu (+2)</label>
+      ${s.infl.map((f, i) => `<div class="trow"><div class="tn">${esc(f.n)} ${f.s > 0 ? 'accélère' : 'bloque'} le dossier</div><button class="btn sm" data-mt="del" data-i="${i}">Retirer</button></div>`).join('')}
       <div class="row" style="margin-top:8px"><button class="btn sm" data-mt="moins">${icon('x')} Un supérieur bloque</button><button class="btn sm" data-mt="plus">${icon('plus')} Un supérieur accélère</button></div>
       <p class="small muted">Facteur de communication ${t.com}. ${t.parts.map(([n, v]) => `${esc(n)} ${sgn(v)}`).join(', ')}. Seuil : <b>${t.seuil ?? 'impossible'}</b></p>
-      ${r ? `<div class="adm-msg ${r.ok ? '' : 'no'}">${r.dice ? `Dés : ${r.dice.join(' ')}. ` : ''}<b>${r.ok ? `Le message arrive${r.delai ? ` en ${esc(r.delai)}` : ''}` : 'Le message est perdu'}</b>${r.fuites.map((f) => `<div class="small">Intercepté par <b>${esc(f.sup)}</b> (${MSG.FUITE[f.k]})</div>`).join('') || '<div class="small">Aucune fuite</div>'}</div>
+      ${r ? `<div class="adm-msg ${r.ok ? '' : 'no'}">${r.dice ? `Dés : ${r.dice.join(' ')}. ` : ''}<b>${r.ok ? `Le dossier arrive${r.delai ? ` en ${esc(r.delai)}` : ` le ${esc(jj(r.due))}`}` : 'Le dossier est perdu'}</b>${r.fuites.map((f, i) => mjFuite(f, ` <button class="btn sm" data-mt="nofuite" data-i="${i}">Retirer</button>`)).join('') || '<div class="small">Aucune fuite</div>'}<button class="btn sm" data-mt="fuite" style="margin-top:6px">${icon('plus')} Ajouter une fuite</button></div>
         <div class="grid g2"><div class="field"><label for="mt-ok">Ta décision</label><select id="mt-ok">${opt([['1', 'Il arrive'], ['', 'Il est perdu']], r.ok ? '1' : '')}</select></div>${r.ok ? `<div class="field"><label for="mt-due">Date d'arrivée</label><input type="date" id="mt-due" value="${esc(r.due || day)}"></div>` : ''}</div>` : ''}`,
-    `<button class="btn ${r ? '' : 'pri'}" data-mt="roll">${icon('die')} ${r ? 'Relancer' : 'Lancer les dés'}</button>${r ? '<button class="btn pri" data-mt="ok">Enregistrer</button>' : ''}`);
+    `${r ? '' : '<button class="btn" data-mt="libre">Décider sans dés</button>'}<button class="btn ${r ? '' : 'pri'}" data-mt="roll">${icon('die')} ${r ? 'Relancer' : 'Lancer les dés'}</button>${r ? '<button class="btn pri" data-mt="ok">Enregistrer</button>' : ''}`);
     const on = (id, fn) => { const el = dlg.querySelector(id); if (el) el.onchange = () => { fn(el); draw(); }; };
-    on('#mt-info', (e) => { s.info = +e.value; }); on('#mt-dif', (e) => { s.dif = e.value; }); on('#mt-dom', (e) => { s.dom = e.checked; }); on('#mt-jeu', (e) => { s.jeu = e.checked; }); on('#mt-rel', (e) => { s.rel = e.value; });
+    on('#mt-info', (e) => { s.info = +e.value; }); on('#mt-trait', (e) => { s.trait = e.value; }); on('#mt-dif', (e) => { s.dif = e.value; }); on('#mt-dom', (e) => { s.dom = e.checked; }); on('#mt-jeu', (e) => { s.jeu = e.checked; });
     on('#mt-ok', (e) => { s.res.ok = !!e.value; s.res.due = e.value ? s.res.due || day : null; s.res.delai = ''; }); on('#mt-due', (e) => { s.res.due = e.value || day; s.res.delai = ''; });
+    const pick = (titre, l, fn) => chooseList(titre, l.map((y) => ({ y, label: y.n, sub: `${y.titre} · communication ${SUP_HIER[y.n]?.com ?? 0}` })), ({ y }) => { fn(y); draw(); });
     dlg.querySelectorAll('[data-mt]').forEach((b) => { b.onclick = async () => {
       const k = b.dataset.mt;
       if (k === 'del') { s.infl.splice(+b.dataset.i, 1); return draw(); }
-      if (k === 'roll') { s.res = MSG.transmit(x.c, m, s, day); return draw(); }
+      if (k === 'nofuite') { s.res.fuites.splice(+b.dataset.i, 1); return draw(); }
+      if (k === 'roll') { s.res = MSG.transmit(x.c, d.sup, s, day); return draw(); }
+      if (k === 'libre') { s.res = { ok: true, mr: null, due: day, delai: '', fuites: [] }; return draw(); }
+      if (k === 'fuite') return pick('Qui a lu le dossier ?', R.SUPERIEURS.filter((y) => y.n !== d.sup), (y) => s.res.fuites.push({ k: y.camp === sup.camp ? 1 : 2, sup: y.n }));
       if (k === 'ok') {
-        const { via, dif, info, dom, jeu, rel, infl } = s; b.disabled = true;
-        try { await admRun(MSG.fate(m.id, { ...s.res, done: false, o: { via, dif, info, dom, jeu, rel, infl } })); closeDlg(); render(); toast(s.res.ok ? `Arrivée le ${jj(s.res.due)}` : 'Message perdu : le joueur n’en sait rien'); } catch (e) { b.disabled = false; toast(errText(e)); }
+        const { trait, dif, info, dom, jeu, infl } = s; b.disabled = true;
+        try { await admRun(MSG.fate(m.id, { ...s.res, done: false, o: { trait, dif, info, dom, jeu, infl } })); closeDlg(); render(); toast(s.res.ok ? `Arrivée le ${jj(s.res.due)}` : 'Dossier perdu : le joueur n’en sait rien'); } catch (e) { b.disabled = false; toast(errText(e)); }
         return;
       }
-      chooseList(k === 'plus' ? 'Qui accélère le message ?' : 'Qui bloque le message ?', R.SUPERIEURS.filter((y) => (y.camp === sup.camp || ['Mathias', 'Janus', 'Valefor'].includes(y.n)) && y.n !== m.who).map((y) => ({ y, label: y.n, sub: `${y.titre} · communication ${SUP_HIER[y.n]?.com ?? 0}` })), ({ y }) => { s.infl.push({ n: y.n, s: k === 'plus' ? 1 : -1 }); draw(); });
+      pick(k === 'plus' ? 'Qui accélère le dossier ?' : 'Qui bloque le dossier ?', R.SUPERIEURS.filter((y) => (y.camp === sup.camp || ['Mathias', 'Janus', 'Valefor'].includes(y.n)) && y.n !== d.sup), (y) => s.infl.push({ n: y.n, s: k === 'plus' ? 1 : -1 }));
     }; });
   };
   draw();
 }
 function mjChatAct(act, b) {
   const x = mjChatX(); if (!x) return;
-  const set = (id, w) => { ui.mjChat = id; ui.mjChatWho = w; ui.chatDraft = ''; render(); };
+  const set = (id, w, form = {}) => { ui.mjChat = id; ui.mjChatWho = w; ui.chatForm = form; ui.chatDraft = ''; render(); };
   switch (act) {
     case 'mj-chat-pj': return set(b.dataset.id, null);
-    case 'mj-chat-who': return set(x.id, b.dataset.v);
-    case 'mj-chat-new': return supPick(R.typeOf(x.c).camp, (n) => { ui.mjChatNew = x.id; set(x.id, n); });
-    case 'mj-chat-file': return admRun(MSG.file(b.dataset.id));
+    case 'mj-chat-who': return set(b.dataset.id || x.id, b.dataset.v || null);
+    case 'mj-chat-new': return supPick('', (sup) => set(x.id, 'new', { sup }), R.typeOf(x.c).camp);
+    case 'mj-chat-clore': return admRun(MSG.fermer(x.id, mjChatW(x)));
+    case 'mj-chat-file': return admRun(MSG.classer(b.dataset.id));
     case 'mj-chat-go': { const m = MSG.chat(table.current.state, x.id).find((y) => y.id === b.dataset.id); return m && mjTransmit(x, m); }
   }
 }
@@ -4937,7 +4999,7 @@ const admChars = () => table.characters().filter((x) => ADM.admType(x.c) && x.c.
 const admReg = (x) => table.reg?.chars?.[x.id] || null;
 const admReqs = () => Object.entries(table.current?.state?.adm?.req || {}).map(([id, r]) => ({ id, ...r })).sort((a, b) => a.at - b.at);
 const admAlerts = () => (table.current?.state?.adm?.on && table.reg ? admChars().flatMap((x) => ADM.alerts(x.c, table.current.state, admReg(x)).map((a) => ({ ...a, x }))) : []);
-const admCount = () => (table.current?.state?.adm?.on ? admReqs().filter((r) => !table.reg?.dec?.[r.id]).length + admAlerts().length + admChars().reduce((n, x) => n + mjChatN(x), 0) : 0);
+const admCount = () => (table.current?.state?.adm?.on ? admReqs().filter((r) => !table.reg?.dec?.[r.id]).length + admAlerts().length + admChars().reduce((n, x) => n + (table.reg ? MSG.attente(table.current.state, table.reg, x.id) : 0), 0) : 0);
 const paTxt = (n) => `${n > 0 ? '+' : ''}${n}`;
 async function admRun(op, msg) { const r = await table.adm((st, reg) => ADM.run(st, reg, op)); render(); if (msg) toast(msg); return r; }
 function renderAdm() {
@@ -5239,7 +5301,7 @@ document.addEventListener('click', async (e) => {
     case 'serv-nb': { const s = c.servants[i]; s.nb = Math.max(0, Math.min(s.max, s.nb + +b.dataset.v)); return commit(); }
     case 'serv-del': if (await confirmDlg('Retirer', `Retirer ${esc(c.servants[i].n)} ?`)) { c.servants.splice(i, 1); commit(); } return;
     case 'portrait-pick': return pickPortrait(!!b.dataset.cam);
-    case 'site': ui.tab = 'carnet'; ui.site = b.dataset.v || ''; localStorage.setItem('insmv.tab', ui.tab); render(); return window.scrollTo(0, 0);
+    case 'site': ui.tab = 'carnet'; ui.site = b.dataset.v || ''; if (ui.site === 'messages') ui.chatWho = null; localStorage.setItem('insmv.tab', ui.tab); render(); return window.scrollTo(0, 0);
     case 'vie-pick': { c.vie ||= {}; c.vie.q ||= {}; const k = b.dataset.key; c.vie.q[k] = c.vie.q[k] === b.dataset.v ? '' : b.dataset.v; return commit(); }
     case 'portrait-view': return portraitDialog();
     case 'fx-off': if (key === 'Lutte') return talentFx(c, ''); c.effets = (c.effets || []).filter((e) => e.n !== key); return commit();
@@ -5402,7 +5464,7 @@ document.addEventListener('change', (e) => {
   const el = e.target;
   if (dlg.contains(el)) return;
   if (el.dataset.jf || el.dataset.jt || el.dataset.js || el.dataset.jm) return journalChange(el);
-  if (el.id === 'chat-via') { ui.chatVia = el.value; return; }
+  if (el.dataset.chatf) { (ui.chatForm ||= {})[el.dataset.chatf] = el.type === 'checkbox' ? el.checked : el.value; return; }
   if (el.id === 'mj-note') { table.setNote(el.dataset.key, el.value); return; }
   if (el.id === 'memo-pj' || el.id === 'memo-scen') { ui.memoF[el.id.slice(5)] = el.value; return render(); }
   if (el.id === 'adv-focus') { const c = C(); c.paFocus = el.value; return commit(); }
@@ -5427,7 +5489,7 @@ document.addEventListener('change', (e) => {
 });
 // Messagerie : Entrée envoie (au clavier d'ordinateur), Maj + Entrée va à la ligne
 document.addEventListener('keydown', (e) => {
-  if (e.target.id !== 'chat-txt' || e.key !== 'Enter' || e.shiftKey || e.isComposing || canCamera()) return;
+  if (e.target.id !== 'chat-txt' || (ui.screen === 'mj' ? ui.mjChatWho : ui.chatWho) !== 'contact' || e.key !== 'Enter' || e.shiftKey || e.isComposing || canCamera()) return;
   e.preventDefault(); const b = document.querySelector('[data-act="chat-send"]'); if (b && !b.disabled) chatSend(b);
 });
 document.addEventListener('input', (e) => {

@@ -968,7 +968,6 @@ dialog .adm-msg .badge { background: #fff; color: var(--ink-soft); } dialog .adm
 .chat-w { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .chat-w button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 22px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; } .chat-w .i { width: 16px; height: 16px; }
 .chat-w button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-.chat-w.who button { min-height: 40px; border-radius: 6px; }
 .chat-n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #c8102e; color: #fff; font-size: 12.5px; line-height: 1; }
 .chat-l { display: flex; flex-direction: column; gap: 8px; min-height: 150px; max-height: min(42vh, 460px); overflow-y: auto; overscroll-behavior: contain; padding: 12px; background: #f1f1f3; border: 1px solid var(--line); }
 .chat-l > :first-child { margin-top: auto; }
@@ -980,6 +979,21 @@ dialog .adm-msg .badge { background: #fff; color: var(--ink-soft); } dialog .adm
 .chat-f { display: grid; gap: 8px; margin-top: 8px; }
 .chat-s { display: flex; gap: 8px; align-items: stretch; } .chat-s textarea { flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid #8b8990; border-radius: 6px; background: #fff; color: var(--ink); resize: vertical; }
 @media (max-width: 520px) { .chat-s { flex-direction: column; } }
+.bub.rel { font-style: italic; } .bub.gd, .bub.me.gd { border-radius: 2px; background: #16131a; color: #f6efe0; border: 2px solid #c8102e; font-size: 1.08em; } .bub.gd small { color: inherit; opacity: .9; }
+.bub-s { display: block; margin-bottom: 4px; color: #ffb3bd; }
+.dos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; width: 100%; min-height: 56px; padding: 10px 12px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); text-align: left; cursor: pointer; }
+.dos:hover { border-color: var(--accent); } .dos.clos { background: transparent; }
+.dos-t { flex: 1 1 200px; min-width: 0; } .dos-t b { font-size: 16px; } .dos-t .chat-n { font-size: 12.5px; } .dos-t small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: var(--ink-soft); }
+.dos-e { flex: none; padding: 3px 10px; border-radius: 12px; background: #e6e6ea; color: #33313a; font-size: 13px; font-weight: 600; }
+.dos-e.reponse, .dos-e.recu, .dos-e.arrive { background: #d5ecd9; color: #14501f; } .dos-e.atraiter, .dos-e.contact { background: #fde3b4; color: #5c3900; } .dos-e.perdu { background: #f8d3d7; color: #7d0a1c; }
+.dos-b { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 18px 0 10px; } .dos-b h3 { margin: 0; }
+.dos-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 8px; } .dos-h b { font-size: 17px; } .dos-h small { display: block; font-size: 14px; color: var(--ink-soft); }
+.dos-sup { width: 100%; justify-content: flex-start; }
+.traits { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; } .traits legend { padding: 0; margin-bottom: 6px; font-weight: 600; }
+.traits label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); cursor: pointer; } .traits label:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.traits input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); } .traits small { display: block; margin-top: 2px; font-size: 14px; color: var(--ink-soft); }
+@media (min-width: 760px) { .traits { grid-template-columns: repeat(3, minmax(0, 1fr)); } .traits legend { grid-column: 1 / -1; } }
+.chat-f > .field, .chat-f textarea { width: 100%; }
 /* Nom du portail dans la barre d'onglets : garde ses majuscules, passe sur deux lignes au téléphone */
 nav.tabs .marque { text-transform: none; }
 .sub > .site-m { padding-bottom: 8px; }

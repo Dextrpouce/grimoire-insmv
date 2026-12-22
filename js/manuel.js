@@ -84,13 +84,14 @@ export const MANUEL_JOUEUR = [
     <p><b>« Hors liste »</b> dans la page « Ma table de jeu » : ton type de personnage ou ton supérieur n'est pas dans les choix du MJ. Rien n'est bloqué, parles-en avec lui.</p>
     <p class="small muted">Il faut être connecté (Google ou e-mail). Tu peux garder tes notes privées : elles ne sont alors pas envoyées au MJ.</p>` },
   { id: 'chat', titre: 'Messagerie : écrire à sa hiérarchie', html: `
-    <p>Page <b>Ma messagerie</b> du portail, si ton MJ tient l'administration de la table (livre de base, p. 92-93).</p>
+    <p>Page <b>Ma messagerie</b> du portail, si ton MJ tient l'administration de la table (d'après le livre de base, p. 92-93).</p>
     <ul>
       <li><b>Mon contact</b> : discussion directe, pour l'ordre de mission et le rapport.</li>
-      <li><b>Ton supérieur</b>, ou un autre (« Autre supérieur ») : choisis un moyen d'envoi, puis écris. Le MJ lance les dés en secret : le message arrive plus ou moins vite, se perd, ou tombe dans d'autres mains. Tu n'as pas d'accusé de réception.</li>
-      <li>« Lors d'une invocation réussie » : seulement si tu as vraiment réussi l'invocation (bouton Invoquer, dans Ma hiérarchie).</li>
-      <li>Vers l'autre camp, il n'y a que le téléphone arabe.</li>
-      <li>Sous couverture, les messages de ton vrai supérieur sont cachés.</li>
+      <li><b>Ouvrir un dossier</b> : pour tout le reste, tu écris aux <b>services</b> d'un supérieur de ton camp, pas à lui. Choisis le service, l'objet et le traitement, puis expose les faits.</li>
+      <li><b>Traitement</b> (règle maison) : <b>ordinaire</b> ; <b>urgent</b>, plus rapide mais plus indiscret ; <b>confidentiel</b>, plus discret mais plus lent.</li>
+      <li>Ton dossier est « En cours d'instruction » jusqu'à la réponse. S'il s'est perdu, tu n'en sais rien. Après une semaine de campagne sans réponse, tu peux <b>relancer</b> le service (règle maison).</li>
+      <li>Parler à un supérieur en l'invoquant, ou passer un message à l'autre camp, se joue à la table.</li>
+      <li>Sous couverture, les dossiers de ton vrai supérieur et de ton vrai camp sont cachés.</li>
     </ul>` },
   { id: 'adm', titre: 'Administration : demander et exiger', html: `
     <p>Si ton MJ tient l'administration de la table, tu ne vois plus tes PA : la page <b>Mes demandes</b> les remplace dans le portail.</p>
@@ -165,7 +166,7 @@ export const MANUEL_MJ = [
       <li><b>Récompenser</b> (dans le Registre) : donne une récompense sans attendre de demande. Armes, armures et objets magiques, talismans, lieux, couvertures, serviteurs et familiers (livre de base, p. 84-89) sont proposés avec leur coût. C'est gratuit, sauf si tu indiques des PA.</li>
       <li><b>Date de la campagne</b> : avance-la au fil du jeu. Les réponses arrivées à échéance partent alors toutes seules.</li>
       <li><b>À régler</b> : avertissement à infliger (-5 PA), avertissement à lever (0 PA), conditions de grade remplies depuis l'activation.</li>
-      <li><b>Messagerie</b> : tu écris au nom du contact ou de n'importe quel supérieur, à un personnage ou à toute l'équipe. Un message pour un supérieur attend que tu touches <b>Transmettre</b> : l'appli applique les tables de la p. 92-93 (chances, délai, fuites) et tu peux tout corriger. À sa date d'arrivée, il te demande une réponse. Le joueur ne sait rien du résultat.</li>
+      <li><b>Messagerie</b> : une seule file montre les dossiers à traiter, arrivés ou en route, et les messages au contact, pour toute l'équipe. <b>Traiter</b> applique les tables de la p. 92-93 (chances, délai, fuites) ; tu peux tout corriger ou décider sans dés. À sa date d'arrivée, le dossier attend ta réponse, signée par le service ou, plus rarement, par <b>le supérieur en personne</b>. Tu peux aussi écrire le premier. Le joueur ne sait rien du résultat des dés.</li>
       <li><b>Registre</b> : total, historique, correction, blâme du supérieur.</li>
       <li>À l'invocation, le modificateur dû aux PA s'applique sans être montré au joueur : le seuil reste caché.</li>
     </ul>
