@@ -120,7 +120,7 @@ export const HIERARCHIE = {
     "n": "Par invocation (réussir une invocation et remettre l'information à son supérieur)",
     "difficulte": "Facile ; automatique si le supérieur invoqué est le destinataire",
     "delai": "selon MR",
-    "risque": "interception d66 : allié 15, ennemi du même camp 12 (aucune chance si le supérieur invoqué est lui-même ennemi ou allié du destinataire), autre camp impossible"
+    "risque": "interception d66 : allié 15, ennemi du même camp 12 (aucune chance si le supérieur invoqué est un allié du destinataire ; s'il est son ennemi, il a déjà tout lu), autre camp impossible"
    },
    {
     "n": "Par téléphone arabe (via un haut gradé connu incarné sur terre)",

@@ -26,7 +26,7 @@ export const CARACS = [
   { k: 'pr', n: 'Présence', ab: 'Pr' },
   { k: 'foi', n: 'Foi', ab: 'Foi' }, // Chance pour les humains et non-alignés (même valeur)
 ];
-export const caracName = (c, k) => (k === 'foi' && c && c.chance ? 'Chance' : CARACS.find((x) => x.k === k).n);
+export const caracName = (c, k) => (k === 'foi' && c && usesChance(c) ? 'Chance' : CARACS.find((x) => x.k === k).n);
 
 // ================= Talents =================
 // cat : p = principal, s = secondaire, e = exotique, psi = talent psionique (exotique)
@@ -224,7 +224,7 @@ export const TYPES = {
     ['grade 0', 100, [20, 50], [25, 50], [20, 35], 15, 11, 15, 5],
     ['grade 1', 120, [20, 54], [30, 60], [25, 45], 20, 11, 17, 7]],
     note: 'Ne peut plus invoquer son ancien supérieur ; perd pouvoirs de grade et récupération conditionnelle. Apostat : Chance au lieu de Foi (rangs à prix double), aura grise.' },
-  fee: { n: 'Fée (lutin, elfe, nymphe…)', camp: 'neutre', bl: 1.5, chance: true, src: 'petapo', tiers: [
+  fee: { n: 'Fée (lutin, elfe, nymphe…)', camp: 'neutre', bl: 1.5, chance: true, ameLibre: true, src: 'petapo', tiers: [
     ['« de base »', 40, [5, 25], [20, 35], [0, 15], 10, 11, 15, 5],
     ['Renoncule', 60, [5, 30], [25, 45], [5, 25], 15, 11, 15, 7],
     ['Pâquerette', 80, [5, 35], [30, 55], [10, 35], 20, 11, 17, 9],
@@ -275,7 +275,12 @@ export function typeOf(c) {
   }
   return t;
 }
-export const usesChance = (c) => !!c.chance;
+// Foi ou Chance : découle du type ; un renégat passe à la Chance s'il est apostat, une fée peut avoir une Foi païenne
+export const usesChance = (c) => {
+  const t = TYPES[c.type];
+  if (!t || t.ameLibre) return !!c.chance;
+  return t.renegat ? !!c.apostat : !!t.chance;
+};
 
 // Seuils de blessure (BL en demi-niveaux), PF et PP de base
 export function annexes(c) {
@@ -523,7 +528,7 @@ export const caracCost = (c, t = typeOf(c)) => {
   let pa = 0;
   for (const k of ['fo', 'ag', 'pe', 'vo', 'pr', 'foi']) {
     const d = (c.car[k] - 4) * 2;
-    pa += (k === 'foi' && c.apostat && d > 0) ? d * 2 : d;
+    pa += (k === 'foi' && c.apostat && TYPES[c.type]?.renegat && d > 0) ? d * 2 : d;
   }
   return pa;
 };

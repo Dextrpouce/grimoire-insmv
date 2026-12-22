@@ -8,7 +8,7 @@ export const MANUEL_JOUEUR = [
       <li><b>Créer un personnage</b> : sur l'accueil, ou menu ⋮ › Nouveau personnage.</li>
       <li><b>Changer de personnage</b> : touche le nom en haut (ou l'icône dossier). Tes personnages sont rangés <b>par table de jeu</b>, puis « Sans table » ; « Nouveau personnage dans cette table » le crée et le partage tout de suite avec le MJ.</li>
       <li><b>Menu ⋮</b> (en haut à droite) : export, import, impression, mode maître de jeu, sauvegarde en ligne, suppression.</li>
-      <li>En bas, les onglets <b>Fiche</b>, <b>Combat</b>, <b>Pouvoirs</b>, <b>Sac</b>, <b>Carnet</b>, <b>Vie privée</b> (questionnaire de vie privée d'On Ferme ! pour les anges et les démons, et background du personnage), <b>Journal</b> (journal de campagne) et <b>Biblio</b>.</li>
+      <li>En bas, les onglets <b>Fiche</b>, <b>Combat</b>, <b>Pouvoirs</b>, <b>Sac</b>, le <b>portail de ton administration</b> (<b>MyHeaven</b> pour un ange, <b>MyFuckingHell</b> pour un démon, <b>MyAdmin</b> pour les autres), <b>Journal</b> (journal de campagne) et <b>Biblio</b>.</li>
     </ul>
     <p class="small muted">Le mode maître de jeu est réservé au MJ ; il a son propre manuel (bouton « ? » dans le mode MJ).</p>` },
   { id: 'installer', titre: 'Installer l\'appli sur l\'écran d\'accueil', html: `
@@ -45,7 +45,7 @@ export const MANUEL_JOUEUR = [
     <ul>
       <li><b>Combat</b> : jauges de PF et de PP, blessures, attaque avec les armes <b>en main</b> ou au <b>corps à corps</b> (toutes ces attaques sont dans un tiroir de la carte Attaques ; poing américain, bottes ferrées et casque y ajoutent les leurs s'ils sont dans l'équipement du Sac ; niveau de dommage calculé), défense, protection portée et <b>pouvoirs de combat</b> (attaques, protections, bonus) avec leur coût en PP.</li>
       <li><b>Effets actifs</b> : « Activer » sur Armure corporelle, Furie, Feu prométhéen, Esquive acrobatique… crée un effet en cours, affiché dans la carte État (Renouveler, Arrêter). Chaque carte montre en violet ce qui s'y applique et l'applique : puissance, précision et Force dans Attaques, colonnes de Défense au jet de défense (Esquive : seulement le prochain), protection dans la carte Protection et dans « Encaisser un coup » (décoche un pouvoir qui ne protège pas contre ce type de coup). États : étourdi à 0 PF, assommé à −5.</li>
-      <li><b>Sur tablette</b>, Combat et Sac s'affichent sur deux colonnes, et le Carnet garde son menu à gauche.</li>
+      <li><b>Sur tablette</b>, Combat et Sac s'affichent sur deux colonnes, et le portail garde son menu à gauche.</li>
       <li>En bas des cartes, la ligne <b>§ Rappel des règles</b> ouvre les règles utiles, et <b>? Aide</b> explique comment se servir de la carte. Touche la ligne pour l'ouvrir ou la refermer.</li>
       <li><b>Talents en combat</b> (le « i » explique leur usage au combat) : Humour (si tu l'as), Intimidation, Médecine, lutte au Corps à corps, embuscade, chute et poursuite. Après un jet réussi, touche le bouton du résultat si la cible n'a pas résisté : l'effet s'affiche dans la carte État, et le +2 de l'Humour s'ajoute tout seul à ta prochaine attaque. <b>Nouveau combat</b> remet ces effets à zéro.</li>
       <li><b>Sac</b> : ajouter ou retirer des armes (« En main » ou « Rangée »), des armures et boucliers (« Portée » ou « Rangée »), l'équipement avec sa quantité, et les possessions (biens, planques, contacts).</li>
@@ -53,11 +53,12 @@ export const MANUEL_JOUEUR = [
       <li>Une blessure se referme par la Médecine ou en dépensant des PP.</li>
       <li><b>Pouvoirs</b> : description de chaque pouvoir, bouton <b>Activer</b> qui dépense les PP, test de pouvoir.</li>
     </ul>` },
-  { id: 'carnet', titre: 'Carnet et supérieur', html: `
+  { id: 'carnet', titre: 'MyHeaven, MyFuckingHell, MyAdmin : ton portail', html: `
     <ul>
-      <li>Le Carnet et la Vie privée forment le <b>site de ton administration</b> : céleste, infernale, ou bureau des non-alignés.</li>
-      <li>L'accueil <b>Mon dossier</b> montre ta carte d'agent, ce qui attend une réponse et tes démarches : identité, hiérarchie, administration, discipline, table de jeu, notes. Touche <b>Carnet</b> en bas pour y revenir.</li>
-      <li><b>Mon identité</b>, <b>Ma hiérarchie</b> (supérieur et grade) et <b>Mes notes</b> (les possessions sont dans le Sac).</li>
+      <li>Un seul onglet, le <b>site de ton administration</b>, dont le nom suit ton camp.</li>
+      <li>L'accueil montre ta carte d'agent, ce qui attend une réponse et tes démarches : identité, hiérarchie, administration, messagerie, vie privée, discipline, table de jeu, notes. Touche l'onglet en bas pour y revenir.</li>
+      <li><b>Mon identité</b>, <b>Ma hiérarchie</b> (type, supérieur, grade et caractéristique d'âme, en lecture seule après la création ; pour corriger une erreur : menu ⋮, « Reprendre en création sur mesure ») et <b>Mes notes</b> (les possessions sont dans le Sac).</li>
+      <li><b>Ma vie privée</b> : questionnaire d'On Ferme ! pour les anges et les démons, et background du personnage.</li>
       <li>Bouton <b>Invoquer</b>, dans Ma hiérarchie : test de Foi contre la difficulté de ton supérieur, avec les modificateurs du livre.</li>
       <li><b>Mes points d'administration</b> avec historique ; <b>Ma discipline</b> : avertissements et blâmes (avec les tirages du livre).</li>
       <li><b>Ma table de jeu</b> : pour partager ta fiche avec le maître de jeu (voir plus bas).</li>
@@ -76,14 +77,23 @@ export const MANUEL_JOUEUR = [
     <p><b>Tu as déjà un personnage</b> :</p>
     <ol>
       <li>Le maître de jeu te donne le <b>code de la table</b> (6 lettres et chiffres).</li>
-      <li>Dans le <b>Carnet</b> de ton personnage, page « Ma table de jeu », saisis le code et touche <b>Partager ma fiche</b>.</li>
+      <li>Dans le <b>portail</b> de ton personnage, page « Ma table de jeu », saisis le code et touche <b>Partager ma fiche</b>.</li>
       <li>Ta fiche apparaît chez le MJ et se met à jour toute seule pendant la partie.</li>
     </ol>
-    <p><b>Infiltré</b> 🤫 : si le MJ t'envoie un lien secret, ou si ton supérieur est Mathias ou Zanag, tu peux avoir une <b>couverture</b>. Ta fiche affiche alors un faux camp et un faux supérieur. L'œil dans le Carnet, page Ma hiérarchie, montre ta vraie identité ; « Reprendre ma couverture » la cache de nouveau. Seul le MJ est prévenu.</p>
+    <p><b>Infiltré</b> 🤫 : si le MJ t'envoie un lien secret, ou si ton supérieur est Mathias ou Zanag, tu peux avoir une <b>couverture</b>. Ta fiche affiche alors un faux camp et un faux supérieur. L'œil de la page Ma hiérarchie, dans le portail, montre ta vraie identité ; « Reprendre ma couverture » la cache de nouveau. Seul le MJ est prévenu.</p>
     <p><b>« Hors liste »</b> dans la page « Ma table de jeu » : ton type de personnage ou ton supérieur n'est pas dans les choix du MJ. Rien n'est bloqué, parles-en avec lui.</p>
     <p class="small muted">Il faut être connecté (Google ou e-mail). Tu peux garder tes notes privées : elles ne sont alors pas envoyées au MJ.</p>` },
+  { id: 'chat', titre: 'Messagerie : écrire à sa hiérarchie', html: `
+    <p>Page <b>Ma messagerie</b> du portail, si ton MJ tient l'administration de la table (livre de base, p. 92-93).</p>
+    <ul>
+      <li><b>Mon contact</b> : discussion directe, pour l'ordre de mission et le rapport.</li>
+      <li><b>Ton supérieur</b>, ou un autre (« Autre supérieur ») : choisis un moyen d'envoi, puis écris. Le MJ lance les dés en secret : le message arrive plus ou moins vite, se perd, ou tombe dans d'autres mains. Tu n'as pas d'accusé de réception.</li>
+      <li>« Lors d'une invocation réussie » : seulement si tu as vraiment réussi l'invocation (bouton Invoquer, dans Ma hiérarchie).</li>
+      <li>Vers l'autre camp, il n'y a que le téléphone arabe.</li>
+      <li>Sous couverture, les messages de ton vrai supérieur sont cachés.</li>
+    </ul>` },
   { id: 'adm', titre: 'Administration : demander et exiger', html: `
-    <p>Si ton MJ tient l'administration de la table, tu ne vois plus tes PA : la page <b>Mes demandes</b> les remplace dans le Carnet.</p>
+    <p>Si ton MJ tient l'administration de la table, tu ne vois plus tes PA : la page <b>Mes demandes</b> les remplace dans le portail.</p>
     <ul>
       <li><b>Demander une récompense</b> : elle est tirée au hasard. Plus tu es bien noté, plus c'est sûr.</li>
       <li><b>Exiger une récompense</b> : tu la choisis, mais elle coûte le double. Si tu n'as pas assez de PA, c'est refusé. Tu peux aussi exiger une arme magique, un talisman, une planque ou un serviteur.</li>
@@ -134,7 +144,7 @@ export const MANUEL_MJ = [
       <li>Connecte-toi (pastille en haut de l'écran joueur, compte Google ou e-mail).</li>
       <li>Onglet <b>Joueurs</b> (sans table ouverte) : donne un nom (campagne ou groupe) et touche <b>Créer</b>.</li>
       <li>Carte <b>Création des personnages</b> › <b>Choisir ce qui est permis</b> : coche les types de personnages et les supérieurs de ta campagne, et laisse un mot aux joueurs. Au départ tout est permis ; tu peux changer d'avis plus tard, avec le même code.</li>
-      <li>Donne le <b>code</b> à tes joueurs, ou envoie-leur le <b>lien d'invitation</b>. Ils touchent « Rejoindre une table avec un code » et créent leur personnage ; ceux qui en ont déjà un le partagent depuis leur Carnet.</li>
+      <li>Donne le <b>code</b> à tes joueurs, ou envoie-leur le <b>lien d'invitation</b>. Ils touchent « Rejoindre une table avec un code » et créent leur personnage ; ceux qui en ont déjà un le partagent depuis leur portail, page « Ma table de jeu ».</li>
     </ol>
     <p><b>Inviter un infiltré…</b> copie un lien secret pour un seul joueur : un ange de Mathias parmi les démons, ou un démon de Zanag parmi les anges. Il choisit sa couverture parmi les supérieurs permis à la table. Tu vois sa vraie fiche avec l'étiquette « 🤫 Infiltré » ; les règles de la table n'en disent rien. Évite de montrer ton écran MJ aux joueurs.</p>
     <p>Un personnage qui sort de tes choix n'est ni bloqué ni modifié : il porte l'étiquette <b>« Hors liste »</b>. Les membres de la table peuvent lire ces réglages : n'y mets pas de secret de scénario.</p>
@@ -148,13 +158,14 @@ export const MANUEL_MJ = [
       <li>« Changer de table » pour passer à une autre campagne ; la corbeille oublie une table sur cet appareil.</li>
     </ul>` },
   { id: 'adm', titre: 'Administration : PA et demandes', html: `
-    <p>Onglet <b>Joueurs</b> › <b>Administration</b> (livre de base, p. 93-96). Une fois activée, tu tiens les PA des anges et des démons dans un registre que toi seul peux lire.</p>
+    <p>Onglet <b>Joueurs</b> › <b>Administration</b> (livre de base, p. 92-96). Une fois activée, tu tiens les PA des anges et des démons dans un registre que toi seul peux lire.</p>
     <ul>
       <li><b>Fin de mission</b> : un verdict par personnage (PA proposés, modifiables), l'avis du supérieur et son critère de promotion. Le joueur ne reçoit que le verdict et ton mot.</li>
       <li><b>Demandes</b> : l'appli applique la règle et tire les dés ; tu peux tout changer. « Répondre dans une semaine » garde la réponse jusqu'à la date voulue, « Envoyer maintenant » la fait partir tout de suite. L'effet s'inscrit sur la fiche du joueur.</li>
       <li><b>Récompenser</b> (dans le Registre) : donne une récompense sans attendre de demande. Armes, armures et objets magiques, talismans, lieux, couvertures, serviteurs et familiers (livre de base, p. 84-89) sont proposés avec leur coût. C'est gratuit, sauf si tu indiques des PA.</li>
       <li><b>Date de la campagne</b> : avance-la au fil du jeu. Les réponses arrivées à échéance partent alors toutes seules.</li>
       <li><b>À régler</b> : avertissement à infliger (-5 PA), avertissement à lever (0 PA), conditions de grade remplies depuis l'activation.</li>
+      <li><b>Messagerie</b> : tu écris au nom du contact ou de n'importe quel supérieur, à un personnage ou à toute l'équipe. Un message pour un supérieur attend que tu touches <b>Transmettre</b> : l'appli applique les tables de la p. 92-93 (chances, délai, fuites) et tu peux tout corriger. À sa date d'arrivée, il te demande une réponse. Le joueur ne sait rien du résultat.</li>
       <li><b>Registre</b> : total, historique, correction, blâme du supérieur.</li>
       <li>À l'invocation, le modificateur dû aux PA s'applique sans être montré au joueur : le seuil reste caché.</li>
     </ul>

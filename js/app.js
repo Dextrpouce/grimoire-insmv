@@ -15,6 +15,7 @@ import * as slot from './slot.js';
 import { applyJournalOp, logJournal, emptyJournal, jUid } from './journal.js';
 import { docImg } from './docstore.js';
 import * as ADM from './adm.js';
+import * as MSG from './messages.js';
 import * as RW from './recompenses.js';
 
 // ---- Ordre de parution des livres (gamme INS/MV 4e, Siroz/Asmodée) ----
@@ -33,7 +34,7 @@ const BOOK_RANK = [[/édition 2026/i, 0], [/écran/i, 2], [/règles|livre de bas
   [/jésus reviens/i, 5], [/petites apocalypses/i, 6], [/angelots/i, 7], [/bible à dudule/i, 8], [/on ferme/i, 9]];
 const bookRank = (s) => BOOK_RANK.find(([re]) => re.test(String(s || '')))?.[1] ?? 99;
 const byBook = (f) => (a, b) => bookRank(f(a)) - bookRank(f(b)); // tri stable : l'ordre du livre est gardé
-// Questionnaires de vie privée (On Ferme !, p. 70) : sortis des tables aléatoires, ils vont dans l'onglet Vie privée
+// Questionnaires de vie privée (On Ferme !, p. 70) : sortis des tables aléatoires, ils vont dans la page Vie privée du portail
 // une question par ligne, réponses « a. … ; b. … » ; « Si … » : question qui dépend de la réponse précédente
 const VIE_Q = {};
 for (const [id, camp] of [['of-vie-privee-ange', 'ange'], ['of-vie-privee-demon', 'demon']]) {
@@ -225,7 +226,7 @@ const F = {
 
 // ================= État de l'interface =================
 const ui = {
-  tab: localStorage.getItem('insmv.tab') || 'fiche',
+  tab: (localStorage.getItem('insmv.tab') || 'fiche').replace(/^vie$/, 'carnet'), // Vie privée : devenue une page du portail
   mode: 'normal', // normal | prog | libre | crea
   biblio: 'pouvoirs', q: '', onlyAccess: true, talFilter: 'tous', open: {},
   screen: (localStorage.getItem('insmv.screen') === 'mj' && mjLock.unlocked) ? 'mj' : 'perso', // perso | mj
@@ -237,7 +238,7 @@ const ui = {
   live: localStorage.getItem('insmv.live') || null, // id de la scène dont le combat est affiché
   jView: 'sessions', jSession: null, jSearch: '', mjJr: localStorage.getItem('insmv.mjjr') || 'choix', // journal de campagne
 };
-const TABS = [['fiche', 'Fiche', 'sheet'], ['combat', 'Combat', 'sword'], ['pouvoirs', 'Pouvoirs', 'wing'], ['sac', 'Sac', 'bag'], ['carnet', 'Carnet', 'folder'], ['vie', 'Vie privée', 'user'], ['journal', 'Journal', 'list'], ['biblio', 'Biblio', 'book']];
+const TABS = [['fiche', 'Fiche', 'sheet'], ['combat', 'Combat', 'sword'], ['pouvoirs', 'Pouvoirs', 'wing'], ['sac', 'Sac', 'bag'], ['carnet', '', 'folder'], ['journal', 'Journal', 'list'], ['biblio', 'Biblio', 'book']];
 const MODES = {
   normal: { label: 'Jeu', icon: 'die', desc: 'Pour jouer : tout est verrouillé, toucher une valeur lance un test.' },
   prog: { label: 'PA', icon: 'star', desc: 'Dépenser les points d\'administration (PA) gagnés : caractéristique 2 PA/rang, talent 1 PA (principal + 1 secondaire offert), pouvoir selon son coût, PP 1 PA.' },
@@ -261,7 +262,7 @@ function render() {
   renderLater = false;
   docWatch(); // documents montrés par le MJ (joueur à une table)
   if (ui.screen === 'perso') { const x = C(); jWatch(x?.table && store.configured ? x.table : null); } // journal et courrier de l'administration
-  if (ui.screen === 'mj') { document.body.className = 'camp-mj'; $app.innerHTML = renderMJ(); if (ui.jSearch) filterJournal(); hydrateDocImgs(); keepScenePinned(); return; }
+  if (ui.screen === 'mj') { document.body.className = 'camp-mj'; $app.innerHTML = renderMJ(); if (ui.jSearch) filterJournal(); hydrateDocImgs(); keepScenePinned(); chatEnd(); return; }
   const c = C();
   document.body.className = c ? 'camp-' + (R.typeOf(vue(c)).camp) : '';
   if (!c) { $app.innerHTML = renderHome(); return; }
@@ -284,8 +285,9 @@ function render() {
     <button class="ibtn" data-act="menu" title="Menu">${icon('dots')}</button>
   </header>
   <main class="large">${renderBudget(c)}${couvert(c) ? '' : renderAdvisor(c)}${renderTab(c)}</main>
-  <nav class="tabs">${TABS.map(([k, l, ic]) => `<button class="${ui.tab === k ? 'on' : ''}" data-tab="${k}">${icon(ic)}${l}</button>`).join('')}</nav>`;
+  <nav class="tabs">${TABS.map(([k, l, ic]) => `<button class="${ui.tab === k ? 'on' : ''}" data-tab="${k}">${icon(ic)}${k === 'carnet' ? `<span class="marque">${siteOf(c).marque}</span>` : l}</button>`).join('')}</nav>`;
   if (ui.tab === 'journal' && ui.jSearch) filterJournal();
+  chatEnd();
 }
 
 function renderHome() {
@@ -380,7 +382,6 @@ function renderTab(c) {
     case 'sac': return renderSac(c);
     case 'pouvoirs': return renderPouvoirs(c);
     case 'carnet': return renderCarnet(c);
-    case 'vie': return renderVie(c);
     case 'journal': return renderJournal();
     case 'biblio': return renderBiblio(c);
     default: return renderFiche(c);
@@ -416,7 +417,7 @@ function renderFiche(c) {
   const a = R.annexes(c); const t = R.typeOf(c);
   const caracs = R.CARACS.map((k) => {
     const name = R.caracName(c, k.k);
-    const inner = `<div class="ab">${k.k === 'foi' && c.chance ? 'Ch' : k.ab}</div><div class="v">${L(ui.mode === 'normal' ? R.carEff(c, k.k) : c.car[k.k])}</div><div class="n">${name}</div>`;
+    const inner = `<div class="ab">${k.k === 'foi' && R.usesChance(c) ? 'Ch' : k.ab}</div><div class="v">${L(ui.mode === 'normal' ? R.carEff(c, k.k) : c.car[k.k])}</div><div class="n">${name}</div>`;
     return `<div class="carac-w">${ui.mode === 'normal' ? `<button class="carac" data-act="roll-car" data-key="${k.k}">${inner}</button>` : `<div class="carac">${inner}</div>`}
       <button class="carac-i" data-act="carac-info" data-key="${k.k}" aria-label="${name} : ce que dit le livre">i</button>
       ${ui.mode !== 'normal' ? `<div style="text-align:center;margin-top:4px">${pmButtons('car', k.k)}</div>` : ''}</div>`;
@@ -431,7 +432,7 @@ function renderFiche(c) {
       ${t.nopp ? '' : `<span class="pill"><b>${ppm}</b> PP</span>`}
       <span class="pill light">BL <b>${a.bl}</b></span><span class="pill light">BG <b>${a.bg}</b></span><span class="pill light">BF <b>${a.bf}</b></span><span class="pill light">MS <b>${a.ms}</b></span>
     </div>
-    ${!t.nopp && (isEdit() || isProg()) ? `<div class="row" style="margin-top:8px"><span class="small muted">PP : base ${a.ppBase} (Vo + ${c.chance ? 'Ch' : 'Foi'}) + achetés ${c.ppAchat || 0} + bonus ${c.ppBonus || 0}</span><span class="spacer"></span>${pmButtons('pp', 'pp')}</div>` : ''}
+    ${!t.nopp && (isEdit() || isProg()) ? `<div class="row" style="margin-top:8px"><span class="small muted">PP : base ${a.ppBase} (Vo + ${R.usesChance(c) ? 'Ch' : 'Foi'}) + achetés ${c.ppAchat || 0} + bonus ${c.ppBonus || 0}</span><span class="spacer"></span>${pmButtons('pp', 'pp')}</div>` : ''}
   </section>
   ${renderTalents(c)}`;
 }
@@ -518,7 +519,7 @@ function renderCombat(c) {
   const worn = c.armures.filter((x) => x.portee !== false);
   const combatPows = c.pouvoirs.map((p, i) => ({ p, i })).filter(({ p }) => isCombatPower(p.n));
   const fx = activeFx(c);
-  const human = t.camp === 'neutre' && c.chance;
+  const human = t.camp === 'neutre' && R.usesChance(c);
   const etats = [c.pfCur <= -5 || (human && c.pfCur <= 0) ? 'Assommé' : c.pfCur <= 0 ? 'Étourdi (garde ses facultés mentales)' : ''].filter(Boolean);
   const fxCard = fx.length || etats.length ? `<div class="fx-box">
       ${etats.map((e) => `<span class="pill" style="background:var(--red)">${esc(e)}</span>`).join(' ')}
@@ -539,7 +540,7 @@ function renderCombat(c) {
       <button class="btn sm" data-act="pf-full">PF au maximum</button>
       ${t.nopp ? '' : `<button class="btn sm" data-act="pp-1">+1 PP (6 h sans pouvoir)</button><button class="btn sm" data-act="pp-full">PP au maximum</button><button class="btn sm" data-act="pp-to-pf">1 PP → 1 PF</button>`}
     </div>
-    ${rappel('etat', `${t.camp === 'neutre' && c.chance ? 'Un humain à 0 PF est assommé (coma si blessures ouvertes) ; il récupère 1 PF par heure de repos.' : 'À 0 PF, l\'ange ou le démon est étourdi (il garde ses facultés mentales) ; à –5, assommé. Récupère 1 PF par minute.'}${R.supByName(vue(c).superieur)?.rec ? ' Récupération des PP : ' + esc(R.supByName(vue(c).superieur).rec) + '.' : ''}`)}
+    ${rappel('etat', `${t.camp === 'neutre' && R.usesChance(c) ? 'Un humain à 0 PF est assommé (coma si blessures ouvertes) ; il récupère 1 PF par heure de repos.' : 'À 0 PF, l\'ange ou le démon est étourdi (il garde ses facultés mentales) ; à –5, assommé. Récupère 1 PF par minute.'}${R.supByName(vue(c).superieur)?.rec ? ' Récupération des PP : ' + esc(R.supByName(vue(c).superieur).rec) + '.' : ''}`)}
   </section>`, `
   <section class="card">
     <h2>Blessures</h2>
@@ -845,7 +846,7 @@ function servDialog(c, s, ro = false) {
       ${ro ? '' : `<div class="field"><label for="sv-n">Nom</label><input id="sv-n" maxlength="60" value="${esc(s.n)}"></div>`}
       ${seul ? `<div class="tracker" style="margin-top:8px"><span class="lab">PF</span>${bar(s.pf, st.pf, 'pf')}${pm('pf')}</div>${st.pp ? `<div class="tracker" style="margin-top:6px"><span class="lab">PP</span>${bar(s.pp, st.pp)}${pm('pp')}</div>` : ''}` : `<p class="small">Chacun : ${st.pf} PF, ${st.pp} PP.</p>`}
       <div class="annexes">${n.armes.map((w, i) => `<button class="btn sm pri" data-sv="att" data-v="${i}">${icon('sword')} ${esc(w.n)} ${L(w.att)}</button>`).join('')}${pill('Défense', n.def, 'def')}</div>
-      <div class="annexes">${R.CARACS.map((k) => pill(k.k === 'foi' && ch.chance ? 'Ch' : k.ab, n.car[k.k], k.k)).join('')}</div>
+      <div class="annexes">${R.CARACS.map((k) => pill(k.k === 'foi' && R.usesChance(ch) ? 'Ch' : k.ab, n.car[k.k], k.k)).join('')}</div>
       <div class="annexes"><span class="pill light">BL <b>${st.bl}</b> BG <b>${st.bg}</b> BF <b>${st.bf}</b> MS <b>${st.ms}</b></span></div>
       ${s.bl.map((b, i) => `<div class="wound"><span class="g ${b.g}">${b.g}</span><div class="tn">${R.BLESSURES[b.g].n} <small class="muted">${esc(b.note || '')}</small></div>${ro ? '' : `<button class="btn sm" data-sv="heal" data-v="${i}">Guérie</button>`}</div>`).join('')}
       ${n.pouvoirs.length ? `<p class="small"><b>Pouvoirs</b> : ${esc(n.pouvoirs.map((p) => p.n + (p.r ? ' ' + L(p.r) : '')).join(', '))}</p>` : ''}
@@ -920,7 +921,7 @@ function renderPouvoirs(c) {
     <h3>Runes vikings</h3><table class="ref">${R.RUNES.map(([n, pa, d]) => `<tr><td><b>${n}</b></td><td>${pa} PA</td><td class="small">${esc(d)}</td></tr>`).join('')}</table></section>` : ''}`;
 }
 
-// ================= Carnet =================
+// ================= Portail (onglet « carnet ») =================
 // ---- Hiérarchie : invocation, blâmes, avertissements, récompenses (livret de règles, ch. 4) ----
 const d66 = () => (1 + Math.floor(Math.random() * 6)) * 10 + 1 + Math.floor(Math.random() * 6);
 // Ligne d'une table d66 dont la colonne d vaut « 11-14 » ou « 36 »
@@ -940,7 +941,7 @@ function hierBlock(c, sup) {
 // Invocation du supérieur : test de Foi contre son facteur d'invocation, modifié par la table du livre
 function invokeDialog(c) {
   const sup = R.supByName(c.superieur); const h = SUP_HIER[sup?.n]; if (!h?.invKey) return;
-  if (c.chance) return toast('L\'invocation se fait avec la Foi : impossible avec la Chance');
+  if (R.usesChance(c)) return toast('L\'invocation se fait avec la Foi : impossible avec la Chance');
   const av = R.paAvail(c); const g = +c.grade || 0;
   const secret = admOn(c); // les PA sont tenus par le MJ : leur effet s'applique sans être montré
   if (secret && admSt(c)?.mod?.[c.id] == null) return toast('Table pas encore jointe : le MJ tient tes PA, réessaie dans un instant');
@@ -1049,43 +1050,44 @@ function vieAnswers(c) { // [question, réponse choisie] des questions qui s'app
   if (!Q) return [];
   return Q.qs.map((x, i) => [x, a[`${camp}-${i}`], i]).filter(([x]) => !x.dep || a[`${camp}-${x.dep.q}`] === x.dep.v);
 }
-// ---- Portail de l'administration : Carnet et Vie privée sont deux rubriques d'un même faux site officiel ----
+// ---- Portail de l'administration : un seul onglet, un faux site officiel au nom du camp affiché ----
 const SITE = {
-  ange: { admin: 'Administration céleste', mot: 'Foi, ordre, formulaires', nom: 'Mon espace béni', url: 'mon-espace.paradis', carte: 'Carte d’agent céleste', fin: 'Valable jusqu’au Jugement dernier',
+  ange: { admin: 'Administration céleste', mot: 'Foi, ordre, formulaires', nom: 'MyHeaven', marque: 'My<wbr>Heaven', url: 'www.myheaven.paradis', carte: 'Carte d’agent céleste', fin: 'Valable jusqu’au Jugement dernier',
     pied: ['Guichets ouverts tous les jours, sauf le septième.', 'Vos données sont conservées pour l’éternité. Vos péchés aussi.'] },
-  demon: { admin: 'Administration infernale', mot: 'Rendement, souffrance, paperasse', nom: 'Mon espace damné', url: 'mon-espace.enfer', carte: 'Carte d’agent infernal', fin: 'Valable jusqu’à l’Apocalypse',
+  demon: { admin: 'Administration infernale', mot: 'Rendement, souffrance, paperasse', nom: 'MyFuckingHell', marque: 'MyFucking<wbr>Hell', url: 'www.myfuckinghell.enfer', carte: 'Carte d’agent infernal', fin: 'Valable jusqu’à l’Apocalypse',
     pied: ['Guichets ouverts le 6 de chaque mois, de 6 h 00 à 6 h 06.', 'Vos données sont revendues. Votre âme l’est déjà.'] },
-  neutre: { admin: 'Bureau des non-alignés', mot: 'Ni en haut, ni en bas', nom: 'Mon espace terrestre', url: 'mon-espace.terre', carte: 'Titre de séjour terrestre', fin: 'Valable jusqu’à preuve du contraire',
+  neutre: { admin: 'Bureau des non-alignés', mot: 'Ni en haut, ni en bas', nom: 'MyAdmin', marque: 'My<wbr>Admin', url: 'www.myadmin.terre', carte: 'Titre de séjour terrestre', fin: 'Valable jusqu’à preuve du contraire',
     pied: ['Guichets ouverts selon l’humeur de l’agent.', 'Aucune des deux autres administrations ne reconnaît ce service.'] },
 };
 const siteOf = (c) => SITE[R.typeOf(vue(c)).camp] || SITE.neutre;
 const dossierNo = (c) => { let h = 7; for (const x of String(c.id)) h = (h * 31 + x.charCodeAt(0)) % 100000000; const n = String(h).padStart(8, '0'); return `${n.slice(0, 2)} ${n.slice(2, 5)} ${n.slice(5)}`; };
 const ID_CHAMPS = [['corps', 'corps d’accueil'], ['age', 'âge apparent'], ['metier', 'métier'], ['contact', 'contact'], ['apparence', 'apparence']];
 const idManque = (c) => ID_CHAMPS.filter(([k]) => !String(c.identite?.[k] || '').trim()).map((x) => x[1]);
-// Pages du Carnet : [clé, titre, état affiché à l'accueil]
+// Pages du portail : [clé, titre, état affiché à l'accueil]
 function sitePages(c) {
   const t = R.typeOf(vue(c)); const v = vue(c); const m = idManque(c).length; const n = c.limitations.length; const r = admOn(c) && admSt(c) ? ADM.openReq(jw.state, c.id) : null;
+  const qs = vieAnswers(c); const nr = qs.filter(([, x]) => x).length;
   return [
     ['identite', 'Mon identité', m ? `${m} champ${m > 1 ? 's' : ''} à remplir` : 'Dossier complet'],
     ['hierarchie', t.sup ? 'Ma hiérarchie' : 'Ma nature', supLine(v)],
     admOn(c) ? ['adm', 'Mes demandes', r ? 'Une demande en cours' : c.adm.choix ? 'Récompense à choisir' : 'Aucune demande en cours'] : ['adm', 'Mes points d’administration', `${R.paAvail(c)} PA disponibles`],
+    ADM.admType(c) && ['messages', 'Ma messagerie', !admOn(c) ? 'Service fermé' : chatNew(c) ? `${chatNew(c)} nouveau${chatNew(c) > 1 ? 'x' : ''} message${chatNew(c) > 1 ? 's' : ''}` : 'Aucun nouveau message'],
+    ['vie', 'Ma vie privée', qs.length ? `${nr} réponse${nr > 1 ? 's' : ''} sur ${qs.length}` : c.vie?.bg ? 'Récit enregistré' : 'Récit à rédiger'],
     ['discipline', 'Ma discipline', n ? `${n} mention${n > 1 ? 's' : ''} au dossier` : 'Casier vierge'],
     store.configured && ['table', 'Ma table de jeu', c.table ? `Partagé avec ${c.tableName || c.table}` : 'Dossier non partagé'],
     ['notes', 'Mes notes', String(c.notes || '').trim() ? 'Notes enregistrées' : 'Aucune note'],
   ].filter(Boolean);
 }
-// Cadre du site : adresse, bandeau, rubriques, fil d'Ariane, menu, pied de page
-function siteShell(c, tab, page, body) {
+// Cadre du site : adresse, bandeau, fil d'Ariane, menu, pied de page
+function siteShell(c, page, body) {
   const S = siteOf(c); const camp = R.typeOf(vue(c)).camp; const pages = sitePages(c); const cur = pages.find((p) => p[0] === page);
-  const nav = (k, l) => `<button class="${tab === k ? 'on' : ''}" ${tab === k ? 'aria-current="page"' : ''} data-act="site" data-tb="${k}">${l}</button>`;
   return `<div class="site site-${camp}">
-    <div class="site-url" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>https://<b>${S.url}</b>/${tab === 'vie' ? 'vie-privee' : 'dossier' + (cur ? '/' + page : '')}</span></div>
-    <header class="site-h"><div class="site-logo">${CAMP_ICO[camp === 'neutre' ? 'tiers' : camp]}<div><b>${S.admin}</b><small>${S.mot}</small></div></div>
-      <div class="site-srv"><b>${S.nom}</b><small>Dossier n° ${dossierNo(c)}</small></div></header>
-    <nav class="site-n" aria-label="Rubriques du portail">${nav('carnet', 'Mon dossier')}${nav('vie', 'Ma vie privée')}</nav>
+    <div class="site-url" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>https://<b>${S.url}</b>/${cur ? page : 'accueil'}</span></div>
+    <header class="site-h"><div class="site-logo">${CAMP_ICO[camp === 'neutre' ? 'tiers' : camp]}<div><b>${S.nom}</b><small>${S.mot}</small></div></div>
+      <div class="site-srv"><b>${S.admin}</b><small>Dossier n° ${dossierNo(c)}</small></div></header>
     <div class="site-b ${cur ? 'sub' : ''}">
-      ${cur ? `<nav class="site-m" aria-label="Pages du dossier"><button data-act="site" data-tb="carnet">Accueil du dossier</button>${pages.map(([k, l]) => `<button class="${k === page ? 'on' : ''}" ${k === page ? 'aria-current="page"' : ''} data-act="site" data-tb="carnet" data-v="${k}">${l}</button>`).join('')}</nav>` : ''}
-      <div class="site-p">${cur ? `<div class="site-ariane"><button data-act="site" data-tb="carnet">Mon dossier</button><span aria-hidden="true">›</span><span>${cur[1]}</span></div>` : ''}${body}</div>
+      ${cur ? `<nav class="site-m" aria-label="Pages du portail"><button data-act="site">Accueil</button>${pages.map(([k, l]) => `<button class="${k === page ? 'on' : ''}" ${k === page ? 'aria-current="page"' : ''} data-act="site" data-v="${k}">${l}</button>`).join('')}</nav>` : ''}
+      <div class="site-p">${cur ? `<div class="site-ariane"><button data-act="site">Accueil</button><span aria-hidden="true">›</span><span>${cur[1]}</span></div>` : ''}${body}</div>
     </div>
     <footer class="site-f"><b>${S.admin}</b>${S.pied.map((x) => `<span>${x}</span>`).join('')}</footer>
   </div>`;
@@ -1096,6 +1098,7 @@ function siteAccueil(c) {
   const m = idManque(c); const r = admOn(c) && admSt(c) ? ADM.openReq(jw.state, c.id) : null; const qs = vieAnswers(c); const nq = qs.filter(([, x]) => !x).length;
   const last = admOn(c) ? c.adm.log?.at(-1) : null;
   const avis = [
+    chatNew(c) && ['messages', 'Vous avez un message !', 'Lire'],
     c.adm?.choix && admOn(c) && ['adm', 'Vous pouvez choisir votre récompense.', 'Choisir'],
     r && ['adm', `${ADM.REQ[r.type]} déposée le ${jj(r.day)} : en cours de traitement.`, 'Suivre'],
     c.secCredit && admOn(c) && ['adm', `${c.secCredit} rang${c.secCredit > 1 ? 's' : ''} de talent secondaire à placer.`, 'Placer'],
@@ -1104,23 +1107,22 @@ function siteAccueil(c) {
     m.length && ['identite', `Pièces manquantes : ${m.join(', ')}.`, 'Compléter'],
     nq && ['vie', `Déclaration de vie privée : ${nq} question${nq > 1 ? 's' : ''} sans réponse.`, 'Répondre'],
   ].filter(Boolean);
-  const go = (k) => (k === 'vie' ? 'data-tb="vie"' : `data-tb="carnet" data-v="${k}"`);
   return `<div class="site-top"><div class="agent">
       <div class="agent-t"><b>${S.carte}</b><span>n° ${dossierNo(c)}</span></div>
-      <button class="agent-ph" data-act="${c.portrait ? 'portrait-view' : 'site'}" data-tb="carnet" data-v="identite" aria-label="${c.portrait ? 'Voir le portrait' : 'Ajouter un portrait'}">${c.portrait ? `<img src="${c.portrait}" alt="">` : `${icon('user')}<small>Photo manquante</small>`}</button>
+      <button class="agent-ph" data-act="${c.portrait ? 'portrait-view' : 'site'}" data-v="identite" aria-label="${c.portrait ? 'Voir le portrait' : 'Ajouter un portrait'}">${c.portrait ? `<img src="${c.portrait}" alt="">` : `${icon('user')}<small>Photo manquante</small>`}</button>
       <dl><div class="nom"><dt>Nom</dt><dd>${esc(c.nom || 'Sans nom')}</dd></div><div><dt>Statut</dt><dd>${esc(t.n)}</dd></div>
         ${sup ? `<div><dt>Service</dt><dd>${esc(sup.n)}</dd></div>` : ''}${t.sup ? `<div><dt>Grade</dt><dd>${c.grade || 0}</dd></div>` : ''}</dl>
       <div class="agent-b">${S.fin}</div></div>
     <section class="site-avis"><h2>Bonjour ${esc(c.nom || 'à vous')}</h2>
-      ${avis.length ? `<ul>${avis.map(([k, x, l]) => `<li><span>${esc(x)}</span><button data-act="site" ${go(k)}>${l}</button></li>`).join('')}</ul>` : '<p>Votre dossier est à jour. Aucune démarche ne vous attend.</p>'}</section></div>
+      ${avis.length ? `<ul>${avis.map(([k, x, l]) => `<li><span>${esc(x)}</span><button data-act="site" data-v="${k}">${l}</button></li>`).join('')}</ul>` : '<p>Votre dossier est à jour. Aucune démarche ne vous attend.</p>'}</section></div>
     <h2 class="site-t">Mes démarches</h2>
-    <div class="site-tiles">${sitePages(c).map(([k, l, e]) => `<button data-act="site" ${go(k)}><b>${l}</b><small>${esc(e)}</small></button>`).join('')}</div>`;
+    <div class="site-tiles">${sitePages(c).map(([k, l, e]) => `<button data-act="site" data-v="${k}"><b>${l}</b><small>${esc(e)}</small></button>`).join('')}</div>`;
 }
 function renderVie(c) {
   const camp = vieCamp(c); const Q = VIE_Q[camp]; const qs = vieAnswers(c);
   const done = qs.filter(([, v]) => v).length;
   let num = 0;
-  return siteShell(c, 'vie', '', `<div class="site-vie">
+  return `<div class="site-vie">
   ${Q ? `<section class="card"><h2>Déclaration de vie privée</h2>
     <p class="site-form">Formulaire ${camp === 'ange' ? '7-77 B' : '66-6 B'}, à remplir par l’agent incarné</p>
     <div class="site-prog"><div role="progressbar" aria-valuemin="0" aria-valuemax="${qs.length}" aria-valuenow="${done}" aria-label="Questions remplies"><i style="width:${qs.length ? (done / qs.length) * 100 : 0}%"></i></div><span>${done === qs.length ? 'Déclaration complète' : `${done} sur ${qs.length} remplies`}</span></div>
@@ -1133,9 +1135,9 @@ function renderVie(c) {
     <div class="grid" data-form="vie"><div class="field full"><label for="vie-bg">Histoire du personnage, avant et depuis son incarnation</label>
       <textarea id="vie-bg" name="vie.bg" rows="14" placeholder="D’où il vient, ce qu’il a vécu, ses proches, ses secrets, ce qui le fait avancer…">${esc(c.vie?.bg || '')}</textarea></div></div>
     ${rappel('bg', `Enregistré tout seul. Visible du MJ quand ta fiche est partagée avec une table.`, 'Aide')}
-  </section></div>`);
+  </section></div>`;
 }
-// Carnet d'un infiltré sous couverture : la hiérarchie du faux camp, et un œil discret pour voir la vraie
+// Portail d'un infiltré sous couverture : la hiérarchie du faux camp, et un œil discret pour voir la vraie
 function couvCard(c) {
   const f = faux(c); const sup = R.supByName(f.superieur); const demon = f.type === 'demon';
   return `<section class="card">
@@ -1151,18 +1153,21 @@ function couvForm(c) {
   return `<div class="couv-form"><h3>Couverture</h3>
     <div class="field"><label for="couv-sup">Je me fais passer pour ${i.faux === 'demon' ? 'un démon' : 'un ange'} de</label><select id="couv-sup"><option value="">— pas de couverture —</option>${supsCamp(i.faux).map((s) => `<option ${c.couverture?.superieur === s.n ? 'selected' : ''} value="${esc(s.n)}">${esc(s.n)} — ${esc(s.titre)}</option>`).join('')}</select></div>
     ${infiltre(c) && c.creation !== 'crea' ? '<button class="btn pri" data-act="couv-on">Reprendre ma couverture</button>' : ''}
-    ${rappel('couv', `Sous couverture, ta fiche affiche ce faux camp et ce faux supérieur : couleurs, en-tête, Carnet, liste des personnages, impression. Pour revoir ta vraie identité, touche l'œil dans le Carnet, page Ma hiérarchie. Seul ton MJ est prévenu.`, 'Aide')}</div>`;
+    ${rappel('couv', `Sous couverture, ta fiche affiche ce faux camp et ce faux supérieur : couleurs, en-tête, portail, liste des personnages, impression. Pour revoir ta vraie identité, touche l'œil de la page Ma hiérarchie. Seul ton MJ est prévenu. Dans la messagerie, les messages de ton vrai supérieur sont cachés jusque-là.`, 'Aide')}</div>`;
 }
 function renderCarnet(c) {
   const cv = couvert(c);
   const t = R.typeOf(c); const sup = cv ? null : R.supByName(c.superieur);
   const id = c.identite;
-  const locked = ui.mode === 'normal';
+  const crea = c.creation === 'crea'; // ensuite, type, supérieur et grade ne se changent plus ici
+  const ame = R.usesChance(c) ? 'Chance' : 'Foi';
+  const lu = [['Type', t.n], t.tiers && ['Puissance', t.tierName || t.tiers[c.tier || 0]?.[0]], (t.sup || t.camp !== 'neutre') && [t.camp === 'ange' ? 'Archange' : 'Prince-démon', sup ? `${sup.n}, ${sup.titre}` : 'Aucun'],
+    t.sup && ['Grade', `Grade ${c.grade || 0}`], ['Caractéristique d’âme', ame], t.renegat && ['Apostat', c.apostat ? 'Oui (Chance, aura grise)' : 'Non']].filter(Boolean);
   const supOpts = [['', '— aucun —'], ...R.SUPERIEURS.filter((s) => s.camp === t.camp || t.camp === 'neutre').map((s) => [s.n, s.n + ' — ' + s.titre + (s.src === 'dudule' ? ' (Dudule)' : s.src === 'maison' ? ' (maison)' : '')])];
   const av = R.paAvail(c);
   const page = sitePages(c).some((p) => p[0] === ui.site) ? ui.site : '';
-  if (!page) return siteShell(c, 'carnet', '', siteAccueil(c));
-  return siteShell(c, 'carnet', page, { identite: () => `
+  if (!page) return siteShell(c, '', siteAccueil(c));
+  return siteShell(c, page, { vie: () => renderVie(c), identite: () => `
   <section class="card">
     <h2>Mon identité</h2>
     <div class="id-wrap">
@@ -1179,14 +1184,14 @@ function renderCarnet(c) {
   </section>`, hierarchie: () => `
   ${cv ? couvCard(c) : `<section class="card">
     <h2>${t.camp === 'ange' ? 'Hiérarchie céleste' : t.camp === 'demon' ? 'Hiérarchie infernale' : 'Nature'}</h2>
-    <div class="grid g2" data-form="id">
-      ${F.select('type', 'Type', c.type, Object.entries(R.TYPES).map(([k, v]) => [k, v.n]), '', locked ? 'disabled' : '')}
+    ${!crea ? `<dl class="site-lu">${lu.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` : `<div class="grid g2" data-form="id">
+      ${F.select('type', 'Type', c.type, Object.entries(R.TYPES).map(([k, v]) => [k, v.n]))}
       ${t.tiers ? F.select('tier', 'Puissance', c.tier || 0, t.tiers.map((x, i) => [i, x[0] + ' (' + x[1] + ' PA)'])) : '<div></div>'}
       ${t.sup || t.camp !== 'neutre' ? F.select('superieur', t.camp === 'ange' ? 'Archange' : 'Prince-démon', c.superieur, supOpts) : ''}
       ${t.sup ? F.select('grade', 'Grade', c.grade || 0, [0, 1, 2, 3].map((g) => [g, 'Grade ' + g])) : ''}
-      ${F.select('chance', 'Caractéristique d\'âme', c.chance ? '1' : '0', [['0', 'Foi'], ['1', 'Chance']])}
+      ${t.ameLibre ? F.select('chance', 'Caractéristique d\'âme', c.chance ? '1' : '0', [['1', 'Chance'], ['0', 'Foi païenne']]) : `<div class="field"><label>Caractéristique d'âme</label><div>${ame}</div></div>`}
       ${t.renegat ? F.select('apostat', 'Apostat', c.apostat ? '1' : '0', [['0', 'Non'], ['1', 'Oui (Chance, aura grise)']]) : ''}
-    </div>
+    </div>`}
     ${sup ? `<div style="margin-top:10px" class="small">
       <b>${esc(sup.n)}</b>, ${esc(sup.titre)}${sup.prof ? ` · profil courant : ${esc(sup.prof)}` : ''}<br>
       ${sup.desc ? `<p class="supdesc">${esc(sup.desc)}</p>` : ''}${supMaj(sup)}
@@ -1209,7 +1214,7 @@ function renderCarnet(c) {
     }).join('')}` : ''}
     ${t.sup ? `<div class="row" style="margin-top:8px"><button class="btn sm" data-act="hier-reward">Récompense de l'administration (d66)</button></div>` : ''}
     ${rappel('pa', `L'administration ne communique jamais le total de PA : c'est le MJ qui les distribue. Passer en mode « PA » (bouton en haut) pour les dépenser.`)}
-  </section>`}`, table: () => renderTableCard(c), discipline: () => `
+  </section>`}`, table: () => renderTableCard(c), messages: () => renderChat(c), discipline: () => `
   <section class="card">
     <h2>Ma discipline</h2>
     ${c.limitations.map((l, i) => `<div class="trow"><div class="tn"><span class="badge ${l.k === 'Blâme' ? 'no' : ''}">${esc(l.k)}</span> ${esc(l.txt)}</div><button class="ibtn" style="width:30px;height:30px" data-act="lim-del" data-i="${i}">${icon('x')}</button></div>`).join('') || '<div class="empty">Aucun avertissement, aucun blâme</div>'}
@@ -1634,7 +1639,7 @@ function addPowerDialog() {
     if (isProg()) {
       const cost = R.powerUnitCost(c, p) * (inv ? 1 : 2);
       const av = R.paAvail(c);
-      if (admOn(c)) return toast('Un nouveau pouvoir se demande à l’administration (Carnet)');
+      if (admOn(c)) return toast('Un nouveau pouvoir se demande à l’administration (page Mes demandes)');
       if (cost > av) return toast(`Il faut ${cost} PA (${av} disponibles)`);
       c.pouvoirs.push(np);
       c.pa.spent += cost; c.pa.log.push({ t: Date.now(), cost, kind: 'newpow', key: c.pouvoirs.length - 1, label: `Nouveau pouvoir : ${p.n}` });
@@ -1725,7 +1730,7 @@ function addWound(g, note = '') {
   c.blessures.push({ g, ouverte: true, note });
   c.pfCur = (c.pfCur ?? R.annexes(c).pf) - R.BLESSURES[g].pf;
   commit(false);
-  if (g === 'MS') toast(R.typeOf(c).camp === 'neutre' && c.chance ? 'Mort subite : le personnage meurt…' : 'Mort subite : test standard de Force pour survivre !');
+  if (g === 'MS') toast(R.typeOf(c).camp === 'neutre' && R.usesChance(c) ? 'Mort subite : le personnage meurt…' : 'Mort subite : test standard de Force pour survivre !');
   else toast(`${R.BLESSURES[g].n} : –${R.BLESSURES[g].pf} PF`);
 }
 
@@ -2043,7 +2048,7 @@ function charsDialog() {
     ${loose.length || !tables.length ? `<section class="pick-group ${loose.some((c) => c.id === cur?.id) ? 'active' : ''}"><div class="pick-head"><b>${tables.length ? 'Sans table' : 'Mes personnages'}</b>${tables.length ? '<small>pas partagés avec un MJ</small>' : ''}</div>
       ${loose.map(row).join('') || '<p class="small muted">Aucun personnage.</p>'}</section>` : ''}
     ${store.configured ? '<button class="pick-add" data-dact="join">Rejoindre une table avec un code</button>' : ''}
-    <p class="small muted">Un personnage déjà créé rejoint une table depuis son Carnet (page « Ma table de jeu »).</p>`,
+    <p class="small muted">Un personnage déjà créé rejoint une table depuis sa page « Ma table de jeu ».</p>`,
   `<button class="btn ghost" data-dact="mjhome">👑 ${inMJ ? 'Mes tables de MJ' : 'Maître de jeu…'}</button>${inMJ ? '<button class="btn ghost" data-dact="mjquit">Quitter le mode MJ</button>' : ''}<button class="btn pri" data-dact="new">${icon('plus')} Nouveau</button>`);
   // Tables de MJ créées depuis un autre appareil : on les ajoute puis on redessine le sélecteur
   table.discover().then((n) => { if (n && dlg.open && dlg.querySelector('.pick-group, .pick-head')) charsDialog(); });
@@ -2498,7 +2503,7 @@ function renderMJVie(list) {
       <input class="inp" id="vie-q" placeholder="Rechercher dans les réponses et les backgrounds (famille, patron, police…)" value="${esc(ui.vieQ || '')}">
       ${q ? `<div class="vie-found" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">${found.length ? found.map((x) => `<span class="pj">${crest(x.c)} ${esc(nm(x))}</span>`).join(' ') : '<span class="small muted">Aucun PJ ne correspond</span>'}</div>` : ''}
       ${empty.length ? `<p class="small" style="margin:8px 0 0"><b>Pas encore rempli</b> : ${esc(empty.map(nm).join(', '))}</p>` : ''}
-      ${rappel('viemj', `Les joueurs remplissent l’onglet <b>Vie privée</b> de leur fiche. Ici, leurs réponses sont regroupées avec une idée d’accroche pour chacune : « Noter » la met au journal de la campagne, rattachée aux PJ concernés.`, 'Aide')}
+      ${rappel('viemj', `Les joueurs remplissent la page <b>Ma vie privée</b> de leur portail. Ici, leurs réponses sont regroupées avec une idée d’accroche pour chacune : « Noter » la met au journal de la campagne, rattachée aux PJ concernés.`, 'Aide')}
     </section>`, ...camps.map(block), `${bgs.length ? `<section class="card"><h2>Backgrounds</h2>${bgs.map((x) => `<details class="vie-bg"><summary>${crest(x.c)} <b>${esc(nm(x))}</b></summary><p class="small" style="white-space:pre-line">${esc(x.c.vie.bg)}</p></details>`).join('')}</section>` : ''}`], [camps.length > 1 ? 2 : 1]);
 }
 function renderMJTable() {
@@ -2553,7 +2558,7 @@ function infilDialog() {
   const id = table.current?.id; if (!id) return;
   dialog('Inviter un infiltré', `<p class="small muted">Envoie ce lien en privé à <b>un seul</b> joueur. Il créera un personnage de l'autre camp, avec une couverture : sa fiche affichera un faux camp et un faux supérieur, et toi seul verras « Infiltré » dans l'onglet Joueurs. Rien n'apparaît dans les règles de la table.</p>
     ${Object.entries(INFILTRES).map(([n, i]) => `<button class="choice" data-inf="${n}">${icon('copy')}<span><b>${i.faux === 'demon' ? 'Un ange parmi les démons' : 'Un démon parmi les anges'}</b><small>Agent de ${n}${supRapide(R.supByName(n)) ? '' : ' (Bible à Dudule, sur mesure seulement)'} · copier son lien</small></span></button>`).join('')}
-    <p class="small muted">Un personnage de Mathias ou de Zanag déjà créé peut aussi prendre une couverture depuis son Carnet.</p><div id="inf-out"></div>`, '<button class="btn" data-dact="close">Fermer</button>');
+    <p class="small muted">Un personnage de Mathias ou de Zanag déjà créé peut aussi prendre une couverture depuis sa page « Ma hiérarchie ».</p><div id="inf-out"></div>`, '<button class="btn" data-dact="close">Fermer</button>');
   dlg.querySelectorAll('[data-inf]').forEach((b) => { b.onclick = async () => {
     const url = tableLink(id, b.dataset.inf);
     try { await navigator.clipboard.writeText(url); toast(`Lien secret copié (agent de ${b.dataset.inf})`); }
@@ -2609,7 +2614,7 @@ function renderMJCard(x) {
       ${open.length ? open.map((b) => `<span class="pill" style="background:${b.g === 'BL' ? '#8a7a3a' : b.g === 'BG' ? '#b0601c' : b.g === 'BF' ? 'var(--red)' : '#000'}">${b.g}${b.note ? ' · ' + esc(b.note) : ''}</span>`).join('') + `<span class="pill light">malus <b>${malus}</b></span>` : '<span class="pill light">aucune blessure ouverte</span>'}
     </div>
     <div class="annexes">
-      ${pill('Défense', L(R.talentLevel(c, 'Défense')), 'tal', 'Défense')}${pill('Pe', L(c.car.pe), 'car', 'pe')}${pill('Vo', L(c.car.vo), 'car', 'vo')}${pill(c.chance ? 'Ch' : 'Foi', L(c.car.foi), 'car', 'foi')}
+      ${pill('Défense', L(R.talentLevel(c, 'Défense')), 'tal', 'Défense')}${pill('Pe', L(c.car.pe), 'car', 'pe')}${pill('Vo', L(c.car.vo), 'car', 'vo')}${pill(R.usesChance(c) ? 'Ch' : 'Foi', L(c.car.foi), 'car', 'foi')}
       <span class="pill light">BL <b>${a.bl}</b> BG <b>${a.bg}</b> BF <b>${a.bf}</b> MS <b>${a.ms}</b></span>
     </div>
     ${c.limitations.length ? `<div class="small" style="margin-top:6px">${c.limitations.map((l) => `<span class="badge ${l.k === 'Blâme' ? 'no' : ''}">${esc(l.k)}</span> ${esc(l.txt)}`).join('<br>')}</div>` : ''}
@@ -2686,7 +2691,7 @@ function renderMJFiche(x) {
       <button class="btn sm pri" data-act="mj-attack" data-id="${esc(x.id)}" data-v="${esc(w.n)}">Attaquer</button></div>`).join('') : ''}
     ${c.armures.length ? `<div class="small" style="margin-top:6px">Protections : ${esc(c.armures.map((p) => `${p.n} ${p.p}${p.portee === false ? ' (rangée)' : ''}`).join(', '))}</div>` : ''}
   </section>`, `
-  ${renderServants(c, x.id)}${c.limitations.length || c.possessions || c.notes || c.magie?.length ? `<section class="card"><h2>Carnet</h2>
+  ${renderServants(c, x.id)}${c.limitations.length || c.possessions || c.notes || c.magie?.length ? `<section class="card"><h2>Dossier</h2>
     ${c.limitations.map((l) => `<div><span class="badge ${l.k === 'Blâme' ? 'no' : ''}">${esc(l.k)}</span> ${esc(l.txt)}</div>`).join('')}
     ${c.magie?.length ? `<h3>Objets magiques</h3><p class="small">${c.magie.map((o) => `${esc(o.n)}${o.rel === 'perle' ? ` (${o.pp} PP)` : ''}${o.porte ? ' · porté' : ''}`).join('<br>')}</p>` : ''}
     ${c.possessions ? `<h3>Possessions</h3><p class="small" style="white-space:pre-line">${esc(c.possessions)}</p>` : ''}
@@ -3572,7 +3577,7 @@ function renderUnit(sc, u) {
     ${st.pp ? `<div class="tracker" style="margin-top:6px"><span class="lab">PP</span>${bar(u.pp, st.pp)}<span class="stepper"><button data-act="lv-pp" ${at('data-v="-1"')}>–</button><button data-act="lv-pp" ${at('data-v="1"')}>+</button></span></div>` : ''}
     <div class="annexes">
       ${n.armes.map((w, i) => `<button class="btn sm pri" data-act="lv-attack" ${at(`data-i="${i}"`)}>${icon('sword')} ${esc(w.n)} ${L(w.att)}</button>`).join('')}
-      ${pill('Défense', n.def, 'def', '')}${pill('Vo', n.car.vo, 'car', 'vo')}${pill('Pe', n.car.pe, 'car', 'pe')}${pill(c.chance ? 'Ch' : 'Foi', n.car.foi, 'car', 'foi')}
+      ${pill('Défense', n.def, 'def', '')}${pill('Vo', n.car.vo, 'car', 'vo')}${pill('Pe', n.car.pe, 'car', 'pe')}${pill(R.usesChance(c) ? 'Ch' : 'Foi', n.car.foi, 'car', 'foi')}
     </div>
     <div class="annexes"><span class="pill light">BL <b>${st.bl}</b> BG <b>${st.bg}</b> BF <b>${st.bf}</b> MS <b>${st.ms}</b></span>${+n.prot ? `<span class="pill light">Prot. <b>${n.prot}</b></span>` : ''}
       ${malus ? `<span class="pill" style="background:var(--red)">malus <b>${malus}</b></span>` : ''}</div>
@@ -3605,7 +3610,7 @@ function lvHit(s, sc, u, n, save = () => scen.save(s)) {
       u.bl.push({ g, ouverte: true, note });
       u.pf -= R.BLESSURES[g].pf;
       const c = npcChar(n);
-      if (g === 'MS') toast(R.typeOf(c).camp === 'neutre' && c.chance ? `${u.label} : mort subite, il meurt…` : `${u.label} : mort subite ! Test standard de Force pour survivre`);
+      if (g === 'MS') toast(R.typeOf(c).camp === 'neutre' && R.usesChance(c) ? `${u.label} : mort subite, il meurt…` : `${u.label} : mort subite ! Test standard de Force pour survivre`);
       else if (u.pf <= 0) toast(`${u.label} : plus de PF, hors de combat`);
       else toast(`${u.label} : ${R.BLESSURES[g].n}, –${R.BLESSURES[g].pf} PF`);
       if (u.pf <= 0 || g === 'MS') u.out = true;
@@ -3898,6 +3903,7 @@ async function mjAction(act, b) {
   const key = b.dataset.key;
   try {
     if (act.startsWith('mj-adm-')) return await admMJ(act, b);
+    if (act.startsWith('mj-chat-')) return await mjChatAct(act, b);
     switch (act) {
       case 'mj-enter': return enterMJ();
       case 'mj-alea-kind': ui.aleaKind = b.dataset.v; return render();
@@ -3994,7 +4000,7 @@ async function tableAction(act, b, c) {
 table.onChange(() => {
   if (ui.screen !== 'mj' || dlg.open) return;
   const a = document.activeElement;
-  if (a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT') && $app.contains(a)) { renderLater = true; return; } // ne pas interrompre une saisie
+  if (a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT') && $app.contains(a)) { renderLater = true; chatPatch(); return; } // ne pas interrompre une saisie
   render();
 });
 
@@ -4011,12 +4017,12 @@ function jWatch(id) {
   store.connectedUser().then((u) => {
     if (jw.id !== id) return;
     if (!u) { jw.err = 'Non connecté'; jRefresh(); return; }
-    jw.stop = cloud.watchTable(id, (t) => { if (jw.id !== id) return; jw.state = t.state; jw.err = ''; const k = JSON.stringify(t.state.adm || null); if (k !== jw.adm) { jw.adm = k; admReceive(); if (ui.tab === 'carnet') jRefresh(); } if (ui.tab === 'journal') jRefresh(); }, (e) => { jw.err = errText(e); jRefresh(); });
+    jw.stop = cloud.watchTable(id, (t) => { if (jw.id !== id) return; jw.state = t.state; jw.err = ''; const k = JSON.stringify(t.state.adm || null); if (k !== jw.adm) { jw.adm = k; admReceive(); chatPing(); if (ui.tab === 'carnet') jRefresh(); } if (ui.tab === 'journal') jRefresh(); }, (e) => { jw.err = errText(e); jRefresh(); });
   }).catch((e) => { jw.err = errText(e); jRefresh(); });
 }
 function jRefresh() {
   if (ui.screen !== 'perso' || !['journal', 'carnet'].includes(ui.tab)) return;
-  if (dlg.open || typingIn($app)) { renderLater = true; return; }
+  if (dlg.open || typingIn($app)) { renderLater = true; chatPatch(); return; }
   render();
 }
 function renderIfLater() {
@@ -4644,7 +4650,7 @@ function admReceive() {
   }
   if (ui.screen !== 'perso') return;
   if (mine.length && !dlg.open) admMsgDialog(mine);
-  else if (mine.length) toast('✉ Message de l’administration (Carnet)');
+  else if (mine.length) toast('✉ Message de l’administration (page Mes demandes)');
   if (typingIn($app)) renderLater = true; else render();
 }
 const admMsg = (m) => `<div class="adm-msg ${m.ok === false || m.kind === 'sanction' || /Catastrophe|Échec/.test(m.verdict || '') ? 'no' : ''}"><div><b>${esc(m.titre)}</b>${m.verdict ? ` : <b>${esc(m.verdict)}</b>` : m.kind === 'reponse' ? ` <span class="badge ${m.ok ? 'ok' : 'no'}">${m.ok ? 'Acceptée' : 'Refusée'}</span>` : ''} <small>${esc(jj(m.day))}</small></div>
@@ -4652,7 +4658,7 @@ const admMsg = (m) => `<div class="adm-msg ${m.ok === false || m.kind === 'sanct
 function admMsgDialog(l) {
   dialog('Message de l’administration', l.map(admMsg).join(''), '<button class="btn pri" data-dact="close">Fermer</button>');
 }
-// Carte du Carnet : remplace le compteur de PA quand le MJ tient l'administration
+// Page « Mes demandes » : remplace le compteur de PA quand le MJ tient l'administration
 function renderAdmCard(c) {
   const st = admSt(c); const r = st && ADM.openReq(jw.state, c.id); const a = c.adm; const log = a.log || [];
   return `<section class="card">
@@ -4766,12 +4772,172 @@ async function admPlayer(act, b, c) {
   }
 }
 
+// ---- Messagerie avec la hiérarchie (livre de base p. 92-93, messages.js) ----
+// Fils du joueur. Sous couverture, celui du vrai supérieur est caché, comme le reste
+const chatWhos = (c) => [...new Set(['contact', vue(c).superieur, ...MSG.whos(jw.state, c.id), ui.chatNewWho].filter((w) => w && !(couvert(c) && w === c.superieur)))];
+const chatNew = (c) => (admSt(c) ? chatWhos(c).reduce((n, w) => n + MSG.unread(jw.state, c.id, w, 'mj', c.adm.chatVu).length, 0) : 0);
+const chatNom = (c, w) => (w === 'contact' ? 'Mon contact' : w);
+const chatCur = (c) => { const l = chatWhos(c); return l.includes(ui.chatWho) ? ui.chatWho : l.find((w) => MSG.unread(jw.state, c.id, w, 'mj', c.adm?.chatVu).length) || 'contact'; };
+const bub = (m, me, qui, more = '') => `<div class="bub ${me ? 'me' : ''}"><div class="bub-t">${esc(m.txt)}</div><small>${esc([qui, jj(m.day), m.via && MSG.VIA[m.via].n.toLowerCase()].filter(Boolean).join(' · '))}</small>${more}</div>`;
+const chatTabs = (c, w) => `<div class="chat-w" role="group" aria-label="Correspondants">${chatWhos(c).map((x) => { const n = MSG.unread(jw.state, c.id, x, 'mj', c.adm.chatVu).length; return `<button class="${x === w ? 'on' : ''}" aria-pressed="${x === w}" data-act="chat-who" data-v="${esc(x)}">${esc(chatNom(c, x))}${n && x !== w ? ` <b class="chat-n">${n}</b>` : ''}</button>`; }).join('')}<button data-act="chat-new">${icon('plus')} Autre supérieur</button></div>`;
+function chatLog(c) {
+  const w = chatCur(c); const l = MSG.thread(jw.state, c.id, w);
+  return l.map((m) => bub(m, m.from === 'pj', m.from === 'pj' ? '' : chatNom(c, w))).join('')
+    || `<p class="chat-vide">${w === 'contact' ? 'Votre contact transmet les ordres de mission et reçoit les rapports. Écrivez-lui ici.' : `Aucun échange avec ${esc(w)}. Les messages importants passent par la voie hiérarchique, sans accusé de réception.`}</p>`;
+}
+const CHAT_REGLE = `<p>D'habitude, tu parles à ton <b>contact</b> deux fois par mission : à l'ordre de mission, puis au rapport.</p>
+  <p>Pour prévenir un <b>supérieur</b> en cours de route, choisis un moyen. Son facteur de communication donne les chances, et le MJ lance les dés en secret.</p>
+  <ul><li><b>Par ton contact</b> : Difficile.</li><li><b>Lors d'une invocation réussie</b> : automatique pour ton supérieur, Facile pour un autre.</li><li><b>Téléphone arabe</b>, par un haut gradé que tu connais sur terre : Très difficile, avec le plus de fuites. C'est le seul moyen d'écrire à l'autre camp (en général Incroyable).</li><li><b>Notre-Dame</b>, pour les anges : Difficile, +2 colonnes. L'autre camp peut écouter le téléphone, pas une visite.</li></ul>
+  <p>Une information capitale, liée au domaine du supérieur ou au Grand Jeu passe mieux, une broutille passe mal. Ton grade et ta note comptent aussi.</p>
+  <p>Le message arrive en quelques heures, jours, semaines ou mois… ou se perd. Il peut aussi tomber dans d'autres mains.</p>`;
+function renderChat(c) {
+  const st = admSt(c); const h = `<h2>Ma messagerie ${st?.day ? `<span class="tag">${esc(jj(st.day))}</span>` : ''}</h2>`;
+  if (!admOn(c)) return `<section class="card">${h}<p>Le service ouvre quand ton personnage est à une table dont le MJ a activé l'administration.</p>${rappel('chat', CHAT_REGLE)}</section>`;
+  if (!st) return `<section class="card">${h}<p class="muted">${esc(jw.err ? 'Table injoignable : ' + jw.err : 'Connexion à la table…')}</p></section>`;
+  const w = chatCur(c); const sup = w === 'contact' ? null : R.supByName(w); const v = vue(c); const camp = R.typeOf(v).camp;
+  const vl = sup ? MSG.vias(camp, sup) : []; const via = vl.includes(ui.chatVia) ? ui.chatVia : vl[0];
+  return `<section class="card">${h}
+    <div class="chat"><div id="chat-tabs">${chatTabs(c, w)}</div>
+    <div class="chat-l" id="chat-log" tabindex="0" aria-live="polite" aria-label="Conversation avec ${esc(chatNom(c, w))}">${chatLog(c)}</div>
+    <div class="chat-f">${sup ? `<div class="field"><label for="chat-via">Moyen d'envoi</label><select id="chat-via">${vl.map((k) => `<option value="${k}" ${k === via ? 'selected' : ''}>${MSG.VIA[k].n} (${k === 'invocation' && w === v.superieur ? 'automatique' : R.DIFFICULTES.find((d) => d.k === MSG.difOf(k, camp, v.superieur, sup)).n.replace(' (standard)', '').toLowerCase()})</option>`).join('')}</select></div>` : ''}
+      <div class="chat-s"><textarea id="chat-txt" rows="2" maxlength="${MSG.LEN}" aria-label="Votre message" placeholder="${sup ? `Information pour ${esc(w)}…` : 'Message à votre contact…'}">${esc(ui.chatDraft || '')}</textarea><button class="btn pri" data-act="chat-send">${icon('send')} Envoyer</button></div></div></div>
+    ${rappel('chat', CHAT_REGLE)}
+  </section>`;
+}
+// Après chaque affichage : la conversation est au dernier message, et marquée comme lue
+function chatEnd() {
+  const el = document.getElementById('chat-log'); if (!el) return;
+  el.scrollTop = el.scrollHeight;
+  if (ui.screen === 'mj') {
+    const x = mjChatX(); const w = mjChatW(x); const st = table.current?.state;
+    if (x && table.reg) { ui.mjChat = x.id; ui.mjChatWho = w; } // le fil affiché reste ouvert une fois lu
+    const last = x && MSG.lastId(st, x.id, w, 'pj');
+    if (last && table.reg && table.reg.vu?.[x.id]?.[w] !== last && ui.chatMark !== last) { ui.chatMark = last; table.adm((s, reg) => ADM.run(s, reg, MSG.seen(x.id, w))).catch(() => { ui.chatMark = null; }); }
+    return;
+  }
+  const c = C(); if (!c?.adm || !admSt(c)) return;
+  const w = chatCur(c); const last = MSG.lastId(jw.state, c.id, w, 'mj'); ui.chatWho = w;
+  if (last && c.adm.chatVu?.[w] !== last) { (c.adm.chatVu ||= {})[w] = last; commit(false); }
+}
+// Message reçu pendant qu'on écrit : seuls la conversation et ses onglets sont redessinés
+function chatPatch() {
+  const el = document.getElementById('chat-log'); if (!el) return;
+  const tabs = document.getElementById('chat-tabs'); const mj = ui.screen === 'mj'; const x = mj ? mjChatX() : C(); if (!x || (!mj && !admSt(x))) return;
+  el.innerHTML = mj ? mjChatLog(x) : chatLog(x);
+  chatEnd();
+  tabs.innerHTML = mj ? mjChatTabs(x, mjChatW(x)) : chatTabs(x, chatCur(x));
+}
+function chatPing() {
+  const c = C(); if (ui.screen !== 'perso' || !c?.adm || !admOn(c) || !admSt(c)) return;
+  const l = MSG.whos(jw.state, c.id).flatMap((w) => MSG.unread(jw.state, c.id, w, 'mj', c.adm.chatVu)); const id = l.map((m) => m.id).join();
+  if (!l.length || id === ui.chatPing) return;
+  ui.chatPing = id;
+  if (!document.getElementById('chat-log')) toast('✉ Vous avez un message ! (Ma messagerie)');
+}
+async function chatSend(b) {
+  const ta = document.getElementById('chat-txt'); const txt = ta?.value.trim(); if (!txt) return toast('Écris ton message');
+  const via = document.getElementById('chat-via')?.value; b.disabled = true;
+  try {
+    if (ui.screen === 'mj') {
+      const x = mjChatX(); const w = mjChatW(x); const all = document.getElementById('chat-all')?.checked;
+      await table.adm((st, reg) => ADM.run(st, reg, MSG.say(all ? admChars().map((y) => y.id) : [x.id], w, txt)));
+      if (all) toast('Message envoyé à toute l’équipe');
+    } else { const c = C(); const w = chatCur(c); await cloud.updateTable(c.table, (st) => { MSG.add(st, c.id, { from: 'pj', who: w, via, txt }); }); }
+    ui.chatDraft = ''; const t = document.getElementById('chat-txt'); if (t) t.value = '';
+    chatPatch();
+  } catch (e) { toast(errText(e)); } finally { b.disabled = false; const n = document.querySelector('[data-act="chat-send"]'); if (n) n.disabled = false; }
+}
+const supPick = (camp, fn) => chooseList('Écrire à…', [...R.SUPERIEURS].sort((a, b) => (b.camp === camp) - (a.camp === camp) || a.n.localeCompare(b.n, 'fr')).map((s) => ({ s, label: s.n, sub: s.titre })), ({ s }) => fn(s.n));
+function chatAct(act, b) {
+  if (act === 'chat-send') return chatSend(b);
+  if (act === 'chat-who') { ui.chatWho = b.dataset.v; ui.chatDraft = ''; return render(); }
+  if (act === 'chat-new') { const c = C(); return supPick(R.typeOf(vue(c)).camp, (n) => { if (couvert(c) && n === c.superieur) return toast('Lève d’abord ta couverture'); ui.chatNewWho = ui.chatWho = n; ui.chatDraft = ''; render(); }); }
+}
+// Côté MJ : il tient le contact et tous les supérieurs
+const mjChatX = () => { const l = admChars(); return l.find((x) => x.id === ui.mjChat) || l.find((x) => mjChatN(x)) || l[0]; };
+const mjChatWhos = (x) => [...new Set(['contact', x.c.superieur, ...MSG.whos(table.current.state, x.id), ui.mjChatNew === x.id && ui.mjChatWho].filter(Boolean))];
+const mjChatN = (x) => (table.reg ? mjChatWhos(x).reduce((n, w) => n + MSG.attente(x.c, table.current.state, table.reg, w), 0) : 0);
+const mjChatW = (x) => { if (!x) return ''; const l = mjChatWhos(x); return l.includes(ui.mjChatWho) ? ui.mjChatWho : l.find((w) => MSG.attente(x.c, table.current.state, table.reg, w)) || 'contact'; };
+function mjChatLog(x) {
+  const st = table.current.state; const reg = table.reg; const w = mjChatW(x);
+  return MSG.thread(st, x.id, w).map((m) => {
+    if (m.from === 'mj') return bub(m, true, w === 'contact' ? 'Contact' : w);
+    const e = MSG.etat(m, x.c, st, reg); const r = reg?.msg?.[m.id]; const id = `data-id="${esc(m.id)}"`;
+    return bub(m, false, x.c.nom || 'Sans nom', e === 'libre' ? '' : `<div class="bub-x">${e === 'atraiter' ? `<button class="btn sm pri" data-act="mj-chat-go" ${id}>${icon('die')} Transmettre</button>`
+      : `<span class="badge ${e === 'perdu' ? 'no' : e === 'route' ? '' : 'ok'}">${{ perdu: 'Perdu', route: `Arrive le ${esc(jj(r.due))}`, arrive: 'Arrivé : à toi de répondre', classe: 'Arrivé' }[e]}</span>${e === 'arrive' ? ` <button class="btn sm" data-act="mj-chat-file" ${id}>${icon('check')} Sans réponse</button>` : ''} <button class="btn sm ghost" data-act="mj-chat-go" ${id}>${icon('edit')} Revoir</button>`}
+      ${(r?.fuites || []).map((f) => `<div class="small">Intercepté par <b>${esc(f.sup)}</b> (${MSG.FUITE[f.k]})</div>`).join('')}</div>`);
+  }).join('') || '<p class="chat-vide">Aucun échange. Tu peux écrire le premier : ordre de mission, convocation, menace…</p>';
+}
+function mjChatTabs(x, w) {
+  const nb = (n) => (n ? ` <b class="chat-n">${n}</b>` : ''); const l = admChars();
+  return `${l.length > 1 ? `<div class="chat-w" role="group" aria-label="Personnages">${l.map((y) => `<button class="${y.id === x.id ? 'on' : ''}" aria-pressed="${y.id === x.id}" data-act="mj-chat-pj" data-id="${esc(y.id)}">${esc(y.c.nom || 'Sans nom')}${nb(mjChatN(y))}</button>`).join('')}</div>` : ''}
+    <div class="chat-w who" role="group" aria-label="Tu écris au nom de">${mjChatWhos(x).map((y) => `<button class="${y === w ? 'on' : ''}" aria-pressed="${y === w}" data-act="mj-chat-who" data-v="${esc(y)}">${y === 'contact' ? 'Contact' : esc(y)}${nb(MSG.attente(x.c, table.current.state, table.reg, y))}</button>`).join('')}<button data-act="mj-chat-new">${icon('plus')} Autre supérieur</button></div>`;
+}
+function mjChatCard() {
+  const x = mjChatX(); if (!x) return '';
+  const w = mjChatW(x); const l = admChars();
+  return `<section class="card"><h2>Messagerie</h2><div class="chat">
+    <div id="chat-tabs">${mjChatTabs(x, w)}</div>
+    <div class="chat-l" id="chat-log" tabindex="0" aria-live="polite" aria-label="Conversation">${mjChatLog(x)}</div>
+    <div class="chat-f"><div class="chat-s"><textarea id="chat-txt" rows="2" maxlength="${MSG.LEN}" aria-label="Message à ${esc(x.c.nom || 'ce personnage')}" placeholder="${w === 'contact' ? 'Le contact écrit' : esc(w) + ' écrit'} à ${esc(x.c.nom || 'ce personnage')}…">${esc(ui.chatDraft || '')}</textarea><button class="btn pri" data-act="chat-send">${icon('send')} Envoyer</button></div>
+      ${w === 'contact' && l.length > 1 ? '<label class="chk"><input type="checkbox" id="chat-all"> À toute l’équipe (ordre de mission)</label>' : ''}</div></div>
+    ${rappel('chatmj', '<p>Le joueur ne sait jamais si son message à un supérieur est arrivé. « Transmettre » applique la table du livre (p. 92-93) : test du facteur de communication, délai, puis fuites. Les PA de ton registre comptent.</p><p>Un message arrivé à sa date attend ta réponse, au nom du supérieur. Un supérieur qui a intercepté le message peut écrire aussi : « Autre supérieur ».</p><p>Les 40 derniers messages de chaque personnage sont gardés.</p>')}
+  </section>`;
+}
+// Sort d'un message : réglages du livre, jet, puis le MJ garde ou corrige
+function mjTransmit(x, m) {
+  const st = table.current.state; const sup = R.supByName(m.who); const camp = R.typeOf(x.c).camp; const day = st.adm.day; const old = table.reg.msg?.[m.id];
+  const s = { via: m.via || 'contact', info: 0, dom: false, jeu: false, rel: '', infl: [], res: old ? { ...old } : null, ...(old?.o || {}) };
+  s.dif ||= MSG.difOf(s.via, camp, x.c.superieur, sup); s.pa = ADM.paOf(table.reg, x.id, x.c);
+  const opt = (l, v) => l.map(([k, n]) => `<option value="${esc(k)}" ${String(k) === String(v) ? 'selected' : ''}>${esc(n)}</option>`).join('');
+  const draw = () => {
+    const t = MSG.test(x.c, m.who, s); const r = s.res;
+    dialog(`Message pour ${esc(m.who)}`, `<div class="adm-msg"><b>${esc(x.c.nom || 'Sans nom')}</b> <small>${esc(MSG.VIA[s.via].n.toLowerCase())}</small><div class="adm-txt">${esc(m.txt)}</div></div>
+      <div class="grid g2"><div class="field"><label for="mt-info">Information</label><select id="mt-info">${opt([[-4, 'Triviale (-4)'], [0, 'Ordinaire'], [2, 'Capitale (+2)']], s.info)}</select></div>
+        <div class="field"><label for="mt-dif">Difficulté</label><select id="mt-dif">${opt(R.DIFFICULTES.filter((d) => d.s != null).map((d) => [d.k, d.n]), s.dif)}</select></div></div>
+      <label class="chk"><input type="checkbox" id="mt-dom" ${s.dom ? 'checked' : ''}> Liée au domaine de ${esc(m.who)} (+2)</label><label class="chk"><input type="checkbox" id="mt-jeu" ${s.jeu ? 'checked' : ''}> Liée au Grand Jeu (+2)</label>
+      ${s.via === 'invocation' ? `<div class="field"><label for="mt-rel">${esc(x.c.superieur)}, pour ${esc(m.who)}, est</label><select id="mt-rel">${opt([['', 'Ni allié ni ennemi'], ['allie', 'Un allié (aucune fuite)'], ['ennemi', 'Un ennemi (il sait tout)']], s.rel)}</select></div>` : ''}
+      ${s.infl.map((f, i) => `<div class="trow"><div class="tn">${esc(f.n)} ${f.s > 0 ? 'accélère' : 'bloque'} le message</div><button class="btn sm" data-mt="del" data-i="${i}">Retirer</button></div>`).join('')}
+      <div class="row" style="margin-top:8px"><button class="btn sm" data-mt="moins">${icon('x')} Un supérieur bloque</button><button class="btn sm" data-mt="plus">${icon('plus')} Un supérieur accélère</button></div>
+      <p class="small muted">Facteur de communication ${t.com}. ${t.parts.map(([n, v]) => `${esc(n)} ${sgn(v)}`).join(', ')}. Seuil : <b>${t.seuil ?? 'impossible'}</b></p>
+      ${r ? `<div class="adm-msg ${r.ok ? '' : 'no'}">${r.dice ? `Dés : ${r.dice.join(' ')}. ` : ''}<b>${r.ok ? `Le message arrive${r.delai ? ` en ${esc(r.delai)}` : ''}` : 'Le message est perdu'}</b>${r.fuites.map((f) => `<div class="small">Intercepté par <b>${esc(f.sup)}</b> (${MSG.FUITE[f.k]})</div>`).join('') || '<div class="small">Aucune fuite</div>'}</div>
+        <div class="grid g2"><div class="field"><label for="mt-ok">Ta décision</label><select id="mt-ok">${opt([['1', 'Il arrive'], ['', 'Il est perdu']], r.ok ? '1' : '')}</select></div>${r.ok ? `<div class="field"><label for="mt-due">Date d'arrivée</label><input type="date" id="mt-due" value="${esc(r.due || day)}"></div>` : ''}</div>` : ''}`,
+    `<button class="btn ${r ? '' : 'pri'}" data-mt="roll">${icon('die')} ${r ? 'Relancer' : 'Lancer les dés'}</button>${r ? '<button class="btn pri" data-mt="ok">Enregistrer</button>' : ''}`);
+    const on = (id, fn) => { const el = dlg.querySelector(id); if (el) el.onchange = () => { fn(el); draw(); }; };
+    on('#mt-info', (e) => { s.info = +e.value; }); on('#mt-dif', (e) => { s.dif = e.value; }); on('#mt-dom', (e) => { s.dom = e.checked; }); on('#mt-jeu', (e) => { s.jeu = e.checked; }); on('#mt-rel', (e) => { s.rel = e.value; });
+    on('#mt-ok', (e) => { s.res.ok = !!e.value; s.res.due = e.value ? s.res.due || day : null; s.res.delai = ''; }); on('#mt-due', (e) => { s.res.due = e.value || day; s.res.delai = ''; });
+    dlg.querySelectorAll('[data-mt]').forEach((b) => { b.onclick = async () => {
+      const k = b.dataset.mt;
+      if (k === 'del') { s.infl.splice(+b.dataset.i, 1); return draw(); }
+      if (k === 'roll') { s.res = MSG.transmit(x.c, m, s, day); return draw(); }
+      if (k === 'ok') {
+        const { via, dif, info, dom, jeu, rel, infl } = s; b.disabled = true;
+        try { await admRun(MSG.fate(m.id, { ...s.res, done: false, o: { via, dif, info, dom, jeu, rel, infl } })); closeDlg(); render(); toast(s.res.ok ? `Arrivée le ${jj(s.res.due)}` : 'Message perdu : le joueur n’en sait rien'); } catch (e) { b.disabled = false; toast(errText(e)); }
+        return;
+      }
+      chooseList(k === 'plus' ? 'Qui accélère le message ?' : 'Qui bloque le message ?', R.SUPERIEURS.filter((y) => (y.camp === sup.camp || ['Mathias', 'Janus', 'Valefor'].includes(y.n)) && y.n !== m.who).map((y) => ({ y, label: y.n, sub: `${y.titre} · communication ${SUP_HIER[y.n]?.com ?? 0}` })), ({ y }) => { s.infl.push({ n: y.n, s: k === 'plus' ? 1 : -1 }); draw(); });
+    }; });
+  };
+  draw();
+}
+function mjChatAct(act, b) {
+  const x = mjChatX(); if (!x) return;
+  const set = (id, w) => { ui.mjChat = id; ui.mjChatWho = w; ui.chatDraft = ''; render(); };
+  switch (act) {
+    case 'mj-chat-pj': return set(b.dataset.id, null);
+    case 'mj-chat-who': return set(x.id, b.dataset.v);
+    case 'mj-chat-new': return supPick(R.typeOf(x.c).camp, (n) => { ui.mjChatNew = x.id; set(x.id, n); });
+    case 'mj-chat-file': return admRun(MSG.file(b.dataset.id));
+    case 'mj-chat-go': { const m = MSG.chat(table.current.state, x.id).find((y) => y.id === b.dataset.id); return m && mjTransmit(x, m); }
+  }
+}
+
 // ---- Côté MJ : onglet « Administration » d'une table ----
 const admChars = () => table.characters().filter((x) => ADM.admType(x.c) && x.c.creation !== 'crea');
 const admReg = (x) => table.reg?.chars?.[x.id] || null;
 const admReqs = () => Object.entries(table.current?.state?.adm?.req || {}).map(([id, r]) => ({ id, ...r })).sort((a, b) => a.at - b.at);
 const admAlerts = () => (table.current?.state?.adm?.on && table.reg ? admChars().flatMap((x) => ADM.alerts(x.c, table.current.state, admReg(x)).map((a) => ({ ...a, x }))) : []);
-const admCount = () => (table.current?.state?.adm?.on ? admReqs().filter((r) => !table.reg?.dec?.[r.id]).length + admAlerts().length : 0);
+const admCount = () => (table.current?.state?.adm?.on ? admReqs().filter((r) => !table.reg?.dec?.[r.id]).length + admAlerts().length + admChars().reduce((n, x) => n + mjChatN(x), 0) : 0);
 const paTxt = (n) => `${n > 0 ? '+' : ''}${n}`;
 async function admRun(op, msg) { const r = await table.adm((st, reg) => ADM.run(st, reg, op)); render(); if (msg) toast(msg); return r; }
 function renderAdm() {
@@ -4779,7 +4945,7 @@ function renderAdm() {
   if (!st.adm?.on) {
     return `<section class="card"><h2>Administration</h2>
       <p style="margin-top:0">Tiens toi-même les points d'administration, comme le demande le livre (p. 93-95) : les joueurs ne voient plus leur total et passent par des <b>demandes</b>.</p>
-      <ul class="small"><li>Les PA déjà gagnés sont repris dans ton registre, que toi seul peux lire.</li><li>Dans leur Carnet, une carte « Administration » remplace le compteur et le mode PA.</li><li>Humains, renégats, psioniques et païens gardent le mode PA habituel.</li></ul>
+      <ul class="small"><li>Les PA déjà gagnés sont repris dans ton registre, que toi seul peux lire.</li><li>Dans leur portail, la page « Mes demandes » remplace le compteur et le mode PA.</li><li>Humains, renégats, psioniques et païens gardent le mode PA habituel.</li></ul>
       <button class="btn pri" data-act="mj-adm-on">${icon('check')} Activer l'administration</button></section>`;
   }
   if (!table.reg) return '<section class="card"><p>Ouverture du registre…</p></section>';
@@ -4801,6 +4967,7 @@ function renderAdm() {
       ${d ? `<div class="small"><span class="badge ${d.ok ? 'ok' : 'no'}">${d.ok ? 'Acceptée' : 'Refusée'}</span> ${d.ok && d.grant?.name ? esc(d.grant.name) + ' · ' : ''}${d.ok ? `${d.cost} PA · ` : ''}part le ${esc(jj(d.due))}</div>` : ''}
       <div class="row" style="margin-top:6px"><button class="btn sm ${d ? '' : 'pri'}" data-act="mj-adm-req" data-id="${esc(r.id)}" ${mjCharById(r.char) ? '' : 'disabled'}>${icon('edit')} ${d ? 'Modifier' : 'Traiter'}</button>${d ? `<button class="btn sm" data-act="mj-adm-send" data-id="${esc(r.id)}">${icon('send')} Envoyer maintenant</button>` : ''}</div></div>`; }).join('') || '<div class="empty">Les demandes des joueurs arrivent ici.</div>'}
   </section>
+  ${mjChatCard()}
   <section class="card"><h2>Registre <span class="tag">secret</span></h2>
     ${list.map((x) => { const r = admReg(x); const pa = ADM.paOf(table.reg, x.id, x.c); const open = ui.open['adm-' + x.id]; const sup = R.supByName(x.c.superieur);
       return `<div class="adm-pj"><div class="trow"><div class="tn"><b>${esc(x.c.nom || 'Sans nom')}</b><br><small>${esc(supLine(x.c))} · invocation ${sgn(R.invocPaMod(pa))}</small></div><span class="pill">PA <b>${pa}</b></span></div>
@@ -4965,6 +5132,7 @@ document.addEventListener('click', async (e) => {
   const act = b.dataset.act; const c = C();
   if (act.startsWith('j-')) return journalAction(act, b);
   if (act.startsWith('adm-')) return admPlayer(act, b, c);
+  if (act.startsWith('chat-')) return chatAct(act, b);
   if (act.startsWith('mj-')) return mjAction(act, b);
   if (act.startsWith('table-')) return tableAction(act, b, c);
   if (act.startsWith('sc-') || act.startsWith('lv-')) return scenAction(act, b);
@@ -5071,7 +5239,7 @@ document.addEventListener('click', async (e) => {
     case 'serv-nb': { const s = c.servants[i]; s.nb = Math.max(0, Math.min(s.max, s.nb + +b.dataset.v)); return commit(); }
     case 'serv-del': if (await confirmDlg('Retirer', `Retirer ${esc(c.servants[i].n)} ?`)) { c.servants.splice(i, 1); commit(); } return;
     case 'portrait-pick': return pickPortrait(!!b.dataset.cam);
-    case 'site': ui.tab = b.dataset.tb; ui.site = b.dataset.v || ''; localStorage.setItem('insmv.tab', ui.tab); render(); return window.scrollTo(0, 0);
+    case 'site': ui.tab = 'carnet'; ui.site = b.dataset.v || ''; localStorage.setItem('insmv.tab', ui.tab); render(); return window.scrollTo(0, 0);
     case 'vie-pick': { c.vie ||= {}; c.vie.q ||= {}; const k = b.dataset.key; c.vie.q[k] = c.vie.q[k] === b.dataset.v ? '' : b.dataset.v; return commit(); }
     case 'portrait-view': return portraitDialog();
     case 'fx-off': if (key === 'Lutte') return talentFx(c, ''); c.effets = (c.effets || []).filter((e) => e.n !== key); return commit();
@@ -5103,7 +5271,7 @@ document.addEventListener('click', async (e) => {
     case 'pow-roll': { const p = c.pouvoirs[i]; return openRoll({ label: p.n, r: p.r, fx: crucifixFx(c, R.powerDef(p.n)) }); }
     case 'toggle': ui.open[key] = !ui.open[key]; return render();
     case 'dom': c.gradeDom[key] = Math.max(0, Math.min(6, (+c.gradeDom[key] || 0) + +b.dataset.v)); return commit();
-    // ---- carnet ----
+    // ---- portail ----
     case 'pa-gain': {
       const n = +document.getElementById('pa-gain').value;
       if (!n) return;
@@ -5229,11 +5397,12 @@ document.addEventListener('submit', (e) => {
 });
 document.addEventListener('focusout', (e) => { if ($app.contains(e.target)) renderIfLater(); });
 
-// Champs de formulaire (carnet)
+// Champs de formulaire (portail)
 document.addEventListener('change', (e) => {
   const el = e.target;
   if (dlg.contains(el)) return;
   if (el.dataset.jf || el.dataset.jt || el.dataset.js || el.dataset.jm) return journalChange(el);
+  if (el.id === 'chat-via') { ui.chatVia = el.value; return; }
   if (el.id === 'mj-note') { table.setNote(el.dataset.key, el.value); return; }
   if (el.id === 'memo-pj' || el.id === 'memo-scen') { ui.memoF[el.id.slice(5)] = el.value; return render(); }
   if (el.id === 'adv-focus') { const c = C(); c.paFocus = el.value; return commit(); }
@@ -5250,13 +5419,19 @@ document.addEventListener('change', (e) => {
   const c = C(); let v = el.value;
   if (el.name.startsWith('identite.')) c.identite[el.name.slice(9)] = v;
   else if (el.name === 'vie.bg') { (c.vie ||= {}).bg = v; return commit(false); }
-  else if (el.name === 'type') { c.type = v; c.tier = 0; c.chance = !!R.TYPES[v].chance; }
+  else if (el.name === 'type') { c.type = v; c.tier = 0; c.chance = !!R.TYPES[v].chance; if (!R.TYPES[v].renegat) delete c.apostat; }
   else if (['tier', 'grade'].includes(el.name)) c[el.name] = +v;
   else if (el.name === 'chance' || el.name === 'apostat') c[el.name] = v === '1';
   else c[el.name] = v;
   commit(['type', 'tier', 'grade', 'superieur', 'chance', 'apostat', 'nom'].includes(el.name));
 });
+// Messagerie : Entrée envoie (au clavier d'ordinateur), Maj + Entrée va à la ligne
+document.addEventListener('keydown', (e) => {
+  if (e.target.id !== 'chat-txt' || e.key !== 'Enter' || e.shiftKey || e.isComposing || canCamera()) return;
+  e.preventDefault(); const b = document.querySelector('[data-act="chat-send"]'); if (b && !b.disabled) chatSend(b);
+});
 document.addEventListener('input', (e) => {
+  if (e.target.id === 'chat-txt') { ui.chatDraft = e.target.value; return; }
   if (e.target.id === 'jr-q') { ui.jSearch = e.target.value; return filterJournal(); }
   if (e.target.id === 'vie-q') {
     ui.vieQ = e.target.value; const pos = e.target.selectionStart; render();
