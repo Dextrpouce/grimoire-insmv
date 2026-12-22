@@ -332,31 +332,38 @@ export const MODIFS_ATTAQUE = [['Défenseur sans défense', 'pas de Défense (+4
 
 // ================= Création rapide : profils =================
 // c : [Fo, Ag, Pe, Vo, Pr, Foi] par variante ; v : noms des variantes avec le camp autorisé
+// alt : [talent secondaire de ts, talent qui peut le remplacer au choix du joueur]
+// desc : une description par variante, dans l'ordre de v (résumées du livre, pages 8 et 11)
 export const PROFILS = [
   { n: 'Baroudeur/Sauvage', v: [['Baroudeur', 'ange'], ['Sauvage', 'demon']], c: [[1, 1, 3, 1, 0, 0], [2, 1, 3, 1, -1, 0]],
     tp: 'Corps à corps +2/+4, Défense +2, Discrétion +2, Fouille +2, Médecine +2/—',
     ts: 'Aisance sociale +2/—, Athlétisme +2, Intimidation —/+2, Langues (2 au choix, généralement anglais et espagnol), Survie +0 (au choix +4, généralement jungle ou montagne)',
-    desc: 'Le baroudeur aime les vrais voyages, à la dure. Le sauvage est un survivant, un prédateur qui asservit la nature.' },
+    desc: ["Un voyageur, un vrai : sac au dos, à pied, loin des circuits touristiques. Il se débrouille en pleine nature, parle plusieurs langues et s'entend facilement avec les inconnus. Il a traversé assez d'endroits dangereux pour savoir se défendre, mais cherche rarement la bagarre.",
+      "Un survivant. La nature et lui se détestent, ce qui ne l'empêche pas de la plier à ses besoins. Là où d'autres se cachent pour tenir, lui chasse : c'est un prédateur."] },
   { n: 'Filou', v: [['Filou', 'both']], c: [[0, 3, 2, 0, 1, 0]],
     tp: 'Défense +4, Discrétion +4, Intrusion +2',
     ts: 'Acrobatie +4, Aisance sociale +2, Athlétisme +2, Savoir criminel +0 (au choix +2, généralement milieu de la pègre)',
-    desc: 'Aime les possessions des autres et les défis envers l\'ordre et les convenances.' },
+    desc: ["Ce qui est aux autres l'attire, et la conquête l'amuse plus que le butin, dont il se lasse vite. Discret, il se glisse là où il n'a rien à faire. Voler n'est qu'un de ses jeux : il aime aussi défier l'ordre et les convenances. Il évite les combats, sauf s'ils font une bonne diversion."] },
   { n: 'Charmeur/Corrupteur', v: [['Charmeur', 'both'], ['Corrupteur', 'demon']], c: [[0, 1, 0, 2, 3, 0], [0, 1, 0, 2, 3, 0]],
     tp: 'Baratin +2/+4, Défense +2, Discussion +2, Séduction +4/+2',
     ts: 'Aisance sociale +4, Intimidation +2, Langues (4 au choix, généralement anglais, italien, espagnol, allemand)',
-    desc: 'Le charmeur aime séduire. Le corrupteur cherche à faire le mal par tous les moyens et à semer la discorde.' },
+    desc: ["Élégant, séduisant ou simplement beau parleur, il obtient ce qu'il veut d'un sourire. La violence n'est pas son terrain : il préfère négocier, trouver un arrangement ou, mieux, ne pas être là quand les coups partent.",
+      "Foncièrement mauvais, il fait le mal par tous les moyens, même quand il n'y gagne rien. Il répand la corruption, se plaît à montrer que le Bien et la vie n'ont aucun sens, et adore monter ses proches les uns contre les autres sans se faire remarquer."] },
   { n: 'Érudit', v: [['Érudit', 'both']], c: [[-1, 0, 0, 3, 0, 2]],
     tp: 'Discussion +2, Médecine +4',
     ts: 'Culture générale +2 (au choix +4, généralement histoire), Langues (grec, latin, hébreu et 1 au choix), Savoir occulte +2 (au choix +4, généralement les anges ou les démons), Science +2 (au choix +4, généralement physique)',
-    desc: 'Aime la connaissance sous toutes ses formes ; doué en sciences, moins en tâches physiques.' },
+    alt: ['Science +2 (au choix +4, généralement physique)', 'Technique +2 (au choix +4, généralement électronique)'], // au choix (page 9)
+    desc: ["Il collectionne le savoir, des grandes sciences aux petits secrets de ses amis comme de ses ennemis. Observateur et logique, à l'aise avec les sciences et l'informatique, il l'est beaucoup moins dès qu'il faut se servir de ses mains ou de ses muscles. Les gens l'intéressent surtout pour ce qu'ils ont à lui apprendre."] },
   { n: 'Martial/Violent', v: [['Martial', 'both'], ['Violent', 'both']], c: [[2, 2, 2, 0, 0, 0], [3, 2, 2, -1, 0, 0]],
     tp: 'Combat +0 (au choix +4, généralement épées ou haches), Tir +0 (au choix +2, généralement armes de poing), Corps à corps +2, Défense +2',
     ts: 'Athlétisme +2/+4, Intimidation +2/+4, Savoir militaire +2/+0 (au choix +4/+2, généralement stratégie/tactique)',
-    desc: 'Le martial est un militaire discipliné. Le violent aime se battre… et ne sait faire que ça.' },
+    desc: ["Un soldat, pour qui la discipline passe avant le combat. Il soigne ses armes autant qu'il s'en sert, s'entraîne sans relâche et obéit aux ordres, en attendant le jour où c'est lui qui les donnera.",
+      "Il vit pour la bagarre, l'adrénaline et la victoire, qu'il en soit rongé, qu'il se trouve des excuses ou qu'il l'assume. Toutes les armes lui vont, avec un faible pour le contact. Hors du combat, il est asocial et à peu près bon à rien."] },
   { n: 'Missionnaire/Inquisiteur', v: [['Missionnaire', 'both'], ['Inquisiteur', 'both']], c: [[0, 0, 0, 1, 2, 3], [0, 0, 0, 2, 1, 3]],
     tp: 'Baratin +2/—, Discussion +4, Enquête +2/+4, Fouille +2',
     ts: 'Aisance sociale +4/+2, Intimidation +2/+4, Savoir d\'espion +0 (au choix +4, généralement renseignement)',
-    desc: 'Le missionnaire veut partager sa foi. L\'inquisiteur combat ceux qui s\'opposent à sa doctrine.' },
+    desc: ["Certain de sa foi, il veut la transmettre. C'est un prêcheur passionné, qui se fait parfois agressif quand on lui résiste.",
+      "Il se sait investi d'une mission sacrée et ne conçoit pas qu'on puisse penser autrement. Il ramène dans le droit chemin ceux qui peuvent encore l'être et combat les autres. Que sa doctrine soit celle du Bien ou du Mal n'y change pas grand-chose."] },
 ];
 
 // Tables de pouvoirs aléatoires (d66) : [min, max, pouvoir, niveau (0 = invariable), PP bonus, options]

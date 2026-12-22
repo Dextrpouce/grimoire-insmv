@@ -209,6 +209,23 @@ dialog::backdrop { background: rgba(0, 0, 0, .7); }
 .choice small { color: var(--on-dark-soft); display: block; margin-top: 2px; }
 .choice img { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; flex: none; }
 .list-h { font-family: var(--font-title); text-transform: uppercase; letter-spacing: .08em; color: var(--on-dark-soft); font-size: 13px; margin: 14px 0 6px; }
+.choice .prof-txt { display: block; margin: 3px 0 5px; font-size: 14.5px; line-height: 1.4; }
+/* Générateur : tiroir d'un supérieur */
+.sup-dr { position: relative; border: 1px solid #2f2f38; border-radius: 12px; background: #0e0e11; margin-bottom: 8px; }
+.sup-dr:hover, .sup-dr:has(details[open]) { border-color: var(--accent-hi); }
+.sup-dr summary { position: relative; padding: 10px 104px 10px 32px; min-height: 52px; }
+.sup-dr summary::before { content: '▸'; position: absolute; left: 12px; top: 11px; color: var(--accent-hi); transition: transform .15s; }
+.sup-dr details[open] > summary::before { transform: rotate(90deg); }
+.sup-dr summary > b { font-family: var(--font-title); font-size: 17px; letter-spacing: .03em; }
+.sup-dr summary small { display: block; margin-top: 2px; color: var(--on-dark-soft); }
+.sup-dr .sup-pick { position: absolute; top: 10px; right: 10px; }
+.sup-in { padding: 10px 12px 12px; border-top: 1px solid #26262e; font-size: 14.5px; line-height: 1.45; }
+.sup-in p { margin: 0 0 6px; }
+.sup-in .sup-txt { font-style: italic; margin-bottom: 10px; }
+.sup-in .sup-regles { white-space: pre-line; margin-bottom: 6px; }
+.sup-in h4 { font-family: var(--font-title); text-transform: uppercase; letter-spacing: .06em; font-size: 13px; color: var(--on-dark-soft); margin: 12px 0 4px; }
+.sup-in ul { margin: 0; padding-left: 18px; }
+.sup-in .sup-end { display: block; width: 100%; margin-top: 12px; }
 .steps { display: flex; gap: 4px; margin-bottom: 10px; }
 .steps span { flex: 1; height: 4px; border-radius: 2px; background: #2b2b33; }
 .steps span.on { background: var(--accent-hi); }

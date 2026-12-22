@@ -921,6 +921,8 @@ function renderCarnet(c) {
 }
 
 // ================= Bibliothèque =================
+// Fiche de règles d'un supérieur : Biblio et tiroirs du générateur
+const supFiche = (s) => `${s.prof ? `<b>Profil</b> : ${esc(s.prof)}\n` : ''}${s.c ? `<b>Caractéristiques</b> : ${R.CARACS.map((k, i) => k.ab + ' ' + (s.c[i] ? sgn(s.c[i]) : '—')).join(', ')}\n` : ''}${s.tp ? `<b>Talents principaux</b> : ${esc(s.tp)}\n<b>Talents secondaires</b> : ${esc(s.ts)}\n` : ''}${s.pw ? `<b>Pouvoirs</b> : ${esc(s.pw)}${s.pp ? ', +' + s.pp + ' PP' : ''}\n` : ''}${s.rec ? `<b>Récupération</b> : ${esc(s.rec)}\n` : ''}${s.promo ? `<b>Promotion</b> : ${esc(s.promo)}\n` : ''}${s.dom ? `<b>Domaines</b> : ${esc(s.dom)}` : ''}`;
 function renderBiblio(c) {
   const tabs = [['pouvoirs', 'Pouvoirs'], ['sup', 'Supérieurs'], ['talents', 'Talents'], ['armes', 'Armes'], ['regles', 'Règles']];
   let body = '';
@@ -938,12 +940,13 @@ function renderBiblio(c) {
           ${open ? `<div class="desc">${esc(p.d || (par ? 'Voir ' + par.n + ' : ' + par.d : ''))}${p.var ? '\n\n' + esc(p.var) : ''}</div>` : ''}</div>`;
       }).join('');
   } else if (ui.biblio === 'sup') {
-    const list = R.SUPERIEURS.filter((s) => !q || norm(s.n + ' ' + s.titre + ' ' + (s.dom || '')).includes(q));
+    const list = R.SUPERIEURS.filter((s) => !q || norm(s.n + ' ' + s.titre + ' ' + (s.dom || '')).includes(q))
+      .sort((a, b) => a.n.localeCompare(b.n, 'fr', { sensitivity: 'base' }));
     body = ['ange', 'demon'].map((camp) => `<h3>${camp === 'ange' ? 'Archanges' : 'Princes-démons'}</h3>` + list.filter((s) => s.camp === camp).map((s) => {
       const open = ui.open['s' + s.n];
       return `<div class="pow"><div class="ph"><div class="pn">${esc(s.n)} <small class="muted">${esc(s.titre)}</small></div>${s.src === 'dudule' ? '<span class="badge">Bible à Dudule</span>' : s.src === 'maison' ? '<span class="badge">Création maison</span>' : ''}<button class="btn sm ghost" data-act="toggle" data-key="s${esc(s.n)}">${open ? '–' : '+'}</button></div>
         ${s.desc ? `<p class="supdesc ${open ? '' : 'clamp'}" data-act="toggle" data-key="s${esc(s.n)}">${esc(s.desc)}</p>` : ''}
-        ${open ? `<div class="desc small">${s.prof ? `<b>Profil</b> : ${esc(s.prof)}\n` : ''}${s.c ? `<b>Caractéristiques</b> : ${R.CARACS.map((k, i) => k.ab + ' ' + (s.c[i] ? sgn(s.c[i]) : '—')).join(', ')}\n` : ''}${s.tp ? `<b>Talents principaux</b> : ${esc(s.tp)}\n<b>Talents secondaires</b> : ${esc(s.ts)}\n` : ''}${s.pw ? `<b>Pouvoirs</b> : ${esc(s.pw)}${s.pp ? ', +' + s.pp + ' PP' : ''}\n` : ''}${s.rec ? `<b>Récupération</b> : ${esc(s.rec)}\n` : ''}${s.promo ? `<b>Promotion</b> : ${esc(s.promo)}\n` : ''}${s.dom ? `<b>Domaines</b> : ${esc(s.dom)}` : ''}</div>` : ''}</div>`;
+        ${open ? `<div class="desc small">${supFiche(s)}</div>` : ''}</div>`;
     }).join('')).join('');
   } else if (ui.biblio === 'talents') {
     body = ['p', 's', 'e', 'psi'].map((cat) => `<h3>${{ p: 'Principaux', s: 'Secondaires', e: 'Exotiques', psi: 'Psioniques' }[cat]}</h3>` + R.TALENTS.filter((t) => t.cat === cat && (!q || norm(t.n).includes(q))).map((t) =>
@@ -1394,6 +1397,29 @@ const TYPE_DESC = {
   renegat_a: 'Ange qui a quitté sa hiérarchie. 100 à 120 PA.', renegat_d: 'Démon qui a quitté sa hiérarchie. 80 à 120 PA.',
   fee: 'Lutin, elfe, nymphe… réfugié de Faërie. 40 à 120 PA.', monstre: 'Fantôme, expérience ratée, créature mythologique. 60 à 120 PA.',
 };
+// Choix du supérieur : un tiroir par supérieur (toute sa fiche, lisible sans avoir de personnage) et un bouton « Choisir »
+const SUP_AIDE = '<p class="small muted">Touche un nom pour ouvrir ou fermer sa fiche complète.</p>';
+function supDrawer(s, act) {
+  const h = SUP_HIER[s.n] || {};
+  const pick = (label, cls) => `<button class="btn sm pri ${cls}" data-g="${act}" data-v="${esc(s.n)}" aria-label="Choisir ${esc(s.n)}">${label}</button>`;
+  const line = (k, v) => (v ? `<p><b>${k}</b> : ${v}</p>` : '');
+  const pows = (s.pw || '').split(',').map((x) => x.trim()).filter(Boolean).map((x) => {
+    const d = R.powerDef(x.replace(/\s*\d+$/, '')); const sum = d?.s || (d?.parent && R.powerDef(d.parent)?.s);
+    return sum ? `<li><b>${esc(x)}</b> : ${esc(sum)}</li>` : '';
+  }).join('');
+  return `<div class="sup-dr"><details><summary><b>${esc(s.n)}</b>${s.src === 'dudule' ? ' <span class="badge">Dudule</span>' : s.src === 'maison' ? ' <span class="badge">Maison</span>' : ''}
+      <small>${esc(s.titre)}${s.prof ? ' · profil : ' + esc(s.prof) : ''}</small>${s.pw ? `<small>Pouvoirs : ${esc(s.pw)}</small>` : ''}</summary>
+    <div class="sup-in">${s.desc ? `<p class="sup-txt">${esc(s.desc)}</p>` : ''}
+      <div class="sup-regles">${supFiche(s)}</div>
+      ${s.avantage ? `<p>${esc(s.avantage)}</p>` : ''}${line('Talent exotique compté comme secondaire', esc((s.exo || []).join(', ')))}
+      ${pows ? `<h4>Ses pouvoirs en bref</h4><ul>${pows}</ul>` : ''}
+      ${h.grades || h.inv || h.com != null || h.intervention || h.blames ? '<h4>Hiérarchie</h4>' : ''}
+      ${line('Titres de grade', (h.grades || []).map((x, i) => `${i + 1}. ${esc(x)}`).join(' · '))}
+      ${line('Invocation', esc(h.inv || ''))}${line('Communication', h.com != null ? esc(String(h.com)) : '')}
+      ${line('Quand on l\'invoque', esc(h.intervention || ''))}
+      ${line('Blâmes (d6)', h.blames ? blameGroups(h.blames).map(([a, b, txt]) => `${a === b ? a : a + '-' + b}. ${esc(txt || '—')}`).join(' · ') : '')}
+      ${pick('Choisir ' + esc(s.n), 'sup-end')}</div></details>${pick('Choisir', 'sup-pick')}</div>`;
+}
 // table : code d'une table de jeu à rejoindre une fois le personnage créé (« Nouveau personnage dans cette table »)
 function startGenerator(tableId = null) { gen = { step: 'type', table: tableId }; drawGen(); }
 function drawGen() {
@@ -1419,32 +1445,35 @@ function drawGen() {
       <button class="choice" data-g="method" data-v="mesure"><span><b>Création sur mesure</b><small>${R.TYPES[g.type].pa} PA à répartir librement entre caractéristiques, talents, pouvoirs et PP.</small></span></button>`;
   } else if (g.step === 'profil') {
     title = 'Le profil';
-    body = R.PROFILS.map((p, i) => {
-      const vs = p.v.filter(([, camp]) => camp === 'both' || camp === g.camp);
-      return vs.map(([vn]) => `<button class="choice" data-g="profil" data-v="${i}" data-var="${p.v.findIndex((x) => x[0] === vn)}"><span><b>${vn}</b><small>${esc(p.desc)}</small></span></button>`).join('');
-    }).join('');
+    body = R.PROFILS.map((p, i) => p.v.map(([vn, camp], vi) => {
+      if (camp !== 'both' && camp !== g.camp) return '';
+      const car = R.CARACS.map((k, j) => (p.c[vi][j] ? k.ab + ' ' + sgn(p.c[vi][j]) : '')).filter(Boolean).join(', ');
+      const tal = R.parseMods(p.tp, vi).map((m) => [m.t, Math.max(m.g || 0, m.s || 0)]).filter(([, v]) => v > 0).map(([t, v]) => t + ' ' + sgn(v)).join(', ');
+      return `<button class="choice" data-g="profil" data-v="${i}" data-var="${vi}"><span><b>${vn}</b><span class="prof-txt">${esc(p.desc[vi])}</span><small>${esc(car)}<br>${esc(tal)}</small></span></button>`;
+    }).join('')).join('');
   } else if (g.step === 'sup') {
     title = 'Le supérieur';
     const pname = R.PROFILS[g.profil].v[g.variant][0];
     const list = R.SUPERIEURS.filter((s) => s.camp === g.camp && (g.method === 'mesure' || s.src === 'base' || (s.src === 'maison' && s.c)));
     const reco = list.filter((s) => s.prof && norm(s.prof).includes(norm(pname)));
     const reco2 = reco.filter((s) => !/éventuellement/.test(s.prof) || norm(s.prof.split('(')[0]).includes(norm(pname)));
-    const item = (s) => `<button class="choice" data-g="sup" data-v="${esc(s.n)}"><span><b>${esc(s.n)}</b>${s.src === 'maison' ? ' <span class="badge">Maison</span>' : ''}<small>${esc(s.titre)} · profil : ${esc(s.prof || '—')} · pouvoirs : ${esc(s.pw || '—')}</small>${s.desc ? `<small class="clamp">${esc(s.desc)}</small>` : ''}</span></button>`;
-    body = (reco2.length ? `<div class="list-h">Conseillés pour un ${pname}</div>` + reco2.map(item).join('') : '') +
+    const item = (s) => supDrawer(s, 'sup');
+    body = SUP_AIDE + (reco2.length ? `<div class="list-h">Conseillés pour un ${pname}</div>` + reco2.map(item).join('') : '') +
       `<div class="list-h">Tous</div>` + list.filter((s) => !reco2.includes(s)).map(item).join('');
   } else if (g.step === 'supMesure') {
     title = 'Le supérieur';
     const t = R.TYPES[g.type];
     const list = R.SUPERIEURS.filter((s) => s.camp === t.camp);
-    body = `<button class="choice" data-g="supM" data-v=""><span><b>Aucun / plus tard</b></span></button>` + list.map((s) => `<button class="choice" data-g="supM" data-v="${esc(s.n)}"><span><b>${esc(s.n)}</b>${s.src === 'dudule' ? ' <span class="badge">Dudule</span>' : s.src === 'maison' ? ' <span class="badge">Maison</span>' : ''}<small>${esc(s.titre)} · ${esc(s.pw || '')}</small>${s.desc ? `<small class="clamp">${esc(s.desc)}</small>` : ''}</span></button>`).join('');
+    body = SUP_AIDE + `<button class="choice" data-g="supM" data-v=""><span><b>Aucun / plus tard</b></span></button>` + list.map((s) => supDrawer(s, 'supM')).join('');
   } else if (g.step === 'spe') {
     title = 'Spécialités et langues';
     const c = g.c;
-    const fields = [];
+    const fields = []; const alt = R.PROFILS[g.profil].alt;
     for (const [n, t] of Object.entries(c.tal)) if (t.spe !== undefined && t.choix) fields.push(F.text('spe:' + n, `${n} — spécialité au choix`, t.spe));
     c.langues.forEach((l, i) => fields.push(F.text('lang:' + i, `Langue ${i + 1}`, l === 'au choix' ? '' : l, '', 'placeholder="au choix"')));
     c.multi.forEach((m, i) => fields.push(F.text('multi:' + i, m.t, m.label)));
-    body = `<p class="small muted">Les spécialités proposées sont celles « généralement » choisies par les serviteurs ; tu peux les changer. On ne peut avoir qu'une spécialité par talent.</p><div class="grid g2">${fields.join('') || '<p>Rien à préciser.</p>'}</div>`;
+    const altHtml = alt ? `<div class="list-h">Talent au choix de l'${esc(c.profil)}</div>${alt.map((x, i) => { const [m] = R.parseMods(x); return `<button class="choice ${i === (g.alt || 0) ? 'on' : ''}" aria-pressed="${i === (g.alt || 0)}" data-g="alt" data-v="${i}"><span><b>${esc(m.t)}</b><small>${sgn(m.g)}, spécialité ${sgn(m.s)} (généralement ${esc(m.spe)})</small></span></button>`; }).join('')}<div class="list-h">Précisions</div>` : '';
+    body = altHtml + `<p class="small muted">Les spécialités proposées sont celles « généralement » choisies par les serviteurs ; tu peux les changer. On ne peut avoir qu'une spécialité par talent.</p><div class="grid g2">${fields.join('') || '<p>Rien à préciser.</p>'}</div>`;
     foot = `<button class="btn pri" data-g="speOk">Continuer</button>`;
   } else if (g.step === 'pouvoirs') {
     title = 'Les pouvoirs';
@@ -1488,17 +1517,15 @@ function genClick(e) {
   }
   if (a === 'method') { g.method = v; return go(v === 'mesure' ? 'supMesure' : 'profil'); }
   if (a === 'profil') { g.profil = +v; g.variant = +b.dataset.var; return go('sup'); }
-  if (a === 'sup') { g.c = quickCreate(g.type, g.profil, g.variant, v); g.rolls = [null, null]; return go('spe'); }
+  if (a === 'sup') { g.alt = 0; g.c = quickCreate(g.type, g.profil, g.variant, v); g.rolls = [null, null]; return go('spe'); }
   if (a === 'supM') { g.sup = v; g.c = customCreate(g); return go('nom'); }
-  if (a === 'speOk') {
-    const c = g.c;
-    dlg.querySelectorAll('input').forEach((inp) => {
-      const [k, key] = inp.name.split(':');
-      if (k === 'spe') c.tal[key].spe = inp.value.trim() || c.tal[key].spe;
-      if (k === 'lang') c.langues[+key] = inp.value.trim() || 'au choix';
-      if (k === 'multi') c.multi[+key].label = inp.value.trim();
-    });
-    return go('pouvoirs');
+  if (a === 'speOk') { readSpe(g.c); return go('pouvoirs'); }
+  if (a === 'alt') {
+    if (+v === (g.alt || 0)) return;
+    // Le personnage est recalculé avec l'autre talent ; ce qui a déjà été saisi est gardé
+    const swap = R.PROFILS[g.profil].alt.map((x) => R.parseMods(x)[0].t);
+    g.alt = +v; g.c = quickCreate(g.type, g.profil, g.variant, g.c.superieur, g.alt);
+    readSpe(g.c, swap); return drawGen();
   }
   if (a === 'roll') { rollPowers(g); return drawGen(); }
   if (a === 'pickPow') {
@@ -1533,7 +1560,17 @@ function genClick(e) {
     toast(c.creation === 'crea' ? 'Répartis tes PA avec les boutons + et –, puis « Terminer la création »' : 'Personnage créé !');
   }
 }
-function quickCreate(type, pi, vi, supName) {
+// Reporte dans la fiche les spécialités et langues saisies (sauf celles des talents de skip)
+function readSpe(c, skip = []) {
+  dlg.querySelectorAll('input').forEach((inp) => {
+    const [k, key] = inp.name.split(':');
+    if (k === 'spe' && c.tal[key] && !skip.includes(key)) c.tal[key].spe = inp.value.trim() || c.tal[key].spe;
+    if (k === 'lang') c.langues[+key] = inp.value.trim() || 'au choix';
+    if (k === 'multi') c.multi[+key].label = inp.value.trim();
+  });
+}
+// alt = 1 : le second talent au choix du profil remplace le premier (Érudit : Technique au lieu de Science)
+function quickCreate(type, pi, vi, supName, alt = 0) {
   const c = R.blankCharacter(type);
   const p = R.PROFILS[pi]; const sup = R.supByName(supName);
   c.superieur = supName; c.profil = p.v[vi][0]; c.creation = 'rapide';
@@ -1554,7 +1591,7 @@ function quickCreate(type, pi, vi, supName) {
       }
     }
   };
-  apply(R.parseMods(p.tp, vi)); apply(R.parseMods(p.ts, vi));
+  apply(R.parseMods(p.tp, vi)); apply(R.parseMods(alt ? p.ts.replace(p.alt[0], p.alt[alt]) : p.ts, vi));
   apply(R.parseMods(sup.tp)); apply(R.parseMods(sup.ts));
   for (const [n, t] of Object.entries(c.tal)) if (t.spe !== undefined && (+t.sr || 0) < (+t.r || 0)) t.sr = t.r;
   c.langues = [...new Set(c.langues.filter((l) => l !== 'au choix'))].concat(c.langues.filter((l) => l === 'au choix'));

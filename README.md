@@ -5,7 +5,7 @@ Application pour téléphone, tablette et ordinateur qui crée et gère tes pers
 ## Ce que fait l'appli
 
 - **Générateur de personnage**, trois méthodes comme dans le livre de règles :
-  - **Création rapide** : ange ou démon → profil (Baroudeur/Sauvage, Filou, Charmeur/Corrupteur, Érudit, Martial/Violent, Missionnaire/Inquisiteur) → supérieur (les 52 archanges et princes-démons du livre, ceux qui conviennent au profil en tête) → spécialités et langues → deux pouvoirs tirés au d66 (doublons et lignes interdites à ton camp relancés automatiquement ; le MJ peut aussi choisir sur la table).
+  - **Création rapide** : ange ou démon → profil (Baroudeur/Sauvage, Filou, Charmeur/Corrupteur, Érudit, Martial/Violent, Missionnaire/Inquisiteur) → supérieur (les 52 archanges et princes-démons du livre, ceux qui conviennent au profil en tête ; un tiroir par supérieur affiche sa fiche complète avant de choisir) → spécialités et langues → deux pouvoirs tirés au d66 (doublons et lignes interdites à ton camp relancés automatiquement ; le MJ peut aussi choisir sur la table).
   - **Création intermédiaire** : création rapide, puis retouches avec les mêmes PA.
   - **Création sur mesure** : 100 PA (ange) ou 80 PA (démon) à répartir avec les boutons + et –. Un bandeau affiche les PA restants et vérifie les quotas (caractéristiques, talents, pouvoirs, PP) et les niveaux maximum.
 - **Autres personnages** (création sur mesure) :
