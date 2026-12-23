@@ -549,9 +549,10 @@ function renderCombat(c) {
       <div class="tn">${R.BLESSURES[b.g].n} ${b.note ? '<small class="muted">' + esc(b.note) + '</small>' : ''}<br><small class="muted">${b.ouverte ? `Ouverte${R.BLESSURES[b.g].malus ? ' · ' + R.BLESSURES[b.g].malus + ' col.' : ''} · hémorragie ${b.g === 'BL' ? 'rare' : '1 chance sur 6'}` : 'Refermée'}</small></div>
       ${b.ouverte && canSelfHeal(c) ? `<button class="btn sm" data-act="close-med" data-i="${i}">Médecine</button>${t.nopp ? '' : `<button class="btn sm" data-act="close-pp" data-i="${i}">${R.GUERISON[b.g][1]} PP</button>`}` : ''}
       ${b.ouverte ? `<button class="btn sm" data-act="wound-close" data-i="${i}">Fermer</button>` : ''}
+      ${b.g !== 'MS' && powBest(c, 'Régénération') ? `<button class="btn sm" data-act="wound-regen" data-i="${i}" title="Une fois par heure : un cran de moins">Régénérer</button>` : ''}
       <button class="ibtn" style="width:32px;height:32px" data-act="wound-del" data-i="${i}" title="Guérie">${icon('x')}</button>
     </div>`).join('') || '<div class="empty">Aucune blessure</div>'}</div>
-    <div class="row" style="margin-top:8px"><button class="btn pri" data-act="hit">${icon('heart')} Encaisser un coup</button><button class="btn" data-act="wound-add">Ajouter une blessure</button></div>
+    <div class="row" style="margin-top:8px"><button class="btn pri" data-act="hit">${icon('heart')} Encaisser un coup</button><button class="btn" data-act="wound-add">Ajouter une blessure</button>${c.blessures.length ? '<button class="btn" data-act="wound-soin" title="Le pouvoir Guérison de quelqu’un d’autre : la blessure disparaît et rend ses PF">Guérison reçue</button>' : ''}</div>
     ${rappel('bless', `Perte de PF : BL 1, BG 2, BF 4, MS 12 (ou la mort ; une créature surnaturelle survit sur un test standard de Force). Refermer une blessure : 1 minute et un test de Médecine (BL facile, BG difficile, BF très difficile, MS incroyable) ou 1 seconde et 1/2/4/12 PP.`)}
   </section>`, `
   <section class="card">
@@ -783,6 +784,7 @@ const powStats = (c, p) => { const w = powWeapon(p); return w ? `niveau ${L(weap
 const SANS_TEST = ['Adhérence', 'Aura d\'inattention', 'Champ de force', 'Déguisement superficiel', 'Déphasage', 'Excavation'];
 function powTest(n) {
   const d = R.powerDef(n) || {}; const par = d.parent ? R.powerDef(d.parent) : null;
+  if (n === 'Parasite intellectuel') return false; // attaque mentale, mais non résistée
   if (/attaque/.test(d.q || par?.q || '')) return true;
   return !SANS_TEST.includes(n) && (['Hystérie collective', 'Transfert de blessures'].includes(n) || /tests? (standard |opposé )?de pou[vs]oir|test standard (réussi|d'une)|test résisté par/i.test(d.d || par?.d || ''));
 }
@@ -1568,13 +1570,14 @@ function showRoll() {
     out = slot.machine({ dice: res?.dice, spin: !!s.spin, tag: s.tag, fx: s.spin ? null : slot.outcome(res, camp) });
   }
   if (res && !s.spin) {
+    const rate = typeof s.rate === 'function' ? s.rate() : s.rate; // conséquence d'un échec
     const cls = res.divin && (res.ok !== undefined) && (res.divin === 'unique' ? R.typeOf(c).camp === 'ange' : R.typeOf(c).camp === 'demon') ? 'divin' : res.ok ? 'ok' : 'ko';
     // Avec le bandit manchot, le bandeau de la machine dit déjà Réussite ou Échec
     out = (out || `<div class="dice">${res.dice.map((d, i) => `<div class="die roll ${['', 'd2', 'u'][i]}">${d}</div>`).join('')}</div>
       <div class="verdict ${cls}">${res.divin === 'unique' ? '111 — Dieu s\'en mêle ! ' : res.divin === 'bete' ? '666 — le Nombre de la Bête ! ' : ''}${res.ok ? 'Réussite' : 'Échec'}</div>`) + `
       <div class="vsub">Résultat ${res.res} / seuil ${s.secret != null ? 'secret' : res.seuil ?? '×'} · RU ${res.ru}${res.triple ? ' · TRIPLE' : res.double ? ' · double' : ''}</div>
       <div class="vsub" style="color:#fff;font-size:17px;margin-top:4px">${res.ok ? `MR <b>${res.mr}</b> — ${R.MR_TXT(res.mr)}` : R.ECHEC_TXT(res.ru)}</div>
-      ${res.ok && s.after ? `<div class="vsub" style="margin-top:6px">${s.after(res)}</div>` : ''}${!res.ok && s.rate ? `<div class="vsub" style="margin-top:6px">${esc(s.rate[0].toUpperCase() + s.rate.slice(1))}.</div>` : ''}
+      ${res.ok && s.after ? `<div class="vsub" style="margin-top:6px">${s.after(res)}</div>` : ''}${!res.ok && rate ? `<div class="vsub" style="margin-top:6px">${esc(rate[0].toUpperCase() + rate.slice(1))}.</div>` : ''}
       ${(res.ok ? s.nextOk : s.nextRate) ? `<button class="btn pri" style="margin-top:8px" data-ract="next">${esc(res.ok ? s.nextOk : s.nextRate)}</button>` : ''}${s.parent ? '<button class="btn sm" style="margin-top:8px" data-ract="retour">Revenir à l’attaque</button>' : ''}`;
   }
   const lvlSel = s.levels ? `<div class="seg" style="margin-bottom:10px">${s.levels.map(([lab, r]) => `<button class="${s.r === r ? 'on' : ''}" data-ract="lvl" data-v="${r}">${esc(lab)} ${L(r)}</button>`).join('')}</div>` : '';
@@ -1619,6 +1622,7 @@ function showRoll() {
 function doRoll() {
   const s = rollState; const c = s.char || C() || NOBODY;
   if (s.unique && s.result) return toast('Ce jet est déjà lancé');
+  s.vic = 0; s.prot2 = false; s.des = null; s.gain = null; s.pris = null; // attaque mentale ou spirituelle
   s.bilan = null; // nouvelle attaque : ses pouvoirs d'après coup sont de nouveau disponibles
   const opt = s.opts?.find((o) => o.k === s.opt);
   if (opt && !s.char) { // le MJ qui lance pour un joueur ne touche pas à ses PP
@@ -1954,6 +1958,160 @@ function reagir(g, dmg) {
       rollState.diff = { BL: 'facile', BG: 'difficile', BF: 'tres', MS: 'incroyable' }[g]; showRoll();
     });
   }; });
+}
+// ---- Attaques mentales et spirituelles : effet selon la MR finale (règles p. 54 à 83 et suppléments) ----
+const pl = (n, u) => `${n} ${u}${n > 1 && !/s$/.test(u) ? 's' : ''}`;
+const palier = (m, ...t) => t[m >= 10 ? 3 : m >= 7 ? 2 : m >= 4 ? 1 : 0]; // MR 0-3, 4-6, 7-9, 10 et plus
+const absorbe = (res, quoi, plus = '') => ({ res, gain: (m) => half(m), si: 'La victime en est réduite à 0 au pire : baisse le nombre si elle avait moins de rangs.',
+  f: (m) => `Tu absorbes <b>${pl(half(m), 'rang')}</b> ${quoi}. Ils reviennent au rythme d’un toutes les dix minutes.${plus && ' ' + plus}` });
+const eclat = (camp) => (m, x) => `Humain : hébété ${pl(x.d(), 'seconde')}. ${camp} : ${m < 4 ? 'blessure légère et un tour perdu' : `blessure fatale et hébété ${pl(x.d(), 'tour')} (pas d’attaque physique ni mentale, −4 en Défense)`}.`;
+// res : ce qui résiste, si ce n'est pas dans les qualités ; mod : colonnes de la cible ; f(MR finale, { n : niveau, d(nb) : dés déjà lancés }) ;
+// rate : conséquence d'un échec ; multi : un test par cible ; gain : PP regagnés ; seul : test sans résistance
+const MENTAL = {
+  'Absorption d\'amour': absorbe('l’intensité de son amour (niveau 2 en moyenne)', 'de ses sentiments amoureux'),
+  'Absorption d\'énergie sexuelle': absorbe('l’intensité de son plaisir (niveau 2 en moyenne)', 'de plaisir', 'La victime s’endort une heure par rang.'),
+  'Absorption de douleur': absorbe('Volonté', 'de douleur', 'Au plus 2 rangs pour une BL, 4 pour une BG, 8 pour une BF, 12 pour une MS.'),
+  'Absorption de force': absorbe('Force', 'de Force', 'Ses seuils de blessure ne changent pas.'),
+  'Absorption de gentillesse': absorbe('Chance', 'de Chance', 'Sans effet sur qui possède la Foi.'),
+  'Absorption de présence': absorbe('Volonté', 'de Présence'),
+  'Absorption de violence': absorbe('Force', 'de Force', 'Ses seuils de blessure ne changent pas.'),
+  'Absorption de volonté': absorbe('Volonté', 'de Volonté'),
+  'Absorption du bien': absorbe('Volonté', 'de Volonté'),
+  'Absorption du mal': absorbe('Volonté', 'de Volonté'),
+  'Accoutumance': { mod: '+4 si elle n’a jamais goûté la substance', f: (m) => `Accro : il lui faut sa dose ${palier(m, 'une fois par semaine', 'une fois par jour', 'quatre fois par jour', 'en permanence')}. En manque : Volonté divisée par deux, −4 colonnes à ses actions physiques et mentales.` },
+  'Alliance': { multi: 'Un test pour chacune des deux personnes, les deux doivent réussir.', mod: 'chef d’une armée en guerre +3, victime de Discorde +2, conflit récent −1, conflit ancien −2', f: () => 'Elle est prête à se réconcilier. Si l’autre cède aussi, ils trouvent un terrain d’entente ou deviennent amis.' },
+  'Assaut spirituel': { f: (m) => `La victime perd <b>${m} PP</b> (ou ce qui lui reste) et <b>${half(m)} PF</b> (la moitié des PP vraiment perdus). Sans effet sur qui n’a pas de PP.` },
+  'Baiser vampirique': { gain: (m) => m, f: (m) => `Blessure légère à la victime, en plus de la morsure, et tu regagnes <b>${m} PP</b>. Même victime le même jour : un cran de gravité de plus à chaque fois.` },
+  'Camisole': { f: (m, x) => `Maladie mentale de ton choix, ${palier(m, `pendant ${pl(x.d(), 'minute')}`, `pendant ${pl(x.d(), 'heure')}`, `pendant ${pl(x.d(), 'jour')}`, 'permanente')}.` },
+  'Cauchemar': { f: (m) => `Réveil en sueur, impossible de se rendormir avant ${pl(m, 'heure')}. −2 colonnes à toutes ses actions physiques et mentales la journée suivante.` },
+  'Cauchemar mortel': { f: (m, x) => `La victime se réveille blessée : niveau de dommage <b>${m + x.n}</b> (MR ${m} + niveau ${x.n}).` },
+  'Chant angélique': { multi: 'Un test pour chaque démon de la zone.', f: (m) => `Ce démon subit <b>−${m} colonnes</b> à toutes ses actions, Défense comprise, tant que tu chantes.` },
+  'Hurlement démoniaque': { multi: 'Un test pour chaque ange de la zone.', f: (m) => `Cet ange subit <b>−${m} colonnes</b> à toutes ses actions, Défense comprise, tant que tu hurles.` },
+  'Charme': { f: (m, x) => `Charmée ${palier(m, `pendant ${pl(x.d(), 'minute')}`, `pendant ${pl(x.d(), 'heure')}`, `pendant ${pl(x.d(), 'jour')}`, 'de façon permanente')}. Tu as +10 colonnes en Baratin, Discussion et Séduction contre elle, et elle ne t’attaque plus.` },
+  'Contrôle des animaux': { seul: 'Difficulté selon l’animal : poissons et insectes Facile, reptiles et oiseaux Difficile, essaims et mammifères Très difficile, primates et dauphins Incroyable.', f: () => 'L’animal obéit à tes ordres mentaux, sans aller contre ses instincts.' },
+  'Corruption': { f: () => 'La victime oublie toute morale quand il s’agit d’argent : tout s’achète, à un prix fixé par le MJ.' },
+  'Décrépitude': { f: (m) => `Vieillard repoussant : Force et Présence divisées par deux, pendant ${pl(m, 'jour')} (${pl(m, 'heure')} pour un ange ou un démon).` },
+  'Discorde': { multi: 'Un test pour chacune des deux personnes, les deux doivent réussir.', f: (m) => `Si l’autre cède aussi : ${palier(m, `séparation pendant ${pl(m, 'jour')}`, `dispute pendant ${pl(m, 'heure')}`, `pugilat au corps à corps pendant ${pl(m, 'minute')}`, `combat, toutes armes, pendant ${pl(m, 'seconde')}`)}.` },
+  'Domination': { f: (m) => `Ton esprit contrôle son corps pendant <b>${pl(m, 'minute')}</b>. Tu as ses pouvoirs physiques et mentaux, et tes propres pouvoirs spirituels. Ton corps est sans défense.` },
+  'Enfance': { f: (m, x) => `La victime se comporte comme un enfant de ${x.d(2)} ans, pendant ${pl(m, 'heure')}.` },
+  'Exorcisme': { f: () => 'Le démon retourne en enfer : il est éliminé.', rate: (x) => `Tu es assommé pendant ${pl(x.d(), 'minute')}` },
+  'Gag absurde': { multi: 'Un test par cible, 3 PP par cible.', f: (m) => `Monde loufoque pendant ${pl(m, 'seconde')} : −4 colonnes pour attaquer et esquiver, et un test de Volonté opposé au niveau du pouvoir pour se concentrer.` },
+  'Glandage': { multi: 'Un test par cible. Tu subis toi-même l’effet, sans résister.', f: (m) => `Pendant ${pl(m, 'minute')}, la victime perd 1 PF par seconde d’activité. À 0 PF, elle s’endort jusqu’à la fin de l’effet.` },
+  'Illusions': { f: (m) => `Illusion : ${palier(m, 'vague impression', 'vue et ouïe imprécises', 'vue, ouïe et odorat précis', 'quasi réelle, même au contact')}. Aucune blessure réelle.` },
+  'Lire les pensées': { f: (m) => (m < 4 ? 'Tu lis ses pensées superficielles du moment.' : 'Tu lis des pensées plus enfouies : projets de la journée, avis, sentiments. Pas ses secrets.') },
+  'Lumière céleste': { f: eclat('Démon') },
+  'Ténèbres sataniques': { f: eclat('Ange') },
+  'Nécrose': { f: (m) => `Sa blessure grave (ou pire) reste ouverte pendant ${pl(m, 'jour')}, sans guérison possible en dépensant des PP.` },
+  'Orgasme mortel': { f: () => 'Mort subite, ou esclave charmé de façon permanente, à ton choix.' },
+  'Paralysie': { f: (m, x) => (m < 4 ? `Ralentie : elle passe un tour sur deux pendant ${pl(x.d(), 'seconde')}.` : `Paralysée pendant <b>${pl(x.d(), 'seconde')}</b> : aucune action physique, mais elle peut agir mentalement ou spirituellement.`) },
+  'Pari stupide': { mod: '+6 si le défi est ouvertement suicidaire', f: (m) => `La victime tente de relever le défi, ${m} fois au plus. Si elle gagne, elle est immunisée dix ans.` },
+  'Perturbation de pouvoir': { f: (m) => { const k = Math.min(m, 5); return `La victime reçoit <b>${k} PP</b> (au plus ce que tu as dépensé, 5 ici) et ne peut plus dépenser de PP pendant ${pl(k, 'seconde')}. Chacun de ses pouvoirs constants a une chance sur deux de s’interrompre.`; } },
+  'Pétrification': { f: (m) => (m < 4 ? `Une partie du corps, souvent un bras, est changée en pierre pendant au moins ${m * 10} minutes.` : m < 10 ? `Entièrement changée en pierre pendant au moins <b>${m * 10} minutes</b>, puis un test standard de Force pour se libérer.` : 'Entièrement changée en pierre, de façon permanente.') },
+  'Peur': { mod: '+4 pour une créature surnaturelle', f: (m, x) => (m < 4 ? 'Elle hésite et passe un tour.' : `Paniquée pendant <b>${pl(x.d(), 'minute')}</b>. ${x.de < 3 ? 'Tétanie : recroquevillée, −8 colonnes si elle doit agir' : x.de < 6 ? 'Fuite : elle s’enfuit le plus loin possible' : 'Rage : elle attaque la source de sa peur, −2 colonnes à toutes ses actions, Défense comprise'} (dé de réaction : ${x.de}).`) },
+  'Philosophie': { f: () => 'La victime est persuadée que tu as raison et adopte ton point de vue, sans changer de nature profonde.' },
+  'Pollen': { mod: '+4 pour un démon ou un prince-démon', f: (m) => `Elle cesse de combattre et gambade pendant ${pl(m, 'minute')}, ou jusqu’à ce qu’on l’attaque.` },
+  'Possession': { seul: 'Test standard, sur un humain volontaire.', f: () => 'La victime devient un démon mineur. Tu perds définitivement 1 PP : note-le sur ta fiche.' },
+  'Projection temporelle': { f: (m, x) => `Envoyée dans le futur : ${palier(m, `${x.d(2)} secondes`, `${x.d(2)} minutes`, `${x.d(2)} jours`, `${x.d(2) * 100} ans`)}.` },
+  'Résurrection macabre': { mod: '−2', f: (m) => `Le mort devient un zombie amical pendant ${pl(m, 'jour')}. Agilité, Présence et Chance/Foi à 1.` },
+  'Rêve': { f: (m) => `Tu remplaces ${pl(Math.max(1, half(m)), 'souvenir')}, vieux de ${pl(m, 'jour')} au plus.` },
+  'Rêve divin': { f: (m) => `Tu lis sa mémoire et modifies ${pl(m, 'souvenir')}, vieux de ${pl(m, 'an')} au plus.` },
+  'Sommeil': { f: (m, x) => `La victime perd <b>${m} PF</b>. Si elle tombe ainsi à 0, elle s’endort pendant ${pl(x.d(), 'minute')}.` },
+  'Suicide': { f: (m, x) => `La victime obéira à l’ordre dans ${pl(x.d(), 'jour')}. Au dernier moment, un test de Volonté très difficile peut la sauver. Humains seulement.` },
+  'Torture': { f: (m) => `Elle répond sans rien cacher à <b>${pl(m, 'question')}</b> de 15 secondes au plus.`, rate: (x) => (x.n >= 5 ? 'Aucun effet, blessure légère seulement si tu le veux' : 'La victime subit une blessure légère, sans autre effet') },
+  'Vie subaquatique': { f: (m) => `Branchies pendant ${pl(m, 'minute')}. À l’air libre, un humain ne peut presque plus agir ; un ange ou un démon a −4 colonnes à toutes ses actions.` },
+  'Voix impérieuse': { multi: 'Un test pour chaque personne qui entend.', f: (m) => `Elle suit l’ordre pendant ${pl(m, 'seconde')}, sauf s’il est suicidaire ou contraire à sa nature.` },
+  'Conscience': { f: () => 'Libérée de tout contrôle mental ou spirituel (Charme, Domination…), de ses complexes et de ses illusions sur elle-même.' },
+  'Embrasement': { f: () => 'Elle s’enflamme de la tête aux pieds, et rien ne peut étouffer ces flammes.' },
+  'Tolérance': { f: (m) => `Elle oublie son intégrisme pendant ${pl(m, 'heure')} : +4 colonnes pour qui tente de l’influencer.` },
+  'Fantasme': { f: () => 'La cible succombe au fantasme placé.' },
+  'Révolte': { f: () => 'Elle décide de se libérer aussitôt de ce qui l’opprime, souvent violemment.' },
+  'Barbarie': { f: (m) => `Folie primitive pendant ${pl(m, 'minute')} : Foi divisée par deux (pas la Chance), comportement totalement inconsidéré.` },
+  'Siphon onirique': { f: () => 'Elle s’endort sur-le-champ, et son esprit est aspiré dans la bulle.' },
+  'Allergie': { multi: 'Test modifié selon la rareté de la substance : de Légendaire (omniprésente) à Facile (très rare).', f: (m) => (m < 4 ? 'Simples éternuements et yeux rouges.' : `−2 colonnes à ses actions physiques et mentales tant qu’elle est exposée.${m >= 10 ? ' Toucher la substance lui inflige une blessure fatale.' : ''}`) },
+  'Aphasie': { f: (m) => `Elle ne peut plus communiquer, ni par la parole, ni par écrit, ni par gestes, pendant ${pl(m, 'heure')}.` },
+  'Avidité': { f: () => 'Elle éprouve un besoin pressant de posséder le bien que tu as choisi.' },
+  'Bénévolat': { f: () => 'Elle t’aide pour cette tâche précise : son temps et ses efforts, pas son argent.' },
+  'Coup de foudre': { multi: 'Le MJ peut donner des malus selon la situation.', f: (m) => `Elle tombe amoureuse de la personne choisie. Intensité : ${m}.` },
+  'Croque-mitaine': { f: (m) => `Un monstre visible d’elle seule la poursuit pendant ${pl(m, 'round')}.` },
+  'Démonologie': { f: (m) => `Tu apprends le nom de ${pl(m, 'pouvoir')}, du plus haut niveau au plus bas.` },
+  'Dépression': { f: (m) => `Tristesse profonde pendant ${pl(m, 'jour')}.` },
+  'Détection des desseins': { f: () => 'Tu perçois, en termes vagues, ce qui la motive profondément.' },
+  'Discours spécieux': { f: (m, x) => `Elle admet tes arguments, même absurdes, et s’en rend compte dans ${pl(x.d(), 'minute')}.` },
+  'Échange spirituel': { f: () => 'Vos esprits échangent leurs corps, définitivement.' },
+  'Effets secondaires': { f: (m) => `Chaque soin se retourne contre elle pendant une semaine, jusqu’à ${pl(m, 'point')} perdus au total.` },
+  'Euphorie': { f: (m) => `Euphorique pendant ${pl(m, 'heure')}.` },
+  'Hypocrisie': { f: (m) => `Extrêmement polie et serviable envers toi pendant ${pl(m, 'heure')}.` },
+  'Ironie': { f: (m, x) => `Elle abandonne tout pour t’attaquer. Si elle ne le peut pas : −4 colonnes à toutes ses actions pendant ${pl(x.n, 'minute')}.` },
+  'Marchandage': { multi: 'Fort malus pour toi si l’échange est trop défavorable à la cible.', f: () => 'Elle accepte les termes de l’échange.' },
+  'Martyre': { f: () => 'Elle est prête à tout pour ses convictions, jusqu’à tuer ou mourir.' },
+  'Morlock': { f: (m, x) => `L’humain devient une créature défigurée : Présence divisée par deux, Force +${pl(x.n, 'rang')}, ongles d’acier et Apparence horrifique 2.` },
+  'Rage': { f: (m) => `L’animal redevient sauvage pendant ${pl(m, 'heure')}.` },
+  'Respect': { f: (m) => `Elle respecte les femmes pendant ${pl(m, 'heure')} ; si elle en attaque une malgré tout, −${m} colonnes.` },
+  'Sermon': { f: () => 'Elle te confesse ses pires péchés, avec d’autant plus de détails que la MR est élevée.' },
+};
+const quals = (n) => { const d = R.powerDef(n) || {}; return d.q || R.powerDef(d.parent)?.q || ''; };
+const estMental = (p) => !!p.r && p.n !== 'Parasite intellectuel' && /attaque (mentale|spirituelle)/.test(quals(p.n)) && !powWeapon(p);
+// gratuit : lancé sans dépenser de PP (Absorptions et Baiser vampirique : une fois par heure, la victime a +4 colonnes)
+function mentalRoll(c, p, { label, char, gratuit } = {}) {
+  const e = MENTAL[p.n] || {}; const q = quals(p.n); const n = R.lvlInt(p.r); const d = R.powerDef(p.n) || {};
+  const par = e.res || q.match(/Chance\/Foi|Volonté|Force|Foi/)?.[0] || 'Volonté';
+  const mod = [/Volonté -2/.test(q) ? '−2' : '', e.mod].filter(Boolean).join(', ');
+  const libre = gratuit && e.gain ? ' Sans dépenser de PP (une fois par heure de jeu) : elle a +4 colonnes.' : '';
+  const x = () => { const l = rollState.des ||= Array.from({ length: 3 }, R.d6); return { n, de: l[2], d: (k = 1) => l.slice(0, k).reduce((t, v) => t + v, 0) }; };
+  const defaut = () => esc(d.s || 'Le pouvoir fait effet : voir sa description.');
+  const ment = /attaque mentale/.test(q);
+  openRoll({ label: label || p.n, r: p.r, char, unique: !!e.gain && !char, kind: e.seul ? 'test' : 'resiste',
+    hint: e.seul || `${e.res?.startsWith('l’') ? `Résisté par ${e.res}` : `Résisté par la ${par} de la cible`}${mod ? ` (ses colonnes : ${mod})` : ''}.${libre}${e.multi ? ' ' + e.multi : ''}`,
+    fx: char ? [] : [...crucifixFx(c, d), ...bonFx(c)], rate: () => (e.rate ? e.rate(x()) : ''),
+    after: (res) => {
+      const s = rollState; if (e.seul) return e.f(res.mr, x());
+      const vic = s.vic || 0; const m = (s.prot2 ? half(res.mr) : res.mr) - vic;
+      const k = e.gain && m >= 0 ? Math.min(e.gain(m), s.gain ?? Infinity) : 0;
+      return `<div class="rt-row"><span>MR de la cible <small class="muted">0 si elle rate</small></span><span class="stepper"><button data-ract="vic" data-v="-1">–</button><b>${vic}</b><button data-ract="vic" data-v="1">+</button></span></div>
+        <div class="rt-chips"><button class="${s.prot2 ? 'on' : ''}" data-ract="prot2" aria-pressed="${!!s.prot2}">Cible sous Protection de l’${ment ? 'esprit' : 'âme'} <b>MR ÷ 2</b></button></div>
+        ${m < 0 ? `<b>La cible résiste</b> : ${esc(e.rate ? e.rate(x()) : 'aucun effet')}.` : `<b>MR finale ${m}</b><br>${e.f ? e.f(m, x()) : defaut()}`}
+        ${m >= 0 && e.gain && !char ? gainHtml(s, k, e.gain(m), e.si) : ''}`;
+    } });
+}
+// PP regagnés : nombre ajustable, versé une seule fois
+function gainHtml(s, k, max, note = '') {
+  s.gainNow = k; s.gainMax = max;
+  return s.pris != null ? `<div class="small" style="margin-top:6px"><b>+${s.pris} PP</b> (tu en as ${C().ppCur}).${C().ppCur > R.ppMax(C()) ? ' Au-delà de ton maximum, retire 1 PP toutes les dix minutes.' : ''}</div>`
+    : `<div class="rt-row"><span>PP regagnés</span><span class="stepper"><button data-ract="gain" data-v="-1">–</button><b>${k}</b><button data-ract="gain" data-v="1">+</button></span></div>${note ? `<div class="small muted">${note}</div>` : ''}<button class="btn pri" style="margin-top:8px" data-ract="prendre" ${k ? '' : 'disabled'}>Ajouter ${k} PP</button>`;
+}
+// ---- Soins ----
+const DIFF_BL = { BL: 'facile', BG: 'difficile', BF: 'tres', MS: 'incroyable' };
+// Guérison : on choisit la gravité avant de payer. Le pouvoir ne marche pas sur soi
+function guerisonDialog(c, p, cost) {
+  chooseList('Guérison : quelle blessure soigner ?', Object.entries(R.BLESSURES).map(([g, w]) => ({ g, label: w.n, sub: `Test ${R.GUERISON[g][0].toLowerCase()} · rend ${w.pf} PF${g === 'MS' ? ` · dans les ${pl(R.lvlInt(p.r), 'seconde')}` : ''}` })), (it) => setTimeout(() => {
+    if (cost && !RW.payPP(c, cost, p.tal)) return toast('Pas assez de PP');
+    if (cost) { commit(); toast(`${p.n} : –${cost} PP (reste ${c.ppCur})`); }
+    psiAvant(c, p.n, () => { openRoll({ label: `Guérison : ${R.BLESSURES[it.g].n.toLowerCase()}`, r: p.r, unique: true, fx: bonFx(c), hint: 'Sur quelqu’un d’autre, en le touchant.',
+      after: () => `Blessure guérie : la cible regagne <b>${R.BLESSURES[it.g].pf} PF</b>. Sur sa fiche : Combat, « Guérison reçue ».` }); rollState.diff = DIFF_BL[it.g]; showRoll(); });
+  }), { search: false });
+}
+// Blessure guérie par le pouvoir de quelqu'un : elle disparaît et rend ses PF
+function soinRecu(c) {
+  chooseList('Guérison reçue : quelle blessure ?', c.blessures.map((b) => ({ b, label: R.BLESSURES[b.g].n + (b.note ? ` (${b.note})` : ''), sub: `rend ${R.BLESSURES[b.g].pf} PF` })), (it) => {
+    c.blessures = c.blessures.filter((b) => b !== it.b); c.pfCur = Math.min(R.annexes(c).pf, (c.pfCur ?? 0) + R.BLESSURES[it.b.g].pf);
+    toast(`Blessure guérie : +${R.BLESSURES[it.b.g].pf} PF`); commit();
+  }, { search: false });
+}
+// Régénération : chaque heure, un test par blessure la réduit d'un cran
+function regenRoll(c, b) {
+  const p = powBest(c, 'Régénération'); if (!p || !DIFF_BL[b.g] || b.g === 'MS') return; const g = b.g;
+  const apres = GRAV[GRAV.indexOf(g) - 1];
+  openRoll({ label: `Régénération : ${R.BLESSURES[g].n.toLowerCase()}`, r: p.r, unique: true, hint: 'Un test par blessure et par heure de jeu.', fx: bonFx(c),
+    done: (res) => { if (!res.ok) return; if (apres) b.g = apres; else c.blessures = c.blessures.filter((x) => x !== b); commit(); },
+    after: () => (apres ? `La blessure devient une ${R.BLESSURES[apres].n.toLowerCase()}.` : 'La blessure disparaît.'), rate: 'Nouvel essai dans une heure' });
+  rollState.diff = DIFF_BL[g]; showRoll();
+}
+// Conversion mentale : après une attaque mentale subie, regagner les PP dépensés par l'attaquant
+function convMentale(c, p, gratuit) {
+  openRoll({ label: p.n, r: p.r, unique: true, hint: `Après avoir subi une attaque mentale.${gratuit ? ' Sans dépenser de PP : une fois par heure de jeu.' : ''}`,
+    fx: [...(gratuit ? [{ n: 'Sans dépenser de PP', v: -4, txt: '−4 colonnes' }] : []), ...bonFx(c)],
+    after: () => gainHtml(rollState, rollState.gain ?? 1, 30, 'Mets le nombre de PP dépensés par ton attaquant.') });
+  rollState.diff = 'tres'; showRoll();
 }
 // Psi : le test du talent psionique précède l'usage du pouvoir
 const psiTal = (c, n) => (c.type === 'psi' ? Object.entries(R.PSI_POUVOIRS).find(([, l]) => l.includes(n))?.[0] : null);
@@ -4148,6 +4306,7 @@ async function scenAction(act, b) {
       }
       if (!p.r) return render();
       const w = powWeapon(p); if (w) return attackRoll(c, w, c, null, `${u.label} — ${p.n}`);
+      if (estMental(p)) return mentalRoll(c, p, { label: `${u.label} — ${p.n}`, char: c });
       return openRoll({ label: `${u.label} — ${p.n}`, r: p.r, char: c });
     }
   }
@@ -4236,7 +4395,7 @@ async function mjAction(act, b) {
         const x = mjCharById(b.dataset.id); if (!x) return;
         const c = x.c; const k = b.dataset.k;
         if (k === 'car') return openRoll({ label: `${c.nom} — ${R.caracName(c, key)}`, r: carJ(c, key), char: c, fx: bonFx(c, ['car:' + key]) });
-        if (k === 'pow') { const p = c.pouvoirs[+key]; const w = powWeapon(p); if (w) return attackRoll(c, w, c, null, `${c.nom} — ${p.n}`); return openRoll({ label: `${c.nom} — ${p.n}`, r: p.r, char: c }); }
+        if (k === 'pow') { const p = c.pouvoirs[+key]; const w = powWeapon(p); if (w) return attackRoll(c, w, c, null, `${c.nom} — ${p.n}`); if (estMental(p)) return mentalRoll(c, p, { label: `${c.nom} — ${p.n}`, char: c }); return openRoll({ label: `${c.nom} — ${p.n}`, r: p.r, char: c }); }
         const T = c.tal[key];
         const levels = T?.spe ? [['Général', talJ(c, key)], [T.spe, speJ(c, key)]] : null;
         return openRoll({ label: `${c.nom} — ${key}`, r: talJ(c, key), levels, char: c, fx: talRollFx(c, key), kind: key === 'Défense' ? 'defense' : undefined });
@@ -5634,6 +5793,8 @@ document.addEventListener('click', async (e) => {
     case 'pp-to-pf': if ((c.ppCur ?? 0) < 1) return toast('Plus de PP'); c.ppCur--; c.pfCur = Math.min(R.annexes(c).pf, (c.pfCur ?? 0) + 1); return commit();
     case 'hit': return hitDialog();
     case 'wound-add': return chooseList('Blessure', Object.entries(R.BLESSURES).map(([g, w]) => ({ g, label: w.n, sub: `–${w.pf} PF` })), (it) => { addWound(it.g); render(); setTimeout(() => reagir(it.g)); }, { search: false });
+    case 'wound-regen': return regenRoll(c, c.blessures[i]);
+    case 'wound-soin': return soinRecu(c);
     case 'wound-close': c.blessures[i].ouverte = false; return commit();
     case 'wound-del': c.blessures.splice(i, 1); return commit();
     case 'close-pp': {
@@ -5684,18 +5845,21 @@ document.addEventListener('click', async (e) => {
     case 'pow-del': if (await confirmDlg('Retirer', `Retirer ${esc(c.pouvoirs[i].n)} ?`)) { c.pouvoirs.splice(i, 1); commit(); } return;
     case 'pow-use': case 'pow-att': {
       const p = c.pouvoirs[i]; const d = R.powerDef(p.n); const att = act === 'pow-att' ? powWeapon(p) : null; const cost = att ? attCost(p.n) : powCost(p.n);
+      if (p.n === 'Guérison') return guerisonDialog(c, p, cost); // on choisit la blessure avant de payer
       if (!RW.payPP(c, cost, p.tal)) return toast('Pas assez de PP');
       const dure = !att && !!powFx(p.n, p.r); const deja = dure && powActif(c, p.n); // renouvelé : pas de nouveau test
       if (dure) { c.effets = (c.effets || []).filter((e) => e.n !== p.n); c.effets.push({ n: p.n, at: Date.now() }); }
       commit(); // jauge de PP et effets à jour avant d'ouvrir le test
       toast(`${p.n} : –${cost} PP (reste ${c.ppCur})${dure ? ' · effet actif' : ''}`);
       const psiT = psiTal(c, p.n);
-      if (psiT && !deja) return openRoll({ label: `${psiT} (activation de ${p.n})`, r: talJ(c, psiT), after: () => (att ? 'Le pouvoir s’active : lance maintenant l’attaque avec son bouton Test.' : '') });
-      if (att) return attackRoll(c, att);
-      if (p.r && !POW_DEUX[p.n] && powTest(p.n) && !(deja && !/attaque/.test(d?.q || ''))) return openRoll({ label: p.n, r: p.r, fx: [...crucifixFx(c, d), ...bonFx(c)] });
+      const suite = att ? () => attackRoll(c, att) : p.n === 'Conversion mentale' ? () => convMentale(c, p) : estMental(p) ? () => mentalRoll(c, p)
+        : p.r && !POW_DEUX[p.n] && powTest(p.n) && !deja ? () => openRoll({ label: p.n, r: p.r, fx: [...crucifixFx(c, d), ...bonFx(c)] }) : null;
+      if (psiT && !deja) return suite ? psiAvant(c, p.n, suite) : openRoll({ label: `${psiT} (activation de ${p.n})`, r: talJ(c, psiT) });
+      if (suite) return suite();
       return render();
     }
-    case 'pow-roll': { const p = c.pouvoirs[i]; const w = powWeapon(p); return w ? attackRoll(c, w) : openRoll({ label: p.n, r: p.r, fx: [...crucifixFx(c, R.powerDef(p.n)), ...bonFx(c)] }); }
+    case 'pow-roll': { const p = c.pouvoirs[i]; const w = powWeapon(p); if (p.n === 'Guérison') return guerisonDialog(c, p, 0); if (p.n === 'Conversion mentale') return convMentale(c, p, true);
+      if (estMental(p)) return mentalRoll(c, p, { gratuit: true }); return w ? attackRoll(c, w) : openRoll({ label: p.n, r: p.r, fx: [...crucifixFx(c, R.powerDef(p.n)), ...bonFx(c)] }); }
     case 'toggle': ui.open[key] = !ui.open[key]; return render();
     case 'dom': c.gradeDom[key] = Math.max(0, Math.min(6, (+c.gradeDom[key] || 0) + +b.dataset.v)); return commit();
     // ---- portail ----
@@ -5749,6 +5913,11 @@ function handleDlgClick(e) {
       case 'go': return doRoll();
       case 'suite': return suiteRoll(s, r.dataset.v);
       case 'next': return s.next();
+      // Résultat d'une attaque mentale ou spirituelle : MR de la cible, protection, PP regagnés
+      case 'vic': s.vic = Math.max(0, (s.vic || 0) + v); s.gain = null; return showRoll();
+      case 'prot2': s.prot2 = !s.prot2; s.gain = null; return showRoll();
+      case 'gain': s.gain = Math.max(0, Math.min(s.gainMax, s.gainNow + v)); return showRoll();
+      case 'prendre': { const ch = C(); if (s.pris != null) return; s.pris = s.gainNow; ch.ppCur = (ch.ppCur ?? R.ppMax(ch)) + s.pris; commit(); return showRoll(); }
       case 'retour': rollState = s.parent; return showRoll();
       case 'talfx': dlg.close(); rollState = null; return talentFx(C(), r.dataset.v);
       case 'r': s.r = Math.max(0, s.r + v); break;

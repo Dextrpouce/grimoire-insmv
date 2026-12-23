@@ -58,6 +58,9 @@ export const MANUEL_JOUEUR = [
       <li><b>Encaisser un coup</b> : saisis les dégâts reçus, l'appli trouve la gravité d'après tes seuils, coche la blessure et retire les PF. Choisis le <b>type de coup</b> (solide, feu, glace, électricité…) : seules les protections utiles comptent, et une immunité divise les dégâts par deux. Avec un Champ de force actif, l’appli propose son test à partir d’une blessure grave.</li>
       <li><b>Réagir à une blessure</b> : si tu as Conversion physique, Vengeance toxique ou un Rebond actif, l’appli te les propose dès que la blessure est notée.</li>
       <li><b>Après une attaque réussie</b> : Poison, Maladie, Douleur, Éventration, Maîtrise martiale et Frappe ultime apparaissent sous les dommages, quand l’attaque le permet. Un appui dépense les PP et lance le test ; « Revenir à l’attaque » ramène aux dommages.</li>
+      <li><b>Attaques mentales et spirituelles</b> (Charme, Peur, Paralysie, Sommeil…) : l’appli dit avec quoi la cible résiste. Après ton jet, règle la <b>MR de la cible</b> (0 si elle rate) : l’effet et sa durée s’affichent, dés compris. Une case divise ta MR par deux si la cible a Protection de l’esprit ou de l’âme.</li>
+      <li><b>PP regagnés</b> : avec les Absorptions, le Baiser vampirique et la Conversion mentale, un bouton ajoute les PP gagnés. Pour l’usage gratuit (une fois par heure de jeu), passe par « Test » au lieu d’« Activer ».</li>
+      <li><b>Soins</b> : Guérison demande quelle blessure soigner, puis règle la difficulté. La personne soignée touche <b>Guérison reçue</b> sur sa propre fiche : la blessure disparaît et rend ses PF. Avec Régénération, chaque blessure a son bouton « Régénérer » (un cran de moins par heure).</li>
       <li>Une blessure se referme par la Médecine ou en dépensant des PP.</li>
       <li><b>Pouvoirs</b> : description de chaque pouvoir, bouton <b>Activer</b> qui dépense les PP, test de pouvoir.</li>
     </ul>` },
