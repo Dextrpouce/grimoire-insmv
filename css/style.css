@@ -578,8 +578,12 @@ table.npcs small { font-family: var(--font-body, inherit); font-size: 11.5px; wh
 .fx-box { margin: 4px 0 10px; padding: 6px 10px; border-radius: 10px; background: #efe7f8; border: 1px solid #d9c6ef; }
 .fx-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
 .fx-row + .fx-row { border-top: 1px dashed #d9c6ef; }
-.fx-row .tn { flex: 1; min-width: 0; }
+.fx-row { flex-wrap: wrap; }
+.fx-row .tn { flex: 1 1 220px; min-width: 0; }
 .fx-row .tn b { color: #5a2d8c; }
+.carac .v.fx, .carac .n .fx, .trow .tl.fx { color: #6b3fa0; }
+.col-fx { color: #6b3fa0; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.badge.actif { background: #6b3fa0; color: #fff; }
 .fx-chk { margin-top: 8px; padding: 6px 10px; border-radius: 10px; background: var(--bg2); border: 1px solid #2b2b33; }
 
 /* Icônes posées d'office dans les boutons */

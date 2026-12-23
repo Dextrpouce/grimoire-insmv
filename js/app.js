@@ -419,15 +419,15 @@ function pmButtons(kind, key, sub = '') {
 function renderFiche(c) {
   const a = R.annexes(c); const t = R.typeOf(c);
   const caracs = R.CARACS.map((k) => {
-    const name = R.caracName(c, k.k);
-    const inner = `<div class="ab">${k.k === 'foi' && R.usesChance(c) ? 'Ch' : k.ab}</div><div class="v">${L(ui.mode === 'normal' ? R.carEff(c, k.k) : c.car[k.k])}</div><div class="n">${name}</div>`;
+    const name = R.caracName(c, k.k); const jeu = ui.mode === 'normal'; const base = R.carEff(c, k.k); const v = carJ(c, k.k);
+    const inner = `<div class="ab">${k.k === 'foi' && R.usesChance(c) ? 'Ch' : k.ab}</div><div class="v ${jeu && v !== base ? 'fx' : ''}">${L(jeu ? v : c.car[k.k])}</div><div class="n">${name}${jeu && v !== base ? ` <span class="fx">(base ${L(base)})</span>` : ''}${jeu && bonSur(c, 'car:' + k.k) ? ` <span class="fx">${sgn(bonSur(c, 'car:' + k.k))} col.</span>` : ''}</div>`;
     return `<div class="carac-w">${ui.mode === 'normal' ? `<button class="carac" data-act="roll-car" data-key="${k.k}">${inner}</button>` : `<div class="carac">${inner}</div>`}
       <button class="carac-i" data-act="carac-info" data-key="${k.k}" aria-label="${name} : ce que dit le livre">i</button>
       ${ui.mode !== 'normal' ? `<div style="text-align:center;margin-top:4px">${pmButtons('car', k.k)}</div>` : ''}</div>`;
   }).join('');
-  const ppm = R.ppMax(c);
+  const ppm = R.ppMax(c); const fxb = ui.mode === 'normal' ? fxBox(c) : '';
   return `
-  <section class="card">
+  ${fxb ? `<section class="card"><h2>Pouvoirs et effets actifs</h2>${fxb}</section>` : ''}<section class="card">
     <h2>Caractéristiques <span class="tag">base 2 · un « + » = un rang</span></h2>
     <div class="grid g3 g-md-6">${caracs}</div>
     <div class="annexes">
@@ -445,7 +445,8 @@ const talInfoBtn = (name, i = '') => `<button class="tal-i" data-act="tal-info" 
 function talentRow(c, name) {
   const d = R.talentDef(name);
   const t = c.tal[name] || {};
-  const base = R.talentBase(c, name);
+  const jeu = ui.mode === 'normal' ? enJeu(c) : c; // les caractéristiques augmentées par un pouvoir relèvent leurs talents
+  const base = R.talentBase(jeu, name); const plus = base !== R.talentBase(c, name);
   const lvlG = base + (+t.r || 0);
   const novice = d && !d.inne && !(+t.r) && !(t.spe && +t.sr);
   const cat = R.talentCat(c, name);
@@ -457,7 +458,7 @@ function talentRow(c, name) {
   return `<div ${click}>
     <div class="tn">${esc(name)}${talInfoBtn(name)} ${speHtml}${novice ? '<span class="novice">novice</span>' : ''} <small>${d?.car ? R.caracName(c, d.car) : 'aucune'} · ${d?.inne ? 'inné' : 'acquis'}${d?.cat === 'e' || d?.cat === 'psi' ? (cat === 's' ? ' · secondaire pour ce supérieur' : ' · exotique') : ''}</small></div>
     ${speBtns}
-    <div class="tl ${+t.r ? '' : 'base'}">${L(lvlG)}</div>
+    ${ui.mode === 'normal' && bonSur(c, name) ? `<span class="col-fx">${sgn(bonSur(c, name))} col.</span>` : ''}<div class="tl ${+t.r ? '' : 'base'} ${plus ? 'fx' : ''}">${L(lvlG)}</div>
     ${ui.mode !== 'normal' ? pmButtons('tal', name) : ''}
   </div>`;
 }
@@ -513,7 +514,8 @@ function renderCombat(c) {
       ${w.mag && !w.mag.perm ? magKeep('arme', w, c.armes.indexOf(w)) : ''}<button class="btn sm pri" ${attrs}>Attaquer</button>
     </div>`;
   };
-  const weapons = inHand.map(({ w, i }) => weaponRow(w, `data-act="attack" data-i="${i}"`)).join('');
+  const weapons = inHand.map(({ w, i }) => weaponRow(w, `data-act="attack" data-i="${i}"`)).join('')
+    + naturels(c).map((w) => weaponRow(w, `data-act="attack-nu" data-key="${esc(w.n)}"`, w.note || '')).join(''); // Arts martiaux et membres exotiques sortis
   // Corps à corps (table 20) : toujours disponible, dans un tiroir ; ouvert d'office sans arme en main ou pendant une lutte
   const lutte = hasFx(c, 'Lutte'); const nuesOpen = ui.open.nues ?? (!inHand.length || lutte);
   const nues = bareFor(c).map((n) => weaponRow(bareWeapon(n), `data-act="attack-nu" data-key="${esc(n)}"`,
@@ -524,13 +526,7 @@ function renderCombat(c) {
   const fx = activeFx(c);
   const human = t.camp === 'neutre' && R.usesChance(c);
   const etats = [c.pfCur <= -5 || (human && c.pfCur <= 0) ? 'Assommé' : c.pfCur <= 0 ? 'Étourdi (garde ses facultés mentales)' : ''].filter(Boolean);
-  const fxCard = fx.length || etats.length ? `<div class="fx-box">
-      ${etats.map((e) => `<span class="pill" style="background:var(--red)">${esc(e)}</span>`).join(' ')}
-      ${fx.map((f) => { const i = c.pouvoirs.findIndex((x) => x.n === f.n); const d = R.powerDef(f.n) || {};
-        return `<div class="fx-row"><div class="tn"><b>✦ ${esc(f.n)}</b><br><small>${esc(fxText(f))}${d.act ? ` · <span class="muted">${esc(d.act)}</span>` : ''}</small></div>
-          ${f.once || f.tal ? '' : `<button class="btn sm" data-act="pow-use" data-i="${i}" title="Repayer le coût pour prolonger">Renouveler</button>`}
-          <button class="btn sm ghost" data-act="fx-off" data-key="${esc(f.n)}">Arrêter</button></div>`; }).join('')}
-    </div>` : '';
+  const fxCard = fxBox(c, etats);
   const dfx = defFx(c); const supM = fx.find((f) => f.n === 'Supériorité martiale');
   const pfx = protFx(c);
   return cols2([`
@@ -559,14 +555,14 @@ function renderCombat(c) {
     ${rappel('bless', `Perte de PF : BL 1, BG 2, BF 4, MS 12 (ou la mort ; une créature surnaturelle survit sur un test standard de Force). Refermer une blessure : 1 minute et un test de Médecine (BL facile, BG difficile, BF très difficile, MS incroyable) ou 1 seconde et 1/2/4/12 PP.`)}
   </section>`, `
   <section class="card">
-    <h2>Attaques <span class="tag">Défense ${L(R.talentLevel(c, 'Défense'))}</span></h2>
+    <h2>Attaques <span class="tag">Défense ${L(talJ(c, 'Défense'))}</span></h2>
     ${weapons}${magCalls(c, 'arme')}
     ${weapons || magCalls(c, 'arme') ? '' : `<div class="empty">${stowed ? 'Aucune arme en main' : 'Aucune arme'}</div>`}
-    <button class="tiroir" data-act="nues" data-v="${nuesOpen ? '' : '1'}" aria-expanded="${!!nuesOpen}"><b>Corps à corps</b> <small>coups, morsure, lutte… · ${L(R.talentLevel(c, 'Corps à corps'))}</small><i class="rt-chev ${nuesOpen ? 'open' : ''}">⌄</i></button>
+    <button class="tiroir" data-act="nues" data-v="${nuesOpen ? '' : '1'}" aria-expanded="${!!nuesOpen}"><b>Corps à corps</b> <small>coups, morsure, lutte… · ${L(talJ(c, 'Corps à corps'))}</small><i class="rt-chev ${nuesOpen ? 'open' : ''}">⌄</i></button>
     ${nuesOpen ? nues : ''}
     <div class="row" style="margin-top:8px">
       <button class="btn pri" data-act="defense">Se défendre</button>
-      ${fxLine([...dfx.map((f) => `${esc(f.n)} : Défense ${sgn(f.v)}${f.once ? ' (prochain jet)' : ''}`), ...(supM ? [`Supériorité martiale : adversaires −${half(R.lvlInt(powBest(c, supM.n).r))} col. pour t’attaquer`] : [])])}
+      ${fxLine([...dfx.map((f) => `${esc(f.n)} : Défense ${sgn(f.v)}${f.once ? ' (prochain jet)' : ''}`), ...fx.filter((f) => f.adv).map((f) => `${esc(f.n)} : adversaires ${esc(f.adv)}`), ...(supM ? [`Supériorité martiale : adversaires −${half(R.lvlInt(powBest(c, supM.n).r))} col. pour t’attaquer`] : [])])}
       <span class="spacer"></span>
       <button class="btn sm ghost" data-act="go-sac">${icon('bag')} ${stowed ? `${stowed} arme(s) rangée(s) · ` : ''}Gérer dans le Sac</button>
     </div>
@@ -585,8 +581,8 @@ function renderCombat(c) {
     ${combatPows.map(({ p, i }) => {
       const d = R.powerDef(p.n) || {}; const par = d.parent ? R.powerDef(d.parent) : null; const pp = ppCostOf(d.act || par?.act);
       const inv = (d.a && d.a.inv) || !p.r; const q = d.q || par?.q;
-      return `<div class="trow pow-cb"><div class="tn"><b>${esc(p.n)}</b>${p.tal ? ' <span class="badge">talisman</span>' : ''}${inv ? '' : ` <span class="muted">${L(p.r)}</span>`}<br><small>${esc(d.s || par?.s || '')}${q && q !== '—' ? ' · ' + esc(q) : ''}</small></div>
-        ${!t.nopp && pp ? `<button class="btn sm pri" data-act="pow-use" data-i="${i}" title="Dépense les PP (et lance le test si le pouvoir en demande un)">Activer · ${pp} PP</button>` : ''}
+      return `<div class="trow pow-cb"><div class="tn"><b>${esc(p.n)}</b>${actifTag(c, p.n)}${p.tal ? ' <span class="badge">talisman</span>' : ''}${inv ? '' : ` <span class="muted">${L(p.r)}</span>`}<br><small>${esc(d.s || par?.s || '')}${powWeapon(p) ? `<br>${powStats(c, p)} · ${esc(powWeapon(p).q)}` : q && q !== '—' ? ' · ' + esc(q) : ''}</small></div>
+        ${powBtn(c, p, i, pp)}
         ${inv ? '' : `<button class="btn sm" data-act="pow-roll" data-i="${i}" title="Lance le test sans dépenser de PP">Test</button>`}</div>`;
     }).join('')}
     ${rappel('powcb', `Tous les pouvoirs, avec leur description, sont dans l'onglet Pouvoirs.`, 'Aide')}
@@ -607,9 +603,9 @@ const POW_FX = {
   'Champ de force': (n) => ({ prot: n + 1, vs: 'solides' }),
   'Rebond': (n) => ({ prot: n, vs: 'solides', note: 'blessé : 2 PP pour renvoyer le coup à l’agresseur' }),
   'Couche de glace': (n) => ({ prot: n + 2, vs: 'solides et feu' }),
-  'Champ magnétique': (n) => ({ prot: n + 2, vs: 'métal et électricité' }),
+  'Champ magnétique': (n) => ({ prot: n + 2, vs: 'métal et électricité', bon: [{ t: 'Combat', v: -2, si: 'arme métallique en main' }] }),
   'Graisse': (n) => ({ prot: n, vs: 'solides' }),
-  'Élastique': (n) => ({ prot: n + 1, vs: 'contondantes' }),
+  'Élastique': (n) => ({ prot: n + 1, vs: 'contondantes', note: 'frapper au contact jusqu’à portée moyenne : puissance −2' }),
   'Colère divine': (n) => ({ prot: n + 1, vs: 'solides et énergie', puis: n + 2, scope: 'contact' }),
   'Tourbillon de feu': (n) => ({ prot: n + 3, vs: 'froid et glace', puis: n, scope: 'mains', note: 'qui le touche est brûlé' }),
   'Champ électrique': (n) => ({ puis: n, scope: 'mains', note: 'qui le touche reçoit un choc électrique' }),
@@ -618,10 +614,82 @@ const POW_FX = {
   'Fureur guerrière': (n) => ({ force: n + 1, def: -2, note: 'impossible d’arrêter tant qu’il reste des ennemis et des PP' }),
   'Feu prométhéen': (n) => ({ puis: n + 2, scope: 'all' }),
   'Arme exaltée': (n) => ({ prec: half(n), puis: half(n, true), scope: 'all' }),
-  'Supériorité martiale': (n) => ({ prec: half(n, true), scope: 'all', note: `ses adversaires : −${half(n)} col. pour l’attaquer` }),
+  'Supériorité martiale': (n) => ({ prec: half(n, true), scope: 'tout', note: `ses adversaires : −${half(n)} col. pour l’attaquer` }),
   'Juste-lame': (n) => ({ note: `+${n + 3} puissance contre les forces du mal (épées)` }),
   'Esquive acrobatique': (n) => ({ def: 2 * n + 3, once: true, note: 'même contre une attaque normalement imparable' }),
+  'Forme de combat': (n) => ({ force: half(n), prot: half(n, true), vs: 'solides, énergie et toute attaque physique' }),
+  'Réduction': (n) => ({ def: n, bon: [{ t: 'Discrétion', v: n }], note: `taille divisée par ${2 ** n}` }),
+  // bon : colonnes sur un talent, une caractéristique (car:vo), les attaques (att) ou tout jet (*).
+  // Avec « si », le bonus dépend de la situation : une case à cocher dans la fenêtre de jet
+  'Caméléon': (n) => ({ bon: [{ t: 'Discrétion', v: n + 4 }, { t: 'Défense', v: n, si: 'attaque à distance' }], note: 'sans vêtements' }),
+  'Obscurité': (n) => ({ bon: [{ t: 'Discrétion', v: n + 3 }, { t: 'Défense', v: n + 3, si: 'attaque à distance, tireur de Perception inférieure à 5' }] }),
+  'Invisibilité': () => ({ def: 4, bon: [{ t: 'Discrétion', v: 10 }], adv: '−10 col. pour t’attaquer, s’ils te savent là' }),
+  'Aura d\'inattention': (n) => ({ bon: [{ t: 'Discrétion', v: n }], note: 'cesse si tu agresses quelqu’un ou lui parles' }),
+  'Lueur insoutenable': (n) => ({ adv: `−${n + 3} col. au Tir, −${half(n + 3)} au contact pour t’attaquer` }),
+  'Polymorphie': (n) => ({ bon: [{ t: 'Baratin', v: n + 4, si: 'te faire passer pour la personne imitée' }] }),
+  'Corps de rêve': (n) => ({ bon: [{ t: 'car:pr', v: n }, { t: 'Baratin', v: n }, { t: 'Kama sutra', v: n }, { t: 'Séduction', v: 2 * n }] }),
+  'Némésis': (n) => ({ fixe: true, bon: [{ t: 'att', v: half(n, true), si: 'contre ton ennemi juré' }, ...(half(n) ? [{ t: 'Défense', v: half(n), si: 'contre ton ennemi juré' }, { t: 'car:vo', v: half(n), si: 'contre ton ennemi juré' }, { t: 'car:foi', v: half(n), si: 'contre ton ennemi juré' }] : [])], note: 'jusqu’à sa mort, un an au plus' }),
+  'Parasite intellectuel': (n) => ({ bon: ['Culture générale', 'Médecine', 'Informatique', 'Science', 'Technique', 'Savoir criminel', 'Savoir d\'espion', 'Savoir militaire', 'Savoir occulte'].map((t) => ({ t, v: n, si: 'quelqu’un aux alentours a ce talent' })) }),
+  'Aura de courage': (n) => ({ bon: [{ t: 'car:vo', v: n, si: 'contre la peur ou une attaque mentale' }], note: 'tes alliés proches aussi' }),
+  'Humanité': (n) => ({ bon: [{ t: 'car:foi', v: n, si: 'contre une lecture d’aura' }], note: 'aura d’un humain normal' }),
+  'Volonté supra-normale': (n) => ({ once: true, bon: [{ t: 'car:vo', v: n, si: 'contre une attaque mentale' }, { t: 'car:fo', v: n, si: 'contre une attaque mentale' }] }),
+  'Triche': (n) => ({ once: true, bon: [{ t: '*', v: n + 3, si: 'une action où la chance joue' }], apres: `Triche : un malus de ${n + 3} colonnes tombera dans 1d6 actions (dé secret du MJ)` }),
+  'Coup de bol': (n) => ({ once: true, bon: [{ t: '*', v: n, si: 'relance d’un jet' }], note: 'une fois par heure de jeu ; le second résultat compte, même moins bon' }),
+  'Feu de Prométhée': (n) => ({ puis: n, scope: 'contact', note: 'arme de contact en métal' }),
+  // car : caractéristique augmentée de « rangs », avec ses talents associés ; PF, PP et seuils ne changent pas
+  'Augmentation de Force': (n) => ({ car: 'fo', rangs: n }),
+  'Augmentation d\'Agilité': (n) => ({ car: 'ag', rangs: n }),
+  'Augmentation de Perception': (n) => ({ car: 'pe', rangs: n }),
+  'Augmentation de Volonté': (n) => ({ car: 'vo', rangs: n }),
+  'Augmentation de Présence': (n) => ({ car: 'pr', rangs: n }),
+  'Augmentation de Foi': (n) => ({ car: 'foi', rangs: n }),
 };
+// Membres exotiques (règles p. 72) : [précision, puissance, qualités, rappel]. Payés une fois, 1 PP pour les rentrer
+// Pouvoirs permanents : rien à activer, leurs cases apparaissent d'elles-mêmes dans les jets concernés
+const PERM_FX = {
+  'Esprit chaotique': () => [{ t: 'car:vo', v: 4, si: 'contre une attaque mentale' }],
+  'Immunité contre les maladies et les poisons': () => [{ t: 'car:fo', v: 10, si: 'pouvoir de poison ou de maladie' }],
+  'Régénération': (n) => [{ t: 'car:fo', v: n, si: 'survivre à une mort subite' }],
+};
+const MEMBRES = {
+  crocs: [3, 1, '', 'pendant une lutte'], dard: [3, 1, ''], 'dents de sabre': [2, 2, ''], ergots: [1, 3, ''],
+  'grandes cornes': [0, 4, 'Adaptée à la charge'], griffes: [0, 4, ''], 'langue barbelée': [0, 3, 'Portée très courte'],
+  'langue blindée': [0, 1, 'Portée courte, Non-létal'], 'ongles d\'acier': [2, 2, ''], 'petites cornes': [-2, 1, ''],
+  'queue barbelée': [2, 3, ''], 'queue blindée': [0, 3, 'Non-létal'], sabots: [0, 2, 'Non-létal'], tentacules: [2, 1, 'Portée très courte'],
+};
+function membreWeapon(n) {
+  const m = MEMBRES[String(n).replace(/^Membre exotique : /, '')];
+  return m && /^Membre exotique : /.test(n) ? { n, talent: 'Corps à corps', melee: true, prec: m[0], puis: m[1], q: m[2], note: m[3] } : null;
+}
+// Arts martiaux : attaque à mains nues permanente, et une option payée au moment du jet
+function artsWeapon(c) {
+  const p = powBest(c, 'Arts martiaux'); if (!p) return null; const n = R.lvlInt(p.r);
+  return { n: 'Arts martiaux', talent: 'Corps à corps', melee: true, prec: half(n, true), puis: 1, q: 'Non-létal', opts: [
+    { k: 'mult', n: 'Déferlement', pp: 2, txt: 'Multiple : 2 coups sur un double, 3 sur un triple (+4 par coup supplémentaire)' },
+    { k: 'imp', n: 'Imparable', pp: 3, txt: `Le défenseur a −${n} colonne(s) à sa Défense` },
+    { k: 'mort', n: 'Mortelle', pp: 1, txt: 'L’attaque n’est plus non-létale' },
+    { k: 'para', n: 'Paralysante', pp: 2, txt: 'Si le coup ferait au moins une BG : cible paralysée 1d6 secondes au lieu d’être blessée. Sinon, aucun effet' }] };
+}
+// Pouvoir d'attaque physique : précision et puissance lues dans ses qualités. Le niveau est celui du pouvoir,
+// ou du talent s'il est meilleur : Tir à distance (p. 39), Corps à corps en lutte, où la Force s'ajoute aux dégâts
+function powWeapon(p) {
+  const m = String(R.powerDef(p.n)?.q || '').match(/^(.*?)attaque [^(]*\(précision ([+-]?\d+), puissance (niveau\+(\d+)|variable)\)(.*)$/);
+  if (!m || !p.r) return null;
+  const q = (m[1] + m[5]).split(/,\s*(?![^(]*\))/).map((x) => x.trim()).filter(Boolean).join(', ');
+  const lutte = /portée lutte/.test(q); const n = R.lvlInt(p.r);
+  return { n: p.n, pow: true, r: p.r, melee: lutte, talent: lutte ? 'Corps à corps' : /portée nulle/.test(q) ? '' : 'Tir', prec: +m[2], puis: m[4] ? n + +m[4] : 0, variable: !m[4], q };
+}
+// La Télékinésie se paie 2 PP par attaque (règles p. 79) ; elle et le Feu de Prométhée ont aussi un effet qui dure
+const attCost = (n) => (n === 'Télékinésie' ? 2 : powCost(n));
+const POW_DEUX = { 'Télékinésie': 'Activer', 'Feu de Prométhée': 'Embraser une arme' };
+// Effet d'un pouvoir qui dure, null s'il est instantané. Sans effet chiffré : son résumé sert de rappel
+function powFx(n, r) {
+  if (!POW_DEUX[n] && powWeapon({ n, r })) return null;
+  if (POW_FX[n]) return POW_FX[n](R.lvlInt(r));
+  const arme = membreWeapon(n); if (arme) return { arme };
+  const d = R.powerDef(n); const par = d?.parent ? R.powerDef(d.parent) : null; const act = d?.act || par?.act || '';
+  return /^constant|\d PP (par|pour) /.test(act) ? { note: d.s || par?.s || '' } : null;
+}
 // Effets laissés par un talent (p. 37-38 et 48) : col = colonnes à la prochaine attaque
 const TAL_FX = {
   'Humour': { col: 2, once: true },
@@ -629,33 +697,96 @@ const TAL_FX = {
   'Lutte': { note: 'agrippés l’un à l’autre : ni arme de contact ni arme à feu, les pouvoirs restent libres ; Corps à corps remplace la Défense entre vous' },
   'Adversaire immobilisé': { note: 'jusqu’à la fin du prochain tour : il ne peut pas agir, et sa Défense est divisée par deux contre tes alliés' },
 };
-const SCOPE_TXT = { all: 'toutes les armes', contact: 'armes de contact', mains: 'mains nues' };
+const SCOPE_TXT = { tout: 'toutes les attaques', all: 'toutes les armes', contact: 'armes de contact', mains: 'mains nues' };
 // Un talisman peut doubler un pouvoir du personnage : le meilleur niveau compte
 const powBest = (c, n) => c.pouvoirs.filter((x) => x.n === n).sort((a, b) => b.r - a.r)[0];
 // Effets en cours du personnage : pouvoirs activés qui ont un effet connu
 function activeFx(c) {
   return (c.effets || []).map((e) => {
     if (e.tal) return TAL_FX[e.n] ? { n: e.n, tal: true, ...TAL_FX[e.n] } : null;
-    const p = powBest(c, e.n); const f = POW_FX[e.n];
-    return p && f ? { n: e.n, ...f(R.lvlInt(p.r)) } : null;
+    const p = powBest(c, e.n); const f = p && powFx(e.n, p.r);
+    return f ? { n: e.n, ...f } : null;
   }).filter(Boolean);
 }
-const fxForce = (c) => activeFx(c).reduce((t, f) => t + (f.force || 0), 0);
-const effFo = (c) => R.lvlInt(R.carEff(c, 'fo') + fxForce(c)); // niveau de Force ajouté aux dégâts au contact
+const powActif = (c, n) => activeFx(c).some((f) => !f.tal && f.n === n);
+const membresOut = (c) => activeFx(c).filter((f) => f.arme).map((f) => f.arme);
+// Personnage « en jeu » : caractéristiques relevées par les Augmentations. Ne sert qu'à lire des niveaux ;
+// les valeurs annexes et la progression se calculent toujours sur la fiche d'origine
+function enJeu(c) {
+  const l = activeFx(c).filter((f) => f.car); if (!l.length) return c;
+  const car = { ...c.car };
+  for (const f of l) car[f.car] = (f.car === 'fo' ? Math.max(car.fo, R.carEff(c, 'fo')) : car[f.car]) + f.rangs;
+  return { ...c, car };
+}
+const talJ = (c, n) => R.talentLevel(enJeu(c), n);
+const speJ = (c, n) => R.talentSpe(enJeu(c), n);
+// Rangs de Force : Furie et Forme de combat s'ajoutent à la Force, mais pas à ses talents
+const rangsFo = (f) => (f.force || 0) + (f.car === 'fo' ? f.rangs : 0);
+const carJ = (c, k) => R.carEff(enJeu(c), k) + (k === 'fo' ? activeFx(c).reduce((t, f) => t + (f.force || 0), 0) : 0);
+const effFo = (c) => R.lvlInt(carJ(c, 'fo')); // niveau de Force ajouté aux dégâts au contact
 function weaponFx(c, w) {
-  const ok = (sc) => sc === 'all' || (sc === 'contact' && w.melee) || (sc === 'mains' && w.talent === 'Corps à corps');
+  const ok = (sc) => sc === 'tout' || (!w.pow && (sc === 'all' || (sc === 'contact' && w.melee) || (sc === 'mains' && w.talent === 'Corps à corps')));
   const list = activeFx(c).filter((f) => (f.prec || f.puis) && ok(f.scope));
-  const force = w.melee ? activeFx(c).filter((f) => f.force) : [];
+  const force = w.melee ? activeFx(c).filter(rangsFo).map((f) => ({ n: f.n, force: rangsFo(f) })) : [];
   return { prec: list.reduce((t, f) => t + (f.prec || 0), 0), puis: list.reduce((t, f) => t + (f.puis || 0), 0), list, force };
 }
 const defFx = (c) => activeFx(c).filter((f) => f.def).map((f) => ({ n: f.n, v: f.def, once: !!f.once }));
+// Bonus de pouvoirs applicables à un jet ; ceux qui dépendent de la situation (« si ») attendent d'être cochés
+function bonFx(c, keys = []) {
+  const perm = (c.pouvoirs || []).filter((p) => PERM_FX[p.n]).map((p) => ({ n: p.n, bon: PERM_FX[p.n](R.lvlInt(p.r)) }));
+  return [...activeFx(c), ...perm].flatMap((f) => (f.bon || []).filter((b) => b.t === '*' || keys.includes(b.t))
+    .map((b) => ({ n: f.n, v: b.v, si: b.si, once: !!f.once, apres: f.apres, txt: `${sgn(b.v)} colonne(s)` })));
+}
+const bonSur = (c, k) => bonFx(c, [k]).filter((f) => !f.si).reduce((t, f) => t + f.v, 0); // bonus acquis d'office
+const defAll = (c) => [...defFx(c).map((f) => ({ ...f, txt: `Défense ${sgn(f.v)}${f.once ? ' (ce jet)' : ''}` })), ...bonFx(c, ['Défense'])];
+const talRollFx = (c, k) => (k === 'Défense' ? defAll(c) : [...relFx(c, k), ...bonFx(c, [k])]);
 const colFx = (c) => activeFx(c).filter((f) => f.col).map((f) => ({ n: f.n, v: f.col, once: !!f.once, txt: `${sgn(f.col)} colonnes (cette attaque)` }));
 const protFx = (c) => activeFx(c).filter((f) => f.prot);
-function fxText(f) {
-  return [f.prot ? `protection +${f.prot} (${f.vs})` : '', f.force ? `Force +${f.force} rang(s)` : '',
-    f.def ? `Défense ${sgn(f.def)} col.${f.once ? ' au prochain jet' : ''}` : '', f.prec ? `précision +${f.prec}` : '',
-    f.puis ? `puissance +${f.puis} (${SCOPE_TXT[f.scope]})` : '', f.col ? `+${f.col} colonnes à la prochaine attaque` : '', f.note || ''].filter(Boolean).join(' · ');
+function bonTxt(f) {
+  const nom = (t) => (t === '*' ? 'un jet' : t === 'att' ? 'attaques' : t.startsWith('car:') ? R.CARACS.find((k) => k.k === t.slice(4)).n : t);
+  const by = new Map(); // mêmes valeur et condition : une seule mention
+  for (const b of f.bon || []) { const k = b.v + '|' + (b.si || ''); by.set(k, [...(by.get(k) || []), b]); }
+  return [...by.values()].map((l) => `${l.length > 4 ? 'talents intellectuels' : l.map((b) => nom(b.t)).join(', ')} ${sgn(l[0].v)} col.${l[0].si ? ` (${l[0].si})` : ''}`).join(' · ');
 }
+function fxText(f) {
+  return [f.car ? `${R.CARACS.find((k) => k.k === f.car).n} +${f.rangs} rang(s), talents associés compris` : '',
+    f.arme ? `précision ${sgn(f.arme.prec)}, puissance ${sgn(f.arme.puis)}${f.arme.q ? ` (${f.arme.q})` : ''} : à utiliser dans Attaques, onglet Combat` : '', f.prot ? `protection +${f.prot} (${f.vs})` : '', f.force ? `Force +${f.force} rang(s)` : '',
+    f.def ? `Défense ${sgn(f.def)} col.${f.once ? ' au prochain jet' : ''}` : '', f.prec ? `précision +${f.prec}` : '',
+    f.puis ? `puissance +${f.puis} (${SCOPE_TXT[f.scope]})` : '', f.col ? `+${f.col} colonnes à la prochaine attaque` : '', bonTxt(f), f.adv ? `adversaires : ${f.adv}` : '', f.note || ''].filter(Boolean).join(' · ');
+}
+// Effets en cours, avec Renouveler et Arrêter : carte État du Combat, Fiche et Pouvoirs
+const powCost = (n) => { const d = R.powerDef(n) || {}; return ppCostOf(d.act || R.powerDef(d.parent)?.act); };
+const offBtn = (f, lab = 'Arrêter') => `<button class="btn sm ghost" data-act="fx-off" data-key="${esc(f.n)}">${f.arme ? 'Rentrer · 1 PP' : lab}</button>`;
+function fxBox(c, etats = []) {
+  const cache = couvert(c) ? infiltre(c).pouvoir : null; const fx = activeFx(c).filter((f) => f.n !== cache);
+  if (!fx.length && !etats.length) return '';
+  return `<div class="fx-box">
+      ${etats.map((e) => `<span class="pill" style="background:var(--red)">${esc(e)}</span>`).join(' ')}
+      ${fx.map((f) => { const i = c.pouvoirs.findIndex((x) => x.n === f.n); const d = R.powerDef(f.n) || {}; const pp = powCost(f.n);
+        return `<div class="fx-row"><div class="tn"><b>✦ ${esc(f.n)}</b><br><small>${esc(fxText(f))}${d.act && !f.arme ? ` · <span class="muted">${esc(d.act)}</span>` : ''}</small></div>
+          ${f.once || f.tal || f.arme || f.fixe || !pp ? '' : `<button class="btn sm" data-act="pow-use" data-i="${i}" title="Repayer le coût pour prolonger">Renouveler · ${pp} PP</button>`}
+          ${offBtn(f)}</div>`; }).join('')}
+    </div>`;
+}
+// Bouton d'un pouvoir dans une liste : Activer, ou Renouveler / Rentrer s'il est déjà actif
+function powBtn(c, p, i, pp) {
+  if (R.typeOf(c).nopp || !pp) return '';
+  const on = activeFx(c).find((f) => !f.tal && f.n === p.n);
+  const att = powWeapon(p) ? `<button class="btn sm pri" data-act="pow-att" data-i="${i}" title="Dépense les PP et lance l'attaque">Attaquer · ${attCost(p.n)} PP</button>` : '';
+  if (att && !POW_DEUX[p.n]) return att;
+  if (on?.arme || on?.once || on?.fixe) return offBtn(on);
+  return `${att}<button class="btn sm ${att ? '' : 'pri'}" data-act="pow-use" data-i="${i}" title="Dépense les PP (et lance le test si le pouvoir en demande un)">${on ? 'Renouveler' : POW_DEUX[p.n] || 'Activer'} · ${pp} PP</button>`;
+}
+const powStats = (c, p) => { const w = powWeapon(p); return w ? `niveau ${L(weaponLevel(c, w))} · précision ${sgn(w.prec)} · puissance ${w.variable ? 'selon la blessure' : sgn(w.puis)}${w.melee ? ` + Force ${effFo(c)}` : ''}` : ''; };
+// Pouvoirs qui demandent un test du personnage quand il les active. Les autres mots « test » d'une description
+// concernent la cible, ou un cas particulier : le bouton Test reste là pour ça
+const SANS_TEST = ['Adhérence', 'Aura d\'inattention', 'Champ de force', 'Déguisement superficiel', 'Déphasage', 'Excavation'];
+function powTest(n) {
+  const d = R.powerDef(n) || {}; const par = d.parent ? R.powerDef(d.parent) : null;
+  if (/attaque/.test(d.q || par?.q || '')) return true;
+  return !SANS_TEST.includes(n) && (['Hystérie collective', 'Transfert de blessures'].includes(n) || /tests? (standard |opposé )?de pou[vs]oir|test standard (réussi|d'une)|test résisté par/i.test(d.d || par?.d || ''));
+}
+const actifTag = (c, n) => (powActif(c, n) ? ' <span class="badge actif">actif</span>' : '');
 // ---- Talents utiles en combat (livre de base p. 37-48) ----
 const hasFx = (c, n) => (c.effets || []).some((e) => e.n === n);
 const canSelfHeal = (c) => R.typeOf(c).camp !== 'neutre' || ['paien', 'renegat_a', 'renegat_d'].includes(c.type);
@@ -689,7 +820,7 @@ function renderCombatTalents(c) {
   return `<section class="card">
     <h2>Talents en combat ${reset ? '<span class="tag"><button class="btn sm" data-act="tal-cb" data-key="nouveau">Nouveau combat</button></span>' : ''}</h2>
     ${rows.map(([n, txt, bs]) => { const d = R.talentDef(n);
-      return `<div class="trow tal-cb"><div class="tn"><b>${n}</b>${talInfoBtn(n)} <span class="muted">${L(R.talentLevel(c, n))}</span>${!d.inne && !(+c.tal[n]?.r) ? '<span class="novice">novice</span>' : ''}${txt ? ` <small>${txt}</small>` : ''}</div>
+      return `<div class="trow tal-cb"><div class="tn"><b>${n}</b>${talInfoBtn(n)} <span class="muted">${L(talJ(c, n))}</span>${!d.inne && !(+c.tal[n]?.r) ? '<span class="novice">novice</span>' : ''}${txt ? ` <small>${txt}</small>` : ''}</div>
         <div class="row">${bs}</div></div>`; }).join('')}
   </section>`;
 }
@@ -710,13 +841,16 @@ function bareWeapon(n) {
   const [, prec, puis, q] = R.ARMES.find(([g]) => g === 'Mains nues')[1].find(([x]) => x === n);
   return { n, talent: 'Corps à corps', melee: true, prec, puis, q };
 }
+// Attaque naturelle : membre exotique ou mains nues
+const natWeapon = (n, c) => (n === 'Arts martiaux' ? artsWeapon(c) : membreWeapon(n) || bareWeapon(n));
+const naturels = (c) => [artsWeapon(c), ...membresOut(c)].filter(Boolean);
 // Jets de ces talents. Le bouton « talfx » du résultat active l'effet une fois que la cible n'a pas résisté
 function combatTalent(c, k) {
-  const lvl = (n) => R.talentLevel(c, n);
+  const lvl = (n) => talJ(c, n);
   const fxBtn = (n, label) => `<br><button class="btn sm pri" style="margin-top:8px" data-ract="talfx" data-v="${esc(n)}">${label}</button>`;
   const resist = (res) => `La cible teste sa Volonté : elle résiste si elle réussit avec une MR supérieure à <b>${res.mr}</b>.`;
   const hint = 'Test résisté : la cible fait ensuite un test de Volonté, à comparer à ta MR.';
-  const force = R.carEff(c, 'fo') + fxForce(c);
+  const force = carJ(c, 'fo');
   const mains = (n, extra) => attackRoll(c, bareWeapon(n), undefined, extra);
   switch (k) {
     case 'humour': return openRoll({ label: 'Humour', r: lvl('Humour'), kind: 'resiste', hint,
@@ -732,10 +866,10 @@ function combatTalent(c, k) {
     case 'mordre': return mains('Morsure');
     case 'etrangler': return mains('Étranglement');
     case 'agrippe': return talentFx(c, 'Lutte');
-    case 'tomber': return openRoll({ label: 'Faire tomber : Agilité', r: c.car.ag, opp: true, after: () => 'L’adversaire tombe.' });
+    case 'tomber': return openRoll({ label: 'Faire tomber : Agilité', r: carJ(c, 'ag'), opp: true, after: () => 'L’adversaire tombe.' });
     case 'deplacer': return openRoll({ label: 'Déplacer : Force', r: force, opp: true, after: () => 'Tu déplaces l’adversaire.' });
     case 'immobiliser': return openRoll({ label: 'Immobiliser : Force', r: force, opp: true, after: () => `Au prochain tour, il ne peut pas agir. Tu peux l’étrangler ou le projeter.${fxBtn('Adversaire immobilisé', 'Adversaire immobilisé')}` });
-    case 'embuscade': return openRoll({ label: 'Embuscade : Discrétion', r: lvl('Discrétion'), opp: true,
+    case 'embuscade': return openRoll({ label: 'Embuscade : Discrétion', r: lvl('Discrétion'), opp: true, fx: bonFx(c, ['Discrétion']),
       after: () => 'Embuscade réussie : un tour gratuit. Au deuxième tour, seules les victimes qui réussissent un test d’Agilité Difficile peuvent agir.' });
     case 'retablir': return openRoll({ label: 'Se rétablir : Acrobatie', r: lvl('Acrobatie'), after: () => 'Tu retombes sans te blesser.' });
     case 'poursuite': return openRoll({ label: 'Poursuite : Athlétisme', r: lvl('Athlétisme') });
@@ -762,7 +896,7 @@ function isCombatPower(name) {
 // ================= Sac : armes, armures et boucliers, équipement, possessions =================
 function renderSac(c) {
   c.sac ||= [];
-  const fo = R.lvlInt(R.carEff(c, 'fo'));
+  const fo = effFo(c);
   const prot = c.armures.filter((x) => x.portee !== false && !/bouclier/i.test(x.n + x.q)).reduce((t, x) => t + (+x.p || 0), 0);
   const weapons = c.armes.map((w, i) => isBare(w) ? '' : `<div class="trow ${w.main === false ? 'stowed' : ''}">
       <div class="tn"><b>${esc(w.n)}</b><br><small>${esc(w.talent)}${w.spe ? ' (' + esc(w.spe) + ')' : ''} ${L(weaponLevel(c, w))} · précision ${sgn(+w.prec || 0)} · puissance ${sgn(+w.puis || 0)}${w.melee ? ` + Force ${fo}` : ''}${w.q ? ' · ' + esc(w.q) : ''}</small></div>
@@ -869,12 +1003,17 @@ function servDialog(c, s, ro = false) {
   draw();
 }
 function weaponLevel(c, w) {
+  if (w.pow) { // pouvoir d'attaque : son niveau, ou celui du talent s'il est meilleur (la spécialité peut être le pouvoir lui-même)
+    if (!w.talent || !c.tal) return w.r;
+    const sg = (x) => norm(x).replace(/s\b/g, ''); const spe = c.tal[w.talent]?.spe;
+    return Math.max(w.r, spe && sg(spe) === sg(w.n) ? speJ(c, w.talent) : talJ(c, w.talent));
+  }
   if (w.talent === 'Combat' || w.talent === 'Tir') {
     const t = c.tal[w.talent];
-    if (t && t.spe && w.spe && norm(t.spe) === norm(w.spe)) return R.talentSpe(c, w.talent);
-    if (w.talent === 'Tir' && w.pouvoir) { const p = c.pouvoirs.find((x) => x.n === w.pouvoir); if (p) return Math.max(p.r, R.talentLevel(c, 'Tir')); }
+    if (t && t.spe && w.spe && norm(t.spe) === norm(w.spe)) return speJ(c, w.talent);
+    if (w.talent === 'Tir' && w.pouvoir) { const p = c.pouvoirs.find((x) => x.n === w.pouvoir); if (p) return Math.max(p.r, talJ(c, 'Tir')); }
   }
-  return R.talentLevel(c, w.talent);
+  return talJ(c, w.talent);
 }
 
 // ================= Pouvoirs =================
@@ -891,13 +1030,13 @@ function renderPouvoirs(c) {
     const inv = (d.a && d.a.inv) || !p.r;
     const open = ui.open['p' + i];
     return `<div class="pow">
-      <div class="ph"><div class="pn">${esc(p.n)}${p.tal ? ' <span class="badge">talisman</span>' : p.free ? ' <span class="badge">gratuit</span>' : ''}</div>
+      <div class="ph"><div class="pn">${esc(p.n)}${actifTag(c, p.n)}${p.tal ? ' <span class="badge">talisman</span>' : p.free ? ' <span class="badge">gratuit</span>' : ''}</div>
         ${ui.mode !== 'normal' && !inv && !p.tal ? pmButtons('pow', i) : ''}
         <div class="pl">${inv ? '—' : L(p.r)}</div></div>
       <div class="meta">${d.nat ? `<span class="badge ${d.nat}">${d.nat}</span>` : ''}${esc(d.act || par?.act || '')}${d.q && d.q !== '—' ? ' · ' + esc(d.q) : ''}</div>
       ${powSum(d, par)}
       <div class="row" style="margin-top:6px">
-        ${!t.nopp && pp ? `<button class="btn sm pri" data-act="pow-use" data-i="${i}">Activer (${pp} PP)</button>` : ''}
+        ${powBtn(c, p, i, pp)}
         ${!inv ? `<button class="btn sm" data-act="pow-roll" data-i="${i}">Test de pouvoir</button>` : ''}
         ${d.rune ? '' : `<button class="btn sm ghost" data-act="toggle" data-key="p${i}">${open ? 'Masquer' : 'Description'}</button>`}
         <span class="spacer"></span>
@@ -910,7 +1049,7 @@ function renderPouvoirs(c) {
   return `
   <section class="card">
     <h2>Pouvoirs ${t.nopp ? '' : `<span class="tag">${c.ppCur ?? R.ppMax(c)} / ${R.ppMax(c)} PP</span>`}</h2>
-    ${list ? `<div class="lst">${list}</div>` : '<div class="empty">Aucun pouvoir</div>'}
+    ${fxBox(c)}${list ? `<div class="lst">${list}</div>` : '<div class="empty">Aucun pouvoir</div>'}
     ${isEdit() || isProg() ? `<div class="row"><button class="btn" data-act="pow-add">${icon('plus')} ${c.type === 'paien' ? 'Ajouter une rune ou un pouvoir' : 'Ajouter un pouvoir'}</button></div>` : ''}
     ${rappel('pow', `Pouvoir activé : une seconde de concentration. Constant : se renouvelle en repayant le coût. Les PP se récupèrent à raison de 1 toutes les 6 heures sans utiliser de pouvoir.${c.type === 'psi' ? ' Psionique : un test du talent associé est nécessaire avant chaque utilisation.' : ''}`)}
   </section>
@@ -953,7 +1092,7 @@ function invokeDialog(c) {
     ['ennemi', 'Ennemi personnel du supérieur présent', 2], ['terre', 'Le supérieur est sur terre (et +2 à la MR)', -1], ['retry', 'Deuxième essai dans l\'heure', -4]];
   const LAST = [['', 'Jamais / plus d\'un an', 1], ['1', 'Moins d\'un mois', -4], ['6', 'Entre un et six mois', -2], ['12', 'Entre sept et douze mois', 0]];
   const diff = R.DIFFICULTES.find((d) => d.k === h.invKey);
-  dialog(`Invoquer ${sup.n}`, `<p class="small" style="margin-top:0">Test de <b>Foi</b> (${L(c.car.foi)}) contre la difficulté <b>${esc(h.inv)}</b> (${diff.n}).</p>
+  dialog(`Invoquer ${sup.n}`, `<p class="small" style="margin-top:0">Test de <b>Foi</b> (${L(carJ(c, 'foi'))}) contre la difficulté <b>${esc(h.inv)}</b> (${diff.n}).</p>
     ${SIT.map(([k, n, m]) => `<label class="small" style="display:block"><input type="checkbox" data-inv="${k}" data-m="${m}"> ${esc(n)} (${sgn(m)})</label>`).join('')}
     <div class="field" style="margin-top:8px"><label>Dernière invocation réussie</label><select id="inv-last">${LAST.map(([k, n, m]) => `<option value="${m}">${esc(n)} (${sgn(m)})</option>`).join('')}</select></div>
     <p class="small muted">Automatique : grade ${g} (${sgn(g)}), ${secret ? 'avis de l’administration (secret)' : `PA disponibles ${av} (${sgn(paMod)})`}.</p>`,
@@ -963,7 +1102,7 @@ function invokeDialog(c) {
     const shift = boxes.reduce((a, b) => a + +b.dataset.m, 0) + +dlg.querySelector('#inv-last').value + g + paMod;
     const terre = boxes.some((b) => b.dataset.inv === 'terre');
     closeDlg();
-    openRoll({ label: `Invocation de ${sup.n}`, r: c.car.foi, char: c, after: (res) => {
+    openRoll({ label: `Invocation de ${sup.n}`, r: carJ(c, 'foi'), char: c, after: (res) => {
       const mr = res.mr + (terre ? 2 : 0);
       const row = HIERARCHIE.invocation.resultats.find((x) => { const m = String(x.mr).match(/^(\d+)(?:-(\d+)|\+)?/); return m && mr >= +m[1] && (x.mr.endsWith('+') || mr <= +(m[2] || m[1])); });
       return `${terre ? `MR ${mr} avec le bonus du supérieur sur terre. ` : ''}${esc(row?.effet || '')}${h.intervention ? `<br><i>${esc(h.intervention)}</i>` : ''}`;
@@ -1393,7 +1532,7 @@ function weaponSits(w) {
   const adapted = /adaptée à la charge/i.test(w.q || '') || /(^|\s)(lance|baïonnette|hallebarde|hast|pique)/i.test(w.n || '');
   return [adapted ? 'chargeA' : 'charge', 'sansdef'];
 }
-const fxShift = (s) => (s.fx || []).reduce((t, f) => t + (f.v || 0), 0);
+const fxShift = (s) => (s.fx || []).reduce((t, f) => t + (f.si && !f.on ? 0 : f.v || 0), 0);
 const sitShift = (s) => (s.sit || []).reduce((t, k) => t + (SIT[k]?.v || 0), 0);
 const NOBODY = { type: 'humain', car: { fo: 4, ag: 4, pe: 4, vo: 4, pr: 4, foi: 4 }, blessures: [] }; // lancer sans personnage (écran MJ)
 function openRoll(opts) {
@@ -1402,6 +1541,7 @@ function openRoll(opts) {
     label: opts.label, r: opts.r ?? 4, levels: opts.levels || null, shift: 0, diff: 'difficile', risk: 0, prec: opts.prec || 0, hint: opts.hint || '',
     opp: !!opts.opp, oppR: 4, wound: opts.wound !== false, result: null, after: opts.after || null, free: !!opts.free, kind: opts.kind || 'test',
     char: opts.char || null, sit: [], sits: opts.sits || Object.keys(SIT),
+    opts: opts.opts || null, opt: null, // option payante d'une attaque (Arts martiaux)
     fx: opts.fx || [], // effets de pouvoirs appliqués d'office (v : colonnes ; la précision est déjà dans prec)
   };
   if (rollState.levels) rollState.r = rollState.levels[rollState.levels.length - 1][1];
@@ -1413,7 +1553,7 @@ function showRoll() {
   const diff = R.DIFFICULTES.find((d) => d.k === s.diff);
   const totalShift = (diff.s || 0) + s.shift + s.prec + malus + sitShift(s) + fxShift(s);
   let seuilInfo;
-  if (s.opp) seuilInfo = R.seuilOppose(s.r + s.shift + s.prec + malus - s.oppR, s.risk);
+  if (s.opp) seuilInfo = R.seuilOppose(s.r + s.shift + s.prec + malus + fxShift(s) - s.oppR, s.risk);
   else if (s.diff === 'triviale') seuilInfo = 66;
   else if (s.diff === 'impossible') seuilInfo = null;
   else seuilInfo = R.seuilStandard(s.r, totalShift, s.risk).seuil;
@@ -1453,7 +1593,9 @@ function showRoll() {
     ${combat ? `<div class="small muted">${s.hint ? esc(s.hint) : s.kind === 'attaque' ? 'Test résisté : le défenseur fait ensuite son jet de Défense, sa MR est retranchée.' : 'Test résisté : ta MR de Défense est retranchée à celle de l’attaquant.'}</div>`
       : `<div class="rt-row"><span>Jet opposé</span>${toggle('opp', s.opp)}</div>
     ${s.opp ? `<div class="rt-row"><span>Niveau adverse</span>${stepper('oppR', L(s.oppR))}</div>` : `<div class="rt-lab">Difficulté</div>${diffCtl}`}`}
-    ${s.fx.length ? `<div class="rt-lab">Effets actifs</div>${fxLine(s.fx.map((f) => `${esc(f.n)} : ${esc(f.txt || sgn(f.v))}`))}` : ''}
+    ${s.fx.some((f) => !f.si) ? `<div class="rt-lab">Effets actifs</div>${fxLine(s.fx.filter((f) => !f.si).map((f) => `${esc(f.n)} : ${esc(f.txt || sgn(f.v))}`))}` : ''}
+    ${s.fx.some((f) => f.si) ? `<div class="rt-lab">Pouvoirs, selon la situation</div><div class="rt-chips">${s.fx.map((f, i) => (f.si ? `<button class="${f.on ? 'on' : ''}" data-ract="fxon" data-v="${i}" aria-pressed="${!!f.on}">${esc(f.n)} : ${esc(f.si)} <b>${sgn(f.v)}</b></button>` : '')).join('')}</div>` : ''}
+    ${s.opts ? `<div class="rt-lab">Option, une seule, payée au lancer</div><div class="rt-chips">${s.opts.map((o) => `<button class="${s.opt === o.k ? 'on' : ''}" data-ract="opt" data-v="${o.k}" title="${esc(o.txt)}">${esc(o.n)} <b>${o.pp} PP</b></button>`).join('')}</div>` : ''}
     ${s.kind === 'attaque' ? `<div class="rt-lab">Situation</div><div class="rt-chips">${Object.entries(SIT).filter(([k]) => s.sits.includes(k)).map(([k, x]) => `<button class="${s.sit.includes(k) ? 'on' : ''}" data-ract="sit" data-v="${k}">${esc(x.n)} <b>${sgn(x.v)}</b></button>`).join('')}</div>` : ''}
     <button class="rt-row rt-adj" data-ract="adj"><span>Ajustements</span><span class="muted">${esc(adjSum)} <i class="rt-chev ${s.adjOpen ? 'open' : ''}">⌄</i></span></button>
     ${s.adjOpen ? `<div class="rt-adjb">
@@ -1473,17 +1615,23 @@ function showRoll() {
 }
 function doRoll() {
   const s = rollState; const c = s.char || C() || NOBODY;
+  const opt = s.opts?.find((o) => o.k === s.opt);
+  if (opt && !s.char) { // le MJ qui lance pour un joueur ne touche pas à ses PP
+    if (!RW.payPP(c, opt.pp)) return toast(`Il faut ${opt.pp} PP pour ${opt.n}`);
+    commit(); toast(`${opt.n} : –${opt.pp} PP (reste ${c.ppCur})`);
+  }
   const malus = s.wound ? R.woundMalus(c) : 0;
   const diff = R.DIFFICULTES.find((d) => d.k === s.diff);
   let totalShift = (diff.s || 0) + s.shift + s.prec + malus + sitShift(s) + fxShift(s);
   if (s.secret) totalShift += s.secret; // avis de l'administration sur une invocation
   let seuil, eff;
-  if (s.opp) { seuil = R.seuilOppose(s.r + s.shift + s.prec + malus - s.oppR, s.risk); eff = s.r + s.shift + s.prec + malus; }
+  if (s.opp) { seuil = R.seuilOppose(s.r + s.shift + s.prec + malus + fxShift(s) - s.oppR, s.risk); eff = s.r + s.shift + s.prec + malus + fxShift(s); }
   else if (s.diff === 'triviale') { seuil = 66; eff = s.r; }
   else if (s.diff === 'impossible') { seuil = null; eff = s.r; }
   else { const x = R.seuilStandard(s.r, totalShift, s.risk); seuil = x.seuil; eff = x.eff; }
-  s.result = R.resolve(R.rollD666(), { seuil, mrLevel: R.lvlInt(eff), risk: s.risk, foi: c.car.foi, camp: R.typeOf(c).camp });
-  if (s.fx.some((f) => f.once) && !s.char && C()) { const ch = C(); ch.effets = (ch.effets || []).filter((e) => !s.fx.some((f) => f.once && f.n === e.n)); commit(); } // la page derrière la fenêtre de jet se met à jour
+  s.result = R.resolve(R.rollD666(), { seuil, mrLevel: R.lvlInt(eff), risk: s.risk, foi: carJ(c, 'foi'), camp: R.typeOf(c).camp });
+  const finis = s.fx.filter((f) => f.once && (!f.si || f.on)); // effets valables pour un seul jet
+  if (finis.length && !s.char && C()) { const ch = C(); ch.effets = (ch.effets || []).filter((e) => !finis.some((f) => f.n === e.n)); s.fx = s.fx.map((f) => (finis.includes(f) ? { ...f, once: false } : f)); commit(); const a = finis.find((f) => f.apres); if (a) toast(a.apres); } // la page derrière la fenêtre de jet se met à jour
   if (!slot.slotOn()) { showRoll(); return slot.celebrate(null, slot.outcome(s.result, R.typeOf(c).camp)); }
   // Bandit manchot : les rouleaux tournent, puis le verdict s'affiche
   // La machine (puis le verdict) reste visible même quand la fenêtre défile (petit écran, ajustements ouverts)
@@ -2626,7 +2774,7 @@ function renderMJCard(x) {
       ${open.length ? open.map((b) => `<span class="pill" style="background:${b.g === 'BL' ? '#8a7a3a' : b.g === 'BG' ? '#b0601c' : b.g === 'BF' ? 'var(--red)' : '#000'}">${b.g}${b.note ? ' · ' + esc(b.note) : ''}</span>`).join('') + `<span class="pill light">malus <b>${malus}</b></span>` : '<span class="pill light">aucune blessure ouverte</span>'}
     </div>
     <div class="annexes">
-      ${pill('Défense', L(R.talentLevel(c, 'Défense')), 'tal', 'Défense')}${pill('Pe', L(c.car.pe), 'car', 'pe')}${pill('Vo', L(c.car.vo), 'car', 'vo')}${pill(R.usesChance(c) ? 'Ch' : 'Foi', L(c.car.foi), 'car', 'foi')}
+      ${pill('Défense', L(talJ(c, 'Défense')), 'tal', 'Défense')}${pill('Pe', L(carJ(c, 'pe')), 'car', 'pe')}${pill('Vo', L(carJ(c, 'vo')), 'car', 'vo')}${pill(R.usesChance(c) ? 'Ch' : 'Foi', L(carJ(c, 'foi')), 'car', 'foi')}
       <span class="pill light">BL <b>${a.bl}</b> BG <b>${a.bg}</b> BF <b>${a.bf}</b> MS <b>${a.ms}</b></span>
     </div>
     ${c.limitations.length ? `<div class="small" style="margin-top:6px">${c.limitations.map((l) => `<span class="badge ${l.k === 'Blâme' ? 'no' : ''}">${esc(l.k)}</span> ${esc(l.txt)}`).join('<br>')}</div>` : ''}
@@ -2642,7 +2790,7 @@ function renderMJComp(list) {
     ${list.map((x) => {
       const c = x.c; const a = R.annexes(c);
       return `<tr><td><b data-act="mj-char" data-key="${esc(x.id)}" style="cursor:pointer">${esc(c.nom || '?')}</b></td>${MJ_COLS.map(([k, key]) => {
-        const v = k === 'car' ? c.car[key] : R.talentLevel(c, key);
+        const v = k === 'car' ? carJ(c, key) : talJ(c, key);
         return `<td><button class="cell" data-act="mj-roll" data-id="${esc(x.id)}" data-k="${k}" data-key="${esc(key)}">${L(v)}</button></td>`;
       }).join('')}<td>${c.pfCur ?? a.pf}/${a.pf}</td><td>${R.typeOf(c).nopp ? '—' : `${c.ppCur ?? R.ppMax(c)}/${R.ppMax(c)}`}</td><td>${R.woundMalus(c) || ''}</td></tr>`;
     }).join('')}</table></div>
@@ -2666,7 +2814,7 @@ function renderMJFiche(x) {
   </section>`, `
   <section class="card">
     <h2>Caractéristiques</h2>
-    <div class="annexes">${R.CARACS.map((k) => roll('car', k.k, R.caracName(c, k.k), L(R.carEff(c, k.k)))).join('')}</div>
+    <div class="annexes">${R.CARACS.map((k) => roll('car', k.k, R.caracName(c, k.k), L(carJ(c, k.k)))).join('')}</div>
     ${mjBar(c.pfCur ?? a.pf, a.pf, 'pf')}${ty.nopp ? '' : `<div style="margin-top:6px">${mjBar(c.ppCur ?? ppm, ppm)}</div>`}
     <div class="seuils" style="margin-top:8px"><div>BL<b>${a.bl}</b></div><div>BG<b>${a.bg}</b></div><div>BF<b>${a.bf}</b></div><div>MS<b>${a.ms}</b></div></div>
     <h3>Blessures</h3>
@@ -2676,7 +2824,7 @@ function renderMJFiche(x) {
     <h2>Talents <span class="tag">toucher pour lancer</span></h2>
     <div class="cols2">${talents.map((t) => {
       const T = c.tal[t.n] || {};
-      return `<div class="trow click" data-act="mj-roll" data-id="${esc(x.id)}" data-k="tal" data-key="${esc(t.n)}"><div class="tn">${esc(t.n)}${T.spe ? ` <span class="spe">${esc(T.spe)} ${L(R.talentSpe(c, t.n))}</span>` : ''}</div><div class="tl ${+T.r ? '' : 'base'}">${L(R.talentLevel(c, t.n))}</div></div>`;
+      return `<div class="trow click" data-act="mj-roll" data-id="${esc(x.id)}" data-k="tal" data-key="${esc(t.n)}"><div class="tn">${esc(t.n)}${T.spe ? ` <span class="spe">${esc(T.spe)} ${L(speJ(c, t.n))}</span>` : ''}</div><div class="tl ${+T.r ? '' : 'base'}">${L(talJ(c, t.n))}</div></div>`;
     }).join('')}
     ${c.multi.map((m) => `<div class="trow"><div class="tn">${esc(m.t)} <span class="spe">${esc(m.label)}</span></div><div class="tl">${L(2 + (+m.r || 0))}</div></div>`).join('')}</div>
     ${c.langues.length ? `<div class="small" style="margin-top:6px">Langues : ${esc(c.langues.join(', '))}</div>` : ''}
@@ -2695,10 +2843,13 @@ function renderMJFiche(x) {
   </section>`, `
   <section class="card">
     <h2>Combat</h2>
-    ${roll('tal', 'Défense', 'Défense', L(R.talentLevel(c, 'Défense')))}
+    ${roll('tal', 'Défense', 'Défense', L(talJ(c, 'Défense')))}
+    ${fxLine(activeFx(c).map((f) => `${esc(f.n)} : ${esc(fxText(f))}`))}
+    ${naturels(c).map((w) => `<div class="trow"><div class="tn"><b>${esc(w.n)}</b><br><small>préc. ${sgn(w.prec)} · puiss. ${sgn(w.puis)}${w.q ? ' · ' + esc(w.q) : ''}</small></div>
+      <button class="btn sm pri" data-act="mj-attack" data-id="${esc(x.id)}" data-v="${esc(w.n)}">Attaquer</button></div>`).join('')}
     ${c.armes.map((w, i) => isBare(w) ? '' : `<div class="trow"><div class="tn"><b>${esc(w.n)}</b><br><small>${esc(w.talent)}${w.spe ? ' (' + esc(w.spe) + ')' : ''} ${L(weaponLevel(c, w))} · préc. ${sgn(+w.prec || 0)} · puiss. ${sgn(+w.puis || 0)}</small></div>
       <button class="btn sm pri" data-act="mj-attack" data-id="${esc(x.id)}" data-key="${i}">Attaquer</button></div>`).join('') || '<div class="empty">Aucune arme</div>'}
-    <button class="tiroir" data-act="toggle" data-key="nuesMJ" aria-expanded="${!!ui.open.nuesMJ}"><b>Corps à corps</b> <small>coups, morsure, lutte… · ${L(R.talentLevel(c, 'Corps à corps'))}</small><i class="rt-chev ${ui.open.nuesMJ ? 'open' : ''}">⌄</i></button>
+    <button class="tiroir" data-act="toggle" data-key="nuesMJ" aria-expanded="${!!ui.open.nuesMJ}"><b>Corps à corps</b> <small>coups, morsure, lutte… · ${L(talJ(c, 'Corps à corps'))}</small><i class="rt-chev ${ui.open.nuesMJ ? 'open' : ''}">⌄</i></button>
     ${ui.open.nuesMJ ? bareFor(c).map(bareWeapon).map((w) => `<div class="trow"><div class="tn"><b>${esc(w.n)}</b><br><small>préc. ${sgn(w.prec)} · puiss. ${sgn(w.puis)}${w.q ? ' · ' + esc(w.q) : ''}</small></div>
       <button class="btn sm pri" data-act="mj-attack" data-id="${esc(x.id)}" data-v="${esc(w.n)}">Attaquer</button></div>`).join('') : ''}
     ${c.armures.length ? `<div class="small" style="margin-top:6px">Protections : ${esc(c.armures.map((p) => `${p.n} ${p.p}${p.portee === false ? ' (rangée)' : ''}`).join(', '))}</div>` : ''}
@@ -3386,7 +3537,7 @@ function renderLive(s, sc) {
     ${pjs.length ? `<section class="card"><h2>Personnages joueurs <span class="tag">toucher pour lancer en secret</span></h2>
       <div style="overflow-x:auto"><table class="ref comp"><tr><th>PJ</th><th>Per</th><th>Vol.</th><th>Foi</th><th>Déf.</th><th>BL/BG/BF/MS</th><th>PF</th><th>Malus</th></tr>
       ${pjs.map((x) => { const c = x.c; const a = R.annexes(c); const cell = (k2, key, v) => `<td><button class="cell" data-act="mj-roll" data-id="${esc(x.id)}" data-k="${k2}" data-key="${esc(key)}">${L(v)}</button></td>`;
-        return `<tr><td><b>${esc(c.nom || '?')}</b></td>${cell('car', 'pe', c.car.pe)}${cell('car', 'vo', c.car.vo)}${cell('car', 'foi', c.car.foi)}${cell('tal', 'Défense', R.talentLevel(c, 'Défense'))}
+        return `<tr><td><b>${esc(c.nom || '?')}</b></td>${cell('car', 'pe', carJ(c, 'pe'))}${cell('car', 'vo', carJ(c, 'vo'))}${cell('car', 'foi', carJ(c, 'foi'))}${cell('tal', 'Défense', talJ(c, 'Défense'))}
           <td>${a.bl}/${a.bg}/${a.bf}/${a.ms}</td><td>${c.pfCur ?? a.pf}/${a.pf}</td><td>${R.woundMalus(c) || ''}</td></tr>`; }).join('')}</table></div></section>` : ''}</div><div class="mj-b lst">${lv.units.map((u) => renderUnit(sc, u)).join('')}</div></div>`;
 }
 // ---- Onglet Combat du MJ : combats en cours, combats préparés, combat improvisé ----
@@ -3428,7 +3579,7 @@ function fighters(sc) {
   }
   if (store.configured && table.current) for (const x of table.characters()) {
     const c = x.c; const a = R.annexes(c); const pf = c.pfCur ?? a.pf;
-    out.push({ t: 'pj', id: x.id, nom: c.nom || x.player || 'PJ', r: c.car[k], char: c, out: pf <= 0, pf, pfMax: a.pf });
+    out.push({ t: 'pj', id: x.id, nom: c.nom || x.player || 'PJ', r: carJ(c, k), char: c, out: pf <= 0, pf, pfMax: a.pf });
   }
   for (const e of lv.extra || []) out.push({ t: 'x', id: e.id, nom: e.nom, r: null, char: null, out: false });
   return out;
@@ -3734,7 +3885,7 @@ async function scenAction(act, b) {
       const list = store.list();
       if (!list.length) return toast('Aucun personnage dans le Grimoire');
       return chooseList('Type depuis un personnage', list.map((c) => ({ c, label: c.nom || 'Sans nom', sub: supLine(c) })), (it) => {
-        const t = scen.saveAsType(npcFromCharacter(it.c, weaponLevel)); toast(`${t.nom} ajouté au bestiaire`); render();
+        const t = scen.saveAsType(npcFromCharacter({ ...it.c, effets: [] }, weaponLevel)); toast(`${t.nom} ajouté au bestiaire`); render();
       });
     }
     case 'sc-npc-best': {
@@ -3819,7 +3970,7 @@ async function scenAction(act, b) {
       const list = store.list();
       if (!list.length) return toast('Aucun personnage dans le Grimoire');
       return chooseList('PNJ depuis un personnage', list.map((c) => ({ c, label: c.nom || 'Sans nom', sub: supLine(c) })), (it) => {
-        const x = npcFromCharacter(it.c, weaponLevel); sc.npcs.push(x); scen.save(s); toast(`${x.nom} ajouté`); render();
+        const x = npcFromCharacter({ ...it.c, effets: [] }, weaponLevel); sc.npcs.push(x); scen.save(s); toast(`${x.nom} ajouté`); render();
       });
     }
     case 'sc-npc-edit': ui.npcEdit = { scene: sc.id, npc: key }; render(); return window.scrollTo(0, 0);
@@ -3894,6 +4045,7 @@ async function scenAction(act, b) {
         else { u.pp -= cost; scen.save(s); toast(`${p.n} : –${cost} PP (reste ${u.pp})`); }
       }
       if (!p.r) return render();
+      const w = powWeapon(p); if (w) return attackRoll(c, w, c, null, `${u.label} — ${p.n}`);
       return openRoll({ label: `${u.label} — ${p.n}`, r: p.r, char: c });
     }
   }
@@ -3902,13 +4054,16 @@ async function scenAction(act, b) {
 function mjCharById(id) { return table.characters().find((x) => x.id === id); }
 const magNote = (w) => [w.mag?.tue && `Tueuse ${w.mag.tue} : contre ces cibles, la blessure est plus grave d'un cran ; en cas de mort subite, le test de Force devient très difficile.`,
   w.mag?.elem && `Élémentaire (${w.mag.elem}) : après une blessure grave ou pire, la cible subit au tour suivant une blessure un cran en dessous.`].filter(Boolean).map((x) => `<br><small>${esc(x)}</small>`).join('');
-function attackRoll(c, w, char, extra) { // extra(res) : suite du résultat (lutte)
+function attackRoll(c, w, char, extra, label) { // extra(res) : suite du résultat (lutte)
   const fo = effFo(c); const wf = weaponFx(c, w); const puis = (+w.puis || 0) + wf.puis;
   const levels = w.mag?.ind ? [['Arme', w.mag.ind], ['Toi', weaponLevel(c, w)]].sort((a, b) => a[1] - b[1]) : null; // arme indépendante : son talent ou le tien
-  return openRoll({ levels, label: 'Attaque : ' + w.n, r: weaponLevel(c, w), prec: (+w.prec || 0) + wf.prec, char, kind: 'attaque', sits: weaponSits(w),
-    fx: [...colFx(c), ...[...wf.list, ...wf.force].map((f) => ({ n: f.n, txt: [f.prec ? `précision +${f.prec}` : '', f.puis ? `puissance +${f.puis}` : '', f.force ? `Force +${f.force} rang(s)` : ''].filter(Boolean).join(', ') }))], after: (res) => {
-    const dmg = res.mr + puis + (w.melee ? fo : 0);
-    return `Dommages : <b style="font-size:20px;color:#fff">${dmg}</b> <span class="muted">(MR ${res.mr} + puissance ${sgn(puis)}${w.melee ? ' + Force ' + fo : ''})</span>${/multiple/i.test(w.q || '') ? '<br><small>Arme multiple : 2 coups sur un double, 3 sur un triple (+4 par coup supplémentaire)</small>' : ''}${magNote(w)}${extra ? extra(res) : ''}`;
+  return openRoll({ levels, label: label || 'Attaque : ' + w.n, r: weaponLevel(c, w), prec: (+w.prec || 0) + wf.prec, char, opts: w.opts,
+    hint: w.pow ? `${w.q ? w.q[0].toUpperCase() + w.q.slice(1) + '. ' : ''}Le défenseur fait ensuite son jet de Défense, sa MR est retranchée.` : '', kind: 'attaque', sits: weaponSits(w),
+    fx: [...colFx(c), ...bonFx(c, ['att', w.talent]), ...(w.pow ? crucifixFx(c, R.powerDef(w.n)) : []),
+      ...(w.n === 'Décharge électrique' ? [{ n: w.n, v: 2, si: 'arme métallique et longue en main' }] : []), ...[...wf.list, ...wf.force].map((f) => ({ n: f.n, txt: [f.prec ? `précision +${f.prec}` : '', f.puis ? `puissance +${f.puis}` : '', f.force ? `Force +${f.force} rang(s)` : ''].filter(Boolean).join(', ') }))], after: (res) => {
+    const dmg = res.mr + puis + (w.melee ? fo : 0); const opt = w.opts?.find((o) => o.k === rollState?.opt);
+    if (w.variable) return `Dommages selon la blessure que tu as subie : ${[['BL', 2], ['BG', 4], ['BF', 6]].map(([g, k]) => `${g} <b style="font-size:18px;color:#fff">${dmg + k}</b>`).join(' · ')}`;
+    return `Dommages : <b style="font-size:20px;color:#fff">${dmg}</b> <span class="muted">(MR ${res.mr} + puissance ${sgn(puis)}${w.melee ? ' + Force ' + fo : ''})</span>${/multiple/i.test(w.q || '') ? '<br><small>Arme multiple : 2 coups sur un double, 3 sur un triple (+4 par coup supplémentaire)</small>' : ''}${opt ? `<br><small><b>${opt.n}</b> : ${opt.txt}.</small>` : ''}${magNote(w)}${extra ? extra(res) : ''}`;
   } });
 }
 async function mjAction(act, b) {
@@ -3978,14 +4133,14 @@ async function mjAction(act, b) {
       case 'mj-roll': {
         const x = mjCharById(b.dataset.id); if (!x) return;
         const c = x.c; const k = b.dataset.k;
-        if (k === 'car') return openRoll({ label: `${c.nom} — ${R.caracName(c, key)}`, r: R.carEff(c, key), char: c });
-        if (k === 'pow') { const p = c.pouvoirs[+key]; return openRoll({ label: `${c.nom} — ${p.n}`, r: p.r, char: c }); }
+        if (k === 'car') return openRoll({ label: `${c.nom} — ${R.caracName(c, key)}`, r: carJ(c, key), char: c, fx: bonFx(c, ['car:' + key]) });
+        if (k === 'pow') { const p = c.pouvoirs[+key]; const w = powWeapon(p); if (w) return attackRoll(c, w, c, null, `${c.nom} — ${p.n}`); return openRoll({ label: `${c.nom} — ${p.n}`, r: p.r, char: c }); }
         const T = c.tal[key];
-        const levels = T?.spe ? [['Général', R.talentLevel(c, key)], [T.spe, R.talentSpe(c, key)]] : null;
-        return openRoll({ label: `${c.nom} — ${key}`, r: R.talentLevel(c, key), levels, char: c, fx: relFx(c, key), kind: key === 'Défense' ? 'defense' : undefined });
+        const levels = T?.spe ? [['Général', talJ(c, key)], [T.spe, speJ(c, key)]] : null;
+        return openRoll({ label: `${c.nom} — ${key}`, r: talJ(c, key), levels, char: c, fx: talRollFx(c, key), kind: key === 'Défense' ? 'defense' : undefined });
       }
       case 'mj-serv': { const x = mjCharById(b.dataset.id); if (x) servDialog(x.c, structuredClone(x.c.servants[+b.dataset.i]), true); return; }
-      case 'mj-attack': { const x = mjCharById(b.dataset.id); if (x) return attackRoll(x.c, b.dataset.v ? bareWeapon(b.dataset.v) : x.c.armes[+key], x.c); return; }
+      case 'mj-attack': { const x = mjCharById(b.dataset.id); if (x) return attackRoll(x.c, b.dataset.v ? natWeapon(b.dataset.v, x.c) : x.c.armes[+key], x.c); return; }
       case 'mj-kick': {
         const x = mjCharById(key);
         if (!(await confirmDlg('Retirer', `Retirer la fiche de ${esc(x?.c.nom || '?')} de la table ? Le joueur pourra la partager à nouveau.`))) return;
@@ -5323,17 +5478,17 @@ document.addEventListener('click', async (e) => {
     case 'inc': return adjust(b.dataset.k, b.dataset.k === 'multi' ? +key : key, 1);
     case 'dec': return adjust(b.dataset.k, b.dataset.k === 'multi' ? +key : key, -1);
     case 'buy': return buy(b.dataset.k, ['multi', 'pow'].includes(b.dataset.k) ? +key : key, b.dataset.sub);
-    case 'carac-info': return dialog(`${R.caracName(c, key)} ${L(c.car[key])}`, caracFiche(key, c.car[key]));
+    case 'carac-info': return dialog(`${R.caracName(c, key)} ${L(carJ(c, key))}`, caracFiche(key, carJ(c, key)));
     case 'tal-info': {
       const m = b.dataset.i !== '' ? c.multi[i] : null; const t = c.tal[key];
-      const levels = m ? [['Niveau', 2 + (+m.r || 0)]] : key === 'Langues' ? null : [['Général', R.talentLevel(c, key)], ...(t?.spe ? [[t.spe, R.talentSpe(c, key)]] : [])];
+      const levels = m ? [['Niveau', 2 + (+m.r || 0)]] : key === 'Langues' ? null : [['Général', talJ(c, key)], ...(t?.spe ? [[t.spe, speJ(c, key)]] : [])];
       return dialog(esc(m?.label ? `${key} : ${m.label}` : key), (ui.tab === 'combat' && TAL_COMBAT[key] ? `<div class="tal-encb"><b>En combat.</b> ${esc(TAL_COMBAT[key])}</div>` : '') + talentFiche(c, key, levels));
     }
-    case 'roll-car': return openRoll({ label: R.caracName(c, key), r: R.carEff(c, key) });
+    case 'roll-car': return openRoll({ label: R.caracName(c, key), r: carJ(c, key), fx: bonFx(c, ['car:' + key]) });
     case 'roll-tal': {
       const t = c.tal[key];
-      const levels = t?.spe ? [['Général', R.talentLevel(c, key)], [t.spe, R.talentSpe(c, key)]] : null;
-      return openRoll({ label: key, r: R.talentLevel(c, key), levels, fx: relFx(c, key), kind: key === 'Défense' ? 'defense' : undefined });
+      const levels = t?.spe ? [['Général', talJ(c, key)], [t.spe, speJ(c, key)]] : null;
+      return openRoll({ label: key, r: talJ(c, key), levels, fx: talRollFx(c, key), kind: key === 'Défense' ? 'defense' : undefined });
     }
     case 'roll-multi': { const m = c.multi[i]; return openRoll({ label: `${m.t} (${m.label})`, r: 2 + m.r }); }
     case 'spe': {
@@ -5386,15 +5541,15 @@ document.addEventListener('click', async (e) => {
     }
     case 'close-med': {
       const g = c.blessures[i].g; const d = { BL: 'facile', BG: 'difficile', BF: 'tres', MS: 'incroyable' }[g];
-      openRoll({ label: 'Refermer : Médecine', r: R.talentLevel(c, 'Médecine'), wound: false });
+      openRoll({ label: 'Refermer : Médecine', r: talJ(c, 'Médecine'), wound: false });
       rollState.diff = d; rollState.after = (res) => { c.blessures[i].ouverte = false; commit(false); return 'Blessure refermée.'; };
       return showRoll();
     }
     case 'attack': return attackRoll(c, c.armes[i]);
     case 'nues': ui.open.nues = !!b.dataset.v; return render();
-    case 'attack-nu': return key === 'Lutte' ? combatTalent(c, 'lutte') : attackRoll(c, bareWeapon(key));
+    case 'attack-nu': return key === 'Lutte' ? combatTalent(c, 'lutte') : attackRoll(c, natWeapon(key, c));
     case 'tal-cb': return combatTalent(c, key);
-    case 'defense': return openRoll({ label: 'Défense', r: R.talentLevel(c, 'Défense'), levels: hasFx(c, 'Lutte') ? [['Défense', R.talentLevel(c, 'Défense')], ['Corps à corps (lutte)', R.talentLevel(c, 'Corps à corps')]] : null, kind: 'defense', fx: defFx(c).map((f) => ({ ...f, txt: `Défense ${sgn(f.v)}${f.once ? ' (ce jet)' : ''}` })), after: (res) => `MR de défense <b>${res.mr}</b> à retrancher à celle de l'attaquant.` });
+    case 'defense': return openRoll({ label: 'Défense', r: talJ(c, 'Défense'), levels: hasFx(c, 'Lutte') ? [['Défense', talJ(c, 'Défense')], ['Corps à corps (lutte)', talJ(c, 'Corps à corps')]] : null, kind: 'defense', fx: defAll(c), after: (res) => `MR de défense <b>${res.mr}</b> à retrancher à celle de l'attaquant.` });
     case 'weapon-add': return weaponDialog();
     case 'weapon-del': c.armes.splice(i, 1); return commit();
     case 'armor-add': return armorDialog();
@@ -5410,7 +5565,9 @@ document.addEventListener('click', async (e) => {
     case 'site': ui.tab = 'carnet'; ui.site = b.dataset.v || ''; if (ui.site === 'messages') ui.chatWho = null; localStorage.setItem('insmv.tab', ui.tab); render(); return window.scrollTo(0, 0);
     case 'vie-pick': { c.vie ||= {}; c.vie.q ||= {}; const k = b.dataset.key; c.vie.q[k] = c.vie.q[k] === b.dataset.v ? '' : b.dataset.v; return commit(); }
     case 'portrait-view': return portraitDialog();
-    case 'fx-off': if (key === 'Lutte') return talentFx(c, ''); c.effets = (c.effets || []).filter((e) => e.n !== key); return commit();
+    case 'fx-off': if (key === 'Lutte') return talentFx(c, '');
+      if (membreWeapon(key) && !RW.payPP(c, 1)) return toast('Il faut 1 PP pour rentrer ce membre');
+      c.effets = (c.effets || []).filter((e) => e.n !== key); return commit();
     case 'weapon-hand': { const w = c.armes[i]; if (w.main === false && w.mag && !w.mag.perm && !magPay(c, w)) return; w.main = w.main === false; return commit(); }
     case 'go-sac': ui.tab = 'sac'; localStorage.setItem('insmv.tab', 'sac'); render(); return window.scrollTo(0, 0);
     case 'sac-add': {
@@ -5423,20 +5580,20 @@ document.addEventListener('click', async (e) => {
     // ---- pouvoirs ----
     case 'pow-add': return addPowerDialog();
     case 'pow-del': if (await confirmDlg('Retirer', `Retirer ${esc(c.pouvoirs[i].n)} ?`)) { c.pouvoirs.splice(i, 1); commit(); } return;
-    case 'pow-use': {
-      const p = c.pouvoirs[i]; const d = R.powerDef(p.n) || R.powerDef(R.powerDef(p.n)?.parent); const cost = ppCostOf(d?.act);
+    case 'pow-use': case 'pow-att': {
+      const p = c.pouvoirs[i]; const d = R.powerDef(p.n); const att = act === 'pow-att' ? powWeapon(p) : null; const cost = att ? attCost(p.n) : powCost(p.n);
       if (!RW.payPP(c, cost, p.tal)) return toast('Pas assez de PP');
-      if (POW_FX[p.n]) { c.effets = (c.effets || []).filter((e) => e.n !== p.n); c.effets.push({ n: p.n, at: Date.now() }); }
+      const dure = !att && !!powFx(p.n, p.r); const deja = dure && powActif(c, p.n); // renouvelé : pas de nouveau test
+      if (dure) { c.effets = (c.effets || []).filter((e) => e.n !== p.n); c.effets.push({ n: p.n, at: Date.now() }); }
       commit(); // jauge de PP et effets à jour avant d'ouvrir le test
-      toast(`${p.n} : –${cost} PP (reste ${c.ppCur})${POW_FX[p.n] ? ' · effet actif' : ''}`);
-      if (p.r && /attaque|test/.test((d?.q || '') + (d?.d || ''))) {
-        const psiT = c.type === 'psi' ? Object.entries(R.PSI_POUVOIRS).find(([, l]) => l.includes(p.n))?.[0] : null;
-        if (psiT) return openRoll({ label: `${psiT} (activation de ${p.n})`, r: R.talentLevel(c, psiT) });
-        return openRoll({ label: p.n, r: p.r, fx: crucifixFx(c, d) });
-      }
+      toast(`${p.n} : –${cost} PP (reste ${c.ppCur})${dure ? ' · effet actif' : ''}`);
+      const psiT = c.type === 'psi' ? Object.entries(R.PSI_POUVOIRS).find(([, l]) => l.includes(p.n))?.[0] : null;
+      if (psiT && !deja) return openRoll({ label: `${psiT} (activation de ${p.n})`, r: talJ(c, psiT), after: () => (att ? 'Le pouvoir s’active : lance maintenant l’attaque avec son bouton Test.' : '') });
+      if (att) return attackRoll(c, att);
+      if (p.r && !POW_DEUX[p.n] && powTest(p.n) && !(deja && !/attaque/.test(d?.q || ''))) return openRoll({ label: p.n, r: p.r, fx: [...crucifixFx(c, d), ...bonFx(c)] });
       return render();
     }
-    case 'pow-roll': { const p = c.pouvoirs[i]; return openRoll({ label: p.n, r: p.r, fx: crucifixFx(c, R.powerDef(p.n)) }); }
+    case 'pow-roll': { const p = c.pouvoirs[i]; const w = powWeapon(p); return w ? attackRoll(c, w) : openRoll({ label: p.n, r: p.r, fx: [...crucifixFx(c, R.powerDef(p.n)), ...bonFx(c)] }); }
     case 'toggle': ui.open[key] = !ui.open[key]; return render();
     case 'dom': c.gradeDom[key] = Math.max(0, Math.min(6, (+c.gradeDom[key] || 0) + +b.dataset.v)); return commit();
     // ---- portail ----
@@ -5498,6 +5655,8 @@ function handleDlgClick(e) {
         if (!on) s.sit.push(k);
         break;
       }
+      case 'fxon': s.fx[v].on = !s.fx[v].on; break;
+      case 'opt': s.opt = s.opt === r.dataset.v ? null : r.dataset.v; break;
       case 'dstep': { const i = R.DIFFICULTES.findIndex((d) => d.k === s.diff) + v; if (R.DIFFICULTES[i]) s.diff = R.DIFFICULTES[i].k; break; }
       case 'adj': s.adjOpen = !s.adjOpen; return showRoll(); // n'efface pas le résultat affiché
       case 'opp': s.opp = !s.opp; break;
