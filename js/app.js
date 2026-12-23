@@ -607,9 +607,9 @@ const POW_FX = {
   'Graisse': (n) => ({ prot: n, vs: 'solides' }),
   'Élastique': (n) => ({ prot: n + 1, vs: 'contondantes', note: 'frapper au contact jusqu’à portée moyenne : puissance −2' }),
   'Colère divine': (n) => ({ prot: n + 1, vs: 'solides et énergie', puis: n + 2, scope: 'contact' }),
-  'Tourbillon de feu': (n) => ({ prot: n + 3, vs: 'froid et glace', puis: n, scope: 'mains', note: 'qui le touche est brûlé' }),
-  'Champ électrique': (n) => ({ puis: n, scope: 'mains', note: 'qui le touche reçoit un choc électrique' }),
-  'Peau acide': (n) => ({ puis: n, scope: 'mains', note: 'qui le touche est brûlé par l’acide' }),
+  'Tourbillon de feu': (n) => ({ prot: n + 3, vs: 'froid et glace', puis: n, scope: 'mains', touche: n + 5 }),
+  'Champ électrique': (n) => ({ puis: n, scope: 'mains', touche: n + 3 }),
+  'Peau acide': (n) => ({ puis: n, scope: 'mains', touche: n + 3 }),
   'Furie': (n) => ({ force: n + 1, def: -2 }),
   'Fureur guerrière': (n) => ({ force: n + 1, def: -2, note: 'impossible d’arrêter tant qu’il reste des ennemis et des PP' }),
   'Feu prométhéen': (n) => ({ puis: n + 2, scope: 'all' }),
@@ -752,7 +752,7 @@ function fxText(f) {
   return [f.car ? `${R.CARACS.find((k) => k.k === f.car).n} +${f.rangs} rang(s), talents associés compris` : '',
     f.arme ? `précision ${sgn(f.arme.prec)}, puissance ${sgn(f.arme.puis)}${f.arme.q ? ` (${f.arme.q})` : ''} : à utiliser dans Attaques, onglet Combat` : '', f.prot ? `protection +${f.prot} (${f.vs})` : '', f.force ? `Force +${f.force} rang(s)` : '',
     f.def ? `Défense ${sgn(f.def)} col.${f.once ? ' au prochain jet' : ''}` : '', f.prec ? `précision +${f.prec}` : '',
-    f.puis ? `puissance +${f.puis} (${SCOPE_TXT[f.scope]})` : '', f.col ? `+${f.col} colonnes à la prochaine attaque` : '', bonTxt(f), f.adv ? `adversaires : ${f.adv}` : '', f.note || ''].filter(Boolean).join(' · ');
+    f.puis ? `puissance +${f.puis} (${SCOPE_TXT[f.scope]})` : '', f.col ? `+${f.col} colonnes à la prochaine attaque` : '', bonTxt(f), f.touche ? `qui te touche : niveau de dommage ${f.touche}` : '', f.adv ? `adversaires : ${f.adv}` : '', f.note || ''].filter(Boolean).join(' · ');
 }
 // Effets en cours, avec Renouveler et Arrêter : carte État du Combat, Fiche et Pouvoirs
 const powCost = (n) => { const d = R.powerDef(n) || {}; return ppCostOf(d.act || R.powerDef(d.parent)?.act); };
@@ -1542,6 +1542,8 @@ function openRoll(opts) {
     opp: !!opts.opp, oppR: 4, wound: opts.wound !== false, result: null, after: opts.after || null, free: !!opts.free, kind: opts.kind || 'test',
     char: opts.char || null, sit: [], sits: opts.sits || Object.keys(SIT),
     opts: opts.opts || null, opt: null, // option payante d'une attaque (Arts martiaux)
+    unique: !!opts.unique, done: opts.done || null, rate: opts.rate || '', parent: opts.parent || null, // jet lancé une fois ; done(res) à l'issue ; parent : attaque d'où il vient
+    next: opts.next || null, nextOk: opts.nextOk || '', nextRate: opts.nextRate || '', // bouton de suite, selon l'issue
     fx: opts.fx || [], // effets de pouvoirs appliqués d'office (v : colonnes ; la précision est déjà dans prec)
   };
   if (rollState.levels) rollState.r = rollState.levels[rollState.levels.length - 1][1];
@@ -1549,7 +1551,8 @@ function openRoll(opts) {
 }
 function showRoll() {
   const s = rollState; const c = s.char || C() || NOBODY;
-  const malus = s.wound ? R.woundMalus(c) : 0;
+  const wm = s.wm ?? R.woundMalus(c); // jet unique déjà lancé : malus du moment du jet
+  const malus = s.wound ? wm : 0;
   const diff = R.DIFFICULTES.find((d) => d.k === s.diff);
   const totalShift = (diff.s || 0) + s.shift + s.prec + malus + sitShift(s) + fxShift(s);
   let seuilInfo;
@@ -1571,7 +1574,8 @@ function showRoll() {
       <div class="verdict ${cls}">${res.divin === 'unique' ? '111 — Dieu s\'en mêle ! ' : res.divin === 'bete' ? '666 — le Nombre de la Bête ! ' : ''}${res.ok ? 'Réussite' : 'Échec'}</div>`) + `
       <div class="vsub">Résultat ${res.res} / seuil ${s.secret != null ? 'secret' : res.seuil ?? '×'} · RU ${res.ru}${res.triple ? ' · TRIPLE' : res.double ? ' · double' : ''}</div>
       <div class="vsub" style="color:#fff;font-size:17px;margin-top:4px">${res.ok ? `MR <b>${res.mr}</b> — ${R.MR_TXT(res.mr)}` : R.ECHEC_TXT(res.ru)}</div>
-      ${res.ok && s.after ? `<div class="vsub" style="margin-top:6px">${s.after(res)}</div>` : ''}`;
+      ${res.ok && s.after ? `<div class="vsub" style="margin-top:6px">${s.after(res)}</div>` : ''}${!res.ok && s.rate ? `<div class="vsub" style="margin-top:6px">${esc(s.rate[0].toUpperCase() + s.rate.slice(1))}.</div>` : ''}
+      ${(res.ok ? s.nextOk : s.nextRate) ? `<button class="btn pri" style="margin-top:8px" data-ract="next">${esc(res.ok ? s.nextOk : s.nextRate)}</button>` : ''}${s.parent ? '<button class="btn sm" style="margin-top:8px" data-ract="retour">Revenir à l’attaque</button>' : ''}`;
   }
   const lvlSel = s.levels ? `<div class="seg" style="margin-bottom:10px">${s.levels.map(([lab, r]) => `<button class="${s.r === r ? 'on' : ''}" data-ract="lvl" data-v="${r}">${esc(lab)} ${L(r)}</button>`).join('')}</div>` : '';
   // Difficulté : sélecteur ‹ › et barre de progression (de Triviale à Impossible)
@@ -1579,7 +1583,6 @@ function showRoll() {
   const diffCtl = `<div class="rt-car"><button data-ract="dstep" data-v="-1" ${di <= 0 ? 'disabled' : ''} aria-label="Plus facile">‹</button><b>${esc(diff.n)}</b><button data-ract="dstep" data-v="1" ${di >= R.DIFFICULTES.length - 1 ? 'disabled' : ''} aria-label="Plus difficile">›</button></div>
     <div class="rt-bar">${R.DIFFICULTES.map((d, i) => `<i class="${i <= di ? 'on' : ''}" data-ract="diff" data-v="${d.k}" title="${esc(d.n)}"></i>`).join('')}</div>`;
   // Ajustements (repliés) : modificateur, prise de risque, malus de blessure ; résumé quand quelque chose est réglé
-  const wm = R.woundMalus(c);
   const combat = COMBAT_KINDS.includes(s.kind);
   const adjSum = [s.shift ? `Mod ${sgn(s.shift)}` : '', s.risk ? `Risque ${s.risk}` : '', s.prec ? `Précision ${sgn(s.prec)}` : '', wm && s.wound ? `Blessures ${wm}` : ''].filter(Boolean).join(' · ') || 'aucun';
   const toggle = (act, on) => `<button class="rt-sw ${on ? 'on' : ''}" data-ract="${act}" role="switch" aria-checked="${on}"><span></span></button>`;
@@ -1591,7 +1594,7 @@ function showRoll() {
     ${lvlSel}
     <div class="rt-row"><span>Niveau</span>${s.free ? stepper('r', L(s.r)) : `<b class="rt-lvl">${L(s.r)}</b>`}</div>
     ${combat ? `<div class="small muted">${s.hint ? esc(s.hint) : s.kind === 'attaque' ? 'Test résisté : le défenseur fait ensuite son jet de Défense, sa MR est retranchée.' : 'Test résisté : ta MR de Défense est retranchée à celle de l’attaquant.'}</div>`
-      : `<div class="rt-row"><span>Jet opposé</span>${toggle('opp', s.opp)}</div>
+      : `${s.hint ? `<div class="small muted">${esc(s.hint)}</div>` : ''}<div class="rt-row"><span>Jet opposé</span>${toggle('opp', s.opp)}</div>
     ${s.opp ? `<div class="rt-row"><span>Niveau adverse</span>${stepper('oppR', L(s.oppR))}</div>` : `<div class="rt-lab">Difficulté</div>${diffCtl}`}`}
     ${s.fx.some((f) => !f.si) ? `<div class="rt-lab">Effets actifs</div>${fxLine(s.fx.filter((f) => !f.si).map((f) => `${esc(f.n)} : ${esc(f.txt || sgn(f.v))}`))}` : ''}
     ${s.fx.some((f) => f.si) ? `<div class="rt-lab">Pouvoirs, selon la situation</div><div class="rt-chips">${s.fx.map((f, i) => (f.si ? `<button class="${f.on ? 'on' : ''}" data-ract="fxon" data-v="${i}" aria-pressed="${!!f.on}">${esc(f.n)} : ${esc(f.si)} <b>${sgn(f.v)}</b></button>` : '')).join('')}</div>` : ''}
@@ -1615,6 +1618,8 @@ function showRoll() {
 }
 function doRoll() {
   const s = rollState; const c = s.char || C() || NOBODY;
+  if (s.unique && s.result) return toast('Ce jet est déjà lancé');
+  s.bilan = null; // nouvelle attaque : ses pouvoirs d'après coup sont de nouveau disponibles
   const opt = s.opts?.find((o) => o.k === s.opt);
   if (opt && !s.char) { // le MJ qui lance pour un joueur ne touche pas à ses PP
     if (!RW.payPP(c, opt.pp)) return toast(`Il faut ${opt.pp} PP pour ${opt.n}`);
@@ -1630,6 +1635,8 @@ function doRoll() {
   else if (s.diff === 'impossible') { seuil = null; eff = s.r; }
   else { const x = R.seuilStandard(s.r, totalShift, s.risk); seuil = x.seuil; eff = x.eff; }
   s.result = R.resolve(R.rollD666(), { seuil, mrLevel: R.lvlInt(eff), risk: s.risk, foi: carJ(c, 'foi'), camp: R.typeOf(c).camp });
+  if (s.unique) s.wm = R.woundMalus(c);
+  s.done?.(s.result);
   const finis = s.fx.filter((f) => f.once && (!f.si || f.on)); // effets valables pour un seul jet
   if (finis.length && !s.char && C()) { const ch = C(); ch.effets = (ch.effets || []).filter((e) => !finis.some((f) => f.n === e.n)); s.fx = s.fx.map((f) => (finis.includes(f) ? { ...f, once: false } : f)); commit(); const a = finis.find((f) => f.apres); if (a) toast(a.apres); } // la page derrière la fenêtre de jet se met à jour
   if (!slot.slotOn()) { showRoll(); return slot.celebrate(null, slot.outcome(s.result, R.typeOf(c).camp)); }
@@ -1857,38 +1864,133 @@ function armorDialog() {
   }, { search: false });
 }
 
+// Types de coup : protections de pouvoir qui comptent, et immunité qui divise les dégâts par deux
+const COUPS = {
+  solide: ['Solide (arme, balle, choc)', /solides/],
+  metal: ['Arme en métal (lame, balle)', /solides|métal/],
+  contondant: ['Contondant (poing, matraque)', /solides|contondantes/],
+  feu: ['Feu, chaleur', /énergie|feu/, 'Immunité contre le feu'],
+  froid: ['Froid', /énergie|froid/, 'Immunité contre le froid'],
+  glace: ['Glace', /solides|glace/, 'Immunité contre le froid'],
+  acide: ['Acide', /toute/, 'Immunité contre l\'acide'],
+  elec: ['Électricité', /énergie|électricité/, 'Immunité contre l\'électricité'],
+  eau: ['Eau', /toute/],
+  autre: ['Autre énergie (lumière, son)', /énergie/],
+};
+const GRAV = ['BL', 'BG', 'BF', 'MS'];
+// Pouvoirs actifs qu'un coup d'au moins une BG fait cesser 1d6 secondes ; « cran » : la blessure est réduite d'un cran
+const COUPE = { 'Couche de glace': [['feu'], true], 'Tourbillon de feu': [['froid', 'glace', 'eau'], true], 'Peau acide': [['eau'], false] };
+const finFx = (c, l) => { c.effets = (c.effets || []).filter((e) => !l.includes(e.n)); };
 function hitDialog() {
   const c = C(); const a = R.annexes(c);
   const armor = c.armures.filter((x) => x.portee !== false && !/bouclier/i.test(x.n + x.q)).reduce((s, x) => s + (+x.p || 0), 0);
-  const pfx = protFx(c); // pouvoirs de protection actifs : cochés d'office contre les attaques solides
-  const prot = armor + pfx.filter((f) => /solides/.test(f.vs)).reduce((s, f) => s + f.prot, 0);
-  dialog('Encaisser un coup', `<div class="grid g2">${F.num('dmg', 'Niveau de dommage reçu', '')}${F.num('prot', 'Protection à retirer', prot)}${F.text('note', 'Localisation, arme…', '', 'full')}</div>
-    ${pfx.length ? `<div class="fx-chk"><div class="small muted">Armure portée : ${armor}. Pouvoirs actifs (décoche ceux qui ne protègent pas contre ce coup) :</div>${pfx.map((f, i) => `<label class="chk"><input type="checkbox" data-fxp="${i}" ${/solides/.test(f.vs) ? 'checked' : ''}> ${esc(f.n)} +${f.prot} <span class="muted">(${esc(f.vs)})</span></label>`).join('')}</div>` : ''}
-    <div id="hit-res" class="verdict" style="margin-top:10px"></div><p class="small muted">Seuils : BL ${a.bl}, BG ${a.bg}, BF ${a.bf}, MS ${a.ms}. Couverture partielle : armure ignorée sur un double ou un triple ; importante : sur un triple.</p>`,
-  `<button class="btn" data-dact="close">Annuler</button><button class="btn pri" id="hit-ok">Appliquer</button>`);
+  const pfx = protFx(c); // pouvoirs de protection actifs : cochés d'office selon le type du coup
+  const contact = activeFx(c).filter((f) => f.touche);
+  dialog('Encaisser un coup', `<div class="grid g2">${F.num('dmg', 'Niveau de dommage reçu', '')}${F.num('prot', 'Protection à retirer', armor)}${F.select('type', 'Type de coup', 'solide', Object.entries(COUPS).map(([k, x]) => [k, x[0]]))}${F.text('note', 'Localisation, arme…', '')}</div>
+    ${pfx.length ? `<div class="fx-chk"><div class="small muted">Armure portée : ${armor}. Pouvoirs actifs (décoche ceux qui ne protègent pas contre ce coup) :</div>${pfx.map((f, i) => `<label class="chk"><input type="checkbox" data-fxp="${i}"> ${esc(f.n)} +${f.prot} <span class="muted">(${esc(f.vs)})</span></label>`).join('')}</div>` : ''}
+    <label class="chk" id="hit-nat" style="margin-top:8px" hidden><input type="checkbox" name="nat"> Origine naturelle (pas un pouvoir)</label>
+    <div id="hit-res" class="verdict" style="margin-top:10px"></div><div id="hit-why" class="small" style="text-align:center"></div>
+    ${contact.length ? `<p class="small">Si l’agresseur t’a touché à mains nues, il subit : ${contact.map((f) => `${esc(f.n)}, niveau de dommage <b>${f.touche}</b>`).join(' ; ')}.</p>` : ''}
+    <p class="small muted">Seuils : BL ${a.bl}, BG ${a.bg}, BF ${a.bf}, MS ${a.ms}. Couverture partielle : armure ignorée sur un double ou un triple ; importante : sur un triple.</p>`,
+  `<button class="btn" data-dact="close">Annuler</button><button class="btn pri" id="hit-champ" hidden>Tester le champ</button><button class="btn pri" id="hit-ok">Appliquer</button>`);
+  const q = (x) => dlg.querySelector(x); const sel = () => [...dlg.querySelectorAll('[data-fxp]:checked')].map((y) => pfx[+y.dataset.fxp]);
+  const setProt = () => { q('[name=prot]').value = armor + sel().reduce((t, f) => t + f.prot, 0); };
   const calc = () => {
-    const d = (+dlg.querySelector('[name=dmg]').value || 0) - (+dlg.querySelector('[name=prot]').value || 0);
-    const g = d >= a.ms ? 'MS' : d >= a.bf ? 'BF' : d >= a.bg ? 'BG' : d >= a.bl ? 'BL' : null;
-    dlg.querySelector('#hit-res').textContent = g ? R.BLESSURES[g].n : 'Pas de blessure';
-    return g;
+    const type = q('[name=type]').value; const imm = COUPS[type][2]; const immune = !!imm && !!powBest(c, imm); const why = [];
+    q('#hit-nat').hidden = !immune; const nat = immune && q('[name=nat]').checked;
+    let d = Math.max(0, (+q('[name=dmg]').value || 0) - (+q('[name=prot]').value || 0));
+    if (nat) { d = 0; why.push(`${imm} : aucun effet`); }
+    else if (immune) { why.push(`${imm} : ${d} divisé par deux`); d = half(d); }
+    let i = nat ? -1 : GRAV.findLastIndex((g) => d >= a[g.toLowerCase()]); const fin = [];
+    if (i >= 1) {
+      const l = Object.entries(COUPE).filter(([n, [t]]) => t.includes(type) && powActif(c, n));
+      for (const [n, [, cran]] of l) { fin.push(n); if (cran) i -= 1; why.push(`${n} : ${cran ? 'blessure réduite d’un cran, puis le pouvoir' : 'le pouvoir'} cesse 1d6 secondes`); }
+    }
+    const g = GRAV[i] || null; const champ = i >= 1 && sel().some((f) => f.n === 'Champ de force');
+    q('#hit-res').textContent = g ? R.BLESSURES[g].n : 'Pas de blessure';
+    q('#hit-why').innerHTML = why.map(esc).join('<br>');
+    q('#hit-champ').hidden = !champ; q('#hit-ok').textContent = champ ? 'Appliquer sans test' : 'Appliquer'; q('#hit-ok').classList.toggle('pri', !champ);
+    return { g, d, fin, note: q('[name=note]').value };
   };
+  const setType = () => { const re = COUPS[q('[name=type]').value][1]; dlg.querySelectorAll('[data-fxp]').forEach((x) => { x.checked = re.test(pfx[+x.dataset.fxp].vs); }); setProt(); calc(); };
   dlg.querySelectorAll('input').forEach((x) => { x.oninput = calc; });
-  dlg.querySelectorAll('[data-fxp]').forEach((x) => { x.onchange = () => {
-    dlg.querySelector('[name=prot]').value = armor + [...dlg.querySelectorAll('[data-fxp]:checked')].reduce((t, y) => t + pfx[+y.dataset.fxp].prot, 0);
-    calc();
-  }; });
-  dlg.querySelector('#hit-ok').onclick = () => {
-    const g = calc();
-    if (g) addWound(g, dlg.querySelector('[name=note]').value);
-    closeDlg(); render();
+  dlg.querySelectorAll('[data-fxp]').forEach((x) => { x.onchange = () => { setProt(); calc(); }; });
+  q('[name=type]').onchange = setType; setType();
+  const subir = (h) => { finFx(c, h.fin); if (h.g) addWound(h.g, h.note); else commit(false); };
+  q('#hit-ok').onclick = () => { const h = calc(); subir(h); closeDlg(); render(); if (h.g) reagir(h.g, h.d); };
+  q('#hit-champ').onclick = () => {
+    const h = calc(); const p = powBest(c, 'Champ de force'); closeDlg();
+    const n = R.lvlInt(p.r); const delai = n >= 10 ? 'Tu peux le réactiver aussitôt.' : `Tu pourras le réactiver dans ${n >= 5 ? 'dix secondes' : 'une minute'}.`;
+    openRoll({ label: 'Champ de force', r: p.r, unique: true, hint: `Réussi : le champ absorbe le coup et se détruit. Raté : ${R.BLESSURES[h.g].n.toLowerCase()}.`, fx: bonFx(c),
+      done: (res) => { if (res.ok) { finFx(c, ['Champ de force']); commit(); } else { subir(h); render(); } },
+      after: () => `Le champ absorbe le coup et se détruit : aucune blessure. ${delai}`,
+      rate: `${R.BLESSURES[h.g].n} subie`, next: () => { closeDlg(); reagir(h.g, h.d); }, nextRate: reactions(c, h.g, h.d).length ? 'Réagir à la blessure' : '' });
   };
+}
+// Pouvoirs utilisables juste après avoir subi une blessure. dmg : dommages subis, protections déduites (absent si la blessure est notée à la main)
+const PP_BLESSURE = { BL: 1, BG: 2, BF: 4, MS: 8 };
+function reactions(c, g, dmg) {
+  if (R.typeOf(c).nopp) return []; const l = []; const conv = powBest(c, 'Conversion physique'); const veng = powBest(c, 'Vengeance toxique'); const reb = powBest(c, 'Rebond');
+  if (conv) l.push({ k: 'conv', n: 'Conversion physique', txt: `Regagner ${PP_BLESSURE[g]} PP, test ${R.GUERISON[g][0].toLowerCase()}`, b: [['1', '1 PP'], ['0', 'Sans PP, −4 col.']], note: 'sans PP : une fois par heure de jeu' });
+  if (reb && dmg != null && powActif(c, 'Rebond')) l.push({ k: 'reb', n: 'Rebond', txt: `Renvoyer le coup : l’agresseur subit un niveau de dommage de ${dmg}`, b: [['2', '2 PP']], note: 'jusqu’à portée moyenne' });
+  if (veng && g !== 'MS') l.push({ k: 'veng', n: 'Vengeance toxique', txt: `Arroser quelqu’un de ton sang, puissance +${{ BL: 2, BG: 4, BF: 6 }[g]}`, b: [['1', '1 PP']], note: 'portée très courte' });
+  return l;
+}
+function reagir(g, dmg) {
+  const c = C(); const l = reactions(c, g, dmg); if (!l.length) return;
+  dialog(`${R.BLESSURES[g].n} : réagir ?`, l.map((x) => `<div class="trow"><div class="tn"><b>${x.n}</b><br><small>${esc(x.txt)} · <span class="muted">${esc(x.note)}</span></small></div><div class="row">${x.b.map(([v, t], i) => `<button class="btn sm ${i ? '' : 'pri'}" data-re="${x.k}" data-v="${v}">${t}</button>`).join('')}</div></div>`).join(''),
+    '<button class="btn" data-dact="close">Fermer</button>');
+  dlg.querySelectorAll('[data-re]').forEach((b) => { b.onclick = () => {
+    const k = b.dataset.re; const pp = +b.dataset.v; const p = powBest(c, { conv: 'Conversion physique', reb: 'Rebond', veng: 'Vengeance toxique' }[k]);
+    if (pp && !RW.payPP(c, pp, p.tal)) return toast(`Il faut ${pp} PP`);
+    commit();
+    if (k === 'reb') { b.disabled = true; b.textContent = 'Renvoyé'; return toast(`Rebond : –2 PP, niveau de dommage ${dmg} pour l’agresseur`); }
+    closeDlg();
+    if (k === 'veng') return attackRoll(c, { ...powWeapon(p), variable: false, puis: { BL: 2, BG: 4, BF: 6 }[g] });
+    psiAvant(c, p.n, () => {
+      openRoll({ label: p.n, r: p.r, unique: true, fx: [...(pp ? [] : [{ n: 'Sans dépenser de PP', v: -4, txt: '−4 colonnes' }]), ...bonFx(c)],
+        done: (res) => { if (res.ok) { c.ppCur = (c.ppCur ?? R.ppMax(c)) + PP_BLESSURE[g]; commit(); } },
+        after: () => `<b>+${PP_BLESSURE[g]} PP</b> (tu en as ${c.ppCur}).${c.ppCur > R.ppMax(c) ? ' Au-delà de ton maximum, retire 1 PP toutes les dix minutes.' : ''}` });
+      rollState.diff = { BL: 'facile', BG: 'difficile', BF: 'tres', MS: 'incroyable' }[g]; showRoll();
+    });
+  }; });
+}
+// Psi : le test du talent psionique précède l'usage du pouvoir
+const psiTal = (c, n) => (c.type === 'psi' ? Object.entries(R.PSI_POUVOIRS).find(([, l]) => l.includes(n))?.[0] : null);
+function psiAvant(c, n, suite, parent) {
+  const t = psiTal(c, n); if (!t) return suite();
+  return openRoll({ label: `${t} (activation de ${n})`, r: talJ(c, t), unique: true, parent, after: () => 'Le pouvoir s’active.', next: suite, nextOk: `Continuer : ${n}` });
+}
+// Pouvoirs utilisables juste après une attaque réussie (règles p. 53 à 82)
+const SUITES = {
+  'Maîtrise martiale': { ok: () => true, si: 'blessure +1 cran', res: () => 'La blessure infligée monte d’un cran (une BL devient une BG…).', ms: true },
+  'Frappe ultime': { ok: (w) => w.melee, si: 'ignore l’armure', hint: 'Difficile ; Très difficile face à une armure hyperdense comme un Champ de force.', res: () => 'L’armure de l’adversaire est ignorée : ne retire pas sa protection.' },
+  'Éventration': { ok: (w) => w.talent === 'Corps à corps' && !w.pow, si: 'dommages augmentés', force: true, res: (r, d) => `Dommages : <b>${d + r.mr}</b> (${d} + MR ${r.mr}), moins la MR de Force de la victime.`, rate: 'dommages inchangés, mais l’attaque n’est plus non-létale' },
+  'Poison': { ok: (w) => w.talent === 'Corps à corps', si: 'si BL ou plus', force: true, res: (r) => `Une blessure grave en plus, sauf si la victime résiste avec une MR de ${r.mr} ou plus.` },
+  'Maladie': { ok: (w) => w.talent === 'Corps à corps', si: 'si BL ou plus', force: true, res: (r) => `Maladie mortelle, sauf si la victime résiste. MR finale (${r.mr} moins sa MR) de 4 ou plus : 1d6 jours à vivre ; sinon 1d6 semaines.` },
+  'Douleur': { ok: (w) => w.melee, si: '−4 à ses actions', force: true, hint: ' Elle a +4 colonnes si c’est un ange ou un démon, +8 si c’est un avatar.', res: (r) => `−4 colonnes à toutes les actions de la victime pendant ${r.mr} secondes, moins sa MR de Force.` },
+};
+function suitesHtml(c, w, dmg) {
+  const s = rollState; if (!s || R.typeOf(c).nopp) return '';
+  const l = Object.entries(SUITES).filter(([n, x]) => x.ok(w) && powBest(c, n)); if (!l.length) return '';
+  s.dmg = dmg; s.bilan ||= {};
+  return `<div class="rt-lab">Après le coup</div><div class="rt-chips">${l.map(([n, x]) => `<button data-ract="suite" data-v="${esc(n)}" ${n in s.bilan ? 'disabled' : ''}>${esc(n)} <b>${powCost(n)} PP</b> <small>${esc(x.si)}</small></button>`).join('')}</div>${Object.entries(s.bilan).filter(([, t]) => t).map(([n, t]) => `<div class="small"><b>${esc(n)}</b> : ${t}</div>`).join('')}`;
+}
+function suiteRoll(parent, n) {
+  const c = C(); const x = SUITES[n]; const p = powBest(c, n); const pp = powCost(n); if (n in parent.bilan) return;
+  if (!RW.payPP(c, pp, p.tal)) return toast(`Il faut ${pp} PP pour ${n}`);
+  parent.bilan[n] = 'raté, PP dépensés'; commit(); toast(`${n} : –${pp} PP (reste ${c.ppCur})`);
+  const d = parent.dmg; const txt = (r) => x.res(r, d) + (x.ms ? ` Si c’était déjà une mort subite, la victime a −${half(r.mr)} colonne(s) à son test de Force pour survivre.` : '');
+  psiAvant(c, n, () => openRoll({ label: n, r: p.r, unique: true, parent, kind: x.force ? 'resiste' : 'test', fx: [...crucifixFx(c, R.powerDef(n)), ...bonFx(c)],
+    hint: x.force ? `Test résisté : la victime fait ensuite un test de Force, à comparer à ta MR.${x.hint || ''}` : x.hint || '',
+    done: (r) => { parent.bilan[n] = r.ok ? txt(r) : x.rate || 'raté, aucun effet'; }, after: txt, rate: x.rate || 'Aucun effet, les PP sont dépensés' }), parent);
 }
 function addWound(g, note = '') {
   const c = C();
   c.blessures.push({ g, ouverte: true, note });
   c.pfCur = (c.pfCur ?? R.annexes(c).pf) - R.BLESSURES[g].pf;
   commit(false);
-  if (g === 'MS') toast(R.typeOf(c).camp === 'neutre' && R.usesChance(c) ? 'Mort subite : le personnage meurt…' : 'Mort subite : test standard de Force pour survivre !');
+  if (g === 'MS') toast(R.typeOf(c).camp === 'neutre' && R.usesChance(c) && !powBest(c, 'Régénération') ? 'Mort subite : le personnage meurt…' : 'Mort subite : test standard de Force pour survivre !');
   else toast(`${R.BLESSURES[g].n} : –${R.BLESSURES[g].pf} PF`);
 }
 
@@ -4063,7 +4165,7 @@ function attackRoll(c, w, char, extra, label) { // extra(res) : suite du résult
       ...(w.n === 'Décharge électrique' ? [{ n: w.n, v: 2, si: 'arme métallique et longue en main' }] : []), ...[...wf.list, ...wf.force].map((f) => ({ n: f.n, txt: [f.prec ? `précision +${f.prec}` : '', f.puis ? `puissance +${f.puis}` : '', f.force ? `Force +${f.force} rang(s)` : ''].filter(Boolean).join(', ') }))], after: (res) => {
     const dmg = res.mr + puis + (w.melee ? fo : 0); const opt = w.opts?.find((o) => o.k === rollState?.opt);
     if (w.variable) return `Dommages selon la blessure que tu as subie : ${[['BL', 2], ['BG', 4], ['BF', 6]].map(([g, k]) => `${g} <b style="font-size:18px;color:#fff">${dmg + k}</b>`).join(' · ')}`;
-    return `Dommages : <b style="font-size:20px;color:#fff">${dmg}</b> <span class="muted">(MR ${res.mr} + puissance ${sgn(puis)}${w.melee ? ' + Force ' + fo : ''})</span>${/multiple/i.test(w.q || '') ? '<br><small>Arme multiple : 2 coups sur un double, 3 sur un triple (+4 par coup supplémentaire)</small>' : ''}${opt ? `<br><small><b>${opt.n}</b> : ${opt.txt}.</small>` : ''}${magNote(w)}${extra ? extra(res) : ''}`;
+    return `Dommages : <b style="font-size:20px;color:#fff">${dmg}</b> <span class="muted">(MR ${res.mr} + puissance ${sgn(puis)}${w.melee ? ' + Force ' + fo : ''})</span>${/multiple/i.test(w.q || '') ? '<br><small>Arme multiple : 2 coups sur un double, 3 sur un triple (+4 par coup supplémentaire)</small>' : ''}${opt ? `<br><small><b>${opt.n}</b> : ${opt.txt}.</small>` : ''}${magNote(w)}${extra ? extra(res) : ''}${char ? '' : suitesHtml(c, w, dmg)}`;
   } });
 }
 async function mjAction(act, b) {
@@ -5531,7 +5633,7 @@ document.addEventListener('click', async (e) => {
     case 'pp-1': c.ppCur = Math.min(R.ppMax(c), (c.ppCur ?? 0) + 1); return commit();
     case 'pp-to-pf': if ((c.ppCur ?? 0) < 1) return toast('Plus de PP'); c.ppCur--; c.pfCur = Math.min(R.annexes(c).pf, (c.pfCur ?? 0) + 1); return commit();
     case 'hit': return hitDialog();
-    case 'wound-add': return chooseList('Blessure', Object.entries(R.BLESSURES).map(([g, w]) => ({ g, label: w.n, sub: `–${w.pf} PF` })), (it) => { addWound(it.g); render(); }, { search: false });
+    case 'wound-add': return chooseList('Blessure', Object.entries(R.BLESSURES).map(([g, w]) => ({ g, label: w.n, sub: `–${w.pf} PF` })), (it) => { addWound(it.g); render(); setTimeout(() => reagir(it.g)); }, { search: false });
     case 'wound-close': c.blessures[i].ouverte = false; return commit();
     case 'wound-del': c.blessures.splice(i, 1); return commit();
     case 'close-pp': {
@@ -5587,7 +5689,7 @@ document.addEventListener('click', async (e) => {
       if (dure) { c.effets = (c.effets || []).filter((e) => e.n !== p.n); c.effets.push({ n: p.n, at: Date.now() }); }
       commit(); // jauge de PP et effets à jour avant d'ouvrir le test
       toast(`${p.n} : –${cost} PP (reste ${c.ppCur})${dure ? ' · effet actif' : ''}`);
-      const psiT = c.type === 'psi' ? Object.entries(R.PSI_POUVOIRS).find(([, l]) => l.includes(p.n))?.[0] : null;
+      const psiT = psiTal(c, p.n);
       if (psiT && !deja) return openRoll({ label: `${psiT} (activation de ${p.n})`, r: talJ(c, psiT), after: () => (att ? 'Le pouvoir s’active : lance maintenant l’attaque avec son bouton Test.' : '') });
       if (att) return attackRoll(c, att);
       if (p.r && !POW_DEUX[p.n] && powTest(p.n) && !(deja && !/attaque/.test(d?.q || ''))) return openRoll({ label: p.n, r: p.r, fx: [...crucifixFx(c, d), ...bonFx(c)] });
@@ -5645,6 +5747,9 @@ function handleDlgClick(e) {
     switch (r.dataset.ract) {
       case 'close': dlg.close(); rollState = null; return;
       case 'go': return doRoll();
+      case 'suite': return suiteRoll(s, r.dataset.v);
+      case 'next': return s.next();
+      case 'retour': rollState = s.parent; return showRoll();
       case 'talfx': dlg.close(); rollState = null; return talentFx(C(), r.dataset.v);
       case 'r': s.r = Math.max(0, s.r + v); break;
       case 'lvl': s.r = v; break;

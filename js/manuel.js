@@ -55,7 +55,9 @@ export const MANUEL_JOUEUR = [
       <li>En bas des cartes, la ligne <b>§ Rappel des règles</b> ouvre les règles utiles, et <b>? Aide</b> explique comment se servir de la carte. Touche la ligne pour l'ouvrir ou la refermer.</li>
       <li><b>Talents en combat</b> (le « i » explique leur usage au combat) : Humour (si tu l'as), Intimidation, Médecine, lutte au Corps à corps, embuscade, chute et poursuite. Après un jet réussi, touche le bouton du résultat si la cible n'a pas résisté : l'effet s'affiche dans la carte État, et le +2 de l'Humour s'ajoute tout seul à ta prochaine attaque. <b>Nouveau combat</b> remet ces effets à zéro.</li>
       <li><b>Sac</b> : ajouter ou retirer des armes (« En main » ou « Rangée »), des armures et boucliers (« Portée » ou « Rangée »), l'équipement avec sa quantité, et les possessions (biens, planques, contacts).</li>
-      <li><b>Encaisser un coup</b> : saisis les dégâts reçus, l'appli trouve la gravité d'après tes seuils, coche la blessure et retire les PF.</li>
+      <li><b>Encaisser un coup</b> : saisis les dégâts reçus, l'appli trouve la gravité d'après tes seuils, coche la blessure et retire les PF. Choisis le <b>type de coup</b> (solide, feu, glace, électricité…) : seules les protections utiles comptent, et une immunité divise les dégâts par deux. Avec un Champ de force actif, l’appli propose son test à partir d’une blessure grave.</li>
+      <li><b>Réagir à une blessure</b> : si tu as Conversion physique, Vengeance toxique ou un Rebond actif, l’appli te les propose dès que la blessure est notée.</li>
+      <li><b>Après une attaque réussie</b> : Poison, Maladie, Douleur, Éventration, Maîtrise martiale et Frappe ultime apparaissent sous les dommages, quand l’attaque le permet. Un appui dépense les PP et lance le test ; « Revenir à l’attaque » ramène aux dommages.</li>
       <li>Une blessure se referme par la Médecine ou en dépensant des PP.</li>
       <li><b>Pouvoirs</b> : description de chaque pouvoir, bouton <b>Activer</b> qui dépense les PP, test de pouvoir.</li>
     </ul>` },
